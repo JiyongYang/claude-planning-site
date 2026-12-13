@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>142. 위스키·전통주 수집·시음 노트 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">2차 기획 100선 (101~200)</a> <span>/</span> <strong>142</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="142-위스키-전통주-수집-시음-노트">142. 위스키·전통주 수집·시음 노트</h1>
+<blockquote>
+<p>위스키·전통주 애호가가 보유 병, 개봉일, 잔량, 시음 점수·향미 노트, 구매처와 가격을 기록하고 다음 구매 후보를 관리하는 시음 노트 앱(판매·중개 없음).</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>취미·수집 B2C</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>위스키·전통주를 5병 이상 보유하거나 시음 기록을 남기는 20~40대 애호가</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android 앱</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 2 · 운영 1)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 병 20개 / 프로 월 2,900원 / 연 24,000원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 기획 (2026-11-24) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>141(피규어 예약), 063(바 재고), 143(관극 기록)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>애호가들은 병을 사서 몇 달에 걸쳐 마시고, 구매가·개봉일·향과 맛 느낌을 메모장이나 사진첩에 남긴다. 병이 늘면 같은 위스키를 또 사거나 어떤 병이 맛있었는지 기억하지 못한다. 해외 데이터베이스는 영어 중심이고, 한국어로 향미를 기록하는 간단한 도구가 부족하다. 위스키 시장은 애호가 한정판이 늘고 수입은 줄어드는 양극화 국면이다.</p>
+<p><strong>왜 지금인가</strong>: 2025년 1~8월 위스키 수입이 전년 대비 8.7% 줄었고 하이볼용 저가와 애호가 한정판으로 소비가 양극화됐다. 애호가는 한정판 구매 판단 근거(기록)를 원한다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 병 5개 이상을 보유하며 시음 기록을 남기는 위스키·전통주 애호가(만 19세 이상)</li>
+<li>페르소나 A — 34세 위스키 애호가 '준혁': 보유 병 25개의 개봉일·구매가를 노트와 사진으로 관리</li>
+<li>페르소나 B — 29세 전통주 입문자 '은서': 양조장 방문 때 산 술의 맛 기록이 흩어짐</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>병 등록(이름·도수·용량·구매일·가격·구매처·사진)과 개봉·잔량 관리</li>
+<li>시음 노트(향·맛·피니시·점수)와 해시태그</li>
+<li>위시리스트·가격 메모, 연간 지출·보유 통계</li>
+<li>내보내기(CSV)와 사진 갤러리</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>바코드 스캔 등록</li>
+<li>시음 모임 기록</li>
+<li>전통주 양조장 방문 기록</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>성인 확인 후 가입</li>
+<li>병 등록</li>
+<li>개봉 후 시음 노트</li>
+<li>잔량·위시리스트 관리</li>
+<li>연간 요약 확인</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료: 병 20개</li>
+<li>프로 월 2,900원 / 연 24,000원: 무제한, 통계, 바코드</li>
+<li>주류 판매·중개·광고 수익 없음</li>
+<li>손익분기 추정: 서버비 월 3만 원 기준 유료 12명</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>해외 위스키 DB·컬렉션 서비스(Whiskybase 등)</td>
+<td>방대한 DB·영어 중심. 한국어 시음 노트·간편 UX는 약함(지식 기반)</td>
+</tr>
+<tr>
+<td>주류 앱(와인 기록 앱 Vivino 등)</td>
+<td>와인 중심. 위스키·전통주 기록 구조는 약함(지식 기반)</td>
+</tr>
+<tr>
+<td>메모장·사진첩</td>
+<td>현재 방식</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>2025년 1~8월 위스키 수입액 1억 4,875만 달러(전년 대비 8.7%↓), 소비는 하이볼용 저가와 애호가 한정판으로 양극화(한경MONEY)</li>
+<li>애호가 대상 한정판 위스키가 2025년 가을에만 10여 종 출시(한경MONEY) — 기록·구매 판단 수요 신호</li>
+<li>애호가 수·앱 지불 의사는 이번 조사에서 확인하지 못함</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>판매·중개 없이 순수 '개인 기록' 도구로 주류 광고·판매 규제를 회피</li>
+<li>한국어 향미 용어 가이드와 전통주 기록 구조</li>
+<li>병 단위 잔량·개봉 관리로 실사용 가치</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>Android(Kotlin/Compose) + Room 오프라인, 백업 Supabase</li>
+<li>바코드: ML Kit</li>
+<li>결제: Google Play Billing</li>
+<li>보안: 지출·보유 정보는 로컬 우선</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>위스키 커뮤니티에서 시음 노트 템플릿 배포</td>
+<td>다운로드 300, 계속 사용 20명</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~5주</td>
+<td>병·시음·잔량·통계</td>
+<td>활성 100명</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>6~8주</td>
+<td>병 수 한도·바코드 유료화</td>
+<td>유료 전환 4%</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>9주~</td>
+<td>전통주 양조장 방문 기록</td>
+<td>유료 300명</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>주류 관련 광고·미성년자 이용 규제</td>
+<td>성인 확인(만 19세) 안내, 판매·광고 기능 배제</td>
+</tr>
+<tr>
+<td>지불 의사 낮음</td>
+<td>저가 구독, 개발량 최소</td>
+</tr>
+<tr>
+<td>한국어 향미 용어 오류</td>
+<td>예시 문구는 참고용, 사용자 자유 기재</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>템플릿 다운로드가 300회 미만이거나 유료 전환 2% 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://magazine.hankyung.com/money/article/202512028516c" target="_blank" rel="noopener noreferrer">한경MONEY — 2025 한국 위스키 시장 동향</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="141_피규어_예약_잔금_일정_관리.html">← 141. 피규어 예약·잔금 일정 관리</a><a class="next" href="143_뮤지컬_연극_관극_기록_회전_캐스팅_캘린더.html">143. 뮤지컬·연극 관극 기록·회전 캐스팅 캘린더 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

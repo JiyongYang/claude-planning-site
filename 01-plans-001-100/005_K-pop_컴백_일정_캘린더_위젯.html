@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>005. K-pop 컴백 일정 캘린더 위젯 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>005</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="005-k-pop-컴백-일정-캘린더-위젯">005. K-pop 컴백 일정 캘린더 위젯</h1>
+<blockquote>
+<p>팔로우한 가수의 컴백·음원 발매·음방·콘서트 예매 오픈만 모아 홈 위젯과 알림으로 보여주는 K-pop 개인화 캘린더.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>K-pop</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>국내외 K-pop 팬(특히 다수 그룹 동시 입덕자)</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android(위젯) + 웹</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●●○ <strong>4/5</strong> (개발 3 · 운영 4)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료(광고 포함) / 월 1,900원: 광고 제거, 알림 무제한, 캘린더 구독</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>강화 후 유지(데이터 운영 주의) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>7(티켓팅 연습 알림 연동), 60, 98(팬 도구 묶음)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>여러 그룹을 동시에 좋아하는 팬은 컴백·음원 발매 시각·음악방송 출연·팬미팅·예매 오픈 일정을 공식 SNS, 팬 계정, 위버스 공지에서 매일 따로 확인한다. 월별 컴백 일정은 기사·SEO 사이트에 무료로 정리돼 있지만 '내 가수만' 골라 알림을 받거나 홈 화면에서 한눈에 볼 수 있는 도구는 부족하다. 해외 팬은 시차 계산까지 해야 한다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 2개 이상 그룹을 동시에 좋아하는 10~30대 팬, 시차 계산이 필요한 해외 팬</li>
+<li>페르소나 — 24세 직장인 '유나': 3개 그룹 일정을 X에서 매일 확인하다 음원 발매 시각을 놓침</li>
+<li>시장 신호: 월별 컴백 일정 기사·사이트는 무료로 흔함 → 정보가 아니라 개인화·알림에 가치</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>가수 팔로우 → 개인 캘린더 자동 구성</li>
+<li>일정 종류 필터(컴백·음원·음방·예매 오픈)</li>
+<li>D-day 홈 위젯, 1시간 전 알림</li>
+<li>커뮤니티 제보 + 운영자 검수</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>해외 팬 현지 시간 자동 변환·영어 UI</li>
+<li>구글/애플 캘린더 구독(ICS)</li>
+<li>예매 오픈 D-1 → 7번 티켓팅 연습 알림</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>가입 시 좋아하는 가수 3명 선택</li>
+<li>홈 위젯 추가</li>
+<li>제보된 일정이 검수 후 자동 반영</li>
+<li>알림 → 일정 상세(공식 링크)</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료(광고 포함)</li>
+<li>월 1,900원: 광고 제거, 알림 무제한, 캘린더 구독</li>
+<li>팬 도구 번들(5·60·98번) 월 3,900원</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>kpopofficial.com</td>
+<td>월별 컴백 일정 기사 연재. 일정 정보는 SEO 사이트에서 무료로 제공 중</td>
+</tr>
+<tr>
+<td>bestofkpop.pages.dev</td>
+<td>매일 갱신되는 컴백 캘린더 웹</td>
+</tr>
+<tr>
+<td>Korea Times 등 언론</td>
+<td>월별 컴백 몰림 기사</td>
+</tr>
+<tr>
+<td>팬 커뮤니티/X 계정</td>
+<td>공식 일정 수집 계정이 다수(지식 기반)</td>
+</tr>
+<tr>
+<td>기타 대체재</td>
+<td>기존 K-pop 캘린더 앱이 여럿 존재. 데이터 수집·검수 운영이 병목.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>K-pop 팬덤 앱 시장은 대형 플랫폼(팬덤 커머스, 투표 앱)과 스타트업이 존재(마이원픽, 컴퍼니에이 투자 유치 등).</li>
+<li>일정 정보 자체는 공개 SNS에 흩어져 있어 '수집·검수 운영'이 핵심 비용.</li>
+<li>컴백 일정 정보 자체는 무료로 흔함 → 정보만으로는 유료화 불가.</li>
+<li>2026년 4월 컴백이 몰렸다는 기사처럼, 일정이 많아질수록 '내 가수만 골라 보기'와 알림 가치가 커짐.</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>정보 제공이 아니라 '개인화 + 알림 + 위젯'에 가치를 둔다: 팔로우한 가수의 컴백·음원 발매·음방 출연만 모아 보여준다.</li>
+<li>해외 팬용 현지 시간 자동 변환과 구글/애플 캘린더 구독(ICS) 링크를 제공한다.</li>
+<li>데이터는 사용자 제보 + 공식 SNS 링크로 모으고, SEO 사이트 내용을 복제하지 않는다.</li>
+<li>8번(생카 지도), 66번(굿즈) 등 팬 일정을 하나로 모으는 'K-pop 팬 다이어리'로 확장한다.</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>Android: Kotlin + Jetpack Compose, Room(오프라인 저장), FCM 푸시 + Glance 홈 위젯</li>
+<li>웹: Next.js(App Router) + Supabase(Postgres·Auth·Storage), Vercel 배포 (제보·검수 관리자)</li>
+<li>데이터: 공식 SNS 링크 + 제보만 사용, SEO 사이트 복제 금지</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>구글 캘린더 공유 링크로 3개 그룹 일정 운영</td>
+<td>구독자 300명</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~6주</td>
+<td>앱·위젯·제보 검수</td>
+<td>DAU 200</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>7~9주</td>
+<td>광고 제거 구독</td>
+<td>유료 3%</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>10주~</td>
+<td>해외 버전·ICS</td>
+<td>해외 비중 30%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>일정 오류로 신뢰 하락</td>
+<td>공식 출처 링크 필수 + 신고 시 24시간 내 수정</td>
+</tr>
+<tr>
+<td>이미지·로고 권리 문제</td>
+<td>텍스트·컬러 테마만 사용</td>
+</tr>
+<tr>
+<td>검수 운영 부담</td>
+<td>신뢰도 높은 제보자 등급제</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>캘린더 구독자 500명 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://apps.apple.com/kr/app/stage/id6670477498" target="_blank" rel="noopener noreferrer">STAGE 앱(팬덤·굿즈 중고거래)</a></li>
+<li><a href="https://magazine.hankyung.com/job-joy/article/202603177468d" target="_blank" rel="noopener noreferrer">컴퍼니에이 팬덤 커머스 투자 유치</a></li>
+<li><a href="https://kpopofficial.com/kpop-comeback-schedule-november-2026/" target="_blank" rel="noopener noreferrer">kpopofficial 2026년 11월 컴백</a></li>
+<li><a href="https://bestofkpop.pages.dev/comebacks/calendar" target="_blank" rel="noopener noreferrer">bestofkpop 캘린더</a></li>
+<li><a href="https://www.koreatimes.co.kr/amp/entertainment/k-pop/20260328/comebacks-flood-april-in-packed-k-pop-calendar" target="_blank" rel="noopener noreferrer">Korea Times 4월 컴백 기사</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="004_스트리머_스케줄_템플릿_팩___웹_편집기.html">← 004. 스트리머 스케줄 템플릿 팩 + 웹 편집기</a><a class="next" href="006_포토카드_컬렉션_교환_매칭.html">006. 포토카드 컬렉션·교환 매칭 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

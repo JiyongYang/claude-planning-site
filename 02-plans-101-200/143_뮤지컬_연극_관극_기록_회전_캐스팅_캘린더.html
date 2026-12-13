@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>143. 뮤지컬·연극 관극 기록·회전 캐스팅 캘린더 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">2차 기획 100선 (101~200)</a> <span>/</span> <strong>143</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="143-뮤지컬-연극-관극-기록-회전-캐스팅-캘린더">143. 뮤지컬·연극 관극 기록·회전 캐스팅 캘린더</h1>
+<blockquote>
+<p>뮤지컬·연극 관객이 관극 기록(작품·날짜·좌석·캐스트·후기·티켓 사진)을 쌓고, 원하는 배우의 출연일을 캘린더로 정리해 예매 계획을 세우는 관극 노트.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>공연 팬 B2C</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>뮤지컬·연극을 연 5회 이상 관람하는 20~40대 관객(배우 팬 포함)</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android 앱</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●○○ <strong>3/5</strong> (개발 3 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 기록 월 5건 / 프로 월 3,900원 / 연 29,000원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 기획 (2026-11-24) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>005(컴백 캘린더), 007(티켓팅 연습), 060(팬싸 지출)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>뮤지컬은 같은 작품도 배우를 바꿔 여러 번 보는 '회전 관극' 문화가 있고, 캐스팅 일정이 날짜별로 달라 원하는 배우의 출연일을 찾기가 번거롭다. 관객은 관극 기록을 노트·트윗·티켓 사진으로 흩어 놓는다. 예매처는 일정 조회 중심이고 개인 관극 기록과 배우별 출연 캘린더는 제공하지 않는다.</p>
+<p><strong>왜 지금인가</strong>: 2025년 공연 티켓 판매액이 1조 7,326억 원으로 18.8% 늘었고 뮤지컬은 4,989억 원이었다. 관극 빈도가 높은 팬층이 두꺼워 기록·일정 도구 수요가 있다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 연 5회 이상 관극하는 뮤지컬·연극 팬(회전 관극·배우 팬 포함)</li>
+<li>페르소나 A — 29세 뮤지컬 팬 '다인': 같은 작품을 5회전하며 날짜·캐스트·좌석을 메모와 사진으로 관리</li>
+<li>페르소나 B — 36세 직장인 관객 '지훈': 좋아하는 배우의 출연일을 예매처 공지에서 일일이 찾음</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>관극 기록(작품·일시·극장·좌석·캐스트·평점·후기·티켓 사진)</li>
+<li>작품별 회차·캐스트 직접 입력 캘린더(사용자 입력 기반)와 '내 배우 출연일' 필터</li>
+<li>예매 오픈일·잔여 관극 계획 알림</li>
+<li>연간 관극 횟수·지출·작품별 통계 카드</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>사용자 간 캐스팅 일정 공유(오류 정정 협업)</li>
+<li>좌석 시야 메모 공유</li>
+<li>관극 지출 통계(060번 연동)</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>작품·배우 팔로우</li>
+<li>회차 캘린더에서 원하는 날 선택</li>
+<li>예매 후 계획 등록</li>
+<li>관극 후 기록 작성</li>
+<li>연말 관극 요약</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료: 기록 월 5건</li>
+<li>프로 월 3,900원 / 연 29,000원: 무제한, 캐스트 필터, 통계 카드</li>
+<li>손익분기 추정: 서버비 월 3만 원 기준 유료 8명</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>예매처 공연 일정(인터파크·예스24·NOL 등)</td>
+<td>일정 조회·예매 중심. 개인 기록·배우별 캘린더는 약함(지식 기반)</td>
+</tr>
+<tr>
+<td>공연 정보 커뮤니티·앱</td>
+<td>정보·후기 중심(지식 기반, 확인 필요)</td>
+</tr>
+<tr>
+<td>메모·사진첩·SNS 기록</td>
+<td>현재 방식. 통계 없음</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>2025년 국내 공연시장 티켓 판매액 1조 7,326억 원(+18.8%), 뮤지컬 4,989억 원(+7.2%)(이투데이, 문체부·예경 발표 인용)</li>
+<li>공연 건수·회차가 늘어(뮤지컬 공연 건수 +13.9%, 회차 +14.6%) 일정 탐색 부담이 증가</li>
+<li>회전 관극 팬 규모는 이번 조사에서 확인하지 못함</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>예매 서비스와 경쟁하지 않고 '개인 관극 기록 + 내 배우 캘린더' 특화</li>
+<li>일정은 사용자 입력·공유로 구성해 크롤링 약관 위험 회피</li>
+<li>관극 지출·통계 카드로 공유 확산</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>Android(Kotlin/Compose) + Room, 사용자 일정 공유는 Supabase</li>
+<li>이미지: 티켓 사진은 기기 저장</li>
+<li>결제: Google Play Billing</li>
+<li>보안: 사용자 기록 로컬 우선</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>뮤지컬 팬 커뮤니티에서 관극 기록 시트 템플릿 배포</td>
+<td>다운로드 300, 계속 사용 20명</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~6주</td>
+<td>기록·캘린더·알림·통계 카드</td>
+<td>활성 150명</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>7~9주</td>
+<td>무제한·필터·통계</td>
+<td>유료 전환 5%</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>10주~</td>
+<td>캐스팅 공유 협업</td>
+<td>유료 400명</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>캐스팅 데이터 정확성</td>
+<td>사용자 입력·공유 + 공식 링크 안내, 정정 신고</td>
+</tr>
+<tr>
+<td>배우 초상·이름 사용</td>
+<td>배우 이름은 텍스트로만, 사진·로고 미사용</td>
+</tr>
+<tr>
+<td>예매처 데이터 수집 약관</td>
+<td>크롤링하지 않고 사용자 입력 중심</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>템플릿 다운로드가 300회 미만이거나 유료 전환 2% 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.etoday.co.kr/news/view/2564145" target="_blank" rel="noopener noreferrer">이투데이 — 2025 공연시장 매출 1.7조(뮤지컬 4,989억)</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="142_위스키_전통주_수집_시음_노트.html">← 142. 위스키·전통주 수집·시음 노트</a><a class="next" href="144_야구_직관_기록_티켓_보관.html">144. 야구 직관 기록·티켓 보관 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

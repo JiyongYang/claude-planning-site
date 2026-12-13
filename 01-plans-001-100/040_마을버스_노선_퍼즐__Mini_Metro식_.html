@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>040. 마을버스 노선 퍼즐 (Mini Metro식) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>040</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="040-마을버스-노선-퍼즐-mini-metro식">040. 마을버스 노선 퍼즐 (Mini Metro식)</h1>
+<blockquote>
+<p>한국 동네(달동네·신도시·섬마을)에 마을버스 노선을 그려 늘어나는 정류장 승객을 실어 나르는 미니멀 교통 퍼즐. 시장·학교·병원 시간대 수요가 바뀐다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>게임 (인앱결제, Android/iOS)</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>Mini Metro·Mini Motorways 팬, 미니멀 퍼즐 유저</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android/iOS (Unity)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 2 · 운영 1)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료 체험(동네 2곳), 전체 해금 4,400원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 대체 기획 (2026-11-05) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>49(코지 퍼즐 계열)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>Mini Metro는 100만 장 이상, Mini Motorways는 50만 장 이상 팔린 미니멀 교통 퍼즐로, 게임잼 아이디어에서 모바일 고전이 됐다. 단순한 선 그리기 조작과 절차적 생성으로 1인 개발 범위에 맞다. 한국 동네의 언덕길·좁은 골목·시장 시간대 같은 지역성을 규칙으로 넣으면 차별이 생긴다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 미니멀 퍼즐을 사는 20~40대</li>
+<li>페르소나 — '태윤'(30): Mini Metro 전 도시 클리어</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>동네 맵 8곳(절차적 정류장 생성)</li>
+<li>언덕(배차 지연)·좁은 골목(소형 버스만) 규칙</li>
+<li>시간대 수요 변화(시장·등교)</li>
+<li>주간 챌린지</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>실제 도시 실루엣 맵팩</li>
+<li>노선 공유</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>노선 그리기</li>
+<li>승객 수송</li>
+<li>확장 아이템 선택</li>
+<li>정류장 과밀 시 종료 → 점수</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료 2곳, 전체 4,400원</li>
+<li>맵팩 1,100원</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mini Metro</td>
+<td>100만 장 이상 판매한 교통 퍼즐</td>
+</tr>
+<tr>
+<td>Mini Motorways</td>
+<td>50만 장 이상 판매(VGChartz)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>Mini Metro 100만 장 돌파(PocketGamer.biz, Game Developer)</li>
+<li>Mini Motorways 50만 장(VGChartz)</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>한국 동네 지형·시간대 규칙</li>
+<li>마을버스라는 친근한 소재</li>
+<li>작은 범위로 빠른 출시</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>게임 엔진: Unity 2D/URP(C#), 결제: Unity IAP(Google Play Billing·StoreKit), 분석: Firebase Analytics</li>
+<li>절차적 정류장·수요 생성, 경로 시뮬레이션(간단한 그래프)</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>1맵 웹 프로토</td>
+<td>평균 플레이 12분</td>
+</tr>
+<tr>
+<td>프로토</td>
+<td>3~6주</td>
+<td>4맵</td>
+<td>D1 40%</td>
+</tr>
+<tr>
+<td>출시</td>
+<td>7~12주</td>
+<td>8맵·챌린지</td>
+<td>전환 6%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mini Metro 아류 인식</td>
+<td>지형·시간대 규칙으로 차별</td>
+</tr>
+<tr>
+<td>Mini Metro 서울 맵 존재</td>
+<td>동네 단위·마을버스 소재로 구분</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>웹 프로토 평균 플레이 6분 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.pocketgamer.biz/public-transport-puzzler-mini-metro-has-sold-over-a-million-units" target="_blank" rel="noopener noreferrer">Mini Metro 100만 장(PocketGamer.biz)</a></li>
+<li><a href="https://www.vgchartz.com/article/451807/mini-motorways-sales-top-500000-units/" target="_blank" rel="noopener noreferrer">Mini Motorways 50만 장(VGChartz)</a></li>
+<li><a href="https://www.superjumpmagazine.com/from-game-jam-idea-to-mobile-classic/" target="_blank" rel="noopener noreferrer">게임잼에서 모바일 고전으로(SuperJump)</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="039_오리지널_리듬_게임.html">← 039. 오리지널 리듬 게임</a><a class="next" href="041_고양이_집사_방치형_수집.html">041. 고양이 집사 방치형 수집 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>120. 유치원·어린이집 학부모 상담 일정 자동 배정 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">2차 기획 100선 (101~200)</a> <span>/</span> <strong>120</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="120-유치원-어린이집-학부모-상담-일정-자동-배정">120. 유치원·어린이집 학부모 상담 일정 자동 배정</h1>
+<blockquote>
+<p>상담 주간마다 교사가 가능한 시간대를 열면, 학부모가 링크로 원하는 시간을 고르고 변경·취소·알림까지 자동으로 처리하는 상담 예약 도구.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>교육 B2B / 어린이집·학교</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>유치원·어린이집·초등 담임 교사·원장 (학부모 상담 주간 운영)</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>웹(PWA)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 2 · 운영 1)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>교사 무료 / 기관(원) 월 14,900원 또는 학기 49,000원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 기획 (2026-11-24) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>076(노쇼 방지), 157(가정통신문), 121(수행평가 피드백)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>상담 주간이 되면 교사는 학부모 20~30명과 시간을 조율하느라 메시지를 수십 통 주고받는다. 가능한 시간을 공지해도 겹치거나 변경 요청이 이어지고, 최종 일정표를 다시 정리해야 한다. 학부모는 교사에게 자주 연락하는 것이 부담스럽다. 기존 학급 앱은 알림장·공지 중심이고 상담 시간 배정 기능은 약하다.</p>
+<p><strong>왜 지금인가</strong>: 교사 업무 경감 요구와 교권 보호 흐름 속에서 교사-학부모 소통은 구조화된 채널을 원한다. 한 학기에 1~2번 반복되는 업무라 도입 장벽이 낮다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 학부모 상담을 직접 조율하는 어린이집·유치원 교사, 초등 담임, 원장</li>
+<li>페르소나 A — 29세 어린이집 담임 '다혜': 상담 일정을 카톡으로 하나씩 조율, 겹침 확인에 하루 소요</li>
+<li>페르소나 B — 45세 소규모 유치원 원장 '미영': 교사 3명의 상담 일정을 학부모별로 취합</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>상담 가능 시간 슬롯 등록(교사별), 상담 주간 설정</li>
+<li>학부모 링크로 슬롯 선택·변경·취소(마감 시간 설정)</li>
+<li>상담 일정표 자동 생성(교사·원장용), 알림(전일·당일)</li>
+<li>상담 메모 비공개 기록(교사만)</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>온라인 상담(영상 링크) 슬롯</li>
+<li>학부모 사전 질문 수집</li>
+<li>기관별 다교사 일정 통합</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>교사가 상담 주간·슬롯 생성</li>
+<li>학부모에게 링크 공유</li>
+<li>학부모가 시간 선택</li>
+<li>교사 일정표 자동 완성</li>
+<li>상담 후 메모 기록</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>교사 개인 무료(상담 슬롯 20개)</li>
+<li>기관(원) 월 14,900원 또는 학기 49,000원: 교사 다수·일정 통합·알림</li>
+<li>손익분기 추정: 서버비 월 3만 원 기준 기관 4곳</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>학급 소통 앱(하이클래스·클래스팅 등)</td>
+<td>공지·알림장 중심. 상담 시간 자동 배정은 약함(지식 기반)</td>
+</tr>
+<tr>
+<td>구글폼·캘린더 예약 링크</td>
+<td>무료. 슬롯 단위 관리·알림·변경이 불편(지식 기반)</td>
+</tr>
+<tr>
+<td>범용 예약 서비스</td>
+<td>교사 전용 상담 흐름(학부모 인증·메모 비공개)이 없음</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>상담 주간은 학기 단위로 반복되는 정형 업무라 도입 효과가 명확함(교사 인터뷰 검증 필요)</li>
+<li>교사·원장 대상 B2B는 구매 결정이 느릴 수 있어 교사 개인 무료로 시작하는 전략이 필요(지식 기반)</li>
+<li>기관 수·교사 수는 이번 조사에서 확인하지 못함</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>교사 한 명이 3분 안에 상담 주간을 열 수 있는 단순 흐름</li>
+<li>학부모는 가입 없이 링크로 예약(진입 장벽 제거)</li>
+<li>상담 메모는 교사만 열람하는 구조로 신뢰 확보</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>웹: Next.js + Supabase, 링크 기반 예약</li>
+<li>알림: 문자/카톡 링크 공유</li>
+<li>결제: 기관 요금은 토스페이먼츠</li>
+<li>보안: 아동·학부모 정보 최소 수집(이름·연락처)</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>교사 8명이 구글폼 대신 시범 링크로 상담 주간 운영</td>
+<td>다음 학기에도 쓴다 5명</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~4주</td>
+<td>슬롯·학부모 링크·일정표·알림</td>
+<td>교사 20명</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>5~7주</td>
+<td>기관 요금제</td>
+<td>유료 기관 5곳</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>8주~</td>
+<td>157번과 학부모 도구 연동</td>
+<td>유료 기관 30곳</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>교육기관 개인정보 요구·입찰 구조</td>
+<td>교사 개인 무료 → 원 단위 유료로 확장, 개인정보 처리방침 명확화</td>
+</tr>
+<tr>
+<td>학기 편중(연 2회 사용)</td>
+<td>연 구독·학기 요금, 157번 등 연중 기능과 묶음</td>
+</tr>
+<tr>
+<td>학부모 연락처 오용</td>
+<td>열람 권한 제한, 보관 기간 설정</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>교사 8명 중 5명 미만이 다음 학기 사용 의사가 있거나 기관 유료 의향이 2곳 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li>검색으로 확인된 출처 없음 — 지식 기반으로 작성했으며 착수 전 재확인 필요</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="119_악기_레슨_연습_기록_숙제_체크__강사용_.html">← 119. 악기 레슨 연습 기록·숙제 체크 (강사용)</a><a class="next" href="121_교사_수행평가_채점_학생별_피드백_시트.html">121. 교사 수행평가 채점·학생별 피드백 시트 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

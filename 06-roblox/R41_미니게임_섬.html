@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>R41. 계절 축제 미니게임 섬(가칭 &#x27;철따라 놀이터&#x27;) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">로블록스 게임 50선</a> <span>/</span> <strong>R41</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-기준-성공작-분석">1. 기준 성공작 분석</a></li><li><a href="#2-변형-공식">2. 변형 공식</a></li><li><a href="#3-핵심-루프">3. 핵심 루프</a></li><li><a href="#4-플레이-예시">4. 플레이 예시</a></li><li><a href="#5-기능-범위">5. 기능 범위</a></li><li><a href="#6-제작-볼륨">6. 제작 볼륨</a></li><li><a href="#7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</a></li><li><a href="#8-유사-경험-클론-분석">8. 유사 경험·클론 분석</a></li><li><a href="#9-차별화-포인트">9. 차별화 포인트</a></li><li><a href="#10-유입-전략">10. 유입 전략</a></li><li><a href="#11-정책-법적-리스크">11. 정책·법적 리스크</a></li><li><a href="#12-사업화-가능성-평가">12. 사업화 가능성 평가</a></li><li><a href="#13-기술-구성">13. 기술 구성</a></li><li><a href="#14-운영-부담">14. 운영 부담</a></li><li><a href="#15-중단-kill-기준">15. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="r41-계절-축제-미니게임-섬-가칭-철따라-놀이터">R41. 계절 축제 미니게임 섬(가칭 '철따라 놀이터')</h1>
+<blockquote>
+<p>미니게임을 라운드마다 무작위로 이어 붙이되, 맵과 규칙 묶음 전체가 한 계절 축제 테마로 바뀌는 파티 경험.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>파티·캐주얼 / 미니게임</td>
+</tr>
+<tr>
+<td>기준 성공작</td>
+<td>Epic Minigames(누적 방문 약 23.7억, 조회 시점 현재 접속 2,481) / Squid Game X(약 24.4억, 18,849)</td>
+</tr>
+<tr>
+<td>변형 공식</td>
+<td>기준 성공작의 핵심 루프(짧은 라운드 순환 + 탈락/생존 + 결과 후 다음 게임) + 계절 축제 테마 묶음(봄 연날리기·여름 물놀이·가을 수확·겨울 눈싸움)과 한 시즌 한정 칭호</td>
+</tr>
+<tr>
+<td>서버 인원</td>
+<td>8~12명(기준 Epic Minigames 최대 12명)</td>
+</tr>
+<tr>
+<td>수익 모델</td>
+<td>게임패스 + 개발자 상품 (유료 랜덤 요소 없음)</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (스크립트 3 · 에셋 3 · 콘텐츠 4)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>콘텐츠 추가형 업데이트 기대, 익스플로잇 대응 보통(점수·탈락 판정은 서버), CS 하</td>
+</tr>
+<tr>
+<td>유사 경험 밀도</td>
+<td>경쟁 (같은 계절 축제 변형은 소규모 1건 확인, 미니게임 순환 장르 자체는 포화)</td>
+</tr>
+<tr>
+<td>정책·법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>R43(협동), R50(오비 변형), R46</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-기준-성공작-분석">1. 기준 성공작 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>경험</th>
+<th>누적 방문</th>
+<th>현재 접속(조회 시각)</th>
+<th>생성일</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Epic Minigames</td>
+<td>2,369,206,829</td>
+<td>2,481</td>
+<td>2015-07-29</td>
+<td>roblox.py detail 110181652</td>
+</tr>
+<tr>
+<td>Squid Game X</td>
+<td>2,444,646,784</td>
+<td>18,849</td>
+<td>2021-09-24</td>
+<td>roblox.py detail 7554888362</td>
+</tr>
+<tr>
+<td>RB Battles Minigames</td>
+<td>137,130,244</td>
+<td>319</td>
+<td>2020-05-15</td>
+<td>roblox.py detail 1739980248</td>
+</tr>
+</tbody>
+</table></div>
+<p>(조회 시각: 2026-12-13 13:07 조회. 성공 규모의 기준은 누적 방문이다.)</p>
+<h3 id="왜-성공했나">왜 성공했나</h3>
+<ul>
+<li>소셜 루프: 라운드가 짧아 중간 입장이 쉽고, 탈락해도 곧 다음 게임이 시작되어 대기 이탈이 적다(구조 추정, 세부 수치는 확인 필요).</li>
+<li>업데이트: Epic Minigames는 2015년 생성, 조회 당일(2026-12-13)에도 갱신 기록이 있고, 미니게임 풀을 계속 늘려 온 장기 운영작이다.</li>
+<li>추천 알고리즘 지표: 즐겨찾기 약 867만, 좋아요 91%(2,516,296표)로 재방문 신호가 강하다.</li>
+<li>확산: 친구와 같이 켜기 쉬운 파티 장르라 틱톡·유튜브 파티 플레이 영상에 맞는다(영상 수치는 확인 필요).</li>
+</ul>
+<h3 id="1인이-재현할-수-있는-것-없는-것">1인이 재현할 수 있는 것 / 없는 것</h3>
+<ul>
+<li>재현 가능: 미니게임 단위를 서버 코드 한 모듈로 분리해 게임 하나씩 늘리는 구조, 라운드 순환·투표·점수판, 계절 테마 한 세트</li>
+<li>재현 불가: 오랜 기간 쌓인 수백 개 미니게임 풀, 상시 라이브 운영, 대형 유튜버 협업</li>
+</ul>
+<h2 id="2-변형-공식">2. 변형 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>기준 성공작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>라운드 순환</td>
+<td>무작위 미니게임 연속</td>
+<td>한 계절 테마 묶음(게임 6~8종)만 한 서버에서 순환, 시즌마다 묶음 교체</td>
+<td>원작의 미니게임 이름·맵·수치</td>
+</tr>
+<tr>
+<td>탈락 후 대기</td>
+<td>관전·다음 라운드</td>
+<td>탈락자는 응원 도구(꽃가루·북)로 참여</td>
+<td>원작의 로비 구조</td>
+</tr>
+<tr>
+<td>장기 보상</td>
+<td>승리 수집</td>
+<td>시즌 한정 칭호·장식(재획득 가능)</td>
+<td>유료 랜덤 상자</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-핵심-루프">3. 핵심 루프</h2>
+<ul>
+<li>세션: 서버 입장 후 로비 대기 → 투표 없이 무작위 미니게임 3~5개 연속 → 최종 점수 상위 칭호. 한 서버 15~25분(게임 안 시간).</li>
+<li>서버 안 상호작용: 라운드별 탈락·점수 경쟁, 라운드 사이 이모트·응원, 최종 시상대.</li>
+<li>재방문 장치: 계절 칭호 도감(한 시즌 8종), 시즌 교체 때 미니게임 묶음과 로비가 통째로 바뀜.</li>
+</ul>
+<h2 id="4-플레이-예시">4. 플레이 예시</h2>
+<p>봄 시즌 서버. 12명이 입장해 첫 라운드 '연 높이 날리기'(바람 타이밍) → 두 번째 '꽃밭 의자 뺏기' → 세 번째 '진달래 지도 맞추기'. 탈락한 플레이어는 관중석에서 꽃가루를 뿌려 응원하다 다음 라운드에 복귀. 최종 점수 1위에게 '봄 첫 연' 칭호.</p>
+<h2 id="5-기능-범위">5. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>서버 상태 머신(로비·카운트다운·라운드·결과)</li>
+<li>미니게임 6종 이상(한 계절 묶음)과 모듈 인터페이스</li>
+<li>점수·탈락 서버 판정</li>
+<li>계절 칭호 3종 + DataStore 저장</li>
+<li>게임패스 2종(칭호 슬롯·응원 이펙트)</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>시즌 2번째 묶음</li>
+<li>로비 꾸미기 아이템(고정가)</li>
+<li>친구와 같은 서버 우선 배치</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>사용자 제작 미니게임</li>
+<li>시즌 토너먼트</li>
+<li>전용 서버</li>
+</ul>
+<h2 id="6-제작-볼륨">6. 제작 볼륨</h2>
+<ul>
+<li>Luau: 상태 머신 1, 미니게임 모듈 6~8, UI 4~5, DataStore 1. 정도의 범위(추정).</li>
+<li>에셋: 맵 6~8개(소형), 소품은 직접 제작 또는 라이선스 확인된 것. 효과음·BGM은 라이선스 확인.</li>
+<li>콘텐츠: 계절당 6~8종, 시즌 칭호 8종.</li>
+<li>Creator Store 무료 모델은 악성 스크립트(백도어·원격 실행 코드)와 라이선스를 열어 확인한 뒤에만 쓰고, 가능하면 직접 만든다.</li>
+</ul>
+<h2 id="7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>이 기획의 판매 항목: 게임패스(칭호 추가 슬롯, 응원 이펙트), 개발자 상품(로비 장식 고정가). 승리에 직접 영향이 있는 유료 효과는 넣지 않는다.</li>
+</ul>
+<h3 id="구조와-공식-근거">구조와 공식 근거</h3>
+<ul>
+<li>Robux는 게임패스·개발자 상품 등 판매로 쌓이고, DevEx로 현금화한다. 공식 문서 기준(조회 확인): 참가자는 만 13세 이상이어야 하고, 계정에 <strong>번 Robux 30,000 이상</strong>과 인증된 이메일이 필요하며, 직접 구매하거나 구독으로 지급된 Robux는 번 Robux에 포함되지 않는다. 승인은 제출 때마다 심사하며 보장되지 않는다. 신청은 달력 기준 월 1회.</li>
+<li>환율: 표준 환율 <strong>번 Robux 1당 0.0038달러</strong>(30,000 Robux = 114달러), 2025-09-05 이전 적립분은 0.0035. 미국 18세 이상 구매자 한정의 0.0054 환율은 별도 조건이라 여기서는 쓰지 않는다. (수치는 Roblox 공식 문서를 검색으로 확인한 값이며, 변동 가능하므로 실행 전 재확인)</li>
+<li>판매 Robux 중 개발자 몫 비율(Roblox 수수료 30%)은 이번 조사에서 공식 문서로 직접 확인하지 못했다 <strong>(확인 필요)</strong>. 아래 계산은 개발자 몫 70% 가정이다.</li>
+<li>프리미엄 페이아웃은 수치를 확인하지 못해 계산에서 뺐다 (확인 필요).</li>
+</ul>
+<h3 id="월-순수익-목표에-필요한-dau-가정-명시">월 순수익 목표에 필요한 DAU (가정 명시)</h3>
+<p>가정: 1달러 = 1,400원(가정), 세금·환전 비용 제외, 결제 전환율은 DAU 중 하루에 한 번이라도 구매하는 비율, 평균 결제액 100 Robux(가정).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>목표</th>
+<th>필요한 번 Robux/월</th>
+<th>판매 총액 Robux/월</th>
+<th>전환 3%일 때 DAU</th>
+<th>전환 1%일 때 DAU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>월 50만 원(약 357달러)</td>
+<td>약 94,000</td>
+<td>약 134,000</td>
+<td>약 1,500</td>
+<td>약 4,500</td>
+</tr>
+<tr>
+<td>월 300만 원(약 2,143달러)</td>
+<td>약 564,000</td>
+<td>약 806,000</td>
+<td>약 9,000</td>
+<td>약 27,000</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>계산: 번 Robux/일 ÷ (전환율 × 100 × 0.7). 30일 기준. 가정이 바뀌면 결과가 선형으로 바뀐다.</li>
+<li>한국 소득세·사업자 등록 여부는 별도 확인 필요.</li>
+</ul>
+<h2 id="8-유사-경험-클론-분석">8. 유사 경험·클론 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>경험</th>
+<th>누적 방문</th>
+<th>겹치는 점</th>
+<th>다른 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Epic Minigames</td>
+<td>2,369,206,829</td>
+<td>미니게임 연속 순환, 짧은 라운드</td>
+<td>계절 테마 묶음과 시즌 교체, 칭호 중심</td>
+</tr>
+<tr>
+<td>Squid Game X</td>
+<td>2,444,646,784</td>
+<td>탈락 라운드 연속</td>
+<td>실존 IP 기반이 아님, 생존 압박이 아닌 축제 분위기</td>
+</tr>
+<tr>
+<td>[🎄] Temple Fair 🎡 Thailand (Minigames)</td>
+<td>699,941</td>
+<td>축제 테마 미니게임 모음(가장 가까운 소규모 사례)</td>
+<td>한 지역 축제 고정, 시즌 교체 구조는 확인 못함</td>
+</tr>
+<tr>
+<td>RB Battles Minigames</td>
+<td>137,130,244</td>
+<td>미니게임 모음</td>
+<td>대결 위주, 시즌 테마 없음</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="roblox-py-검색-기록">roblox.py 검색 기록</h3>
+<ul>
+<li><code>roblox.py search &quot;Epic Minigames&quot;</code> → Epic Minigames, Squid Game X, Last to Leave the Circle 등. 포화된 장르 확인.</li>
+<li><code>roblox.py search &quot;seasonal festival minigames&quot;</code> → Temple Fair Thailand(생성 2026-07-07, 누적 방문 699,941) 확인. 같은 변형에 가까우나 규모가 작음.</li>
+<li><code>roblox.py search &quot;holiday minigames&quot;</code> → Santa/크리스마스 미니게임 소규모 다수. 한 계절 통째 묶음 + 시즌 교체를 명시한 상위 결과는 확인 못함. 상위 10개만 본 한계.</li>
+</ul>
+<h2 id="9-차별화-포인트">9. 차별화 포인트</h2>
+<ul>
+<li>미니게임 개수 경쟁 대신 한 계절의 맵·소품·음악·칭호가 통일된 완성도를 판다.</li>
+<li>시즌이 끝나면 칭호가 '그 해의 기록'으로 남는 도감 구조(재획득은 다음 해 시즌).</li>
+<li>승패 압박이 약한 축제 분위기로 저연령·가족 플레이에 맞춘다.</li>
+</ul>
+<h2 id="10-유입-전략">10. 유입 전략</h2>
+<ul>
+<li>추천 알고리즘 지표(세션 길이·재방문·즐겨찾기)를 높이는 쪽으로 칭호 도감을 설계. 목표 수치는 출시 후 로블록스 분석 화면으로 확인(기준값 확인 필요).</li>
+<li>썸네일·아이콘은 계절별로 3종씩 만들어 클릭률 비교.</li>
+<li>로블록스 광고는 소액 시험 집행으로 유입 단가를 먼저 본 뒤 결정. 집행 여부는 필수가 아님.</li>
+<li>틱톡·유튜브 쇼츠용 10초 클립(연 날리기, 의자 뺏기)을 직접 제작. 대형 유튜버 협업은 기대하지 않는다.</li>
+</ul>
+<h2 id="11-정책-법적-리스크">11. 정책·법적 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>실존 IP 사용</td>
+<td>Squid Game류 상표·콘텐츠 사용은 침해 소지</td>
+<td>중</td>
+<td>오징어게임 등 실존 작품 소재·이름 사용 금지</td>
+</tr>
+<tr>
+<td>탈락 연출</td>
+<td>폭력·공포 수위가 커뮤니티 기준·성숙도 설문에 영향</td>
+<td>하</td>
+<td>탈락은 풍선 터짐·관중석 이동처럼 비폭력 연출</td>
+</tr>
+<tr>
+<td>유료 랜덤 아이템</td>
+<td>공식 문서: 캡슐·강화·결합 아이템·행운 부스트 등 모든 결과와 수치 확률을 공개해야 하고 합계는 100%, 간접 구매(Robux로 산 게임 내 화폐)도 대상, 제한 대상 사용자는 <code>ArePaidRandomItemsRestricted</code>로 처리</td>
+<td>하</td>
+<td>유료 랜덤 요소를 아예 두지 않는다. 획득은 플레이로 결정되는 확률 또는 고정 가격</td>
+</tr>
+<tr>
+<td>DevEx 자격</td>
+<td>공식 문서: 만 13세 이상, 번 Robux 30,000 이상, 이메일 인증, 월 1회, 심사 승인 필요</td>
+<td>중</td>
+<td>승인 보장이 없으므로 수익을 확정 값으로 쓰지 않는다</td>
+</tr>
+<tr>
+<td>아동 대상 결제 유도</td>
+<td>로블록스 이용자 다수가 어린 층. 구체 문구 기준은 커뮤니티 기준 문서 직접 확인 필요(이번 조사 범위 밖, 확인 필요)</td>
+<td>중</td>
+<td>결제 안 하면 손해라는 압박 문구, 타이머 압박 구매, 가짜 희소성 금지</td>
+</tr>
+<tr>
+<td>경험 성숙도·준수 설문</td>
+<td>콘텐츠 등급 설문 응답과 실제 콘텐츠를 일치시켜야 함. 세부 기준은 이번 조사에서 확인하지 못함(확인 필요)</td>
+<td>하</td>
+<td>출시 전 설문을 실제 콘텐츠 기준으로 작성, 변경 시 재응답</td>
+</tr>
+<tr>
+<td>에셋·코드 복제</td>
+<td>다른 경험의 에셋·코드를 복제하면 DMCA 신고 대상이 될 수 있음(일반 원칙, 로블록스 정책 세부는 확인 필요)</td>
+<td>중</td>
+<td>직접 만들거나 라이선스가 확인된 에셋만 사용, 구조 통째 복제 금지</td>
+</tr>
+<tr>
+<td>게임 규칙 모방</td>
+<td>대법원 2019.6.27. 선고 2017다212095: 규칙의 선택·배열·조합이 창작적이면 보호, 실질적 유사성이 있으면 침해</td>
+<td>중</td>
+<td>기준 성공작의 맵·수치·진행 구조를 옮기지 않고 변형 규칙을 별도 설계</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="공식-문서로-확인한-공통-정책-2026-12-13-보완">공식 문서로 확인한 공통 정책 (2026-12-13 보완)</h3>
+<p>아래는 로블록스 크리에이터 공식 문서(2026-12-11 갱신본)를 직접 열어 확인한 내용이다. 이 문서의 위쪽에 같은 항목이 <code>(확인 필요)</code>로 남아 있으면 이 표를 따른다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>공식 문서 내용</th>
+<th>이 기획에 주는 영향</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임 안 판매 수익</td>
+<td>게임패스·개발자 상품은 사용된 Robux의 <strong>70%를 개발자가 받고 30%는 로블록스 마켓 수수료</strong></td>
+<td>수익 계산의 70% 가정이 맞다</td>
+</tr>
+<tr>
+<td>DevEx 환율</td>
+<td>표준 <strong>0.0038달러/Earned Robux</strong>(30,000 Robux = 114달러). 미국에서 18세 이상으로 연령 확인된 사용자의 개발자 상품·패스·구독·비공개 서버 구매분은 0.0054달러</td>
+<td>한국 기준 수익 계산은 0.0038 사용</td>
+</tr>
+<tr>
+<td>DevEx 자격</td>
+<td>만 13세 이상, Earned Robux 30,000 이상, 인증된 이메일, DevEx 포털 계정, 미국 W-9 또는 비미국 W-8(세금 양식)</td>
+<td>30,000 Robux를 모으기 전에는 현금화 불가</td>
+</tr>
+<tr>
+<td><strong>16세 미만에게 공개하는 조건</strong></td>
+<td>계정 타입은 Roblox Kids(5~8세), Roblox Select(9~15세), Roblox(연령 확인된 16세 이상). 16세 미만에게 공개하려면 ① 정상 계정 ② 18세 이상은 <strong>정부 신분증 인증</strong> ③ <strong>2단계 인증</strong> ④ <strong>콘텐츠 등급 설문 완료</strong>(Kids는 Minimal·Mild, Select는 Moderate까지) ⑤ <strong>환불 가능한 1회 게시 수수료 또는 Roblox Plus·Premium 2개월 연속 구독</strong> ⑥ <strong>평가</strong>: 처음에는 연령 확인된 16세 이상에게만 공개 → 최근 60일 안에 <strong>몰입도 높은 실제 사용자 100명의 고유 플레이</strong> → 안전 검토 통과</td>
+<td><strong>가장 큰 영향.</strong> 이 기획의 기준 성공작은 대부분 아동·청소년이 주 이용층이다. 새 게임은 출시 직후 16세 이상에게만 보이므로, 첫 100명의 몰입 사용자를 16세 이상에서 확보하는 전략이 필요하다</td>
+</tr>
+<tr>
+<td>설문 일부만 답한 경우</td>
+<td>연령 제한 콘텐츠 질문에 '없음'만 답하고 게시하면 등급이 <strong>Content May Vary</strong>가 되고 <strong>연령 확인된 16세 이상에게만</strong> 공개. 설문 전체를 작성해야 Kids·Select와 일부 지역에 노출</td>
+<td>설문 전체 작성이 필수 작업</td>
+</tr>
+<tr>
+<td>콘텐츠 등급 정확성</td>
+<td>등급 정보가 부정확하면 게임과 계정이 조치 대상</td>
+<td>공포·전투 요소는 실제 수위대로 답한다</td>
+</tr>
+<tr>
+<td>유료 랜덤 아이템</td>
+<td>Robux 또는 Robux로 산 재화로 구매하는 랜덤 아이템은 <strong>모든 결과와 실제 확률(%)을 구매 전에 표시</strong>, 합계 100%. 확률 보정 상품(행운 부스트·천장 등)도 포함</td>
+<td>이 사이클은 유료 랜덤 상품을 넣지 않는 것을 기본으로 한다</td>
+</tr>
+<tr>
+<td>오디언스 확장 보상</td>
+<td>직접 링크·검색으로 들어와 10분 이상 플레이한 신규·복귀 사용자의 구매 중 첫 100달러분에 35% 수익 배분</td>
+<td>외부 유입(유튜브·커뮤니티 링크)이 추가 수익이 된다</td>
+</tr>
+</tbody>
+</table></div>
+<p>확인하지 못한 것: 게시 수수료 금액, 한국 거주자의 DevEx 세금 처리, DMCA 신고 절차의 세부.</p>
+<p>출처: <a href="https://create.roblox.com/docs/production/monetization/developer-exchange" target="_blank" rel="noopener noreferrer">Developer Exchange</a>, <a href="https://create.roblox.com/docs/production/monetization/18-plus-devex-rate" target="_blank" rel="noopener noreferrer">U.S. 18+ exchange rate</a>, <a href="https://create.roblox.com/docs/production/publishing/kids-and-select" target="_blank" rel="noopener noreferrer">Roblox Kids and Select</a>, <a href="https://create.roblox.com/docs/get-started/monetization" target="_blank" rel="noopener noreferrer">How do I make money?</a>, <a href="https://create.roblox.com/docs/production/publishing/publish-games-and-places" target="_blank" rel="noopener noreferrer">Publish games and places</a>, <a href="https://create.roblox.com/docs/production/promotion/content-maturity" target="_blank" rel="noopener noreferrer">Content maturity</a>, <a href="https://create.roblox.com/docs/production/monetization/paid-random-items" target="_blank" rel="noopener noreferrer">Paid random items</a></p>
+<h2 id="12-사업화-가능성-평가">12. 사업화 가능성 평가</h2>
+<p>기준 성공작 근거는 확실(누적 방문 20억 이상 두 건). 변형(계절 묶음 + 시즌 칭호)은 소규모 선행 사례가 1건 있으나 확산 규모는 작다. 1인이 맡을 수 있는 구조(모듈식 미니게임)라 B. 다만 장르의 미니게임 풀 경쟁이 심해 상위 노출은 보장되지 않는다.</p>
+<h2 id="13-기술-구성">13. 기술 구성</h2>
+<ul>
+<li>서버 권한: 점수·탈락·승자 판정은 서버. 클라이언트는 입력과 연출만.</li>
+<li>DataStore: 칭호 보유와 시즌별 승수. UpdateAsync로 갱신, 실패 시 재시도.</li>
+<li>치트 방지: 이동 속도·텔레포트 서버 검증, 라운드 중 입장 제한.</li>
+<li>미니게임 모듈은 공통 인터페이스(시작·정리·점수 반환)로 추가를 쉽게.</li>
+</ul>
+<h2 id="14-운영-부담">14. 운영 부담</h2>
+<ul>
+<li>업데이트 기대: 시즌 묶음 교체형이라 한 번 만들면 '다음 시즌'이 기대되는 구조. 정해진 주기를 약속하지 않고 공지에 '다음 시즌 준비 중'만 표기.</li>
+<li>익스플로잇: 속도·벽 통과·점수 위조. 서버 판정 + 의심 로그.</li>
+<li>CS: 로블록스 내 신고·댓글 대응. 환불은 로블록스 정책에 따름.</li>
+<li>1인 직장인의 현실: 시즌 하나 분량 콘텐츠를 평일에 나눠 만들 수 있지만 라이브 이벤트 즉시 대응은 어렵다.</li>
+</ul>
+<h2 id="15-중단-kill-기준">15. 중단(Kill) 기준</h2>
+<ul>
+<li>출시 후 평균 세션 시간이 미니게임 3개 미만으로 끝나는 비율이 높게 유지될 때(기준은 출시 후 분석값으로 설정)</li>
+<li>좋아요 비율이 70% 아래에서 두 번 수정 후에도 오르지 않을 때</li>
+<li>아이콘·썸네일 3종 테스트 후에도 노출 대비 클릭률이 개선되지 않을 때</li>
+<li>시즌 칭호 패스 판매가 거의 없을 때</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li>Roblox Creator Docs, Developer Exchange: https://create.roblox.com/docs/production/monetization/developer-exchange</li>
+<li>Roblox Creator Docs, 미국 18세 이상 환율: https://create.roblox.com/docs/production/monetization/18-plus-devex-rate</li>
+<li>Roblox Creator Docs, Paid random items: https://create.roblox.com/docs/production/monetization/paid-random-items</li>
+<li>Roblox Help, Developer Exchange 자격: https://en.help.roblox.com/hc/articles/203314100</li>
+<li>Roblox 공개 API(roblox.py search/detail)로 직접 조회, 조회 시각 2026-12-13 13:07 전후. 현재 접속은 조회 순간의 값.</li>
+<li>대법원 2019.6.27. 선고 2017다212095 판결</li>
+<li>Epic Minigames: https://www.roblox.com/games/277751860</li>
+<li>Squid Game X: https://www.roblox.com/games/7554888362</li>
+<li>Temple Fair Thailand: https://www.roblox.com/games/109383137231872</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="R40_산골_오두막_생활.html">← R40. 산골 오두막 생활</a><a class="next" href="R42_거대_상어_피하기.html">R42. 항구 수호 상어 대 보트(가칭 &#x27;파도 밑 그림자&#x27;) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

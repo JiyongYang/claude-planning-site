@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>193. 한약방 약재 조제 퍼즐 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">2차 기획 100선 (101~200)</a> <span>/</span> <strong>193</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="193-한약방-약재-조제-퍼즐">193. 한약방 약재 조제 퍼즐</h1>
+<blockquote>
+<p>한약방에서 처방에 맞춰 약재를 저울에 달고 배합해 조제하는 연금술풍 조제 퍼즐. 약재 성질을 조합해 처방을 완성한다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>게임 (인앱결제, Android/iOS)</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>조합·조제 퍼즐 유저</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android/iOS (Unity)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●○○ <strong>3/5</strong> (개발 3 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료 + 광고 제거 3,300원 / 약방 팩 2,200원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 기획 (2026-11-24) — C · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>178(제주), 198(분리배출), 196(장독대)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>조제 게임은 PC에서 성공했으나 모바일 가용성은 확인하지 못했다. 한약방 소재의 모바일 조제 퍼즐은 거의 없다.</p>
+<p><strong>왜 지금인가</strong>: 조제·연금술 장르의 PC 선례가 있으나 모바일 수요는 검증이 필요하다(지식 기반).</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 조제·퍼즐 유저</li>
+<li>페르소나 A — 30세 '지수': 조제 게임 선호</li>
+<li>페르소나 B — 40세 '철수': 전통 소재 관심</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>처방전·약재 40종·분량 조합</li>
+<li>손님 증상 이벤트(허구)</li>
+<li>약방 확장</li>
+<li>도감</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>시즌 약재</li>
+<li>다국어</li>
+<li>친구 약방</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>처방 확인</li>
+<li>약재 선택·계량</li>
+<li>배합</li>
+<li>손님 반응</li>
+<li>약방 성장</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료 + 광고</li>
+<li>광고 제거 3,300원</li>
+<li>약방 팩 2,200원</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Potion Craft류 조제 게임</td>
+<td>PC 선례. 모바일 제공 여부는 확인하지 못함</td>
+</tr>
+<tr>
+<td>직접 대체재</td>
+<td>한약방 소재는 확인하지 못함</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>조제 장르 PC 선례(지식 기반)</li>
+<li>모바일 가용성 확인 필요</li>
+<li>한의학 정보는 허구로 처리해 의료 오해 방지</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>한약방 소재와 조제 감촉</li>
+<li>허구 약효</li>
+<li>조합 퍼즐</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>Unity 2D(C#)</li>
+<li>결제: Unity IAP</li>
+<li>분석: Firebase</li>
+<li>약재 성질 조합 규칙 데이터</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>조제 프로토</td>
+<td>재미 7/10</td>
+</tr>
+<tr>
+<td>프로토</td>
+<td>3~8주</td>
+<td>약재 15종</td>
+<td>D1 30%</td>
+</tr>
+<tr>
+<td>출시</td>
+<td>9~16주</td>
+<td>40종·IAP</td>
+<td>D7 10%</td>
+</tr>
+<tr>
+<td>운영</td>
+<td>17주~</td>
+<td>약방 팩</td>
+<td>ARPDAU 0.03달러</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>의학 정보로 오인</td>
+<td>허구 설정 고지, 실제 효능 비표기</td>
+</tr>
+<tr>
+<td>유사작 논란</td>
+<td>독자 규칙</td>
+</tr>
+<tr>
+<td>에셋 제작</td>
+<td>아이콘 통일</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>프로토 재미 7/10 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li>검색으로 확인된 출처 없음 — 지식 기반으로 작성했으며 착수 전 재확인 필요</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="192_헌책방_코지_경영.html">← 192. 헌책방 코지 경영</a><a class="next" href="194_별자리_잇기_힐링_퍼즐.html">194. 별자리 잇기 힐링 퍼즐 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

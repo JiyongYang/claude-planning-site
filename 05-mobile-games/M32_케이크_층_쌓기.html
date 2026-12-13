@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>M32. 케이크 층 쌓기 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">모바일 게임 50선</a> <span>/</span> <strong>M32</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-기준-성공작-분석">1. 기준 성공작 분석</a></li><li><a href="#2-변형-공식">2. 변형 공식</a></li><li><a href="#3-핵심-루프">3. 핵심 루프</a></li><li><a href="#4-플레이-예시">4. 플레이 예시</a></li><li><a href="#5-기능-범위">5. 기능 범위</a></li><li><a href="#6-콘텐츠-아트-볼륨">6. 콘텐츠·아트 볼륨</a></li><li><a href="#7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</a></li><li><a href="#8-유사-게임-클론-분석">8. 유사 게임·클론 분석</a></li><li><a href="#9-차별화-포인트">9. 차별화 포인트</a></li><li><a href="#10-유저-획득">10. 유저 획득</a></li><li><a href="#11-법률-리스크">11. 법률 리스크</a></li><li><a href="#12-사업화-가능성-평가">12. 사업화 가능성 평가</a></li><li><a href="#13-기술-구성">13. 기술 구성</a></li><li><a href="#14-운영-부담-cs-비동기-대응">14. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#15-중단-kill-기준">15. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="m32-케이크-층-쌓기">M32. 케이크 층 쌓기</h1>
+<blockquote>
+<p>타이밍에 맞춰 케이크 층을 한 번의 탭으로 얹고, 손님 주문(층 순서·높이)에 맞추면 완성되는 원탭 쌓기 게임.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>하이퍼캐주얼(원탭 쌓기)</td>
+</tr>
+<tr>
+<td>기준 성공작</td>
+<td>Stack(Ketchapp, Google Play 다운로드 5,000만+, 평점 4.0, 리뷰 44.7만개)</td>
+</tr>
+<tr>
+<td>변형 공식</td>
+<td>Stack의 '움직이는 블록을 탭으로 맞춰 쌓고 어긋난 부분은 잘려 나간다' + 손님 주문 케이크(층 색·순서·높이) 만들기</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android·iOS</td>
+</tr>
+<tr>
+<td>수익 모델</td>
+<td>광고(IAA) + 광고 제거 1회 구매(IAP)</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●○○○ 2/5 (코드 2 · 아트 2 · 콘텐츠 2)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>경쟁(Stack류 포화, 'Cake Stack' 이름은 다수이나 대부분 저다운로드)</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>중(원작 Stack과 규칙 동일성 주의)</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>M33(반죽 썰기 주방), M30(언덕길 배달 트럭)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-기준-성공작-분석">1. 기준 성공작 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>근거(다운로드·매출·순위)</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stack (Ketchapp)</td>
+<td>Google Play 다운로드 5,000만+, 평점 4.0, 리뷰 44.7만개(play.py detail com.ketchapp.stack)</td>
+<td><a href="https://play.google.com/store/apps/details?id=com.ketchapp.stack&amp;hl=ko&amp;gl=KR" target="_blank" rel="noopener noreferrer">Play</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="왜-성공했나">왜 성공했나</h3>
+<ul>
+<li>핵심 루프: 좌우로 움직이는 블록을 탭으로 멈춰 아래 층에 겹치면 이어지고, 어긋난 부분은 잘려 층이 얇아지는 정밀도 게임. 규칙을 읽지 않아도 이해된다</li>
+<li>리텐션: 완벽하게 맞추면 폭이 유지되는 연속 보상과 최고 기록, 판당 1분 미만</li>
+<li>수익·확산: Ketchapp식 하이퍼캐주얼 광고 수익 모델. 매출·순위 수치는 이번 조사에서 확인하지 못함(확인 필요)</li>
+<li>근거 수치는 다운로드 5,000만+와 리뷰 44.7만개 수준까지만 확인함</li>
+</ul>
+<h3 id="1인이-재현할-수-있는-것-없는-것">1인이 재현할 수 있는 것 / 없는 것</h3>
+<ul>
+<li>재현 가능: 이동 블록·절단 로직은 코드가 단순해 혼자 구현 가능</li>
+<li>재현 불가: Ketchapp의 퍼블리셔 네트워크와 교차 광고 유입(자사 앱 간 이동)</li>
+<li>1인 방식: 케이크 층 스프라이트 몇 종만으로 시작하고 손님 주문 도감을 콘텐츠로 삼음</li>
+</ul>
+<h2 id="2-변형-공식">2. 변형 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>기준 성공작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>움직이는 층을 탭으로 맞춰 쌓기</td>
+<td>Stack(어긋난 부분이 잘림)</td>
+<td>주문서의 층 색 순서에 맞는 층이 차례로 오고, 맞춘 폭이 곧 케이크 높이·점수</td>
+<td>Stack의 색 그라데이션 연출·점수 곡선·BGM</td>
+</tr>
+<tr>
+<td>최고 기록</td>
+<td>높이 기록</td>
+<td>손님 주문 완성도(층 순서 정확도·높이 목표) 별점</td>
+<td>고유 수치</td>
+</tr>
+<tr>
+<td>수집 메타</td>
+<td>(없음)</td>
+<td>손님 도감, 완성 케이크 진열대</td>
+<td>Stack에 없는 요소 추가이므로 가져오지 않음</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-핵심-루프">3. 핵심 루프</h2>
+<ul>
+<li>한 판: 1~2분. 주문서(예: 딸기-크림-스펀지-초코 4층) 확인 → 해당 층이 좌우로 움직임 → 탭으로 얹음 → 어긋나면 잘림 → 주문 층수 완성 시 손님 평가</li>
+<li>레벨 진행: 주문 층수·속도·움직임 패턴(좌우 → 진자 → 가속) 증가, 주문서 난이도 단계 구분</li>
+<li>메타: 손님 도감 채우기, 진열대 케이크 모음, 공유 이미지</li>
+</ul>
+<h2 id="4-플레이-예시">4. 플레이 예시</h2>
+<ol>
+<li>손님 주문서: '딸기·크림·초코 3층, 높이 3'. 2) 딸기 층이 좌우로 움직여 탭, 90% 겹침. 3) 크림 층 탭, 완벽 일치로 폭 유지 보너스. 4) 초코 층이 빨라져 70%만 맞아 잘림. 5) 완성 → 별 2개, 도감에 '딸기 초코 케이크' 기록.</li>
+</ol>
+<h2 id="5-기능-범위">5. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>이동 층·절단·완벽 일치 보너스</li>
+<li>주문서 생성(층 종류 6~8종, 층수 3~8)</li>
+<li>별점 평가, 최고 기록, 도감 로컬 저장</li>
+<li>광고(결과 화면 인터스티셜, 보상형 재도전) 및 광고 제거</li>
+<li>개인정보 처리방침, 사운드 설정</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>일일 주문 1개(날짜 시드)</li>
+<li>케이크 상자·진열대 꾸미기(해금형)</li>
+<li>슬로모션 연출</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>손님 이야기 짧은 대사</li>
+<li>계절 케이크 팩(유료 1회)</li>
+<li>로컬 대결(한 기기 번갈아)</li>
+</ul>
+<h2 id="6-콘텐츠-아트-볼륨">6. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li>스크립트: 층 이동·절단·주문 생성기·점수</li>
+<li>에셋: 케이크 층 8종 2D, 손님 6~10종, 접시·상자, UI</li>
+<li>효과음·BGM 소수(직접 제작/확인된 라이선스)</li>
+</ul>
+<h2 id="7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>스토어 수수료: 구글 플레이·애플 모두 소규모 사업자(연 매출 100만 달러 이하) 15% 구간 적용 가능 — 공식 안내 <a href="https://support.google.com/googleplay/android-developer/answer/112622" target="_blank" rel="noopener noreferrer">Google</a>, <a href="https://developer.apple.com/app-store/small-business-program/" target="_blank" rel="noopener noreferrer">Apple</a> (본 작성 중 페이지를 직접 열람하지는 않았으므로 신청 조건은 확인 필요). 앱 내 결제 매출에는 부가세 10%가 포함되므로 순수익은 결제액 × 0.85 ÷ 1.1로 가정한다. 광고 수익은 광고 네트워크가 직접 지급하며 수수료율은 네트워크별로 다르다(확인 필요).</li>
+<li>아래 eCPM·노출 횟수·전환율은 실측이 아닌 <strong>가정</strong>이다(한국 실제 eCPM은 네트워크·시기별로 달라 확인 필요). 개발비·세금·계정 비용은 제외한 스토어 수수료 후 매출 기준이다.</li>
+<li>가정: DAU 1명당 하루 인터스티셜 5회(회당 4원) + 보상형 0.5회(회당 12원) = 26원/일 = 월 780원</li>
+<li>월 순수익 50만 원 → DAU 약 641명, 300만 원 → DAU 약 3,846명</li>
+<li>하이퍼캐주얼은 CPI가 높아 광고 없이 위 DAU 확보는 어렵다(확인 필요)</li>
+</ul>
+<h2 id="8-유사-게임-클론-분석">8. 유사 게임·클론 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>다운로드</th>
+<th>겹치는 점</th>
+<th>다른 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cake Stack(Goño Games, com.gonogames.stack)</td>
+<td>100+</td>
+<td>케이크 이름의 쌓기</td>
+<td>주문·손님 요소 여부 확인 필요</td>
+</tr>
+<tr>
+<td>CakeStack: 케이크 타워(com.OnurStudio.CakeStack)</td>
+<td>10+</td>
+<td>케이크 타워 쌓기</td>
+<td>저다운로드</td>
+</tr>
+<tr>
+<td>Cake Stacker(BAKING IT LTD, com.bakingit.admin53.cakestacker)</td>
+<td>1천+</td>
+<td>케이크 쌓기</td>
+<td>요소 확인 필요</td>
+</tr>
+<tr>
+<td>Cake Stack Run: Food Games(com.emangamestudio.cakestack)</td>
+<td>5천+</td>
+<td>케이크 쌓기 달리기</td>
+<td>러너 방식(확인 필요)</td>
+</tr>
+<tr>
+<td>Bakery Stack: Cooking Games(com.fcg.bakery.stack.maker.game)</td>
+<td>5,000만+</td>
+<td>베이커리 + 쌓기 이름</td>
+<td>원탭 정밀 쌓기인지 확인 필요(확인 필요)</td>
+</tr>
+<tr>
+<td>My Cake Shop(Tapps Games, br.com.tapps.mycakeshop)</td>
+<td>100만+</td>
+<td>케이크 가게</td>
+<td>쌓기 타이밍 아님</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li>검색어 '케이크 쌓기': 케이크! 쌓기냥!, Cake Stack(Goño), Stack(Ketchapp) 등 12개 확인</li>
+<li>검색어 'cake tower stack order'와 'stack cake customer order': Cake Stack류 다수(대부분 저다운로드), Bakery Stack, My Cake Shop 확인</li>
+<li>한계: Bakery Stack(5,000만+)의 정확한 규칙은 직접 플레이하지 못함. 같은 변형일 가능성을 열어 두고 사업화를 B로 제한</li>
+</ul>
+<h2 id="9-차별화-포인트">9. 차별화 포인트</h2>
+<ul>
+<li>주문서로 '맞춰야 할 목표'를 줘 점수 경쟁이 아닌 완성 과제가 됨</li>
+<li>손님 도감으로 수집 목표 제공</li>
+<li>뽑기 없음, 광고 외 결제는 광고 제거뿐</li>
+</ul>
+<h2 id="10-유저-획득">10. 유저 획득</h2>
+<ul>
+<li>광고비 없이: 완벽 일치 연속 플레이 숏폼, 베이킹 해시태그</li>
+<li>ASO: '케이크 쌓기' 키워드는 경쟁 있음</li>
+<li>한계: 하이퍼캐주얼 CPI 높음, 자연 유입 한계</li>
+</ul>
+<h2 id="11-법률-리스크">11. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>원작 구조 모방</td>
+<td>대법원 2019.6.27. 선고 2017다212095 판결(팜히어로사가 vs 포레스트매니아): 규칙의 선택·배열·조합이 창작적이면 보호, 실질적 유사성이 있으면 침해 판단</td>
+<td>중</td>
+<td>원작의 이름·캐릭터·아트·음악·레벨·고유 수치를 쓰지 않고, 변형 공식으로 규칙의 조합 자체를 다르게 구성한다.</td>
+</tr>
+<tr>
+<td>확률형 아이템 정보 공개</td>
+<td>게임산업법 확률형 아이템 정보 공개 의무(2024.3.22 시행)</td>
+<td>하</td>
+<td>유료 확률형 아이템을 두지 않는다. 결제 상품은 내용이 확정된 것만 판매한다.</td>
+</tr>
+<tr>
+<td>게임물 등급분류</td>
+<td>구글 플레이·앱스토어 자체등급분류(설문형)</td>
+<td>하</td>
+<td>폭력·도박성 요소가 없으므로 설문에 사실대로 응답하고 결과를 유지한다.</td>
+</tr>
+<tr>
+<td>광고 SDK·아동·개인정보</td>
+<td>앱 추적 투명성(iOS ATT), 구글 플레이 가족 정책, 개인정보 처리방침 필수</td>
+<td>중</td>
+<td>대상 연령을 일반 사용자로 설정하고 광고 식별자 수집 고지·동의(유럽·iOS)를 넣는다. 아동 대상으로 표기하면 인증된 광고 SDK만 사용해야 하므로 그렇게 표기하지 않는다.</td>
+</tr>
+<tr>
+<td>신규 개인 개발자 계정 테스트 요건</td>
+<td>구글 플레이 신규 개인 계정: 비공개 테스트 12명·14일 요건 (https://support.google.com/googleplay/android-developer/answer/14151465)</td>
+<td>하</td>
+<td>지인·커뮤니티에서 테스터 12명을 확보해 요건을 충족한 뒤 프로덕션을 신청한다(요건 세부는 확인 필요).</td>
+</tr>
+<tr>
+<td>Stack 규칙 동일성</td>
+<td>핵심 규칙(블록을 맞춰 쌓고 잘림)이 원작과 같음. 대법원 2019.6.27. 선고 2017다212095 판결(팜히어로사가 vs 포레스트매니아)</td>
+<td>중</td>
+<td>손님 주문·도감을 핵심 구조에 포함해 규칙 조합을 다르게 하고, 원작의 색 그라데이션·연출은 쓰지 않는다</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="공식-문서로-확인한-공통-정책-2026-12-13-보완">공식 문서로 확인한 공통 정책 (2026-12-13 보완)</h3>
+<p>아래는 Google Play 고객센터와 Apple 개발자 페이지를 직접 열어 확인한 내용이다. 이 문서 위쪽에 같은 항목이 <code>(확인 필요)</code>로 남아 있으면 이 표를 따른다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>공식 문서 내용</th>
+<th>이 기획에 주는 영향</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google Play 수수료(한국 등 나머지 시장)</td>
+<td><strong>15% 수수료 등급에 등록한 개발자는 연 수익 첫 100만 달러까지 15%</strong>, 초과분 30%. 자동 갱신 구독은 15%</td>
+<td>수익 계산의 15% 가정은 한국 사용자에 대해 맞다. 단 15% 등급 <strong>등록이 필요</strong></td>
+</tr>
+<tr>
+<td>Google Play 수수료(미국·EEA·영국·일본·호주)</td>
+<td>지역별 시행일(미국·EEA·영국 2026.6.30, 호주·일본 2026.9.30) 이후 새 구조: <strong>연 수익 첫 100만 달러는 10% + 결제 수수료 5%</strong>. 그 이상은 신규 설치 기준 20% + 5% 등. Play Games Level Up 참여 시 더 낮은 구간</td>
+<td>해외 매출은 사실상 약 15%로 비슷하지만 계산식이 다르다</td>
+</tr>
+<tr>
+<td>한국 대체 결제</td>
+<td>한국·인도에서 Google Play 결제 외 대체 결제 시스템을 함께 제공하면 그 거래 수수료는 4%p 낮음</td>
+<td>선택 사항. 구현·정산 부담과 비교</td>
+</tr>
+<tr>
+<td>Apple 수수료</td>
+<td><strong>App Store Small Business Program: 전년도 수익 100만 달러 이하 개발자는 유료 앱·인앱 결제 수수료 15%</strong> (가입 필요). 100만 달러를 넘으면 그해 남은 기간 표준 요율</td>
+<td>15% 가정 맞음, 가입 필요</td>
+</tr>
+<tr>
+<td>Google Play 신규 개인 계정 테스트 요건</td>
+<td><strong>2023.11.13 이후 만든 개인 계정은 최소 12명이 14일 이상 연속 참여한 비공개 테스트</strong>를 거쳐야 프로덕션 출시를 신청할 수 있다</td>
+<td>출시 전에 테스터 12명을 모으는 방법이 필요</td>
+</tr>
+<tr>
+<td>아동 대상 앱</td>
+<td>아동을 대상에 포함하면 Google Play 가족 정책(광고 SDK·데이터 수집 제한)이 적용</td>
+<td>광고 수익 모델이면 대상 연령 설정을 신중히</td>
+</tr>
+<tr>
+<td>확률형 아이템</td>
+<td>게임산업법상 유료 확률형 아이템은 종류·확률 공개 의무(2024.3.22 시행)</td>
+<td>이 사이클은 유료 확률형 아이템을 넣지 않는 것을 기본으로 한다</td>
+</tr>
+</tbody>
+</table></div>
+<p>출처: <a href="https://support.google.com/googleplay/android-developer/answer/112622?hl=en" target="_blank" rel="noopener noreferrer">Google Play 서비스 수수료</a>, <a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=en" target="_blank" rel="noopener noreferrer">신규 개인 계정 테스트 요건</a>, <a href="https://support.google.com/googleplay/android-developer/answer/9893335?hl=en" target="_blank" rel="noopener noreferrer">Google Play 가족 정책</a>, <a href="https://developer.apple.com/app-store/small-business-program/" target="_blank" rel="noopener noreferrer">Apple App Store Small Business Program</a></p>
+<h2 id="12-사업화-가능성-평가">12. 사업화 가능성 평가</h2>
+<ul>
+<li>다운로드 5,000만+로 장르 근거는 확실</li>
+<li>같은 이름의 클론이 다수이나 대부분 저다운로드라 시장이 비어 있다기보다 어렵다는 신호</li>
+<li>변형은 얕아 모방 논란 여지. 과제형 주문서로 깊이를 더해야 B</li>
+</ul>
+<h2 id="13-기술-구성">13. 기술 구성</h2>
+<ul>
+<li>Unity 또는 Godot(확인 필요), 2D</li>
+<li>로컬 저장 중심, 서버 없음</li>
+<li>광고 SDK 1종 + 동의 흐름</li>
+</ul>
+<h2 id="14-운영-부담-cs-비동기-대응">14. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>CS: 광고 오류·구매 복원 문의, 템플릿 응답</li>
+<li>운영: 주문 레시피 추가는 패치</li>
+<li>서버·라이브 운영 없음</li>
+</ul>
+<h2 id="15-중단-kill-기준">15. 중단(Kill) 기준</h2>
+<ul>
+<li>비공개 테스트 D1 유지율 25% 미만이면 규칙 재설계, 개선 없으면 중단</li>
+<li>공개 후 도감 완성률이 낮고 광고 포함 ARPDAU가 가정값의 절반 미만이며 DAU 100 미만 정체면 중단</li>
+<li>Bakery Stack류가 같은 주문 변형을 이미 갖고 있음이 확인되면 중단</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://play.google.com/store/apps/details?id=com.ketchapp.stack&amp;hl=ko&amp;gl=KR" target="_blank" rel="noopener noreferrer">Google Play Stack</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.fcg.bakery.stack.maker.game&amp;hl=ko&amp;gl=KR" target="_blank" rel="noopener noreferrer">Google Play Bakery Stack</a></li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/112622" target="_blank" rel="noopener noreferrer">Google 수수료</a>, <a href="https://developer.apple.com/app-store/small-business-program/" target="_blank" rel="noopener noreferrer">Apple 소규모 사업자</a></li>
+<li>play.py search/detail 직접 조회</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="M31_오리_가족_건너기.html">← M31. 오리 가족 건너기</a><a class="next" href="M33_반죽_썰기_주방.html">M33. 반죽 썰기 주방 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

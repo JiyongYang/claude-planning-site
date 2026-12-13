@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>E21. 상세페이지 이미지 일괄 저장·중국어 이미지 번역 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">브라우저 애드온 50선</a> <span>/</span> <strong>E21</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-기능">3. 기능</a></li><li><a href="#4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</a></li><li><a href="#5-유사-서비스-분석">5. 유사 서비스 분석</a></li><li><a href="#6-차별화-포인트">6. 차별화 포인트</a></li><li><a href="#7-법률-리스크">7. 법률 리스크</a></li><li><a href="#8-사업화-가능성-평가">8. 사업화 가능성 평가</a></li><li><a href="#9-기술-구성">9. 기술 구성</a></li><li><a href="#10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</a></li><li><a href="#11-중단-kill-기준">11. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="e21-상세페이지-이미지-일괄-저장-중국어-이미지-번역">E21. 상세페이지 이미지 일괄 저장·중국어 이미지 번역</h1>
+<blockquote>
+<p>타오바오·1688·알리 상세페이지에서 썸네일·상세 이미지를 한 번에 저장하고, 이미지 속 중국어 문구를 한국어로 바꿔 주는 구매대행 셀러용 확장.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>셀러·B2B</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>상품 등록 솔루션을 쓰지 않거나(직접 등록), 솔루션의 번역 품질·횟수에 불만인 1~3인 구매대행 셀러</td>
+</tr>
+<tr>
+<td>지원 브라우저</td>
+<td>Chrome·Edge·Whale</td>
+</tr>
+<tr>
+<td>대상 사이트</td>
+<td>타오바오·티몰·1688·알리익스프레스(저장), 결과물은 스마트스토어·쿠팡 상세페이지용</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 일괄 저장 무제한, 이미지 번역 월 20장 / 라이트 월 9,900원(번역 300장) / 프로 월 19,900원(번역 1,500장·용어집·일괄 처리)</td>
+</tr>
+<tr>
+<td>경쟁 강도</td>
+<td>경쟁</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>중</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B (조건부: 번역 원가 대비 마진 확인)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 중 · 서버 경량(번역 API 중계·크레딧 관리)</td>
+</tr>
+<tr>
+<td>락인</td>
+<td>중(용어집·브랜드 문구 사전·작업 이력)</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>E18(소싱 마진 계산기), E22(리뷰 불만 요약), E27(문의 답변 템플릿), E03(타오바오 총비용)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>보완 조사(2026-12-01)</strong>: 아이템스카우트가 구매대행 등록 기능에 AI 이미지 번역을 포함한다. 저가 단독 번역의 원가 우위가 검증돼야 하는 조건부 B. 아래 본문과 다르면 5장의 보완 내용을 따른다.</p>
+</blockquote>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>구매대행 셀러는 상품 1개를 올릴 때마다 중국 상세페이지 이미지를 내려받고, 이미지 속 중국어(사이즈표·소재·주의사항)를 한국어로 바꿔야 한다. 이미지 저장만 하는 무료 확장은 많고, 번역은 ① 대량등록 솔루션(윈들리 등)에 묶인 기능이거나 ② 크몽 건당 외주다. &quot;등록 솔루션 전체를 구독하지 않고, 저장+번역만 싸게&quot; 쓰고 싶은 셀러 층이 비어 있다.</p>
+<ul>
+<li>윈들리는 AI 이미지 번역을 요금제별 월 100회/500회/무제한으로 나눠 판매한다(스타터 36,000원~). 번역이 '등록 솔루션의 부가 기능'이라는 뜻이다.</li>
+<li>크몽에는 상세페이지 이미지 번역 외주가 다수 있고, 건당 가격(예: 중국 상품 상세페이지 25,000원)으로 팔린다 → 번역 수요와 지불 의사는 확인된다.</li>
+<li>오후스튜디오(Ohoo) 확장은 이미지 수집+번역을 결합했지만 웹스토어 기준 마지막 업데이트가 2024년 5월로 보인다(현재 작동 여부 확인 필요).</li>
+</ul>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 월 50~300개 상품을 직접 올리는 부업·1인 구매대행 셀러</li>
+<li>페르소나 A — 34세 직장인 부업 셀러 '현우': 퇴근 후 1688에서 소싱, 상세 이미지 30장을 하나씩 '다른 이름으로 저장'하고 파파고 이미지 번역에 붙여 넣는 데 상품당 수십 분을 쓴다.</li>
+<li>페르소나 B — 2인 구매대행 사업자 '수진': 윈들리 스타터를 쓰지만 번역 100회가 모자라 크몽 외주를 병행한다.</li>
+<li>제외 타겟: 이미 대량등록 솔루션 프로 플랜(번역 무제한)을 쓰는 셀러.</li>
+</ul>
+<h2 id="3-기능">3. 기능</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>상세페이지 이미지 일괄 감지·저장: 썸네일/옵션 이미지/상세 이미지/영상 자동 분류, 크기 필터(작은 아이콘 제외), ZIP 저장, 파일명 규칙(상품ID_순번)</li>
+<li>긴 상세 이미지 자동 분할(오픈마켓 업로드 규격에 맞는 세로 길이로 자르기)</li>
+<li>이미지 번역(중→한): 문자 인식 → 번역 → 원문 지우기(인페인팅) → 한국어 재배치, 결과 미리보기와 원본 대조</li>
+<li>번역 결과 문구 직접 수정(텍스트 박스 편집) 후 다시 렌더링</li>
+<li>크레딧 잔량 표시·결제</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>셀러 용어집: '纯棉→면 100%', '均码→프리사이즈' 같은 고정 번역 사전(락인 장치)</li>
+<li>브랜드 로고·모델 얼굴 모자이크(지재권·초상권 노출 줄이기)</li>
+<li>사이즈표 이미지 → 텍스트 표(HTML·엑셀)로 추출</li>
+<li>배경 제거·흰 배경 썸네일 생성</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>일본어·영어 원문 지원(라쿠텐·아마존)</li>
+<li>E18 마진 계산기와 같은 패널에서 '저장·번역·마진'을 한 번에</li>
+<li>번역 이미지에 '구매대행 상품' 안내 배너 자동 삽입</li>
+</ul>
+<p>의존 관계: 일괄 저장(필수) → 번역(필수, 저장된 이미지를 입력으로 사용) → 용어집(추가, 번역 파이프라인에 사전 단계 추가) → 사이즈표 추출(추가, 같은 문자 인식 결과 재사용).</p>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>1688 상품 페이지에서 확장 아이콘 클릭 → 이미지가 종류별로 썸네일 목록에 뜬다.</li>
+<li>필요한 이미지만 체크 → '저장' 또는 '번역 후 저장'.</li>
+<li>번역 결과를 원본과 나란히 보고, 틀린 문구를 클릭해 고친다.</li>
+<li>ZIP을 내려받아 스마트스토어·쿠팡 상세페이지에 올린다.</li>
+</ol>
+<h2 id="4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>과금 방식: 월 구독(번역 크레딧 포함) + 추가 크레딧 1회 구매. 저장 기능은 무료로 두어 설치를 모은다.</li>
+<li>비용 구조(월 추정): 이미지 번역 API(문자 인식+번역+인페인팅) 원가는 장당 수십 원 수준으로 가정(확인 필요, 공급사·해상도별 차이 큼). 프로 사용자 1명이 1,500장을 다 쓰면 원가가 수만 원까지 오를 수 있으므로 크레딧 상한을 둔다. 서버(중계·인증·크레딧) 월 2~3만 원, 결제 수수료 별도.</li>
+<li>손익분기: 고정비 월 3만 원 + 번역 원가를 크레딧 가격에 포함 → 라이트 기준 유료 약 4~5명.</li>
+<li>1차 목표 월 매출 50만 원: 라이트 9,900원 기준 <strong>유료 51명</strong>. 가정: 설치 2,500명 × 유료 전환 2%.</li>
+<li>확장 목표 월 매출 300만 원: 라이트·프로 혼합 객단가 13,000원 가정 시 <strong>유료 약 231명</strong>. 가정: 설치 9,000명 × 유료 전환 2.6%.</li>
+</ul>
+<h2 id="5-유사-서비스-분석">5. 유사 서비스 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>형태</th>
+<th>가격</th>
+<th>강점</th>
+<th>약점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>윈들리(Windly)</td>
+<td>구매대행 등록 솔루션(웹)</td>
+<td>스타터 36,000원(번역 월 100회)·라이트 72,000원(500회)·프로 135,000원(무제한)·커스텀 180,000원(연결제 할인가, 블로그 기준)</td>
+<td>수집 시 선번역, 모자이크, 오픈마켓 연동</td>
+<td>번역만 쓰려 해도 등록 솔루션을 구독해야 함, 크롬 확장 제공 여부 확인 필요</td>
+</tr>
+<tr>
+<td>오후스튜디오(Ohoo) 확장</td>
+<td>크롬 확장+웹 에디터</td>
+<td>확인 필요</td>
+<td>타오바오·알리 이미지 수집과 번역·편집 결합</td>
+<td>웹스토어 업데이트가 2024.5로 보임(유지보수 확인 필요)</td>
+</tr>
+<tr>
+<td>Product Image Downloader</td>
+<td>크롬 확장</td>
+<td>확인 필요(페이지에 가격 표기 없음)</td>
+<td>사용자 10,000명, 썸네일·상세·영상 자동 분류, ZIP·리사이즈</td>
+<td>번역 기능 없음</td>
+</tr>
+<tr>
+<td>DownPictures</td>
+<td>크롬·파이어폭스 확장</td>
+<td>확인 필요</td>
+<td>타오바오·티몰·알리 등 지원</td>
+<td>번역 없음</td>
+</tr>
+<tr>
+<td>불사자</td>
+<td>구매대행 솔루션</td>
+<td>확인 필요</td>
+<td>상품 기획·리뷰 분석 등 묶음</td>
+<td>번역 단독 판매 아님(확인 필요)</td>
+</tr>
+<tr>
+<td>SmartSellUp(크몽 판매)</td>
+<td>설치형 프로그램</td>
+<td>확인 필요</td>
+<td>타오바오·1688·라쿠텐 이미지 AI 번역</td>
+<td>테스트 후 사용 제한 가능 안내, 확장 아님</td>
+</tr>
+<tr>
+<td>크몽 상세페이지 번역 외주</td>
+<td>사람 작업</td>
+<td>건당(예: 25,000원, 픽셀 기준 협의)</td>
+<td>품질·디자인 보정</td>
+<td>비싸고 느림, 대량 처리 불가</td>
+</tr>
+<tr>
+<td>Shopify 이미지 번역 앱(T Lab·RoMagic 등)</td>
+<td>해외 쇼핑몰 앱</td>
+<td>T Lab Pro $9.99/월·Business $19.99/월</td>
+<td>이미지 번역 포함</td>
+<td>한국 오픈마켓·중→한 상세페이지 흐름과 무관</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>윈들리가 번역 횟수로 요금제를 나눈다는 것은 번역이 셀러에게 '돈이 되는 단위'라는 뜻이다.</li>
+<li>크몽 번역 외주가 다수 존재 → 자동화 대체 수요.</li>
+<li>무료 이미지 저장 확장(1만 명)과 번역 결합 확장(업데이트 정체) 사이에 빈자리가 있다.</li>
+<li>커뮤니티 글에서 구매대행 프로그램 비용을 월 30만 원 이상으로 언급(개인 의견, 확인 필요) → 저렴한 단일 기능 수요가 있을 수 있다.</li>
+</ul>
+<h3 id="크롬-웹스토어-직접-검색-보완-2026-12-01">크롬 웹스토어 직접 검색 보완 (2026-12-01)</h3>
+<p>검색어: 상세페이지 이미지 번역 / 이미지 다운로드 타오바오. 사용자 수는 스토어 표시값이고, &quot;미조회&quot;는 상세 페이지를 열지 않은 항목, &quot;표시 없음&quot;은 스토어에 수치가 없는 항목이다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>확장·서비스</th>
+<th>사용자 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>이미지/페이지 번역기(이미지 속 글자 번역)</td>
+<td>미조회</td>
+</tr>
+<tr>
+<td>ImportMate, Taobao 이미지 다운로더 등</td>
+<td>미조회</td>
+</tr>
+<tr>
+<td>아이템스카우트(구매대행 등록에 AI 이미지 번역 포함, 무료회원 월 5회)</td>
+<td>웹 서비스</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>판정 영향</strong>: 아이템스카우트가 구매대행 등록 기능에 AI 이미지 번역을 포함한다. 저가 단독 번역의 원가 우위가 검증돼야 하는 조건부 B.</li>
+</ul>
+<h2 id="6-차별화-포인트">6. 차별화 포인트</h2>
+<ol>
+<li><strong>등록 솔루션 없이 '저장+번역'만</strong>: 솔루션 구독 대비 1/3 이하 가격. 이미 솔루션을 쓰는 셀러에게도 '모자란 번역 크레딧 보충용'으로 판다.</li>
+<li><strong>셀러 용어집과 사이즈표 표 추출</strong>: 의류·잡화 사이즈표를 이미지가 아닌 텍스트 표로 뽑아 주면 검색 노출(텍스트)과 모바일 가독성에 유리하다.</li>
+<li><strong>번역 결과 직접 수정</strong>: 자동 번역 오류(단위·소재)를 셀러가 텍스트 박스에서 바로 고치고 다시 렌더링.</li>
+<li><strong>모자이크 기본 제공</strong>: 로고·얼굴 감지 후 가림 제안으로 지재권 고소 위험을 줄이는 습관을 만든다.</li>
+</ol>
+<h2 id="7-법률-리스크">7. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거(법령·판례·약관·스토어 정책)</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>상세 이미지 무단 사용(저작권)</td>
+<td>상세페이지 일부 이미지만 사용해도 저작권 침해 문제가 될 수 있다는 법률 해설, 제품 사진의 저작물성 인정 가능성</td>
+<td>중</td>
+<td>도구는 '사용자가 보고 있는 페이지 이미지 저장'만 제공. 저장·번역 화면에 &quot;원저작자 허락 또는 공급처 사용 허락 범위에서 사용&quot; 고지. 재배포·이미지 공유 기능은 두지 않는다</td>
+</tr>
+<tr>
+<td>상표권(로고 노출)</td>
+<td>구매대행 셀러가 상세 이미지 속 상표로 고소당하는 사례(불기소 다수지만 분쟁 비용 발생)</td>
+<td>중</td>
+<td>로고 감지·모자이크 기능, 브랜드 상품 경고</td>
+</tr>
+<tr>
+<td>대량등록 셀러 무죄 사례</td>
+<td>대량등록 프로그램 사용 셀러가 상표법·저작권법 무죄(고의 판단 쟁점, 법률사무소 소개 사례)</td>
+<td>참고</td>
+<td>도구 제공자는 침해 조장으로 보이지 않게 '대량 수집·자동 등록'보다 '작업 보조'로 설계</td>
+</tr>
+<tr>
+<td>대상 사이트 약관·차단</td>
+<td>타오바오·1688 이용약관(확인 필요), 서버 대량 수집 시 DB 성과도용 쟁점(야놀자–여기어때 민사, 부정경쟁방지법 성과도용(판결 당시 카목, 현행 파목))</td>
+<td>하~중</td>
+<td>서버가 사이트를 긁지 않는다. 사용자 브라우저에 이미 로드된 이미지 URL만 사용</td>
+</tr>
+<tr>
+<td>이미지 국외 전송·AI 고지</td>
+<td>개인정보보호법(이미지에 얼굴 포함 시 국외 이전 고지), AI 기본법(생성형 AI 이용 고지)</td>
+<td>하</td>
+<td>처리방침에 번역 API 공급사·국가 명시, 결과 이미지에 'AI 번역' 표시 옵션</td>
+</tr>
+<tr>
+<td>크롬 웹스토어 사용자 데이터 정책</td>
+<td>Limited Use: 공개한 단일 목적에 필요한 데이터만 수집·전송, 판매 금지</td>
+<td>하</td>
+<td>브라우징 기록 미수집, 번역 요청 이미지 외 전송 없음, 처리방침에 Limited Use 준수 문구</td>
+</tr>
+<tr>
+<td>유료 판매</td>
+<td>자체 결제(토스페이먼츠·Paddle 등), 사업자등록·통신판매업 신고, 정기결제 고지·청약철회</td>
+<td>하</td>
+<td>미사용 크레딧 환불 규정 명시</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-사업화-가능성-평가">8. 사업화 가능성 평가</h2>
+<ul>
+<li>수요: 높음. 구매대행 셀러의 반복 작업이고 외주 시장이 존재한다.</li>
+<li>지불 의사: 확인됨(솔루션의 번역 횟수 과금, 크몽 건당 외주).</li>
+<li>유통 채널: 구매대행 카페·유튜브 강의, 크롬 웹스토어 검색('이미지 저장', '타오바오 번역').</li>
+<li>경쟁: 등록 솔루션에 번들된 번역이 주 경쟁. 단독 확장은 유지보수 정체 상태.</li>
+<li>플랫폼 의존: 타오바오·1688 페이지 구조 변경에 영향을 받지만, 이미지 감지는 일반적인 DOM 탐색이라 수정이 쉽다.</li>
+<li><strong>종합: B</strong> — 수요와 지불 의사는 분명하지만, 번역 품질이 API 공급사 품질에 좌우되고 솔루션 번들과 가격 경쟁을 해야 한다. 번역 원가 대비 마진이 확보되는지 먼저 검증해야 한다.</li>
+</ul>
+<h2 id="9-기술-구성">9. 기술 구성</h2>
+<ul>
+<li>Manifest V3. content script가 상품 페이지의 img·background-image·lazy-load 속성(data-src 등)과 상세 iframe을 탐색, service worker가 다운로드·ZIP 생성(JSZip).</li>
+<li>이미지 분할·리사이즈는 OffscreenCanvas로 브라우저에서 처리(서버 비용 없음).</li>
+<li>번역: 경량 서버(Cloudflare Workers 등)가 인증·크레딧 차감 후 이미지 번역 API(문자 인식+번역+인페인팅) 호출. 원본 이미지는 처리 후 저장하지 않는다.</li>
+<li>권한: 대상 사이트 host_permissions만, downloads, storage. <code>&lt;all_urls&gt;</code> 미사용.</li>
+<li>결제: 토스페이먼츠 정기결제 또는 Paddle·Lemon Squeezy, 라이선스 키를 확장에 입력.</li>
+</ul>
+<h2 id="10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</h2>
+<ul>
+<li>장애 시 영향: 사이트 구조 변경 시 이미지 감지 누락 → 저장 기능 일부 실패. 번역 API 장애 시 번역만 중단, 저장은 동작.</li>
+<li>비동기 수정: 사이트별 선택자를 원격 설정(JSON)으로 분리하면 스토어 심사 없이 일부 수정 가능(단, 원격 코드 실행은 금지이므로 데이터 설정만).</li>
+<li>CS 포인트: 번역 품질 불만, 크레딧 환불. 번역 결과 수정 기능과 '재번역 무료 1회'로 문의를 줄인다.</li>
+<li>락인: 용어집·브랜드 문구 사전·작업 이력이 쌓일수록 이탈 비용 증가.</li>
+</ul>
+<h2 id="11-중단-kill-기준">11. 중단(Kill) 기준</h2>
+<ul>
+<li>설치 1,000명 기준 번역 기능 사용자(1회 이상) 20% 미만</li>
+<li>유료 전환 1% 미만이 설치 2,000명까지 이어질 때</li>
+<li>번역 원가가 구독 매출의 60%를 넘는 상태가 지속될 때</li>
+<li>번역 오류 관련 환불 요청이 유료 사용자의 10% 이상</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://windly.cc/blog/1688-sourcing-product-image-translation" target="_blank" rel="noopener noreferrer">윈들리 1688 소싱 이미지 번역 블로그</a></li>
+<li><a href="https://windly.cc/blog/windly-pricing-discount-code" target="_blank" rel="noopener noreferrer">윈들리 요금제 블로그</a></li>
+<li><a href="https://chrome.google.com/webstore/detail/ohoo-extension/aobifiacplggdgnnklehblkhmkkmjpkc" target="_blank" rel="noopener noreferrer">오후스튜디오(Ohoo) 확장 - 크롬 웹스토어</a>, <a href="https://extscope.org/extension/aobifiacplggdgnnklehblkhmkkmjpkc" target="_blank" rel="noopener noreferrer">ExtScope 정보</a></li>
+<li><a href="https://chromeboard.com/extension/product-image-downloader-jhmpcopkebhhagjfmobglpohomllacfd" target="_blank" rel="noopener noreferrer">Product Image Downloader - ChromeBoard</a></li>
+<li><a href="https://addons.mozilla.org/addon/downpictures/" target="_blank" rel="noopener noreferrer">DownPictures - Firefox 부가기능</a>, <a href="https://chromewebstore.google.com/detail/downpictures-product-save/dipcoigmnmgmdiiolblcdnfceinnhooc" target="_blank" rel="noopener noreferrer">DownPictures for Coupang</a></li>
+<li><a href="https://chromewebstore.google.com/detail/kkppmnpjpbohnghonejafiebbfeicnib?hl=ko" target="_blank" rel="noopener noreferrer">Bulk Image Downloader - 크롬 웹스토어</a></li>
+<li><a href="https://docs.channel.io/1688-solution/ko/articles/1688-%EC%A7%81%EC%A0%91%EA%B5%AC%EB%A7%A4-%EC%86%94%EB%A3%A8%EC%85%98-%EC%96%B4%EC%8B%9C%EC%8A%A4%ED%84%B4%ED%8A%B8-dc819c3c" target="_blank" rel="noopener noreferrer">1688 직접구매 솔루션 어시스턴트</a></li>
+<li><a href="https://kmong.com/gig/572379" target="_blank" rel="noopener noreferrer">크몽 SmartSellUp 이미지 번역 프로그램</a>, <a href="https://kmong.com/gig/463944" target="_blank" rel="noopener noreferrer">크몽 상세페이지 번역 외주 예시</a></li>
+<li><a href="https://apps.shopify.com/content-translation?locale=ko" target="_blank" rel="noopener noreferrer">Shopify T Lab 번역 앱</a>, <a href="https://apps.shopify.com/ai-image-translator?locale=ko" target="_blank" rel="noopener noreferrer">RoMagic AI Image Translator</a></li>
+<li><a href="https://www.lawtalk.co.kr/posts/136979" target="_blank" rel="noopener noreferrer">대량등록 구매대행 셀러 무죄 사례 - 로톡</a>, <a href="https://www.lawtalk.co.kr/posts/157464" target="_blank" rel="noopener noreferrer">상세페이지 도용 고소 해설 - 로톡</a>, <a href="https://www.lawtalk.co.kr/qna/233184" target="_blank" rel="noopener noreferrer">구매대행 상표권 고소 상담 - 로톡</a></li>
+<li><a href="https://files-scs.pstatic.net/2024/03/26/hTvC8A2x8y/%EC%9C%A0%ED%8A%9C%EB%B8%8C%EC%98%A5%EC%84%9D%EA%B0%80%EB%A6%AC%EA%B8%B0" target="_blank" rel="noopener noreferrer">구매대행 프로그램 비용 언급 자료</a></li>
+<li><a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use?hl=ko" target="_blank" rel="noopener noreferrer">크롬 웹스토어 Limited Use 정책</a></li>
+<li><a href="https://developer.chrome.com/blog/cws-policy-update-affiliate-ads-2025?hl=ko" target="_blank" rel="noopener noreferrer">크롬 웹스토어 제휴 광고 정책 업데이트</a></li>
+<li><a href="https://v.daum.net/v/Fi3RbZBWW5" target="_blank" rel="noopener noreferrer">야놀자–여기어때 형사 판결 보도</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="E20_네이버_쇼핑_검색_분석_오버레이.html">← E20. 네이버 쇼핑 검색 분석 오버레이</a><a class="next" href="E22_경쟁_상품_리뷰_수집_불만_요약_셀러용.html">E22. 경쟁 상품 리뷰 수집·불만 요약(셀러용) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

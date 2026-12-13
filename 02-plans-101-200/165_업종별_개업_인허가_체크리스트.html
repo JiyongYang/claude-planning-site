@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>165. 업종별 개업 인허가 체크리스트 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">2차 기획 100선 (101~200)</a> <span>/</span> <strong>165</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="165-업종별-개업-인허가-체크리스트">165. 업종별 개업 인허가 체크리스트</h1>
+<blockquote>
+<p>카페·음식점·미용실·학원·스튜디오 등 개업 준비자가 업종별 필요한 인허가·신고·교육·보험·세무 등록 순서와 서류, 예상 소요 기간을 체크리스트로 관리하는 도구.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>창업 B2C</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>개업을 준비하는 예비 창업자(카페·음식점·미용·학원·스튜디오 등)</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>웹(PWA)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 3 · 운영 1)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 체크리스트 1개 / 프로 월 3,900원 / 업종 팩 9,900원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 기획 (2026-11-24) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>010(개업 준비), 162(정산), 105(견적)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>개업 준비자는 위생교육·영업신고·사업자등록·소방·간판·보험 등 절차 순서와 서류를 몰라 시행착오를 겪는다. 지자체마다 요건이 다르고 정보가 흩어져 있다. 창업 정보는 블로그에 있지만 최신성과 정확성이 불명확하다.</p>
+<p><strong>왜 지금인가</strong>: 예비 창업자는 매년 일정 규모이며 공공 정보가 흩어져 있어 정리된 체크리스트의 가치가 있다. 단, 법령·지자체 기준이 자주 바뀌어 정확성이 핵심이다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 개업을 준비하는 예비 창업자</li>
+<li>페르소나 A — 33세 예비 카페 사장 '소영': 영업신고·위생교육·소방 순서를 몰라 일정이 지연</li>
+<li>페르소나 B — 40세 미용실 개업 준비 '정민': 지자체별 요건 정보가 흩어져 있음</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>업종 선택 후 단계별 체크리스트(서류·기관·소요 기간·비용 추정)</li>
+<li>개업 일정 역산(오픈일 기준)과 진행 상태 체크</li>
+<li>서류·사진 보관</li>
+<li>공식 기관 링크 모음(정보 제공)</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>지자체별 차이 메모</li>
+<li>업종별 팩 판매</li>
+<li>세무·보험 연결</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>업종 선택</li>
+<li>오픈일 입력·일정 생성</li>
+<li>단계별 체크</li>
+<li>서류 보관</li>
+<li>개업 후 알림(갱신·교육)</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료: 체크리스트 1개</li>
+<li>프로 월 3,900원 / 업종 팩 9,900원</li>
+<li>손익분기 추정: 서버비 월 3만 원 기준 유료 8명</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>정부24·창업 포털(공식)</td>
+<td>공식 정보와 신청은 가능하나 업종별 통합 체크리스트·일정 역산은 약함(지식 기반)</td>
+</tr>
+<tr>
+<td>창업 블로그·카페 글</td>
+<td>최신성 불확실</td>
+</tr>
+<tr>
+<td>창업 컨설팅</td>
+<td>고비용</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>예비 창업자에게 절차 정보 수요가 있다는 일반 경험(지식 기반)</li>
+<li>법령·지자체 기준 변경이 잦아 정확성 유지 비용이 핵심 리스크</li>
+<li>시장 규모는 이번 조사에서 확인하지 못함</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>업종별 순서와 일정 역산에 집중</li>
+<li>공식 기관 링크 중심의 정보 제공(법률 판단 없음)</li>
+<li>개업 후 갱신 알림으로 지속 사용</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>웹 PWA: Next.js + Supabase</li>
+<li>콘텐츠: 업종별 체크리스트 데이터(기준일 표기)</li>
+<li>결제: 토스페이먼츠</li>
+<li>보안: 개인정보 거의 없음</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>카페 업종 체크리스트 수작업 제작·예비 창업자 6명 테스트</td>
+<td>유용하다 4명</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~5주</td>
+<td>3개 업종 체크리스트·일정</td>
+<td>활성 100명</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>6~8주</td>
+<td>업종 팩</td>
+<td>유료 전환 5%</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>9주~</td>
+<td>업종 확대</td>
+<td>유료 250</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>법령·기준 변경으로 정보 부정확</td>
+<td>기준일 표기, 공식 링크, 정기 점검, 책임 한계 고지</td>
+</tr>
+<tr>
+<td>행정 대행·자문으로 오인</td>
+<td>정보 제공임을 고지</td>
+</tr>
+<tr>
+<td>콘텐츠 유지 비용</td>
+<td>업종 수를 제한</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>테스트 6명 중 4명 미만이 유용하다고 하거나 유료 전환 2% 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li>검색으로 확인된 출처 없음 — 지식 기반으로 작성했으며 착수 전 재확인 필요</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="164_미수금_독촉_단계_안내_문자_템플릿.html">← 164. 미수금 독촉 단계 안내·문자 템플릿</a><a class="next" href="166_소규모_비영리_후원자_기부금영수증_관리.html">166. 소규모 비영리 후원자·기부금영수증 관리 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

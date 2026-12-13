@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>R32. 쿠션 요새전 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">로블록스 게임 50선</a> <span>/</span> <strong>R32</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-기준-성공작-분석">1. 기준 성공작 분석</a></li><li><a href="#2-변형-공식">2. 변형 공식</a></li><li><a href="#3-핵심-루프">3. 핵심 루프</a></li><li><a href="#4-플레이-예시">4. 플레이 예시</a></li><li><a href="#5-기능-범위">5. 기능 범위</a></li><li><a href="#6-제작-볼륨">6. 제작 볼륨</a></li><li><a href="#7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</a></li><li><a href="#8-유사-경험-클론-분석">8. 유사 경험·클론 분석</a></li><li><a href="#9-차별화-포인트">9. 차별화 포인트</a></li><li><a href="#10-유입-전략">10. 유입 전략</a></li><li><a href="#11-정책-법적-리스크">11. 정책·법적 리스크</a></li><li><a href="#12-사업화-가능성-평가">12. 사업화 가능성 평가</a></li><li><a href="#13-기술-구성">13. 기술 구성</a></li><li><a href="#14-운영-부담-라이브-업데이트-기대치와-1인-직장인의-현실">14. 운영 부담 (라이브 업데이트 기대치와 1인 직장인의 현실)</a></li><li><a href="#15-중단-kill-기준">15. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="r32-쿠션-요새전">R32. 쿠션 요새전</h1>
+<blockquote>
+<p>침대 대신 거실 쿠션 성을 지키고 상대의 쿠션 성을 무너뜨리는 팀 방어전. 방어 건축 → 자원 → 공격의 BedWars 구조를 비폭력으로 바꾼다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>액션 / 팀 방어·건축전</td>
+</tr>
+<tr>
+<td>기준 성공작</td>
+<td>BedWars(누적 방문 약 119.0억(11,902,836,473), 조회 시점 현재 접속 32,311 — 2026-12-13 13:07경(로컬 시각))</td>
+</tr>
+<tr>
+<td>변형 공식</td>
+<td>기준 성공작의 섬 방어 루프(자원 수집→업그레이드→방어 건축→상대 거점 파괴) + 변형: 쿠션·이불 요새와 베개 던지기 비폭력 전투</td>
+</tr>
+<tr>
+<td>서버 인원</td>
+<td>최대 40명(기준 성공작은 40명, 이 기획은 8~16명으로 소규모화)</td>
+</tr>
+<tr>
+<td>수익 모델</td>
+<td>게임패스(쿠션 스킨·이펙트) + 개발자 상품 + 프리미엄 페이아웃</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●●○ 4/5 (스크립트 4 · 에셋 3 · 콘텐츠 3)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>업데이트 기대 주기 높음 · 익스플로잇 대응 필수 · CS 중</td>
+</tr>
+<tr>
+<td>유사 경험 밀도</td>
+<td>포화(침대 방어전 클론이 최근 몇 주 사이에도 다수 생성됨)</td>
+</tr>
+<tr>
+<td>정책·법적 리스크</td>
+<td>중</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>C</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>R30(베개 싸움), R31, R33</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-기준-성공작-분석">1. 기준 성공작 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>경험</th>
+<th>누적 방문</th>
+<th>현재 접속(조회 시각)</th>
+<th>생성일</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[S18] BedWars (2619619496)</td>
+<td>11,902,836,473</td>
+<td>32,311 (13:07)</td>
+<td>2021-05-27</td>
+<td>roblox.py search/detail 조회 — 즐겨찾기 4,685,978 / 최대 40명 / 갱신 2026-12-13</td>
+</tr>
+<tr>
+<td>Bed Brawl (10775003394)</td>
+<td>21,021,338</td>
+<td>7,401</td>
+<td>2026-11-06</td>
+<td>roblox.py search/detail 조회 — 즐겨찾기 157,676</td>
+</tr>
+<tr>
+<td>Bed Battles (10777878094)</td>
+<td>2,897,020</td>
+<td>4,391</td>
+<td>2026-11-19</td>
+<td>roblox.py search/detail 조회 — 즐겨찾기 52,911</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>모든 수치는 roblox.py search/detail 직접 조회값이며, 현재 접속은 시간대에 따라 변하므로 성공 규모는 누적 방문을 기준으로 본다.</p>
+</blockquote>
+<h3 id="왜-성공했나">왜 성공했나</h3>
+<ul>
+<li>BedWars: 누적 방문 약 119.0억, 5년 넘게 현재 접속 3만대 유지. 팀전·시즌 업데이트·보상형 루프가 장기 유지 요인으로 보인다(추정).</li>
+<li>'자원→방어→공격'의 3단계 구조가 한 판의 서사를 만들어 영상 클립 소재가 되기 쉽다.</li>
+<li>클론 Bed Brawl이 생성 5주 만에 2천만 방문, Bed Battles가 약 3주 만에 290만 방문을 쌓았다는 점은 장르 수요가 크다는 뜻이자 경쟁이 치열하다는 뜻이다.</li>
+</ul>
+<h3 id="1인이-재현할-수-있는-것-없는-것">1인이 재현할 수 있는 것 / 없는 것</h3>
+<ul>
+<li>재현 가능: 자원 생성기 한두 종, 방어 블록, 팀 구성, 라운드 시스템(소규모 맵)</li>
+<li>재현 불가·제외: BedWars 수준의 시즌·랭크·다수 모드, 40명 서버 안정 운영, 광고</li>
+</ul>
+<h2 id="2-변형-공식">2. 변형 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>기준 성공작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>자원→방어→공격 순환</td>
+<td>BedWars</td>
+<td>쿠션·이불·의자로 요새를 짓고 베개로 상대 쿠션 성을 눌러 터뜨림</td>
+<td>BedWars의 블록 종류·맵·상점 구성·UI</td>
+</tr>
+<tr>
+<td>팀 소모전</td>
+<td>BedWars</td>
+<td>상대를 탈락시키지 않고 '이불 속으로 보내기'로 일정 시간 무력화</td>
+<td>원작 수치·아이템 가격표</td>
+</tr>
+<tr>
+<td>제약</td>
+<td>(신규)</td>
+<td>쿠션이 남아 있으면 부활, 모두 눌리면 영구 탈락</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-핵심-루프">3. 핵심 루프</h2>
+<ul>
+<li>세션: 한 판 8~12분(설계안), 서버는 한 판 단위로 모집.</li>
+<li>서버 안 상호작용: 자원 구역 점령, 요새 증축, 상대 요새로 이동해 쿠션 공격, 방어 팀과 충돌.</li>
+<li>재방문 장치: 일일 미션, 스킨 수집, 누적 승수.</li>
+</ul>
+<h2 id="4-플레이-예시">4. 플레이 예시</h2>
+<p>4대4로 시작. 거실 지도 양끝에 쿠션 성이 있다. A팀 유저가 소파 쿠션 자원을 모아 요새 벽을 한 겹 더 쌓고, 정찰 담당은 베개 던지기로 상대 외곽을 흔든다. 5분 뒤 B팀이 측면을 돌파해 쿠션 성 하나를 눌러 터뜨리면 해당 팀은 더 이상 부활하지 못한다.</p>
+<h2 id="5-기능-범위">5. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>서버 권한 건축·전투 판정</li>
+<li>자원 생성기 2종</li>
+<li>방어 블록 3종</li>
+<li>팀·거점·부활 규칙</li>
+<li>맵 1개(4대4)</li>
+<li>DataStore(승수·스킨)</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>맵 추가</li>
+<li>스킨 패스</li>
+<li>2대2 모드</li>
+<li>일일 미션</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>랭크</li>
+<li>커스텀 방 생성</li>
+<li>시즌 이벤트</li>
+</ul>
+<p>의존 관계: 거점·부활 규칙 → 자원 생성기 → 방어 블록 → 전투. 전투 밸런스는 팀전 데이터가 쌓이기 전에는 조정하지 않는다.</p>
+<h2 id="6-제작-볼륨">6. 제작 볼륨</h2>
+<ul>
+<li>Luau: 건축 배치 검증, 전투, 팀·거점 로직으로 규모가 큼.</li>
+<li>에셋: 쿠션 블록, 베개 투사체, 맵 1개(직접 제작).</li>
+<li>콘텐츠: 맵과 아이템 가격 설계, 밸런스 조정 지속 필요.</li>
+<li>Creator Store 무료 모델은 악성 스크립트 포함 가능성과 제작자 라이선스를 확인한 뒤에만 쓰고, 가능하면 직접 만든 파트·공식 제공 에셋 위주로 구성한다.</li>
+</ul>
+<h2 id="7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>구조: 스킨 위주. 방어 블록 판매는 '이기는 유료'가 되므로 제외한다.</li>
+<li>Robux → 개발자 몫: 공식 수익화 문서 검색 요약 기준 본인 게임패스·상품은 구매 Robux의 약 70%를 개발자가 가져간다고 되어 있다(최신 수수료 문서로 재확인 필요). 이 문서의 계산은 70%를 가정한다.</li>
+<li>DevEx: 공식 문서 기준 최소 30,000 Earned Robux부터 신청 가능, 현행 표준 환율 0.0038달러/Earned Robux(30,000 Robux = 114달러). 2025-09-05 이전 적립분은 구 환율 0.0035로 먼저 환전. 미국 18세 이상 인증 유저 구매분에 대한 상향 환율(0.0054)이 있으나 한국 유저 비중에서는 기대하지 않는다.</li>
+<li>환산 가정: 1달러 = 1,400원(가정), 구매 Robux 1개당 개발자 순수익 = 0.0038 × 0.7 × 1400 ≈ 3.72원. 세금·환전 수수료·DevEx 포털 수수료는 제외(확인 필요).</li>
+<li>월 순수익 50만 원 ≈ 구매 Robux 약 134,300개/월, 300만 원 ≈ 약 805,600개/월.</li>
+<li>DAU 가정: DAU 1인당 하루 평균 구매 Robux(ARPDAU) 3 Robux — 근거: 결제 유저 비율과 평균 결제액을 곱한 자체 가정이며 실측값이 아니다(공개 후 분석 대시보드로 교체).
+<ul>
+<li>50만 원: 필요 DAU 약 1,500명  /  300만 원: 필요 DAU 약 9,000명</li>
+<li>프리미엄 페이아웃(Premium 유저 체류 시간 기반 수익)은 산식이 공개 문서만으로 확인되지 않아 제외했다(확인 필요). 포함하면 필요 DAU는 줄어든다.</li>
+</ul>
+</li>
+<li>숫자의 의미: 위 DAU는 평균 가정일 뿐이며, 추천 노출을 받는 경험은 소수라 달성 확률 자체가 낮다. 기준 성공작은 팀 수가 많아 결제 압력이 있는 구조지만 소규모 서버에서는 가정치(3 Robux)를 보수적으로 둔다.</li>
+</ul>
+<h2 id="8-유사-경험-클론-분석">8. 유사 경험·클론 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>경험</th>
+<th>누적 방문</th>
+<th>겹치는 점</th>
+<th>다른 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BedWars</td>
+<td>약 119.0억</td>
+<td>섬 방어·침대 파괴 루프</td>
+<td>테마·소규모·비폭력 탈락</td>
+</tr>
+<tr>
+<td>Bed Brawl</td>
+<td>21,021,338</td>
+<td>BedWars 계열 소규모 팀전(생성 2026-11-06)</td>
+<td>쿠션 테마 없음</td>
+</tr>
+<tr>
+<td>Bed Battles</td>
+<td>2,897,020</td>
+<td>BedWars 계열(생성 2026-11-19)</td>
+<td>동일 구조</td>
+</tr>
+<tr>
+<td>BedFight (7534782259)</td>
+<td>(미조회) 확인 필요</td>
+<td>BedWars 클론(좋아요 5만표대)</td>
+<td>확인 필요</td>
+</tr>
+<tr>
+<td>The Weird Pillow Fort (10773000189)</td>
+<td>(미조회) 확인 필요</td>
+<td>'pillow fort' 검색에서 확인된 쿠션 테마 경험이나 방어전은 아닌 것으로 보임(확인 필요)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="roblox-py-검색-기록">roblox.py 검색 기록</h3>
+<p>조회 시각 2026-12-13 13:07경(로컬 시각). 상위 8건까지만 확인한 한계가 있다.</p>
+<ul>
+<li><code>search &quot;BedWars&quot;</code> → BedWars 본가, Bed Brawl, BedWars PVP, Bed War 등 다수 클론</li>
+<li><code>search &quot;pillow fort&quot;</code> → 주로 비관련 소형 경험, 방어전 형태 없음</li>
+<li><code>search &quot;cushion&quot;</code> → Squishy류 비관련 결과</li>
+<li><code>search &quot;defend fort bed&quot;</code> → Bed Brawl, Bed Battles 재확인</li>
+</ul>
+<h2 id="9-차별화-포인트">9. 차별화 포인트</h2>
+<ul>
+<li>쿠션 요새·베개라는 비폭력 표현</li>
+<li>다만 규칙 구조는 BedWars 그대로라 '변형'이 외형에 가깝다. 원작 구조를 통째로 옮긴다는 비판을 피하려면 자원·방어 규칙을 따로 설계해야 한다.</li>
+</ul>
+<h2 id="10-유입-전략">10. 유입 전략</h2>
+<ul>
+<li>클론이 이미 대량 생성되어 있어 검색·추천에서 구별이 어렵다.</li>
+<li>숏폼 영상은 건축·무너뜨림 장면이 유리하나 제작 시간 필요.</li>
+<li>공통: 추천 알고리즘은 아이콘·썸네일 클릭률, 평균 플레이 시간, 재방문 같은 지표에 반응한다고 알려져 있으나 정확한 가중치는 비공개다. 아이콘·썸네일 A/B 테스트(Creator Hub 제공 기능, 사용 가능 여부 확인 필요)와 로블록스 광고(Robux 선지출, 광고비가 매출을 넘을 수 있음)는 실측 후에만 소액으로 검토한다.</li>
+</ul>
+<h2 id="11-정책-법적-리스크">11. 정책·법적 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>커뮤니티 기준·경험 가이드라인</td>
+<td>Roblox 커뮤니티 기준 및 콘텐츠 성숙도 설문(Creator Dashboard &gt; Audience &gt; Maturity &amp; Compliance)</td>
+<td>중</td>
+<td>공개 전 설문을 정직하게 작성. 라벨이 없으면 접근이 제한될 수 있다는 공지가 있으므로 라벨 상태를 주기적으로 확인</td>
+</tr>
+<tr>
+<td>연령 확인·채팅 제한</td>
+<td>연령 확인을 하지 않은 유저는 낮은 등급 경험만 접근, 채팅은 연령 확인 요구(DevForum 공지, 공식 문서로 재확인 필요)</td>
+<td>하</td>
+<td>자체 채팅 기능을 만들지 않고 Roblox 기본 채팅만 사용. 외부 링크·SNS 유도 문구 금지</td>
+</tr>
+<tr>
+<td>유료 랜덤 아이템</td>
+<td>Robux(유료 게임 내 재화 포함)로 사는 무작위 결과는 모든 결과와 확률(합 100%)을 구매 전 공개해야 하고 제한 대상 유저 분기 필요</td>
+<td>하~중</td>
+<td>유료 랜덤 상품을 기획하지 않는다. 필요해지면 PolicyService 분기와 확률 표시 UI를 먼저 구현</td>
+</tr>
+<tr>
+<td>DevEx 자격</td>
+<td>최소 30,000 Earned Robux, 인증된 이메일, DevEx 포털 계정, 세금 서식(W-9/W-8) 필요. 최소 연령 요건 문서 표기가 판본마다 다름 → 확인 필요</td>
+<td>중</td>
+<td>한국 거주자의 DevEx 지원 여부·세무 처리는 공식 문서와 세무 전문가로 별도 확인(확인 필요)</td>
+</tr>
+<tr>
+<td>다른 경험의 에셋·코드 복제</td>
+<td>DMCA·IP 가이드라인: 변형해도 보호되는 표현을 재현하면 신고·삭제·계정 정지 가능. 국내 기준은 대법원 2019.6.27. 2017다212095(규칙의 선택·배열·조합이 창작적이면 보호)</td>
+<td>중</td>
+<td>기준 성공작의 이름·캐릭터·맵·UI 배치·수치를 가져오지 않고 규칙 구조도 통째로 옮기지 않는다. Creator Store 무료 모델은 제작자 라이선스와 악성 스크립트(require·getfenv 등) 검사 후에만 사용</td>
+</tr>
+<tr>
+<td>밈 캐릭터·실존 IP</td>
+<td>IP 가이드라인</td>
+<td>하</td>
+<td>자체 캐릭터만 사용</td>
+</tr>
+<tr>
+<td>아동 대상 결제 유도 표현</td>
+<td>아동 이용자가 많은 플랫폼 특성(확인 필요: 공식 광고·상거래 가이드)</td>
+<td>중</td>
+<td>구매 압박·한정 카운트다운·'안 사면 뒤처진다' 표현 금지, 결제 UI는 중립 문구</td>
+</tr>
+<tr>
+<td>원작 구조 모방</td>
+<td>대법원 2019.6.27. 2017다212095: 규칙의 선택·배열·조합이 창작적이면 보호, 실질적 유사성 시 침해</td>
+<td>중</td>
+<td>BedWars의 아이템·상점 구성·맵을 따르지 않고 방어 규칙을 별도 설계. 침해 판단은 개별 사실에 따라 달라지므로 공개 전 구조 비교표 작성</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="공식-문서로-확인한-공통-정책-2026-12-13-보완">공식 문서로 확인한 공통 정책 (2026-12-13 보완)</h3>
+<p>아래는 로블록스 크리에이터 공식 문서(2026-12-11 갱신본)를 직접 열어 확인한 내용이다. 이 문서의 위쪽에 같은 항목이 <code>(확인 필요)</code>로 남아 있으면 이 표를 따른다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>공식 문서 내용</th>
+<th>이 기획에 주는 영향</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임 안 판매 수익</td>
+<td>게임패스·개발자 상품은 사용된 Robux의 <strong>70%를 개발자가 받고 30%는 로블록스 마켓 수수료</strong></td>
+<td>수익 계산의 70% 가정이 맞다</td>
+</tr>
+<tr>
+<td>DevEx 환율</td>
+<td>표준 <strong>0.0038달러/Earned Robux</strong>(30,000 Robux = 114달러). 미국에서 18세 이상으로 연령 확인된 사용자의 개발자 상품·패스·구독·비공개 서버 구매분은 0.0054달러</td>
+<td>한국 기준 수익 계산은 0.0038 사용</td>
+</tr>
+<tr>
+<td>DevEx 자격</td>
+<td>만 13세 이상, Earned Robux 30,000 이상, 인증된 이메일, DevEx 포털 계정, 미국 W-9 또는 비미국 W-8(세금 양식)</td>
+<td>30,000 Robux를 모으기 전에는 현금화 불가</td>
+</tr>
+<tr>
+<td><strong>16세 미만에게 공개하는 조건</strong></td>
+<td>계정 타입은 Roblox Kids(5~8세), Roblox Select(9~15세), Roblox(연령 확인된 16세 이상). 16세 미만에게 공개하려면 ① 정상 계정 ② 18세 이상은 <strong>정부 신분증 인증</strong> ③ <strong>2단계 인증</strong> ④ <strong>콘텐츠 등급 설문 완료</strong>(Kids는 Minimal·Mild, Select는 Moderate까지) ⑤ <strong>환불 가능한 1회 게시 수수료 또는 Roblox Plus·Premium 2개월 연속 구독</strong> ⑥ <strong>평가</strong>: 처음에는 연령 확인된 16세 이상에게만 공개 → 최근 60일 안에 <strong>몰입도 높은 실제 사용자 100명의 고유 플레이</strong> → 안전 검토 통과</td>
+<td><strong>가장 큰 영향.</strong> 이 기획의 기준 성공작은 대부분 아동·청소년이 주 이용층이다. 새 게임은 출시 직후 16세 이상에게만 보이므로, 첫 100명의 몰입 사용자를 16세 이상에서 확보하는 전략이 필요하다</td>
+</tr>
+<tr>
+<td>설문 일부만 답한 경우</td>
+<td>연령 제한 콘텐츠 질문에 '없음'만 답하고 게시하면 등급이 <strong>Content May Vary</strong>가 되고 <strong>연령 확인된 16세 이상에게만</strong> 공개. 설문 전체를 작성해야 Kids·Select와 일부 지역에 노출</td>
+<td>설문 전체 작성이 필수 작업</td>
+</tr>
+<tr>
+<td>콘텐츠 등급 정확성</td>
+<td>등급 정보가 부정확하면 게임과 계정이 조치 대상</td>
+<td>공포·전투 요소는 실제 수위대로 답한다</td>
+</tr>
+<tr>
+<td>유료 랜덤 아이템</td>
+<td>Robux 또는 Robux로 산 재화로 구매하는 랜덤 아이템은 <strong>모든 결과와 실제 확률(%)을 구매 전에 표시</strong>, 합계 100%. 확률 보정 상품(행운 부스트·천장 등)도 포함</td>
+<td>이 사이클은 유료 랜덤 상품을 넣지 않는 것을 기본으로 한다</td>
+</tr>
+<tr>
+<td>오디언스 확장 보상</td>
+<td>직접 링크·검색으로 들어와 10분 이상 플레이한 신규·복귀 사용자의 구매 중 첫 100달러분에 35% 수익 배분</td>
+<td>외부 유입(유튜브·커뮤니티 링크)이 추가 수익이 된다</td>
+</tr>
+</tbody>
+</table></div>
+<p>확인하지 못한 것: 게시 수수료 금액, 한국 거주자의 DevEx 세금 처리, DMCA 신고 절차의 세부.</p>
+<p>출처: <a href="https://create.roblox.com/docs/production/monetization/developer-exchange" target="_blank" rel="noopener noreferrer">Developer Exchange</a>, <a href="https://create.roblox.com/docs/production/monetization/18-plus-devex-rate" target="_blank" rel="noopener noreferrer">U.S. 18+ exchange rate</a>, <a href="https://create.roblox.com/docs/production/publishing/kids-and-select" target="_blank" rel="noopener noreferrer">Roblox Kids and Select</a>, <a href="https://create.roblox.com/docs/get-started/monetization" target="_blank" rel="noopener noreferrer">How do I make money?</a>, <a href="https://create.roblox.com/docs/production/publishing/publish-games-and-places" target="_blank" rel="noopener noreferrer">Publish games and places</a>, <a href="https://create.roblox.com/docs/production/promotion/content-maturity" target="_blank" rel="noopener noreferrer">Content maturity</a>, <a href="https://create.roblox.com/docs/production/monetization/paid-random-items" target="_blank" rel="noopener noreferrer">Paid random items</a></p>
+<h2 id="12-사업화-가능성-평가">12. 사업화 가능성 평가</h2>
+<p>등급: <strong>C</strong></p>
+<ul>
+<li>성공작 근거는 확실(119.0억). 그러나 같은 구조의 클론이 최근에도 계속 생기고 있고 상위 클론이 이미 소규모 팀전을 선점했다.</li>
+<li>팀전 서버를 채울 유저가 필요하고 운영·치트 대응도 크다. C.</li>
+</ul>
+<h2 id="13-기술-구성">13. 기술 구성</h2>
+<ul>
+<li>서버 권한 건축 검증(위치 격자 스냅, 충돌 검사)</li>
+<li>거점 HP·부활 상태는 서버만 보유</li>
+<li>DataStore: 승수·스킨</li>
+<li>팀 배정·매치 후 서버 종료 로직</li>
+<li>대량 파트 생성에 따른 성능 상한 설정</li>
+</ul>
+<h2 id="14-운영-부담-라이브-업데이트-기대치와-1인-직장인의-현실">14. 운영 부담 (라이브 업데이트 기대치와 1인 직장인의 현실)</h2>
+<ul>
+<li>치트·건축 버그 대응이 지속적으로 필요하다.</li>
+<li>업데이트 기대가 높은 장르라 퇴근 후 시간만으로는 따라가기 어렵다.</li>
+</ul>
+<h2 id="15-중단-kill-기준">15. 중단(Kill) 기준</h2>
+<p>모두 공개 후 측정 지표로만 판단한다(수치는 자체 설정 기준이며 실측으로 조정).</p>
+<ul>
+<li>유사 클론 대비 평균 세션 길이·재방문이 낮으면 중단</li>
+<li>서버 채움 실패율이 높게 지속되면 중단</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li>기준 성공작·유사 경험 수치: roblox.py search/detail 직접 조회(2026-12-13 13:07경(로컬 시각))</li>
+<li>DevEx 공식 문서: https://create.roblox.com/docs/en-us/production/monetization/developer-exchange (최소 30,000 Earned Robux, 현행 표준 환율 0.0038달러/Robux는 검색 요약 기준, 라이브 페이지 재확인 필요)</li>
+<li>Roblox Wallet 공식 문서: https://create.roblox.com/docs/production/monetization/wallet</li>
+<li>경험 수익화 문서(본인 게임패스 70% 보유 설명, 검색 요약 기준): https://create.roblox.com/docs/monetize-experiences</li>
+<li>유료 랜덤 아이템 정책 공식 문서: https://create.roblox.com/docs/en-us/production/monetization/paid-random-items</li>
+<li>콘텐츠 성숙도 공식 문서: https://create.roblox.com/docs/en-us/production/promotion/content-maturity</li>
+<li>연령 확인과 채팅(DevForum 공지, 비공식 요약 주의): https://devforum.roblox.com/t/age-check-requirement-to-chat-now-live-globally/4226101</li>
+<li>DMCA 가이드라인: https://create.roblox.com/docs/en-us/production/publishing/dmca-guidelines</li>
+<li>IP 가이드라인: https://create.roblox.com/docs/en-us/production/publishing/ip-guidelines</li>
+<li>대법원 2019.6.27. 선고 2017다212095 판결(팜히어로사가 vs 포레스트매니아)</li>
+<li>BedWars: https://www.roblox.com/games/6872265039</li>
+<li>Bed Brawl: https://www.roblox.com/games/88731063470782</li>
+<li>Bed Battles: https://www.roblox.com/games/98809730960814</li>
+<li>비고: WebSearch 요약은 2차 요약이므로 수수료율·환율·연령 정책은 공개 전에 공식 페이지로 재확인한다.</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="R31_물방울_결투장.html">← R31. 물방울 결투장</a><a class="next" href="R33_정원_도구_수비대.html">R33. 정원 도구 수비대 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>088. 매장 점원용 외국인 응대 카드 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>088</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="088-매장-점원용-외국인-응대-카드">088. 매장 점원용 외국인 응대 카드</h1>
+<blockquote>
+<p>관광 상권 매장이 메뉴·가격·규칙을 입력하면 매장 전용 영·중·일 응대 카드(음성 재생 포함)와 '외국 카드 결제 실패 시 대안'(WOWPASS·대면 결제) 안내가 만들어지는 점원용 응대 도구. 35번 매장 TV 외국어 병기와 묶음.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>방한 관광객</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>관광지 인근 식당·카페·편의점·잡화점 점원</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android 앱 + 웹</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 2 · 운영 1)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>월 3,900원 / 연 29,000원 / 관광 상권 번들(12·35·88번) 월 14,900원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>강화 후 유지(매장 맞춤 + 35번 번들) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>12, 35, 10, 9</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>외국인 관광객이 늘었지만 결제 과정에서 '멘붕'을 겪는다는 보도처럼, 외국 카드가 키오스크에서 거절되거나 택스리펀드·포장·알레르기 질문에서 점원과 말이 막힌다. 토스플레이스 같은 POS 사업자가 무료 응대 문장 TOP 100과 영문 키오스크 모드를 제공하기 시작해 일반 문구 카드는 가치가 낮아졌다. 남은 빈칸은 '우리 가게 메뉴·규칙'에 맞춘 카드다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 명동·홍대·성수·해운대 등 관광 상권의 소형 식당·카페·잡화점</li>
+<li>페르소나 — 명동 분식집 직원 '민재'(22): 하루 외국인 손님 40명, 결제 실패 시 설명 못 함</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>매장 정보 입력(메뉴·포장·결제수단·규칙) → 매장 전용 응대 카드 자동 생성</li>
+<li>상황별 카드(결제 실패 대안, 택스리펀드 가능 여부, 알레르기, 포장, 화장실)</li>
+<li>음성 재생(TTS)</li>
+<li>오프라인 동작</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>35번 매장 TV 메뉴판 외국어 병기</li>
+<li>9번 알레르기 앱 사용자와 연동(손님 카드 ↔ 점원 카드)</li>
+<li>지자체 상권 활성화 사업 납품(B2G)</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>사장님이 매장 정보 입력</li>
+<li>직원 폰·태블릿에 카드 설치</li>
+<li>손님 응대 시 상황 카드 터치 → 화면 보여주기·음성 재생</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>월 3,900원 / 연 29,000원</li>
+<li>관광 상권 번들(12·35·88번) 월 14,900원</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>토스플레이스 '외국인 손님 응대 필수 문장 TOP 100'</td>
+<td>POS 사업자가 무료 콘텐츠로 제공</td>
+</tr>
+<tr>
+<td>토스 POS 키오스크 영문 모드</td>
+<td>POS 기본 기능에 영문 지원 추가</td>
+</tr>
+<tr>
+<td>CJ올리브영 매장 통역 서비스</td>
+<td>대형 체인은 자체 통역 지원</td>
+</tr>
+<tr>
+<td>크몽 외국인 응대 AI 챗봇</td>
+<td>외주형 챗봇</td>
+</tr>
+<tr>
+<td>기타 대체재</td>
+<td>번역기와 지자체 교육 자료가 대체. 매장 맞춤 문구 + 빠른 호출 UX가 차별.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>방한 관광객 증가로 점원 응대 수요가 있고 결제 불편 보도가 이어짐.</li>
+<li>POS 사업자(토스플레이스)가 외국인 응대 콘텐츠·영문 키오스크를 무료로 제공하기 시작 → 일반 문구 카드는 가치가 낮아짐.</li>
+<li>대형 체인 외 '소형 개인 매장'은 여전히 개별 대응.</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>무료 문구 목록과 차별하려면 '매장 맞춤': 메뉴·가격·영업 규칙을 입력하면 매장 전용 응대 카드 + 음성 재생 + 외국인용 결제 안내(WOWPASS·카드 결제 실패 대안, 59번 흡수)를 만든다.</li>
+<li>35번(매장 TV 메뉴판)의 외국어 병기와 묶어 '관광 상권 매장 번들'로 판다.</li>
+<li>지자체·상권 활성화 사업(외국인 응대 지원)에 B2G 납품 가능성을 검토한다.</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>Android: Kotlin + Jetpack Compose, Room(오프라인), FCM 푸시 — 큰 글씨·오프라인</li>
+<li>번역: 생성 시 1회 번역 후 로컬 저장, TTS는 기기 내장</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>관광 상권 매장 5곳에 카드 무료 설치</td>
+<td>3곳 2주 지속</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~5주</td>
+<td>매장 맞춤 카드·음성</td>
+<td>매장 20곳</td>
+</tr>
+<tr>
+<td>번들</td>
+<td>6주~</td>
+<td>12·35번과 번들</td>
+<td>유료 30곳</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POS 무료 콘텐츠와 비교</td>
+<td>매장 맞춤·결제 대안 안내로 차별</td>
+</tr>
+<tr>
+<td>현장 방문 영업 필요</td>
+<td>상권 단위 집중·상인회 협력</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>시범 5곳 중 2곳 미만 지속 시 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.newsis.com/view/NISX20251229_0003457679" target="_blank" rel="noopener noreferrer">2026 외국인 관광객 2,036만명 전망(야놀자리서치)</a></li>
+<li><a href="https://www.dailian.co.kr/news/view/1335427/" target="_blank" rel="noopener noreferrer">방한 외국인 만족 앱 보도</a></li>
+<li><a href="https://www.mt.co.kr/article/2026052413381924159" target="_blank" rel="noopener noreferrer">외국인 결제 불편 보도</a></li>
+<li><a href="https://sports.khan.co.kr/article/202607150304003" target="_blank" rel="noopener noreferrer">크리에이트립 2026 상반기 인바운드 트렌드</a></li>
+<li><a href="https://tossplace.com/story/magnet/foreigner_phrases" target="_blank" rel="noopener noreferrer">토스플레이스 외국인 응대 문장</a></li>
+<li><a href="https://tossplace.com/story/tosspos_kiosk_english?entryPoint=related" target="_blank" rel="noopener noreferrer">토스 POS 키오스크 영문판</a></li>
+<li><a href="https://cjnews.cj.net/%eb%b7%b0%ed%8b%b0%eb%8f%84-%ed%86%b5%ec%97%ad%ec%9d%b4-%eb%90%98%eb%82%98%ec%9a%94-cj%ec%98%ac%eb%a6%ac%eb%b8%8c%ec%98%81-%ec%a0%84%ea%b5%ad-%eb%a7%a4%ec%9e%a5%ec%97%90-%ed%9c%b4/" target="_blank" rel="noopener noreferrer">CJ올리브영 매장 통역</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="087_소규모_식품_제조_생산계획_원재료_소요량_계산.html">← 087. 소규모 식품 제조 생산계획·원재료 소요량 계산</a><a class="next" href="089_택배_송장_일괄_입력_양식_변환기.html">089. 택배 송장 일괄 입력 양식 변환기 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

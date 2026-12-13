@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>028. K-pop 앨범 공구 주최자 관리 툴 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>028</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="028-k-pop-앨범-공구-주최자-관리-툴">028. K-pop 앨범 공구 주최자 관리 툴</h1>
+<blockquote>
+<p>앨범 공동구매 주최자(GOM)가 수요조사 → 입금 확인 → 발주 → 배송 안내까지 한 곳에서 처리하고, 완료 이력이 쌓인 '신뢰 프로필'로 다음 공구를 홍보하는 주최자 도구(결제 중개 없음).</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>K-pop</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>팬덤 내 공동구매 주최자(GOM)</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>웹(PWA)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●○○ <strong>3/5</strong> (개발 3 · 운영 3)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>주최자 공구 1건 2,900원(참여 100명까지) / 월 6,900원 무제한 / 참여자 무료</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>강화 후 유지(우선 검증 후보) — A · 우선 검증</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>98(분철), 65(서포트), 78(나눔), 6</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>K-pop 앨범 공구 주최자는 구글폼으로 수요를 받고, 입금자명을 은행 앱에서 하나씩 대조하고, 발주·입고·발송 상태를 X에 공지한다. 참여자가 많아지면 입금 누락·중복, 주소 오류, '언제 오냐' 문의가 폭증한다. 해외에서는 GOMdrop, KpopTracker Host(파일럿) 같은 주최자 도구가 막 생겨나고, 주최자들이 시트 템플릿을 돈 주고 산다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 회당 30~500명 규모 공구를 여는 국내·해외 주최자</li>
+<li>페르소나 — 국내 주최자 '하늘'(26): 공구 1회에 입금 확인만 6시간</li>
+<li>페르소나 — 해외 GOM 'Mia'(미국): 한국에서 앨범을 사서 미국 참여자에게 재발송, 배송대행·환율 계산이 복잡</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>공구 페이지: 상품·가격·마감·수량 옵션</li>
+<li>수요조사 폼 → 참여자 명단 자동 생성</li>
+<li>입금 확인: 은행 거래내역 엑셀 업로드 → 입금자명·금액 자동 매칭(국내) / PayPal·Ko-fi 내역 업로드(해외)</li>
+<li>단계 상태 공지(발주 → 입고 → 발송) + 참여자 조회 페이지</li>
+<li>주최자 신뢰 프로필(완료 공구 수·환불 이력)</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>송장 일괄 입력(89번 기능 재사용)</li>
+<li>배송대행·환율 계산기(해외 GOM용)</li>
+<li>98번 분철 모드</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>주최자가 공구 생성 → 링크를 X에 게시</li>
+<li>참여자 신청</li>
+<li>주최자가 입금 내역 업로드 → 자동 매칭·미납 리마인드</li>
+<li>발주·입고·발송 상태 업데이트</li>
+<li>참여자는 조회 페이지에서 상태 확인</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>주최자 공구 1건 2,900원(참여 100명까지) / 월 6,900원 무제한</li>
+<li>참여자 무료</li>
+<li>해외 GOM 플랜 월 $6.99</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GOMdrop</td>
+<td>공구 주최자용 서비스(해외)</td>
+</tr>
+<tr>
+<td>KpopTracker Host (파일럿)</td>
+<td>GOM 호스트 관리 도구 파일럿 모집 중</td>
+</tr>
+<tr>
+<td>chingusheets (carrd)</td>
+<td>GOM용 스프레드시트 템플릿 판매</td>
+</tr>
+<tr>
+<td>구글시트/폼 템플릿 + Ko-fi·Zapier 연동</td>
+<td>해외 GOM이 실제로 쓰는 방식</td>
+</tr>
+<tr>
+<td>Delivered Korea</td>
+<td>해외 공구용 한국 구매·배송 대행</td>
+</tr>
+<tr>
+<td>mycollect+ (Gumroad)</td>
+<td>컬렉션/주문 관리 템플릿 판매</td>
+</tr>
+<tr>
+<td>기타 대체재</td>
+<td>구글폼/스프레드시트로 대체. 주최자 신뢰 이력과 입금 매칭이 차별.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>공구 주최(GOM)는 해외 팬덤에서도 일반적(Fanlore 설명). 주최자용 전용 관리 툴은 구글폼/시트로 대체 중.</li>
+<li>개인 간 거래/사기 이슈가 커 신뢰 이력 기능의 가치가 있음.</li>
+<li>해외 GOM 대상 전용 도구가 2025~2026년에 막 생겨나는 중(GOMdrop, KpopTracker Host 파일럿) → 수요가 검증되기 시작한 초기 시장.</li>
+<li>GOM들이 시트 템플릿을 돈 주고 산다(chingusheets) → 지불 의사 신호.</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>국내 공구 + 해외 GOM 양쪽을 노린다: 한국에서 앨범을 사서 해외로 보내는 과정(배송대행 연동)을 도구 안에 넣으면 해외 도구보다 유리하다.</li>
+<li>참여자 입금 확인(국내: 입금자명 매칭, 해외: PayPal/Ko-fi 웹훅)과 단계별 상태 알림을 핵심으로 둔다.</li>
+<li>주최자 신뢰 이력을 공개 프로필로 만들어 주최자의 홍보 도구가 되게 한다.</li>
+<li>우선 검증 후보 — 해외 GOM 커뮤니티(레딧, X)에서 파일럿 모집.</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>웹: Next.js(App Router) + Supabase(Postgres·Auth·Storage), Vercel 배포</li>
+<li>엑셀 처리: 브라우저에서 SheetJS로 파싱(원본 파일 서버 미저장), 양식별 매핑 프리셋 — 은행 거래내역 매칭(이름·금액·날짜 퍼지 매칭)</li>
+<li>개인정보: 주소는 공구 종료 30일 후 자동 삭제</li>
+<li>결제: 토스페이먼츠 정기결제(웹) / Google Play Billing(앱)</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~3주</td>
+<td>국내 주최자 5명·해외 GOM 5명에게 입금 매칭·조회 페이지 수작업 제공</td>
+<td>재사용 의사 6명</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>4~8주</td>
+<td>공구 페이지·명단·입금 매칭·상태 공지</td>
+<td>공구 20건 진행</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>9~11주</td>
+<td>건당·월 구독</td>
+<td>유료 주최자 30명</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>12주~</td>
+<td>해외 GOM·배송대행·분철</td>
+<td>해외 비중 30%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>공구 사기·분쟁 책임</td>
+<td>결제·정산을 중개하지 않음, 신뢰 프로필은 사실 기록만</td>
+</tr>
+<tr>
+<td>통신판매중개 규제 오해</td>
+<td>거래 당사자가 아닌 '관리 도구'임을 약관에 명시(법률 검토)</td>
+</tr>
+<tr>
+<td>개인정보(주소·전화)</td>
+<td>최소 수집, 자동 삭제, 암호화</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>주최자 5명 중 2명 미만 재사용 시 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://fanlore.org/wiki/Group_order" target="_blank" rel="noopener noreferrer">GOM(공구 주최) 설명</a></li>
+<li><a href="https://byline.network/2026/10/01_2918283/" target="_blank" rel="noopener noreferrer">번개장터 컬렉터블 거래액 2년 새 2배</a></li>
+<li><a href="https://envimedia.co/future-of-group-orders-with-gomdrop/" target="_blank" rel="noopener noreferrer">GOMdrop</a></li>
+<li><a href="https://kpoptracker.net/host/" target="_blank" rel="noopener noreferrer">KpopTracker Host 파일럿</a></li>
+<li><a href="https://chingusheets.carrd.co/" target="_blank" rel="noopener noreferrer">chingusheets</a></li>
+<li><a href="https://www.delivered.co.kr/how-to-organize-a-group-order-using-delivered-koreas-buying-and-shipping-services/" target="_blank" rel="noopener noreferrer">Delivered Korea 공구 가이드</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="027_쿠팡_로켓그로스_입고_수량_계산기.html">← 027. 쿠팡 로켓그로스 입고 수량 계산기</a><a class="next" href="029_중고_리셀러_재고_마진_관리.html">029. 중고 리셀러 재고·마진 관리 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

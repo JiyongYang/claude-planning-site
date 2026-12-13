@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>E19. 쿠팡 경쟁상품 모니터(셀러용) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">브라우저 애드온 50선</a> <span>/</span> <strong>E19</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-기능">3. 기능</a></li><li><a href="#4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</a></li><li><a href="#5-유사-서비스-분석">5. 유사 서비스 분석</a></li><li><a href="#6-차별화-포인트">6. 차별화 포인트</a></li><li><a href="#7-법률-리스크">7. 법률 리스크</a></li><li><a href="#8-사업화-가능성-평가">8. 사업화 가능성 평가</a></li><li><a href="#9-기술-구성">9. 기술 구성</a></li><li><a href="#10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</a></li><li><a href="#11-중단-kill-기준">11. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="e19-쿠팡-경쟁상품-모니터-셀러용">E19. 쿠팡 경쟁상품 모니터(셀러용)</h1>
+<blockquote>
+<p>쿠팡 셀러가 지정한 경쟁 상품의 판매가·리뷰 수·검색 순위 변화를 기록하고, 리뷰 증가 속도로 판매량 추세를 추정해 보여 주는 확장 프로그램.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>셀러·B2B</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>쿠팡 로켓그로스·마켓플레이스 셀러(경쟁 상품 10~50개를 지켜보는 1~5인 사업자)</td>
+</tr>
+<tr>
+<td>지원 브라우저</td>
+<td>Chrome·Edge·Whale</td>
+</tr>
+<tr>
+<td>대상 사이트</td>
+<td>coupang.com 상품·검색 페이지 (선택: 쿠팡 Wing — 셀러 본인 계정)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 경쟁 상품 3개 / 프로 월 9,900원: 50개, 키워드 순위 기록, 리뷰 증가 그래프, CSV / 팀 월 29,000원</td>
+</tr>
+<tr>
+<td>경쟁 강도</td>
+<td>경쟁</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>상</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>C</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 상 · 서버(없음 구조로 설계 시 기능 제한, 상시 수집 시 법적 리스크 상승)</td>
+</tr>
+<tr>
+<td>락인</td>
+<td>강(쌓인 이력)</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>E18, E20, E22</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<ul>
+<li>쿠팡 셀러는 경쟁 상품의 가격 인하, 리뷰 급증, 순위 상승을 늦게 알아챈다. 쿠팡은 경쟁 상품 판매량을 공개하지 않는다.</li>
+<li>이미 여러 도구가 있다:
+<ul>
+<li><strong>쿠플러스</strong>(약 2만 명): 판매현황 수집, &quot;신규ON 및 경쟁사 수집&quot;, 리뷰 다운, 제트수수료·로켓그로스 계산기(회원가입 필요).</li>
+<li><strong>헬프스토어</strong>(약 1만 명, 평점 4.1): 키워드·상품 링크로 쿠팡 검색 노출 순위 조회, 상점명 순위 추적. 유료 기능 감지 안 됨(무료로 보임).</li>
+<li><strong>셀록홈즈(구 셀러라이프)</strong>(확장 약 7만 명, 평점 4.9): 스마트스토어·쿠팡 상품의 가격·리뷰·주간 구매량·옵션별 판매 비율, 쿠팡 윙 키워드·광고 분석, 쿠팡 시장 분석. 유료 멤버십.</li>
+<li><strong>아이템스카우트</strong>: 쿠팡 실시간 추적, 쿠팡 일간 추적(베타, 상품 3개·키워드 5개 임시 제공).</li>
+<li><strong>쿠팡 재고수량 확인</strong>(루비데이터랩, 약 1,000명): 재고 수량 확인 + 로켓그로스 수수료 계산기(2022.10 이후 업데이트 없음).</li>
+</ul>
+</li>
+<li>빈틈은 거의 없다. &quot;리뷰 증가 속도로 판매량 추세 추정&quot;도 셀러라이프의 '주간 구매량'과 겹친다.</li>
+</ul>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>페르소나 A — 로켓그로스 셀러 '상우': 주력 상품 키워드 1페이지 경쟁 상품 15개를 매일 직접 확인한다.</li>
+<li>페르소나 B — 3인 셀러팀 '김 팀장': 경쟁사가 가격을 내리면 바로 대응하고 싶지만 모니터링 담당자가 없다.</li>
+</ul>
+<h2 id="3-기능">3. 기능</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>경쟁 상품 등록(상품 페이지 버튼)</li>
+<li>사용자 브라우저가 등록 상품 페이지를 주기적으로 열람 → 가격·리뷰 수·평점·품절 여부 기록</li>
+<li>변화 알림: 가격 N% 하락, 리뷰 하루 N개 이상 증가, 품절·재입고</li>
+<li>이력 그래프(기기 안 저장)</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>키워드 순위 기록: 지정 키워드 검색 결과에서 내 상품·경쟁 상품 위치(사용자 브라우저에서, 페이지 수 제한)</li>
+<li>리뷰 증가 → 판매량 추세 지수(절대 판매량이 아니라 상대 지수로 표시)</li>
+<li>CSV 내보내기, 팀 공유(서버 필요)</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>E18 마진 계산기와 연결(경쟁가 기준 내 마진)</li>
+<li>E22 경쟁 리뷰 불만 요약과 연결</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>경쟁 상품 페이지 → &quot;모니터 추가&quot;</li>
+<li>확장이 브라우저 켜져 있는 동안 정해진 간격으로 확인</li>
+<li>변화 감지 → 알림 → 대시보드에서 그래프 확인</li>
+</ol>
+<p><strong>의존 관계</strong>: 판매량 추세 지수는 리뷰 이력 누적에 의존. 팀 공유는 서버와 계정 체계에 의존.</p>
+<h2 id="4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>과금: 구독 월 9,900원(프로) / 29,000원(팀).</li>
+<li>비용 구조(월 추정): 서버 없는 구조 시 라이선스 0~1만 원. 팀 공유 서버 시 1~3만 원. 결제대행 수수료 약 3~5%</li>
+<li>손익분기: 고정비 약 3만 원 ÷ 9,900원 ≈ <strong>유료 4명</strong></li>
+<li>1차 목표 월 50만 원: 500,000 ÷ 9,900 ≈ <strong>유료 51명</strong>. 가정: 설치 2,600명 × 전환 2%</li>
+<li>확장 목표 월 300만 원: 3,000,000 ÷ 9,900 ≈ <strong>유료 304명</strong>. 가정: 설치 15,200명 × 전환 2%</li>
+<li>숫자만 보면 작지만, 경쟁 도구 대비 더 나은 이유가 없으면 2% 전환 가정 자체가 낙관적이다.</li>
+</ul>
+<h2 id="5-유사-서비스-분석">5. 유사 서비스 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>형태</th>
+<th>가격</th>
+<th>강점</th>
+<th>약점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>셀록홈즈(구 셀러라이프)</td>
+<td>크롬 확장 + 웹</td>
+<td>FREE 체험 / 멤버십(월 금액 확인 필요, 연간 결제 2개월 무료)</td>
+<td>확장 약 7만 명·평점 4.9, 쿠팡 주간 구매량·옵션별 판매 비율, 쿠팡 시장 분석, 판매량 추적</td>
+<td>묶음 도구라 가격이 높을 수 있음(확인 필요)</td>
+</tr>
+<tr>
+<td>쿠플러스(루비데이터랩)</td>
+<td>크롬 확장</td>
+<td>회원가입 필요(가격 확인 필요)</td>
+<td>약 2만 명, 경쟁사 수집, 판매현황 수집, 리뷰 다운</td>
+<td>평점 3.7(7건)</td>
+</tr>
+<tr>
+<td>헬프스토어</td>
+<td>크롬 확장</td>
+<td>무료로 보임(유료 기능 미감지)</td>
+<td>약 1만 명, 쿠팡 노출 순위·상점명 순위 추적</td>
+<td>판매량·경쟁 분석 언급 없음, 넓은 권한·난독화 코드 지적</td>
+</tr>
+<tr>
+<td>아이템스카우트</td>
+<td>크롬 확장 + 웹</td>
+<td>유료 플랜(금액 확인 필요)</td>
+<td>쿠팡 실시간·일간 추적(베타)</td>
+<td>쿠팡 추적 한도 작음(베타 기준 상품 3개)</td>
+</tr>
+<tr>
+<td>쿠팡 재고수량 확인</td>
+<td>크롬 확장</td>
+<td>확인 필요</td>
+<td>재고 수량 확인</td>
+<td>2022.10 이후 업데이트 없음</td>
+</tr>
+<tr>
+<td>판다랭크</td>
+<td>웹 + 크롬 확장</td>
+<td>확인 필요</td>
+<td>셀러용 키워드·상품 분석·순위 추적</td>
+<td>쿠팡 지원 범위 확인 필요</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>셀러 도구는 지불 의사가 검증된 시장이며, 쿠팡 판매량 추정 수요는 셀러라이프·아이템스카우트가 이미 상품화했다.</li>
+<li>쿠팡은 파트너스 '납치광고' 파트너를 업무방해로 형사 고소할 만큼(2025.10 발표, 2026.6에는 위반 170개 계정 제재 보도) 자사 플랫폼 오남용에 강경하다. 쿠팡 데이터를 대량 조회하는 도구에도 같은 태도를 보일 가능성이 있다(추정).</li>
+</ul>
+<h3 id="크롬-웹스토어-직접-검색-보완-2026-12-01">크롬 웹스토어 직접 검색 보완 (2026-12-01)</h3>
+<p>검색어: 쿠팡 판매량 / 쿠팡 순위 추적. 사용자 수는 스토어 표시값이고, &quot;미조회&quot;는 상세 페이지를 열지 않은 항목, &quot;표시 없음&quot;은 스토어에 수치가 없는 항목이다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>확장·서비스</th>
+<th>사용자 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>팔림</td>
+<td>12</td>
+</tr>
+<tr>
+<td>WingMeter28, SMART DATA, 헬프스토어</td>
+<td>미조회</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>판정 영향</strong>: C 유지.</li>
+</ul>
+<h2 id="6-차별화-포인트">6. 차별화 포인트</h2>
+<ol>
+<li><strong>서버 수집 없는 구조</strong>: 셀러 본인 브라우저에서만 본인이 지정한 상품을 확인 → 데이터 DB화·성과도용 쟁점 최소화. 그러나 이는 기능 약점(브라우저 꺼지면 수집 중단)이기도 하다.</li>
+<li><strong>알림 중심 경량 도구</strong>: 묶음 도구 대비 저렴하고 단순.</li>
+<li>판매량을 &quot;추정치&quot;가 아닌 &quot;상대 지수&quot;로 표시해 오정보 분쟁을 줄임.</li>
+</ol>
+<ul>
+<li>현실적으로 셀록홈즈·아이템스카우트 대비 결정적 차별점이 없다.</li>
+</ul>
+<h2 id="7-법률-리스크">7. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거(법령·판례·약관·스토어 정책)</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>쿠팡 데이터 수집·DB화</td>
+<td>야놀자–여기어때 민사 성과도용 10억 원, 잡코리아–사람인 부정경쟁 판결, 2026.1 특허법원 DB 저작권 인정 취지 보도</td>
+<td>상</td>
+<td>서버 상시 수집 금지. 사용자 브라우저·사용자 지정 상품만, 결과는 기기 안 저장</td>
+</tr>
+<tr>
+<td>쿠팡 약관·업무방해</td>
+<td>쿠팡 이용약관 자동화 금지 조항(확인 필요), 쿠팡의 업무방해 형사 고소 사례(파트너스 납치광고, 2025.10 발표)</td>
+<td>상</td>
+<td>요청 간격 하한·상품 수 상한, 차단 우회 금지. 배포 전 법률 검토</td>
+</tr>
+<tr>
+<td>재고 수량 탐색</td>
+<td>장바구니 수량을 늘려 재고를 알아내는 방식은 시스템 오남용 소지(확인 필요)</td>
+<td>상</td>
+<td>해당 기능 제공하지 않음</td>
+</tr>
+<tr>
+<td>판매량 추정 오정보</td>
+<td>경쟁사 판매량을 단정 표시해 분쟁</td>
+<td>중</td>
+<td>상대 지수로만 표시, 산식 공개</td>
+</tr>
+<tr>
+<td>Wing 데이터</td>
+<td>셀러 본인 Wing 데이터는 본인 데이터지만 쿠팡 약관 확인 필요</td>
+<td>중</td>
+<td>읽기 전용, 외부 전송 없음</td>
+</tr>
+<tr>
+<td>Limited Use</td>
+<td>크롬 웹스토어 사용자 데이터 정책</td>
+<td>하</td>
+<td>최소 권한(coupang.com만)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-사업화-가능성-평가">8. 사업화 가능성 평가</h2>
+<ul>
+<li>수요: 확인(여러 도구 존재).</li>
+<li>지불 의사: 셀러 시장은 있음. 그러나 이미 쓰는 묶음 도구에서 해결.</li>
+<li>유통 채널: 셀러 카페·유튜브 — 경쟁 도구가 장악.</li>
+<li>경쟁: 유료·무료 경쟁자 다수(경쟁).</li>
+<li>플랫폼 의존: 매우 높음. 쿠팡 화면·차단 정책.</li>
+<li>법률: 쿠팡의 강경한 태도와 DB 판례로 서버형은 불가, 브라우저형은 기능 한계.</li>
+<li><strong>종합: C</strong> — 경쟁과 법률이 모두 막는다.</li>
+</ul>
+<h2 id="9-기술-구성">9. 기술 구성</h2>
+<ul>
+<li>Manifest V3. service worker: <code>chrome.alarms</code>로 등록 상품 페이지 fetch(사용자 세션) → 가격·리뷰 수 파싱 → IndexedDB 이력 저장.</li>
+<li>content script: 상품 페이지 버튼, 검색 결과 순위 파싱.</li>
+<li>서버: 라이선스만(팀 공유 시 경량 동기화 서버 — 이 경우 공유되는 것은 팀 내부 데이터에 한정).</li>
+<li>결제: 토스페이먼츠(사업자 세금계산서 필요 시).</li>
+</ul>
+<h2 id="10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</h2>
+<ul>
+<li>장애 시 영향: 쿠팡 화면 변경 시 수집 중단 → 이력 공백. 셀러는 이 공백을 &quot;데이터 손실&quot;로 느껴 CS가 크다.</li>
+<li>비동기 대응: 셀렉터 원격 설정으로 수정은 가능하나, 수집이 끊긴 구간의 데이터는 되살릴 수 없다.</li>
+<li>락인: 강. 쌓인 경쟁 이력은 옮기기 어렵다.</li>
+</ul>
+<h2 id="11-중단-kill-기준">11. 중단(Kill) 기준</h2>
+<ul>
+<li>배포 전 법률 검토에서 쿠팡 약관상 자동 조회가 명시적으로 금지된다는 결론</li>
+<li>쿠팡의 차단·경고 통지 접수</li>
+<li>설치 1,000명 이상에서 프로 전환 1% 미만</li>
+<li>수집 실패율(예정 확인 대비 실패) 20% 이상</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://chromewebstore.google.com/detail/couplus/fdfjeigdbhekohnmjbggdcjomicdcjbp" target="_blank" rel="noopener noreferrer">COUPLUS (Chrome 웹스토어)</a></li>
+<li><a href="https://www.extscope.org/extension/nfbjgieajobfohijlkaaplipbiofblef" target="_blank" rel="noopener noreferrer">헬프스토어(extscope)</a></li>
+<li><a href="https://chromeboard.com/extension/%ED%97%AC%ED%94%84%EC%8A%A4%ED%86%A0%EC%96%B4-nfbjgieajobfohijlkaaplipbiofblef" target="_blank" rel="noopener noreferrer">헬프스토어(chromeboard)</a></li>
+<li><a href="https://www.extscope.org/extension/cgococegfcmmfcjggpgelfbjkkncclkf" target="_blank" rel="noopener noreferrer">셀러라이프 확장(extscope)</a></li>
+<li><a href="https://sellochomes.co.kr/" target="_blank" rel="noopener noreferrer">셀록홈즈(구 셀러라이프)</a></li>
+<li><a href="https://itemscout.io/pricing" target="_blank" rel="noopener noreferrer">아이템스카우트 요금 안내</a></li>
+<li><a href="https://chromewebstore.google.com/detail/%EC%BF%A0%ED%8C%A1-%EC%9E%AC%EA%B3%A0%EC%88%98%EB%9F%89-%ED%99%95%EC%9D%B8/oibnkifibnpikbcijegofbfdoamjknlg" target="_blank" rel="noopener noreferrer">쿠팡 재고수량 확인</a></li>
+<li><a href="https://pandarank.net" target="_blank" rel="noopener noreferrer">판다랭크</a></li>
+<li><a href="https://www.insight.co.kr/news/522642" target="_blank" rel="noopener noreferrer">쿠팡 파트너스 납치광고 고소 보도(인사이트)</a></li>
+<li><a href="https://v.daum.net/v/Fi3RbZBWW5" target="_blank" rel="noopener noreferrer">여기어때 크롤링 적법성 해설</a></li>
+<li><a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=98844" target="_blank" rel="noopener noreferrer">잡코리아–사람인 크롤링 판결(법률신문)</a></li>
+<li><a href="https://www.hankyung.com/article/202601040488i" target="_blank" rel="noopener noreferrer">네이버–다윈프로퍼티 DB 저작권 보도(한경)</a></li>
+<li><a href="https://www.lawtalk.co.kr/posts/171714" target="_blank" rel="noopener noreferrer">크롤링 법적 대응 해설(로톡)</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="E18_1688_타오바오_소싱_마진_계산기.html">← E18. 1688·타오바오 소싱 마진 계산기</a><a class="next" href="E20_네이버_쇼핑_검색_분석_오버레이.html">E20. 네이버 쇼핑 검색 분석 오버레이 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

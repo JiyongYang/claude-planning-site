@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>112. 메뉴 알레르기·원산지 표시판 생성기 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">2차 기획 100선 (101~200)</a> <span>/</span> <strong>112</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="112-메뉴-알레르기-원산지-표시판-생성기">112. 메뉴 알레르기·원산지 표시판 생성기</h1>
+<blockquote>
+<p>식당·카페 사장이 메뉴와 재료를 입력하면 알레르기 유발 재료와 원산지 표시가 들어간 메뉴판·QR 안내·원산지 게시물을 자동으로 만들어 주는 도구.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>소상공인 B2B / 외식</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>메뉴 15~60개를 운영하는 개인 음식점·카페·분식점 사장</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>웹(PWA) + Android</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 2 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 메뉴 10개 / 프로 월 5,900원 / 연 59,000원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 기획 (2026-11-24) — A · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>009(외국인 알레르기), 035(매장 TV 메뉴), 113(식품 라벨)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>음식점은 쇠고기·돼지고기·쌀·김치 등의 원산지를 영업장에 표시해야 하고, 손님은 알레르기 재료가 궁금해도 메뉴판에 정보가 없다. 사장은 메뉴를 바꿀 때마다 게시물과 메뉴판을 손으로 고치고, 재료가 바뀌면 표시가 낡아진다. 알레르기 표시는 어린이 기호식품 가맹점 등 일부에만 의무지만 자발적 표시 수요는 커지고 있다.</p>
+<p><strong>왜 지금인가</strong>: 알레르기 22종 표시 대상이 가맹점 50개 이상 업체로 확대된 제도(2021)와 식품 알레르기에 대한 사회적 관심이 높아져 자발적 표시가 경쟁력이 되고 있다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 메뉴 변경이 잦은 소규모 음식점·카페 사장(원산지 표시 의무 업종 포함)</li>
+<li>페르소나 A — 48세 한식당 사장 '현숙': 원산지 게시판을 수기로 고침, 단골 손님의 알레르기 질문에 매번 대답</li>
+<li>페르소나 B — 31세 카페 사장 '태윤': 시즌 메뉴를 자주 바꿔 재료 표시가 늘 뒤처짐</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>메뉴·재료 입력(자주 쓰는 재료 프리셋)과 알레르기 유발 식품 22종 자동 표시</li>
+<li>원산지 표시 대상 품목 입력 → 게시용 A4 PDF 생성</li>
+<li>메뉴판 이미지·QR 안내 페이지(손님이 폰으로 알레르기 필터)</li>
+<li>재료 변경 시 관련 메뉴 표시 일괄 갱신</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>다국어 알레르기 안내(009번 연동)</li>
+<li>배달앱 메뉴 정보 복사용 문구</li>
+<li>공급처 변경 이력 보관</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>메뉴·재료 입력(사진 업로드로 시작 가능)</li>
+<li>알레르기·원산지 자동 표기 확인</li>
+<li>PDF 인쇄 / QR 게시</li>
+<li>메뉴 변경 시 재료 수정 → 자동 갱신</li>
+<li>손님은 QR로 필터 확인</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료: 메뉴 10개, QR 1개</li>
+<li>프로 월 5,900원 / 연 59,000원: 메뉴 무제한, PDF 양식, 다국어</li>
+<li>손익분기 추정: 서버비 월 3만 원 기준 유료 6명</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QR 메뉴판 서비스(여러 업체)</td>
+<td>메뉴 전시 중심. 알레르기·원산지 자동 규칙 적용은 약함(지식 기반)</td>
+</tr>
+<tr>
+<td>식약처·지자체 원산지 표시 안내</td>
+<td>법령·양식 안내. 입력 후 자동 생성 도구는 아님(지식 기반)</td>
+</tr>
+<tr>
+<td>배달앱 메뉴 관리</td>
+<td>메뉴·가격 중심. 알레르기 22종 구조화 표시는 업체 몫(지식 기반)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>알레르기 유발식품 22종(알류·우유·메밀·땅콩·대두·밀 등)과 표시 방법 제도가 정리되어 있음(식약처 보도자료 2021)</li>
+<li>표시 의무는 어린이 기호식품 주로 판매하는 가맹점 50개 이상 업체 등 일부이므로, 일반 식당은 자발적 표시 수요(영업 안전·신뢰)가 핵심(보도자료 기준, 최신 제도 확인 필요)</li>
+<li>음식점 원산지 표시 의무 세부(품목·위반 과태료)는 이번 조사에서 최신본을 확인하지 못함 — 착수 전 농관원 자료로 재확인</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>법령을 대신 설명하지 않고 '입력한 재료 기준의 자동 표기 도구'로 책임 범위를 명확히</li>
+<li>A4 게시용 PDF와 QR 안내를 한 번에 제공해 현장 적용 속도를 높임</li>
+<li>재료 변경 한 번으로 메뉴 전체 표시가 갱신되는 구조</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>웹: Next.js + Supabase, QR·PDF 생성(pdf-lib)</li>
+<li>알레르기 22종 기준 데이터는 코드 상수로 관리(법령 개정 시 업데이트)</li>
+<li>결제: 토스페이먼츠 정기결제</li>
+<li>보안: 메뉴 정보는 공개 페이지용/비공개 분리</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>식당 8곳 메뉴를 대행 입력해 PDF·QR 제공</td>
+<td>실제 게시 5곳</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~5주</td>
+<td>메뉴·재료·알레르기·원산지 PDF·QR</td>
+<td>주간 활성 20곳</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>6~8주</td>
+<td>메뉴 한도·다국어·양식 유료화</td>
+<td>유료 전환 8%</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>9주~</td>
+<td>009번 외국인 안내·배달앱 문구</td>
+<td>유료 100곳</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>표시 오류로 인한 책임(알레르기 사고)</td>
+<td>표시는 사장이 입력한 재료 기준이며 최종 책임은 영업자에게 있음을 약관·화면에 명시</td>
+</tr>
+<tr>
+<td>법령 개정 반영 지연</td>
+<td>기준일 표기와 갱신 공지, 법령 항목은 설정 가능 구조</td>
+</tr>
+<tr>
+<td>원산지 규정 단순화 오류</td>
+<td>품목별 예외는 안내만 하고 판정하지 않음</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>식당 8곳 중 5곳 미만이 실제 게시하거나 유료 의향이 3곳 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148890102" target="_blank" rel="noopener noreferrer">식약처 보도자료(2021) — 영양성분·알레르기 유발식품 표시 대상 확대</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="111_입_퇴실_집_상태_사진_기록__보증금_분쟁_대비_.html">← 111. 입·퇴실 집 상태 사진 기록 (보증금 분쟁 대비)</a><a class="next" href="113_소규모_식품_제조_표시사항_라벨_생성기.html">113. 소규모 식품 제조 표시사항 라벨 생성기 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

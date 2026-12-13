@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>015. 소규모 숙소 다국어 게스트 가이드북 생성기 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>015</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="015-소규모-숙소-다국어-게스트-가이드북-생성기">015. 소규모 숙소 다국어 게스트 가이드북 생성기</h1>
+<blockquote>
+<p>한국 숙소 호스트가 도어락·분리수거·교통카드·배달앱 같은 '한국에서만 필요한 안내'를 프리셋으로 채우면 영·중·일·태국어 디지털 가이드북 링크와 QR이 만들어지는 서비스.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>방한 관광객</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>게스트하우스·한옥·에어비앤비 호스트</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>웹(PWA)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 2 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 숙소 1곳, 2개 언어, 워터마크 / 월 6,900원: 4개 언어, 영상, 워터마크 제거</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>강화 후 유지(우선 검증 후보) — A · 우선 검증</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>30(이중예약 방지), 93(청소 체크리스트), 26</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>게스트하우스·한옥스테이·에어비앤비 호스트는 외국인 게스트에게 도어락 비밀번호 입력, 분리수거 규칙, 체크아웃 방법, 근처 편의점·교통카드 충전, 배달앱 사용법을 매번 메시지로 설명한다. 해외에서는 Touch Stay·Hostfully 같은 디지털 가이드북이 유료 카테고리로 자리 잡았지만 영어 중심·달러 과금이고 한국 숙소 특유의 정보를 다루지 않는다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 객실 1~10개 규모의 외국인 대상 소규모 숙소 호스트</li>
+<li>페르소나 — 북촌 한옥스테이 호스트 '윤희'(45): 체크인 안내 메시지를 하루 5번 반복</li>
+<li>페르소나 — 홍대 게스트하우스 매니저 '케빈': 분리수거 위반으로 이웃 민원</li>
+<li>시장 신호: Touch Stay 리뷰가 2026년에도 나올 만큼 해외 시장 활발</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>한국 숙소 프리셋 20종(도어락, 분리수거, 보일러, 체크아웃, 교통카드, 편의점, 배달앱, 쓰레기 배출일 등)</li>
+<li>사진·짧은 영상 단계별 체크인 안내</li>
+<li>4개 언어 자동 번역 + 호스트 승인</li>
+<li>QR 인쇄물 PDF·링크 공유</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>게스트 언어 자동 감지</li>
+<li>자주 묻는 질문 자동 FAQ(문의 메시지 붙여넣기 → 항목 추천)</li>
+<li>주변 추천(9번 알레르기 가이드, 맛집) 제휴 링크</li>
+<li>30·93번과 묶은 '외국인 숙소 운영 번들'</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>호스트 가입 → 숙소 유형 선택</li>
+<li>프리셋 항목에 사진·비밀번호 규칙 입력</li>
+<li>번역 확인·수정</li>
+<li>링크를 에어비앤비 예약 확정 메시지에 넣기</li>
+<li>게스트가 도착 전 링크 확인</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료: 숙소 1곳, 2개 언어, 워터마크</li>
+<li>월 6,900원: 4개 언어, 영상, 워터마크 제거</li>
+<li>번들(15·30·93번) 월 14,900원</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Touch Stay</td>
+<td>호스트용 디지털 가이드북 대표 서비스(유료 구독)</td>
+</tr>
+<tr>
+<td>Hostfully Guidebooks</td>
+<td>PMS 회사의 가이드북 상품</td>
+</tr>
+<tr>
+<td>Airbnb 기본 가이드북 기능</td>
+<td>에어비앤비 앱 내 기본 기능(지식 기반)</td>
+</tr>
+<tr>
+<td>STR 리뷰 사이트(strspecialist 등)</td>
+<td>2026년에도 비교 리뷰가 나올 만큼 시장 활발</td>
+</tr>
+<tr>
+<td>기타 대체재</td>
+<td>호스트용 디지털 가이드북 서비스(해외) 존재. 한국 환경(도어락, 분리수거, 대중교통) 템플릿이 차별.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>Airbnb 등 호스트용 디지털 가이드북은 해외 서비스가 있음. 한국형 정보(도어락, 분리수거, 교통카드)는 호스트가 매번 직접 작성.</li>
+<li>해외에서는 '디지털 가이드북'이 확립된 유료 카테고리(Touch Stay, Hostfully) → 지불 의사 검증됨.</li>
+<li>해외 서비스는 영어 중심·달러 과금이며 한국 숙소 특유 정보(도어락, 분리수거, 교통카드, 배달앱)를 제공하지 않음.</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>한국 호스트 대상으로 '한국 숙소 필수 항목 프리셋'을 핵심 차별로 둔다.</li>
+<li>게스트 언어 자동 감지(영/중/일/태국어 등)와 문의 많은 질문 FAQ 자동 생성.</li>
+<li>가이드북 안에 주변 맛집·관광지 추천 링크를 넣어 제휴 수익을 만든다(9·60번과 연결).</li>
+<li>30·93번(이중예약, 청소)과 묶어 '소규모 숙소 운영 번들'로 판매한다.</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>웹: Next.js(App Router) + Supabase(Postgres·Auth·Storage), Vercel 배포</li>
+<li>번역: 번역 API + 숙박 용어 사전, 호스트 수정본 우선</li>
+<li>미디어: 영상은 유튜브 비공개 링크 또는 Storage(용량 제한)</li>
+<li>결제: 토스페이먼츠 정기결제(웹) / Google Play Billing(앱)</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>호스트 커뮤니티(에어비앤비 호스트 카페)에서 10곳 무료 제작 대행</td>
+<td>3곳 이상 유료 의사</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~6주</td>
+<td>프리셋·번역·QR</td>
+<td>사용 숙소 30곳</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>7~9주</td>
+<td>구독</td>
+<td>유료 20곳(월 14만 원)</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>10주~</td>
+<td>30·93번 번들</td>
+<td>유료 80곳</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>에어비앤비 기본 가이드북 기능과 비교</td>
+<td>한국 특화 프리셋·다국어 품질로 차별</td>
+</tr>
+<tr>
+<td>번역 품질</td>
+<td>호스트 승인 단계 + 용어 사전</td>
+</tr>
+<tr>
+<td>영업 채널</td>
+<td>호스트 카페·오프라인 호스트 모임, 소개 리워드</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>무료 제공 10명 중 3명 미만 유지 시 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.smartorder.ai/resources/ko/blog/do-small-vacation-rental-owners-need-a-channel-manager-ko/" target="_blank" rel="noopener noreferrer">소규모 숙소 채널매니저 필요성 글</a></li>
+<li><a href="https://www.newsis.com/view/NISX20251229_0003457679" target="_blank" rel="noopener noreferrer">2026 외국인 관광객 2,036만명 전망(야놀자리서치)</a></li>
+<li><a href="https://touchstay.com/pricing-entry" target="_blank" rel="noopener noreferrer">Touch Stay 가격</a></li>
+<li><a href="https://www.hostfully.com/guides" target="_blank" rel="noopener noreferrer">Hostfully Guidebooks</a></li>
+<li><a href="https://strspecialist.com/reviews/touchstay-guest-guidebook-review" target="_blank" rel="noopener noreferrer">Touch Stay 리뷰 2026</a></li>
+<li><a href="https://zeevou.com/compare/hostfully-guidebooks-vs-touch-stay/" target="_blank" rel="noopener noreferrer">Hostfully vs Touch Stay</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="014_팝업_행사용_QR_대기열_1회권.html">← 014. 팝업·행사용 QR 대기열 1회권</a><a class="next" href="016_소형_로스터리_배전_기록_생두_재고_원두_납품_주문.html">016. 소형 로스터리 배전 기록·생두 재고·원두 납품 주문 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

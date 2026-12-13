@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>E11. 패션몰 재입고·세일 알림 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">브라우저 애드온 50선</a> <span>/</span> <strong>E11</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-기능">3. 기능</a></li><li><a href="#4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</a></li><li><a href="#5-유사-서비스-분석">5. 유사 서비스 분석</a></li><li><a href="#6-차별화-포인트">6. 차별화 포인트</a></li><li><a href="#7-법률-리스크">7. 법률 리스크</a></li><li><a href="#8-사업화-가능성-평가">8. 사업화 가능성 평가</a></li><li><a href="#9-기술-구성">9. 기술 구성</a></li><li><a href="#10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</a></li><li><a href="#11-중단-kill-기준">11. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="e11-패션몰-재입고-세일-알림">E11. 패션몰 재입고·세일 알림</h1>
+<blockquote>
+<p>무신사·29CM·W컨셉 상품 페이지에서 &quot;내 사이즈&quot;만 골라 재입고·가격 하락을 지켜보고, 조건이 맞으면 바로 알려 주는 확장 프로그램.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>쇼핑·가격 추적</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>무신사·29CM·W컨셉에서 인기 사이즈 품절을 자주 겪는 20~30대 패션 구매자</td>
+</tr>
+<tr>
+<td>지원 브라우저</td>
+<td>Chrome·Edge·Whale</td>
+</tr>
+<tr>
+<td>대상 사이트</td>
+<td>musinsa.com, 29cm.co.kr, wconcept.co.kr (추가: 지그재그 웹, 하이버 웹 — 확인 필요)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 추적 5개·브라우저 알림 / 프로 월 2,900원(연 29,000원): 추적 100개, 사이즈 여러 개 동시 추적, 텔레그램·이메일 알림, 가격 이력 그래프</td>
+</tr>
+<tr>
+<td>경쟁 강도</td>
+<td>경쟁 (범용 재입고 알림 다수, 사이즈 전용은 미확인)</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>중</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B (조건부: 사이즈 단위 추적에 한정)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 중 · 서버 경량(알림 전달·라이선스만)</td>
+</tr>
+<tr>
+<td>락인</td>
+<td>중</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>E01, E04, E14</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>보완 조사(2026-12-01)</strong>: 무신사·29CM 사이즈 단위 전용 확장은 나오지 않았으나 범용 재입고 알림이 많다. 조건부 B. 아래 본문과 다르면 5장의 보완 내용을 따른다.</p>
+</blockquote>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<ul>
+<li>패션몰의 인기 상품은 특정 사이즈(예: M, 270)만 먼저 품절된다. 구매자는 상품 페이지를 반복해서 새로고침하거나 앱 자체 알림에 의존한다.</li>
+<li>몰 자체 알림은 몰마다 따로 있고, 동작 방식이 공개되어 있지 않다. 29CM는 '좋아요' 상품의 가격 변동·재입고 알림을 받을 수 있다는 2차 자료가 있지만 공식 사양은 확인하지 못했다. 무신사의 사이즈별 재입고 알림 사양도 확인하지 못했다(확인 필요).</li>
+<li>여러 몰에 걸친 &quot;사이즈 단위 + 목표가&quot; 조건 알림을 한 화면에서 관리하는 도구는 국내에서 확인되지 않았다. 해외 Restockalert.me는 사이즈를 골라 재입고를 추적하지만 지원 몰이 Zara·H&amp;M·ASOS·Zalando 등 해외 몰이다.</li>
+<li>기회: &quot;내 사이즈 + 목표가&quot;라는 좁은 조건으로 알림의 정확도를 높이면, 범용 가격 추적 앱(위시버킷·지니알림)과 겹치지 않는다.</li>
+</ul>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 무신사·29CM에서 연 여러 차례 구매하고, 한정 수량·시즌오프 세일을 노리는 사용자</li>
+<li>페르소나 A — 27세 직장인 '지훈': 무신사 스탠다드 슬랙스 32사이즈만 매번 품절. 점심시간에 새로고침한다.</li>
+<li>페르소나 B — 31세 '수연': 29CM·W컨셉 위시리스트가 50개 이상. 시즌오프 때 원하는 가격까지 내려가면 사고 싶지만 매번 놓친다.</li>
+<li>페르소나 C — 신발 리셀에 관심 있는 '도윤': 새상품 재입고를 알림으로 받고, 리셀가(E14)와 비교하고 싶다.</li>
+</ul>
+<h2 id="3-기능">3. 기능</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>상품 페이지에 &quot;이 사이즈 지켜보기&quot; 버튼 삽입: 옵션(사이즈·색상)을 골라 추적 목록에 추가</li>
+<li>조건 설정: ① 선택 옵션 재입고 ② 목표가 이하 ③ 현재가 대비 N% 하락 중 하나 이상</li>
+<li>확인 방식: 사용자 브라우저의 service worker가 <code>chrome.alarms</code>로 추적 상품 페이지를 사용자 본인 세션으로 조회(간격은 사용자가 정하되 최소 간격 제한)</li>
+<li>브라우저 알림 + 클릭 시 상품 페이지로 이동</li>
+<li>추적 목록 팝업: 상태(품절/재고 있음), 현재가, 마지막 확인 결과</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>가격 이력 그래프(사용자 기기에 저장된 관측값만 사용)</li>
+<li>텔레그램·이메일 알림(브라우저가 꺼진 상태에서 받으려면 서버 중계 필요 — 서버는 알림 문구만 받는다)</li>
+<li>사이즈 프로필: 브랜드별 &quot;내 사이즈&quot;를 저장해 새 상품에서 자동 선택</li>
+<li>세일 이벤트 페이지(시즌오프) 진입 시 추적 상품 중 할인된 것 강조</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>지그재그·하이버 등 추가 몰 지원(웹 페이지 존재 여부 확인 필요)</li>
+<li>E14 리셀가 오버레이와 연동(한정판 재입고 시 리셀 시세 함께 표시)</li>
+<li>여러 기기 간 추적 목록 동기화</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>무신사 상품 페이지에서 사이즈 선택 → &quot;지켜보기&quot; 클릭</li>
+<li>조건(재입고 / 목표가) 선택</li>
+<li>확장이 주기적으로 확인 → 조건 충족 시 알림</li>
+<li>알림 클릭 → 상품 페이지 열림 → 사용자가 직접 구매</li>
+</ol>
+<p><strong>의존 관계</strong>: 가격 이력 그래프는 필수의 관측 저장에 의존. 텔레그램 알림은 라이선스·결제(프로)에 의존.</p>
+<h2 id="4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>과금: 구독(월 2,900원 / 연 29,000원). 제휴 링크는 쓰지 않는다(재입고 알림 클릭을 제휴 링크로 바꾸면 크롬 웹스토어 제휴 정책 위반 소지).</li>
+<li>비용 구조(월 추정): 알림 중계·라이선스 서버 1~3만 원, 도메인 약 2천 원, 결제대행 수수료 매출의 약 3~5%(PG별 확인 필요)</li>
+<li>손익분기: 고정비 약 3만 원 ÷ 2,900원 ≈ <strong>유료 11명</strong></li>
+<li>1차 목표 월 50만 원: 500,000 ÷ 2,900 ≈ <strong>유료 173명</strong>. 가정: 설치 약 8,700명 × 유료 전환 2%</li>
+<li>확장 목표 월 300만 원: 3,000,000 ÷ 2,900 ≈ <strong>유료 1,035명</strong>. 가정: 설치 약 52,000명 × 전환 2% (또는 설치 35,000명 × 전환 3%)</li>
+<li>연 결제 비중이 높으면 월 환산 매출이 낮아지므로 위 수치는 월 결제 기준이다.</li>
+</ul>
+<h2 id="5-유사-서비스-분석">5. 유사 서비스 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>형태</th>
+<th>가격</th>
+<th>강점</th>
+<th>약점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>무신사·29CM 자체 알림</td>
+<td>앱·웹 기능</td>
+<td>무료</td>
+<td>공식, 정확</td>
+<td>몰마다 분리, 목표가 조건·사이즈 단위 조건 지원 여부 확인 필요</td>
+</tr>
+<tr>
+<td>위시버킷(플록스)</td>
+<td>모바일 앱·웹</td>
+<td>무료(확인 필요)</td>
+<td>여러 몰 위시템 저장, 할인·재입고 알림, 가격 그래프</td>
+<td>링크 복사 방식, 사이즈 단위 추적 여부 확인 필요, 크롬 확장 여부 확인 필요</td>
+</tr>
+<tr>
+<td>지니알림</td>
+<td>iPhone 앱</td>
+<td>확인 필요</td>
+<td>지정가 알림, 역대 최저가 알림</td>
+<td>범용, 무신사·29CM 지원 여부 확인 필요</td>
+</tr>
+<tr>
+<td>Restockalert.me</td>
+<td>Firefox 애드온(해외)</td>
+<td>확인 필요</td>
+<td>사이즈 선택 재입고 추적</td>
+<td>해외 몰 전용(Zara·H&amp;M·ASOS·Zalando 등), 국내 몰 미지원</td>
+</tr>
+<tr>
+<td>Is In Stock / Price Tracker &amp; Price Drop Alert</td>
+<td>Firefox 애드온(해외)</td>
+<td>확인 필요</td>
+<td>범용 재입고·가격 알림</td>
+<td>국내 몰 사이즈 옵션 구조 미대응(확인 필요)</td>
+</tr>
+<tr>
+<td>무신사PC</td>
+<td>크롬 확장</td>
+<td>무료</td>
+<td>무신사 PC 화면 개선</td>
+<td>알림 기능 없음</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>범용 가격 알림 앱(위시버킷·지니알림·시피나우)이 여러 개 있다는 것은 가격 알림 수요가 있다는 뜻이다. 그러나 패션의 핵심인 &quot;사이즈별 재고&quot;를 다루는 국내 도구는 확인되지 않았다.</li>
+<li>무신사 상품 페이지는 자동화 요청에 403을 돌려준다(조사 중 직접 확인). 서버에서 몰을 긁는 방식은 기술적으로도 막히고, 사용자 브라우저 기반 확인이 현실적이다.</li>
+</ul>
+<h3 id="크롬-웹스토어-직접-검색-보완-2026-12-01">크롬 웹스토어 직접 검색 보완 (2026-12-01)</h3>
+<p>검색어: 무신사 / 재입고 알림. 사용자 수는 스토어 표시값이고, &quot;미조회&quot;는 상세 페이지를 열지 않은 항목, &quot;표시 없음&quot;은 스토어에 수치가 없는 항목이다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>확장·서비스</th>
+<th>사용자 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AlarmBot(재입고 포함)</td>
+<td>837</td>
+</tr>
+<tr>
+<td>Dropy(재입고 포함)</td>
+<td>172</td>
+</tr>
+<tr>
+<td>지켜봄, Restock Radar, KuroKit(범용 페이지 감시)</td>
+<td>미조회</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>판정 영향</strong>: 무신사·29CM 사이즈 단위 전용 확장은 나오지 않았으나 범용 재입고 알림이 많다. 조건부 B.</li>
+</ul>
+<h2 id="6-차별화-포인트">6. 차별화 포인트</h2>
+<ol>
+<li><strong>사이즈·색상 단위 조건 알림</strong>: 상품 단위가 아니라 옵션 단위로 재입고를 본다.</li>
+<li><strong>여러 몰 통합 목록</strong>: 무신사·29CM·W컨셉을 한 팝업에서 관리.</li>
+<li><strong>서버 수집 없음</strong>: 사용자 브라우저가 사용자 본인 용도로 확인하므로 DB 성과도용 쟁점을 피하고, 서버비가 거의 없다.</li>
+<li>사이즈 프로필로 새 상품에서도 바로 &quot;내 사이즈&quot; 추적.</li>
+</ol>
+<h2 id="7-법률-리스크">7. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거(법령·판례·약관·스토어 정책)</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>몰 페이지 자동 조회</td>
+<td>몰 이용약관의 자동화 접근 금지 조항(확인 필요). 야놀자–여기어때 형사 무죄(대법원 2021도1533), 민사는 부정경쟁방지법 성과도용 인정</td>
+<td>중</td>
+<td>사용자 브라우저에서 사용자 추적 상품만, 최소 간격 제한(과도한 트래픽 방지). 서버로 가격 DB를 모아 다른 사용자에게 제공하지 않음</td>
+</tr>
+<tr>
+<td>수집 데이터 처리</td>
+<td>크롬 웹스토어 사용자 데이터 정책(Limited Use): 최소 권한, 목적 외 사용·판매 금지, 처리방침 필수</td>
+<td>중</td>
+<td>host 권한은 3개 몰 도메인만. 추적 목록은 <code>chrome.storage</code>에 저장. 텔레그램 중계 시 상품명·가격만 전송, 처리방침에 명시</td>
+</tr>
+<tr>
+<td>제휴 링크</td>
+<td>크롬 웹스토어 제휴 광고 정책(2025.6.10 시행): 공개·사용자 직접 조치·실제 혜택 조건</td>
+<td>하</td>
+<td>제휴 링크 미사용. 향후 도입 시 스토어 등록 정보와 UI에 공개하고, 사용자 클릭 시에만 적용</td>
+</tr>
+<tr>
+<td>상표 사용</td>
+<td>몰 이름·로고를 확장 이름·아이콘에 쓰는 문제</td>
+<td>하</td>
+<td>아이콘에 몰 로고 사용 금지, &quot;무신사 공식 아님&quot; 표기</td>
+</tr>
+<tr>
+<td>유료 판매</td>
+<td>전자상거래법 정기결제 고지·청약철회, 사업자등록·통신판매업 신고</td>
+<td>하</td>
+<td>결제 화면에 갱신 주기·해지 방법 고지(E16 다크패턴 기준 준수)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-사업화-가능성-평가">8. 사업화 가능성 평가</h2>
+<ul>
+<li>수요: 범용 가격 알림 앱이 여럿이라 가격 알림 수요는 확인. 사이즈 재입고 수요는 커뮤니티 정황 수준(정량 확인 필요).</li>
+<li>지불 의사: 월 2,900원은 한 번 놓친 세일 금액보다 작아 설득 가능하나 무료 대체재(몰 자체 알림)가 있다.</li>
+<li>유통 채널: 패션 커뮤니티, 무신사 후기 게시판 이용자. 크롬 웹스토어 검색 &quot;무신사 재입고&quot;에 경쟁 확장이 확인되지 않음.</li>
+<li>경쟁: 국내 사이즈 단위 확장은 확인되지 않음(틈새).</li>
+<li>플랫폼 의존: 몰 화면 구조 변경에 따라 셀렉터가 깨질 수 있다. 몰이 자체 알림을 강화하면 가치가 줄어든다.</li>
+<li><strong>종합: B</strong> — 경쟁 공백과 낮은 서버비는 장점, 다만 PC 브라우저가 켜져 있어야 확인된다는 구조적 한계(패션 구매는 모바일 비중이 큼)와 몰 자체 알림의 존재가 지불 의사를 약하게 만든다.</li>
+</ul>
+<h2 id="9-기술-구성">9. 기술 구성</h2>
+<ul>
+<li>Manifest V3. content script: 상품 페이지 옵션 파싱·버튼 삽입. service worker: <code>chrome.alarms</code>로 추적 상품 확인, <code>chrome.notifications</code>로 알림.</li>
+<li>확인 방식: 상품 페이지가 쓰는 공개 데이터(페이지 HTML 또는 페이지가 호출하는 재고 응답)를 사용자 세션으로 조회. 몰별 파서를 원격 설정(JSON 셀렉터)으로 분리해 확장 업데이트 없이 수정 가능하게 한다(원격 코드 실행은 MV3에서 금지되므로 셀렉터·필드 매핑 데이터만 받는다).</li>
+<li>서버: 라이선스 검증 + 텔레그램/이메일 중계만(Cloudflare Workers 등 경량).</li>
+<li>결제: 토스페이먼츠 정기결제 또는 Lemon Squeezy·Paddle(해외 MoR). 라이선스 키를 확장에 입력.</li>
+</ul>
+<h2 id="10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</h2>
+<ul>
+<li>장애 시 영향: 몰 화면이 바뀌면 해당 몰 알림이 멈춘다. 가장 큰 CS 원인.</li>
+<li>비동기 대응: 파서 실패를 확장이 감지해 &quot;이 몰 확인 실패&quot; 배지를 띄우고 자동 보고 → 원격 셀렉터만 고치면 스토어 심사 없이 복구된다.</li>
+<li>락인: 사이즈 프로필, 쌓인 가격 이력, 추적 목록. 내보내기는 제공하되 이력 그래프는 계속 쌓일수록 가치가 커진다(중).</li>
+</ul>
+<h2 id="11-중단-kill-기준">11. 중단(Kill) 기준</h2>
+<ul>
+<li>설치 3,000명 이상에서 추적 상품을 1개 이상 등록한 사용자 비율이 30% 미만</li>
+<li>설치 5,000명 이상에서 유료 전환 1% 미만</li>
+<li>주요 몰 2곳 이상이 사용자 브라우저 기반 확인까지 기술적으로 차단(로그인·캡차 강제)</li>
+<li>몰로부터 약관 위반 통지 접수</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://addons.mozilla.org/firefox/addon/restockalert-me/" target="_blank" rel="noopener noreferrer">Restockalert.me (Firefox)</a></li>
+<li><a href="https://addons.mozilla.org/ko/firefox/addon/price-tracker-price-drop-alert" target="_blank" rel="noopener noreferrer">Price Tracker &amp; Price Drop Alert (Firefox)</a></li>
+<li><a href="https://addons.mozilla.org/ja/firefox/addon/is-in-stock" target="_blank" rel="noopener noreferrer">Is In Stock (Firefox)</a></li>
+<li><a href="https://extscope.org/extension/ngdiacennhjfopbpfejahfjlanmjcpob" target="_blank" rel="noopener noreferrer">무신사PC 확장 (extscope)</a></li>
+<li><a href="https://apps.apple.com/us/app/%EC%9C%84%EC%8B%9C%EB%B2%84%ED%82%B7-%EC%9C%84%EC%8B%9C%ED%85%9C-%EC%A0%80%EC%9E%A5-%EA%B0%80%EA%B2%A9%EB%B9%84%EA%B5%90/id1585297694?l=ko" target="_blank" rel="noopener noreferrer">위시버킷 앱 (App Store)</a></li>
+<li><a href="https://www.wishbucket.io/items/3987567" target="_blank" rel="noopener noreferrer">위시버킷 아이템 페이지 예시</a></li>
+<li><a href="https://apps.apple.com/us/app/id6478117486" target="_blank" rel="noopener noreferrer">지니알림 (App Store)</a></li>
+<li><a href="https://v.daum.net/v/x770Pzcnna" target="_blank" rel="noopener noreferrer">29CM 앱 소개 글</a></li>
+<li><a href="https://developer.chrome.com/blog/cws-policy-update-affiliate-ads-2025?hl=ko" target="_blank" rel="noopener noreferrer">크롬 웹스토어 제휴 광고 정책 업데이트</a></li>
+<li><a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use" target="_blank" rel="noopener noreferrer">크롬 웹스토어 Limited Use 정책</a></li>
+<li><a href="https://v.daum.net/v/Fi3RbZBWW5" target="_blank" rel="noopener noreferrer">여기어때 크롤링 적법성 해설</a></li>
+<li><a href="https://www.lawtalk.co.kr/posts/171714" target="_blank" rel="noopener noreferrer">크롤링 법적 대응 해설(로톡)</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="E10_쇼핑_리뷰_신뢰도_분석.html">← E10. 쇼핑 리뷰 신뢰도 분석</a><a class="next" href="E12_스팀_게임_원화_가격_추적_한국어_지원_표시.html">E12. 스팀 게임 원화 가격 추적·한국어 지원 표시 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

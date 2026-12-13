@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>118. 업소용 장비 점검·AS 이력·소모품 교체 알림 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">2차 기획 100선 (101~200)</a> <span>/</span> <strong>118</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="118-업소용-장비-점검-as-이력-소모품-교체-알림">118. 업소용 장비 점검·AS 이력·소모품 교체 알림</h1>
+<blockquote>
+<p>식당·카페의 냉장고·제빙기·식기세척기·커피머신 같은 업소용 장비의 구매·점검·AS 이력과 소모품(필터 등) 교체 주기를 관리하고 AS 요청서를 정리하는 앱.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>소상공인 B2B / 외식 운영</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>업소용 장비 5~20대를 운영하는 식당·카페·베이커리 사장</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android 앱 + 웹(PWA)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 2 · 운영 1)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 장비 5대 / 프로 월 5,900원 / 연 59,000원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 기획 (2026-11-24) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>056(위생 온도 기록), 077(유통기한), 082(수리 접수)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>업소용 제빙기·냉장고·식기세척기·커피머신은 고장 나면 영업이 멈춘다. 구매일, 보증기간, 마지막 청소·점검일, 필터 교체 시기, AS 업체 연락처가 흩어져 있어 보증이 끝난 줄 모르고 비싼 수리를 받거나 필터 교체를 놓쳐 고장이 난다. AS 요청 때마다 모델명·증상을 다시 찾는다.</p>
+<p><strong>왜 지금인가</strong>: 장비 가격이 오른 만큼 예방 점검의 가치가 크고, 영업 중단 손실이 크다. 카페·식당은 장비 수가 늘어난 소규모 매장이 많다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 장비 5대 이상을 운영하는 카페·식당·베이커리 사장</li>
+<li>페르소나 A — 41세 카페 사장 '동현': 제빙기 필터 교체를 놓쳐 얼음 맛이 변하고 AS 비용 발생</li>
+<li>페르소나 B — 50세 식당 사장 '순옥': 냉장고 보증기간과 AS 업체 번호를 찾느라 시간 소모</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>장비 등록(모델·구매일·보증기간·사진·설명서 사진)</li>
+<li>점검·청소·필터 교체 주기 설정과 알림</li>
+<li>AS 이력(증상·업체·비용·사진) 기록과 요청서 자동 작성</li>
+<li>보증 만료 임박 알림, 연간 장비 유지비 요약</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>QR 스티커(장비에 붙여 이력 열람)</li>
+<li>직원 점검 체크(56번과 연동)</li>
+<li>신규 장비 구매 시 비교용 이력 데이터</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>장비 등록(모델 라벨 촬영)</li>
+<li>교체·청소 주기 알림 수신</li>
+<li>점검 완료 체크</li>
+<li>고장 시 AS 요청서 생성·전송</li>
+<li>연간 유지비 확인</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료: 장비 5대</li>
+<li>프로 월 5,900원 / 연 59,000원: 장비 무제한, 요청서, 비용 요약</li>
+<li>손익분기 추정: 서버비 월 3만 원 기준 유료 6명</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>자산관리·유지보수(CMMS) 소프트웨어</td>
+<td>대기업·공장용으로 무겁고 비쌈(지식 기반)</td>
+</tr>
+<tr>
+<td>범용 달력·메모 앱</td>
+<td>주기 알림은 가능하나 모델·보증·AS 이력 구조 없음</td>
+</tr>
+<tr>
+<td>장비 제조사 AS 앱·콜센터</td>
+<td>자사 장비만 해당</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>업소용 장비 고장은 영업 중단과 직결되는 손실(지식 기반)</li>
+<li>소규모 매장은 장비 이력 관리 도구를 쓰지 않는 경우가 많음(사장 인터뷰 검증 필요)</li>
+<li>장비 시장 규모·매장 수는 이번 조사에서 확인하지 못함</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>장비 '라벨 촬영 → 등록'으로 입력 5초</li>
+<li>AS 요청서에 모델·증상·이력을 자동 포함해 업체와 소통 단축</li>
+<li>56번 점검 기록과 연결해 매장 운영 도구 묶음으로 확장</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>Android(Kotlin/Compose) + Room, OCR은 ML Kit(온디바이스)</li>
+<li>알림: 로컬 알림(WorkManager)</li>
+<li>결제: Google Play Billing</li>
+<li>보안: 계정 백업 암호화</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>매장 8곳 장비 목록을 대행 입력해 알림 발송</td>
+<td>알림 실행 후 재사용 5곳</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~4주</td>
+<td>장비·알림·AS 이력·요청서</td>
+<td>주간 활성 30곳</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>5~7주</td>
+<td>장비 한도 유료화</td>
+<td>유료 전환 8%</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>8주~</td>
+<td>QR 스티커·직원 점검</td>
+<td>유료 100곳</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>알림 피로·사용 지속</td>
+<td>주기 알림은 달력 연동·묶음 알림으로 줄이기</td>
+</tr>
+<tr>
+<td>장비 정보(영업비밀)</td>
+<td>계정 단위 접근 통제</td>
+</tr>
+<tr>
+<td>무료 대체재(메모·달력)</td>
+<td>AS 요청서·보증 알림을 핵심 유료 가치로</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>매장 8곳 중 5곳 미만이 알림 후에도 앱을 재사용하거나 유료 의향이 3곳 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li>검색으로 확인된 출처 없음 — 지식 기반으로 작성했으며 착수 전 재확인 필요</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="117_농장_수확_체험_예약_인원_관리.html">← 117. 농장 수확 체험 예약·인원 관리</a><a class="next" href="119_악기_레슨_연습_기록_숙제_체크__강사용_.html">119. 악기 레슨 연습 기록·숙제 체크 (강사용) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

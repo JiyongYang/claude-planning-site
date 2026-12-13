@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>057. 그룹 축하 영상 모음 (팬 서포트·송별·결혼) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>057</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="057-그룹-축하-영상-모음-팬-서포트-송별-결혼">057. 그룹 축하 영상 모음 (팬 서포트·송별·결혼)</h1>
+<blockquote>
+<p>링크 하나로 여러 사람에게서 짧은 축하 영상·메시지를 모으고, 순서·자막·배경음을 정리해 한 편의 축하 영상으로 자동 합쳐 주는 그룹 영상 선물 서비스. 팬덤 서포트 영상과 직장 송별·결혼 축하에 모두 쓴다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>K-pop / 유틸리티</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>아이돌 생일 서포트 영상을 만드는 팬 운영진, 송별·결혼·생일 축하 영상을 모으는 일반 사용자</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>웹(PWA)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●○○ <strong>3/5</strong> (개발 3 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>영상 1건 4,900원(참여 30명) / 9,900원(무제한)</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 대체 기획 (2026-11-05) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>65, 78(팬 운영진 도구)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>팬덤은 아이돌 생일·데뷔 기념에 팬들의 메시지 영상을 모아 전달하고, 직장·친구 모임은 송별·결혼 축하 영상을 만든다. 영상을 카톡·드라이브로 받으면 형식이 제각각이라 편집에 몇 시간이 걸린다. 해외에는 VidDay·Tribute 같은 그룹 영상 선물 서비스가 확립돼 있지만 국내 서비스는 확인되지 않는다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟 A: 팬 서포트 운영진(참여 20~300명)</li>
+<li>핵심 타겟 B: 송별·결혼·환갑 축하 영상을 준비하는 직장인·친구</li>
+<li>페르소나 — 팀장 송별 영상 담당 '서진'(29): 팀원 25명 영상 취합·편집에 주말 하루</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>영상 모음 프로젝트 생성 → 참여 링크(브라우저에서 바로 녹화·업로드, 30초 제한)</li>
+<li>참여 현황·리마인드</li>
+<li>순서 정리·이름 자막·인트로/아웃트로 템플릿</li>
+<li>자동 합성 영상(MP4) 다운로드·공유 링크</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>팬덤 서포트 템플릿(다국어 자막)</li>
+<li>배경음 라이브러리(저작권 무료)</li>
+<li>65번 서포트 프로젝트와 연동</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>주최자가 프로젝트 생성 → 링크 공유</li>
+<li>참여자가 녹화·업로드</li>
+<li>주최자가 순서·자막 정리</li>
+<li>합성 → 전달</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>영상 1건 4,900원(참여 30명)</li>
+<li>9,900원(무제한·1080p)</li>
+<li>무료 체험: 참여 5명</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VidDay</td>
+<td>해외 그룹 영상 선물 서비스(앱 출시)</td>
+</tr>
+<tr>
+<td>Tribute</td>
+<td>해외 그룹 영상 선물 — VidDay와 비교 페이지 운영</td>
+</tr>
+<tr>
+<td>Video Greet(Shopify)</td>
+<td>선물 영상 메시지</td>
+</tr>
+<tr>
+<td>카톡·드라이브 취합 + 편집</td>
+<td>국내의 실제 방법(지식 기반)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>VidDay·Tribute가 서로 비교 페이지를 운영할 만큼 해외 시장 경쟁·검증</li>
+<li>VidDay 앱 출시(2025~2026)</li>
+<li>팬덤 서포트 문화(65번 조사)</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>팬덤 서포트용 다국어 자막·템플릿</li>
+<li>한국 직장 송별·결혼 문화 템플릿</li>
+<li>건당 결제(구독 아님)로 가벼운 이용</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>웹: Next.js(App Router) + Supabase(Postgres·Auth·Storage), Vercel 배포 (브라우저 MediaRecorder 녹화)</li>
+<li>합성: 서버리스 FFmpeg 작업 큐(용량 제한·처리 대기열)</li>
+<li>저장: 합성 후 30일 보관 → 자동 삭제</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~3주</td>
+<td>송별·팬 서포트 영상 5건을 수작업 취합·편집 대행(구글폼 업로드)</td>
+<td>유료 의사 3건</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>4~8주</td>
+<td>녹화 링크·순서 정리·자동 합성</td>
+<td>프로젝트 50건</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>9주~</td>
+<td>건당 결제</td>
+<td>월 매출 100만 원</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>영상 처리 서버 비용</td>
+<td>해상도·길이 제한, 처리 큐, 건당 가격에 원가 반영</td>
+</tr>
+<tr>
+<td>초상권·개인정보</td>
+<td>참여 동의 문구, 30일 후 삭제</td>
+</tr>
+<tr>
+<td>음원 저작권</td>
+<td>무료 음원만 제공</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>수작업 대행 5건 중 유료 의사 2건 이하, 또는 출시 2개월 유료 30건 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://apps.apple.com/app/id6748774475" target="_blank" rel="noopener noreferrer">VidDay 앱</a></li>
+<li><a href="https://www.tribute.co/compare/vidday/" target="_blank" rel="noopener noreferrer">Tribute vs VidDay</a></li>
+<li><a href="https://www.vidday.com/best-group-video-maker-comparison" target="_blank" rel="noopener noreferrer">그룹 영상 메이커 비교(VidDay)</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="056_식당_위생_냉장고_온도_기록_체크리스트.html">← 056. 식당 위생·냉장고 온도 기록 체크리스트</a><a class="next" href="058_라이브커머스_큐시트_판매_집계_도구.html">058. 라이브커머스 큐시트·판매 집계 도구 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

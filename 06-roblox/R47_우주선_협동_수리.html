@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>R47. 우주선 협동 수리(가칭 &#x27;운석 구간 정비&#x27;) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">로블록스 게임 50선</a> <span>/</span> <strong>R47</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-기준-성공작-분석">1. 기준 성공작 분석</a></li><li><a href="#2-변형-공식">2. 변형 공식</a></li><li><a href="#3-핵심-루프">3. 핵심 루프</a></li><li><a href="#4-플레이-예시">4. 플레이 예시</a></li><li><a href="#5-기능-범위">5. 기능 범위</a></li><li><a href="#6-제작-볼륨">6. 제작 볼륨</a></li><li><a href="#7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</a></li><li><a href="#8-유사-경험-클론-분석">8. 유사 경험·클론 분석</a></li><li><a href="#9-차별화-포인트">9. 차별화 포인트</a></li><li><a href="#10-유입-전략">10. 유입 전략</a></li><li><a href="#11-정책-법적-리스크">11. 정책·법적 리스크</a></li><li><a href="#12-사업화-가능성-평가">12. 사업화 가능성 평가</a></li><li><a href="#13-기술-구성">13. 기술 구성</a></li><li><a href="#14-운영-부담">14. 운영 부담</a></li><li><a href="#15-중단-kill-기준">15. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="r47-우주선-협동-수리-가칭-운석-구간-정비">R47. 우주선 협동 수리(가칭 '운석 구간 정비')</h1>
+<blockquote>
+<p>추리 없이 모두가 승무원으로, 운석이 때리는 우주선을 협동 수리해 목적지까지 가는 협동 생존.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>생존 / 협동</td>
+</tr>
+<tr>
+<td>기준 성공작</td>
+<td>Flee the Facility(누적 방문 약 62.2억, 조회 시점 현재 접속 20,335) / Imposters &amp; Roles (Among us 스타일)(약 2.73억, 1,635)</td>
+</tr>
+<tr>
+<td>변형 공식</td>
+<td>기준 성공작의 핵심 루프(여럿이 수리·해킹 작업을 분담하며 위협을 피함) + 위협을 플레이어 대신 운석 이벤트로 바꾸고 추리 요소 제거</td>
+</tr>
+<tr>
+<td>서버 인원</td>
+<td>6~10명</td>
+</tr>
+<tr>
+<td>수익 모델</td>
+<td>게임패스 + 개발자 상품</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (스크립트 3 · 에셋 3 · 콘텐츠 3)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>업데이트 기대 중간, 익스플로잇 중간, CS 하</td>
+</tr>
+<tr>
+<td>유사 경험 밀도</td>
+<td>틈새 (Among Us 스타일은 다수이나 추리 없는 협동 수리 변형은 확인 못함)</td>
+</tr>
+<tr>
+<td>정책·법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>R20, R43, R16</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-기준-성공작-분석">1. 기준 성공작 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>경험</th>
+<th>누적 방문</th>
+<th>현재 접속(조회 시각)</th>
+<th>생성일</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flee the Facility</td>
+<td>6,218,113,992</td>
+<td>20,335</td>
+<td>2017-07-01</td>
+<td>roblox.py detail 372226183</td>
+</tr>
+<tr>
+<td>Imposters &amp; Roles (Among us 스타일)</td>
+<td>273,278,938</td>
+<td>1,635</td>
+<td>2021-01-18</td>
+<td>roblox.py detail 2305929206</td>
+</tr>
+<tr>
+<td>[POLUS] Impostor (Among us 스타일)</td>
+<td>264,335,703</td>
+<td>327</td>
+<td>2020-09-23</td>
+<td>roblox.py detail 2029776337</td>
+</tr>
+<tr>
+<td>🚀 Crewmates (Among us 스타일)</td>
+<td>51,561,022</td>
+<td>104</td>
+<td>2025-04-23</td>
+<td>roblox.py detail 7585947700</td>
+</tr>
+</tbody>
+</table></div>
+<p>(조회 시각: 2026-12-13 13:07 조회. 성공 규모의 기준은 누적 방문이다.)</p>
+<h3 id="왜-성공했나">왜 성공했나</h3>
+<ul>
+<li>소셜 루프: 작업(수리·해킹)을 분담하고 서로 구해 주는 협력(구조 추정).</li>
+<li>업데이트: Flee the Facility 갱신 2026-12-02, 즐겨찾기 약 981만.</li>
+<li>Among Us 스타일은 2020~2021년 생성작이 2.6억대 방문. 추리가 핵심이었으나 협동 부분의 매력이 주요.</li>
+<li>추천 지표: FTF 좋아요 92%(3,093,613표).</li>
+</ul>
+<h3 id="1인이-재현할-수-있는-것-없는-것">1인이 재현할 수 있는 것 / 없는 것</h3>
+<ul>
+<li>재현 가능: 수리 작업 미니 인터랙션 5종, 운석 이벤트 한 종</li>
+<li>재현 불가: 수 년에 걸친 맵·스킨·상위 노출 확산</li>
+</ul>
+<h2 id="2-변형-공식">2. 변형 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>기준 성공작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>작업 분담</td>
+<td>컴퓨터 해킹·작업</td>
+<td>수리 패널(배선·냉각·방향)</td>
+<td>원작 작업·맵</td>
+</tr>
+<tr>
+<td>위협</td>
+<td>야수/임포스터</td>
+<td>운석 구간(시간 압박 이벤트)</td>
+<td>추리·살해</td>
+</tr>
+<tr>
+<td>승리</td>
+<td>탈출</td>
+<td>목적지 도착</td>
+<td>-</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-핵심-루프">3. 핵심 루프</h2>
+<ul>
+<li>세션: 출발 → 운석 구간 3회 수리 → 도착. 한 판 8~12분.</li>
+<li>상호작용: 수리 분담, 구조.</li>
+<li>재방문: 우주선 업그레이드, 승무원 칭호.</li>
+</ul>
+<h2 id="4-플레이-예시">4. 플레이 예시</h2>
+<p>2번째 운석 구간에서 외벽이 파손된다. 한 명이 냉각 패널을 손보고 다른 한 명이 구멍을 막는 사이 세 번째가 방향을 전환한다.</p>
+<h2 id="5-기능-범위">5. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>수리 미니 인터랙션 4종</li>
+<li>운석 이벤트 3단계</li>
+<li>우주선 맵 1</li>
+<li>DataStore</li>
+<li>게임패스 1종</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>승무원 칭호</li>
+<li>맵 추가</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>고난도 모드</li>
+</ul>
+<h2 id="6-제작-볼륨">6. 제작 볼륨</h2>
+<ul>
+<li>Luau: 이벤트·패널.</li>
+<li>에셋: 우주선 인테리어 1.</li>
+<li>콘텐츠: 이벤트 3단계.</li>
+<li>Creator Store 무료 모델은 악성 스크립트(백도어·원격 실행 코드)와 라이선스를 열어 확인한 뒤에만 쓰고, 가능하면 직접 만든다.</li>
+</ul>
+<h2 id="7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>이 기획의 판매 항목: 게임패스(승무원 의상), 개발자 상품(고정가 외형).</li>
+</ul>
+<h3 id="구조와-공식-근거">구조와 공식 근거</h3>
+<ul>
+<li>Robux는 게임패스·개발자 상품 등 판매로 쌓이고, DevEx로 현금화한다. 공식 문서 기준(조회 확인): 참가자는 만 13세 이상이어야 하고, 계정에 <strong>번 Robux 30,000 이상</strong>과 인증된 이메일이 필요하며, 직접 구매하거나 구독으로 지급된 Robux는 번 Robux에 포함되지 않는다. 승인은 제출 때마다 심사하며 보장되지 않는다. 신청은 달력 기준 월 1회.</li>
+<li>환율: 표준 환율 <strong>번 Robux 1당 0.0038달러</strong>(30,000 Robux = 114달러), 2025-09-05 이전 적립분은 0.0035. 미국 18세 이상 구매자 한정의 0.0054 환율은 별도 조건이라 여기서는 쓰지 않는다. (수치는 Roblox 공식 문서를 검색으로 확인한 값이며, 변동 가능하므로 실행 전 재확인)</li>
+<li>판매 Robux 중 개발자 몫 비율(Roblox 수수료 30%)은 이번 조사에서 공식 문서로 직접 확인하지 못했다 <strong>(확인 필요)</strong>. 아래 계산은 개발자 몫 70% 가정이다.</li>
+<li>프리미엄 페이아웃은 수치를 확인하지 못해 계산에서 뺐다 (확인 필요).</li>
+</ul>
+<h3 id="월-순수익-목표에-필요한-dau-가정-명시">월 순수익 목표에 필요한 DAU (가정 명시)</h3>
+<p>가정: 1달러 = 1,400원(가정), 세금·환전 비용 제외, 결제 전환율은 DAU 중 하루에 한 번이라도 구매하는 비율, 평균 결제액 100 Robux(가정).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>목표</th>
+<th>필요한 번 Robux/월</th>
+<th>판매 총액 Robux/월</th>
+<th>전환 3%일 때 DAU</th>
+<th>전환 1%일 때 DAU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>월 50만 원(약 357달러)</td>
+<td>약 94,000</td>
+<td>약 134,000</td>
+<td>약 1,500</td>
+<td>약 4,500</td>
+</tr>
+<tr>
+<td>월 300만 원(약 2,143달러)</td>
+<td>약 564,000</td>
+<td>약 806,000</td>
+<td>약 9,000</td>
+<td>약 27,000</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>계산: 번 Robux/일 ÷ (전환율 × 100 × 0.7). 30일 기준. 가정이 바뀌면 결과가 선형으로 바뀐다.</li>
+<li>한국 소득세·사업자 등록 여부는 별도 확인 필요.</li>
+</ul>
+<h2 id="8-유사-경험-클론-분석">8. 유사 경험·클론 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>경험</th>
+<th>누적 방문</th>
+<th>겹치는 점</th>
+<th>다른 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Imposters &amp; Roles (Among us 스타일)</td>
+<td>273,278,938</td>
+<td>우주선 소재</td>
+<td>추리 중심</td>
+</tr>
+<tr>
+<td>Crewmates</td>
+<td>51,561,022</td>
+<td>우주선 협동</td>
+<td>추리 포함</td>
+</tr>
+<tr>
+<td>The Space Simulator</td>
+<td>98,509,796</td>
+<td>우주 소재</td>
+<td>협동 수리 아님</td>
+</tr>
+<tr>
+<td>The Jupiter Incident</td>
+<td>4,090,926</td>
+<td>우주 소재</td>
+<td>슈터</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="roblox-py-검색-기록">roblox.py 검색 기록</h3>
+<ul>
+<li><code>roblox.py search &quot;Among Us&quot;</code> → Imposters &amp; Roles, Polus, Crewmates.</li>
+<li><code>roblox.py search &quot;crewmate spaceship tasks&quot;</code> → Among Us 스타일 위주.</li>
+<li><code>roblox.py search &quot;repair ship together&quot;</code> → 우주선 협동 수리형은 확인 못함(상위 10개만 본 한계).</li>
+</ul>
+<h2 id="9-차별화-포인트">9. 차별화 포인트</h2>
+<ul>
+<li>추리를 빼서 의심 때문에 생기는 소외가 없다.</li>
+<li>시간 압박이 수리 분담 판단을 만든다.</li>
+</ul>
+<h2 id="10-유입-전략">10. 유입 전략</h2>
+<ul>
+<li>썸네일에 운석과 우주선.</li>
+<li>로블록스 광고 소액 테스트.</li>
+<li>숏폼: 위기 순간 클립.</li>
+</ul>
+<h2 id="11-정책-법적-리스크">11. 정책·법적 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Among Us 이름·디자인</td>
+<td>상표·디자인</td>
+<td>중</td>
+<td>승무원 디자인은 독자 설계, 이름 사용 금지</td>
+</tr>
+<tr>
+<td>유료 랜덤 아이템</td>
+<td>공식 문서: 캡슐·강화·결합 아이템·행운 부스트 등 모든 결과와 수치 확률을 공개해야 하고 합계는 100%, 간접 구매(Robux로 산 게임 내 화폐)도 대상, 제한 대상 사용자는 <code>ArePaidRandomItemsRestricted</code>로 처리</td>
+<td>하</td>
+<td>유료 랜덤 요소를 아예 두지 않는다. 획득은 플레이로 결정되는 확률 또는 고정 가격</td>
+</tr>
+<tr>
+<td>DevEx 자격</td>
+<td>공식 문서: 만 13세 이상, 번 Robux 30,000 이상, 이메일 인증, 월 1회, 심사 승인 필요</td>
+<td>중</td>
+<td>승인 보장이 없으므로 수익을 확정 값으로 쓰지 않는다</td>
+</tr>
+<tr>
+<td>아동 대상 결제 유도</td>
+<td>로블록스 이용자 다수가 어린 층. 구체 문구 기준은 커뮤니티 기준 문서 직접 확인 필요(이번 조사 범위 밖, 확인 필요)</td>
+<td>중</td>
+<td>결제 안 하면 손해라는 압박 문구, 타이머 압박 구매, 가짜 희소성 금지</td>
+</tr>
+<tr>
+<td>경험 성숙도·준수 설문</td>
+<td>콘텐츠 등급 설문 응답과 실제 콘텐츠를 일치시켜야 함. 세부 기준은 이번 조사에서 확인하지 못함(확인 필요)</td>
+<td>하</td>
+<td>출시 전 설문을 실제 콘텐츠 기준으로 작성, 변경 시 재응답</td>
+</tr>
+<tr>
+<td>에셋·코드 복제</td>
+<td>다른 경험의 에셋·코드를 복제하면 DMCA 신고 대상이 될 수 있음(일반 원칙, 로블록스 정책 세부는 확인 필요)</td>
+<td>중</td>
+<td>직접 만들거나 라이선스가 확인된 에셋만 사용, 구조 통째 복제 금지</td>
+</tr>
+<tr>
+<td>게임 규칙 모방</td>
+<td>대법원 2019.6.27. 선고 2017다212095: 규칙의 선택·배열·조합이 창작적이면 보호, 실질적 유사성이 있으면 침해</td>
+<td>중</td>
+<td>기준 성공작의 맵·수치·진행 구조를 옮기지 않고 변형 규칙을 별도 설계</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="공식-문서로-확인한-공통-정책-2026-12-13-보완">공식 문서로 확인한 공통 정책 (2026-12-13 보완)</h3>
+<p>아래는 로블록스 크리에이터 공식 문서(2026-12-11 갱신본)를 직접 열어 확인한 내용이다. 이 문서의 위쪽에 같은 항목이 <code>(확인 필요)</code>로 남아 있으면 이 표를 따른다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>공식 문서 내용</th>
+<th>이 기획에 주는 영향</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임 안 판매 수익</td>
+<td>게임패스·개발자 상품은 사용된 Robux의 <strong>70%를 개발자가 받고 30%는 로블록스 마켓 수수료</strong></td>
+<td>수익 계산의 70% 가정이 맞다</td>
+</tr>
+<tr>
+<td>DevEx 환율</td>
+<td>표준 <strong>0.0038달러/Earned Robux</strong>(30,000 Robux = 114달러). 미국에서 18세 이상으로 연령 확인된 사용자의 개발자 상품·패스·구독·비공개 서버 구매분은 0.0054달러</td>
+<td>한국 기준 수익 계산은 0.0038 사용</td>
+</tr>
+<tr>
+<td>DevEx 자격</td>
+<td>만 13세 이상, Earned Robux 30,000 이상, 인증된 이메일, DevEx 포털 계정, 미국 W-9 또는 비미국 W-8(세금 양식)</td>
+<td>30,000 Robux를 모으기 전에는 현금화 불가</td>
+</tr>
+<tr>
+<td><strong>16세 미만에게 공개하는 조건</strong></td>
+<td>계정 타입은 Roblox Kids(5~8세), Roblox Select(9~15세), Roblox(연령 확인된 16세 이상). 16세 미만에게 공개하려면 ① 정상 계정 ② 18세 이상은 <strong>정부 신분증 인증</strong> ③ <strong>2단계 인증</strong> ④ <strong>콘텐츠 등급 설문 완료</strong>(Kids는 Minimal·Mild, Select는 Moderate까지) ⑤ <strong>환불 가능한 1회 게시 수수료 또는 Roblox Plus·Premium 2개월 연속 구독</strong> ⑥ <strong>평가</strong>: 처음에는 연령 확인된 16세 이상에게만 공개 → 최근 60일 안에 <strong>몰입도 높은 실제 사용자 100명의 고유 플레이</strong> → 안전 검토 통과</td>
+<td><strong>가장 큰 영향.</strong> 이 기획의 기준 성공작은 대부분 아동·청소년이 주 이용층이다. 새 게임은 출시 직후 16세 이상에게만 보이므로, 첫 100명의 몰입 사용자를 16세 이상에서 확보하는 전략이 필요하다</td>
+</tr>
+<tr>
+<td>설문 일부만 답한 경우</td>
+<td>연령 제한 콘텐츠 질문에 '없음'만 답하고 게시하면 등급이 <strong>Content May Vary</strong>가 되고 <strong>연령 확인된 16세 이상에게만</strong> 공개. 설문 전체를 작성해야 Kids·Select와 일부 지역에 노출</td>
+<td>설문 전체 작성이 필수 작업</td>
+</tr>
+<tr>
+<td>콘텐츠 등급 정확성</td>
+<td>등급 정보가 부정확하면 게임과 계정이 조치 대상</td>
+<td>공포·전투 요소는 실제 수위대로 답한다</td>
+</tr>
+<tr>
+<td>유료 랜덤 아이템</td>
+<td>Robux 또는 Robux로 산 재화로 구매하는 랜덤 아이템은 <strong>모든 결과와 실제 확률(%)을 구매 전에 표시</strong>, 합계 100%. 확률 보정 상품(행운 부스트·천장 등)도 포함</td>
+<td>이 사이클은 유료 랜덤 상품을 넣지 않는 것을 기본으로 한다</td>
+</tr>
+<tr>
+<td>오디언스 확장 보상</td>
+<td>직접 링크·검색으로 들어와 10분 이상 플레이한 신규·복귀 사용자의 구매 중 첫 100달러분에 35% 수익 배분</td>
+<td>외부 유입(유튜브·커뮤니티 링크)이 추가 수익이 된다</td>
+</tr>
+</tbody>
+</table></div>
+<p>확인하지 못한 것: 게시 수수료 금액, 한국 거주자의 DevEx 세금 처리, DMCA 신고 절차의 세부.</p>
+<p>출처: <a href="https://create.roblox.com/docs/production/monetization/developer-exchange" target="_blank" rel="noopener noreferrer">Developer Exchange</a>, <a href="https://create.roblox.com/docs/production/monetization/18-plus-devex-rate" target="_blank" rel="noopener noreferrer">U.S. 18+ exchange rate</a>, <a href="https://create.roblox.com/docs/production/publishing/kids-and-select" target="_blank" rel="noopener noreferrer">Roblox Kids and Select</a>, <a href="https://create.roblox.com/docs/get-started/monetization" target="_blank" rel="noopener noreferrer">How do I make money?</a>, <a href="https://create.roblox.com/docs/production/publishing/publish-games-and-places" target="_blank" rel="noopener noreferrer">Publish games and places</a>, <a href="https://create.roblox.com/docs/production/promotion/content-maturity" target="_blank" rel="noopener noreferrer">Content maturity</a>, <a href="https://create.roblox.com/docs/production/monetization/paid-random-items" target="_blank" rel="noopener noreferrer">Paid random items</a></p>
+<h2 id="12-사업화-가능성-평가">12. 사업화 가능성 평가</h2>
+<p>기준 성공작은 강하다(62.2억). 변형이 상위 검색에서 확인되지 않았다. 1인 범위 3/5라 B.</p>
+<h2 id="13-기술-구성">13. 기술 구성</h2>
+<ul>
+<li>서버 권한: 수리 판정·운석 서버.</li>
+<li>DataStore: 칭호.</li>
+<li>치트 방지: 패널 거리 검사.</li>
+</ul>
+<h2 id="14-운영-부담">14. 운영 부담</h2>
+<ul>
+<li>업데이트: 이벤트 추가.</li>
+<li>익스플로잇: 낮음.</li>
+<li>CS: 하.</li>
+<li>1인 현실: 비동기 가능.</li>
+</ul>
+<h2 id="15-중단-kill-기준">15. 중단(Kill) 기준</h2>
+<ul>
+<li>평균 인원이 수리 분담이 안 될 정도로 낮을 때</li>
+<li>좋아요 70% 미만</li>
+<li>승률이 한쪽으로 쏠려 조정 후에도 안 바뀔 때</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li>Roblox Creator Docs, Developer Exchange: https://create.roblox.com/docs/production/monetization/developer-exchange</li>
+<li>Roblox Creator Docs, 미국 18세 이상 환율: https://create.roblox.com/docs/production/monetization/18-plus-devex-rate</li>
+<li>Roblox Creator Docs, Paid random items: https://create.roblox.com/docs/production/monetization/paid-random-items</li>
+<li>Roblox Help, Developer Exchange 자격: https://en.help.roblox.com/hc/articles/203314100</li>
+<li>Roblox 공개 API(roblox.py search/detail)로 직접 조회, 조회 시각 2026-12-13 13:07 전후. 현재 접속은 조회 순간의 값.</li>
+<li>대법원 2019.6.27. 선고 2017다212095 판결</li>
+<li>Flee the Facility: 직접 조회(roblox.py detail 372226183)</li>
+<li>Imposters &amp; Roles: 직접 조회(2305929206)</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="R46_도시락_배달_오비.html">← R46. 도시락 배달 오비(가칭 &#x27;점심 시간 배달&#x27;)</a><a class="next" href="R48_수족관_타이쿤.html">R48. 수족관 타이쿤(가칭 &#x27;물빛 진열장&#x27;) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

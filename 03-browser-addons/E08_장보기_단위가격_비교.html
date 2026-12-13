@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>E08. 장보기 단위가격 비교 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">브라우저 애드온 50선</a> <span>/</span> <strong>E08</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-기능">3. 기능</a></li><li><a href="#4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</a></li><li><a href="#5-유사-서비스-분석">5. 유사 서비스 분석</a></li><li><a href="#6-차별화-포인트">6. 차별화 포인트</a></li><li><a href="#7-법률-리스크">7. 법률 리스크</a></li><li><a href="#8-사업화-가능성-평가">8. 사업화 가능성 평가</a></li><li><a href="#9-기술-구성">9. 기술 구성</a></li><li><a href="#10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</a></li><li><a href="#11-중단-kill-기준">11. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="e08-장보기-단위가격-비교">E08. 장보기 단위가격 비교</h1>
+<blockquote>
+<p>컬리·이마트몰(SSG)·홈플러스·쿠팡 상품 페이지와 검색 결과에 100g·100ml·1개당 가격을 표시하고, 사용자가 담은 &quot;장보기 목록&quot;을 마트몰끼리 단위가격으로 비교하는 확장.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>쇼핑·가격 추적</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>온라인 장보기를 여러 마트몰에서 나눠 하는 맞벌이·육아 가구</td>
+</tr>
+<tr>
+<td>지원 브라우저</td>
+<td>Chrome·Edge·Whale</td>
+</tr>
+<tr>
+<td>대상 사이트</td>
+<td>컬리, SSG닷컴(이마트몰), 홈플러스 온라인, 쿠팡(로켓프레시), 네이버 장보기</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 단위가격 표시 / 프로 월 2,900원: 장보기 목록 교차 비교, 기준 단위 맞춤, 가격 기록·알림</td>
+</tr>
+<tr>
+<td>경쟁 강도</td>
+<td>경쟁 (쿠팡·네이버는 2026.4.7부터 단위가격 표시 의무, 공공 참가격·민간 카트스캐너 존재)</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>중 (단위가격 오계산 표시, 다사이트 수집)</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>C (가장 큰 두 몰이 제도로 단위가격을 직접 표시하게 되어 단독 가치 하락. E04 모듈 권장)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 중 · 서버 경량</td>
+</tr>
+<tr>
+<td>락인</td>
+<td>중 (반복 장보기 목록)</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>E04, E07</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<ul>
+<li>묶음·용량이 제각각이라 &quot;어느 게 진짜 싼지&quot;를 계산하기 어렵다. 한국소비자원 2022 조사에서 가격비교 사이트 정보 불일치율이 22%였고 배송비 누락이 주원인(49.3%)이었다.</li>
+<li><strong>제도 변화</strong>: 2026.4.7부터 연간 거래액 10조 원 이상 온라인몰(쿠팡, 네이버플러스스토어)에 114개 생필품의 100g·100ml 단위가격 표시가 의무화되었다(6개월 계도기간). 11번가·G마켓은 일부 적용 중이라고 보도됐다. 현장 혼란으로 세부 기준을 연말까지 낸다는 보도도 있다.</li>
+<li>따라서 단일 몰 단위가격 표시는 쿠팡·네이버에서는 플랫폼이 직접 하게 되었고, 남은 빈틈은 ① 의무 대상이 아닌 몰(컬리·SSG·홈플러스 등 — 적용 여부 확인 필요) ② <strong>마트몰 간 교차 비교</strong> ③ 배송비·최소주문금액 포함 장바구니 총액이다.</li>
+</ul>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>페르소나 A — 36세 맞벌이 '주연': 신선식품은 컬리, 생필품은 쿠팡, 대용량은 SSG에서 산다. 우유·계란·세제를 단위가격으로 비교하고 싶다.</li>
+<li>페르소나 B — 41세 '태식': 매주 같은 장보기 목록을 반복 주문한다. 이번 주 어느 몰이 더 싼지만 알고 싶다.</li>
+</ul>
+<h2 id="3-기능">3. 기능</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>상품 페이지·검색 결과 단위가격 배지(몰이 표시한 값이 있으면 그대로 쓰고, 없으면 용량·수량 문자열 파싱으로 계산하고 &quot;계산값&quot; 표기)</li>
+<li>기준 단위 선택(100g, 1kg, 1개, 1매)</li>
+<li>장보기 목록: 사용자가 몰별 상품을 담아 &quot;같은 품목&quot;으로 묶음</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>교차 비교: 묶은 품목별 몰 단위가격 비교 + 몰별 장바구니 총액(배송비·최소주문 반영)</li>
+<li>가격 기록·목표 단위가격 알림(사용자 브라우저 갱신)</li>
+<li>반복 목록 템플릿</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>E04 통합 리스트로 이관</li>
+<li>&quot;이번 주 어디서 사면 총액 최소&quot; 분할 제안</li>
+</ul>
+<p><strong>의존 관계</strong>: 용량·수량 파서 → 단위가격 배지 → 장보기 목록·묶음 → 교차 비교 → 총액 계산 → 분할 제안.</p>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>컬리 우유 페이지 → &quot;100ml당 298원(계산값)&quot; 배지</li>
+<li>'장보기 목록에 담기' → 품목 &quot;우유 900ml&quot;</li>
+<li>SSG에서 같은 품목 담기 → 목록 화면에 몰별 단위가격·배송비 포함 총액</li>
+</ol>
+<h2 id="4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>과금: 무료 배지 + 프로 월 2,900원</li>
+<li>비용: 라이선스 서버리스 월 1~2만 원</li>
+<li>손익분기: 유료 8명</li>
+<li>1차 목표 50만 원: <strong>유료 173명</strong>(순수입 197명), 전환율 1% → 활성 약 17,000~20,000명</li>
+<li>확장 목표 300만 원: <strong>유료 1,035명</strong>(순수입 1,180명) → 활성 약 10만~12만 명. 장보기 확장 시장 규모로는 어렵다.</li>
+</ul>
+<h2 id="5-유사-서비스-분석">5. 유사 서비스 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>형태</th>
+<th>가격</th>
+<th>강점</th>
+<th>약점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>쿠팡·네이버플러스스토어 단위가격 표시</td>
+<td>플랫폼 기능(의무)</td>
+<td>무료</td>
+<td>114개 품목 100g·100ml 표시</td>
+<td>자기 몰 안에서만, 기준 혼란 보도</td>
+</tr>
+<tr>
+<td>11번가·G마켓</td>
+<td>플랫폼 기능(일부)</td>
+<td>무료</td>
+<td>일부 적용</td>
+<td>범위 확인 필요</td>
+</tr>
+<tr>
+<td>참가격(한국소비자원)</td>
+<td>공공 웹</td>
+<td>무료</td>
+<td>생필품 주간 가격, 장바구니 비교</td>
+<td>오프라인 판매점 중심, 온라인몰 상품 단위 비교 아님(최신 기능 확인 필요)</td>
+</tr>
+<tr>
+<td>카트스캐너</td>
+<td>모바일 앱</td>
+<td>(확인 필요)</td>
+<td>매장 가격표 스캔·장바구니 합계</td>
+<td>오프라인 매장용</td>
+</tr>
+<tr>
+<td>단위가격 계산기(devcomma 등)</td>
+<td>웹</td>
+<td>무료</td>
+<td>수동 계산</td>
+<td>수동 입력</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>제도 도입으로 소비자 관심은 커졌지만, 가장 큰 두 몰이 직접 표시 → 단일 몰 배지의 가치는 줄었다.</li>
+<li>마트몰 간 교차 비교 도구는 확인되지 않았다.</li>
+</ul>
+<h3 id="크롬-웹스토어-직접-검색-보완-2026-12-01">크롬 웹스토어 직접 검색 보완 (2026-12-01)</h3>
+<p>검색어: 단위가격 / 장보기 가격 비교. 사용자 수는 스토어 표시값이고, &quot;미조회&quot;는 상세 페이지를 열지 않은 항목, &quot;표시 없음&quot;은 스토어에 수치가 없는 항목이다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>확장·서비스</th>
+<th>사용자 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>살때(100g 단가·여러 몰 비교)</td>
+<td>418</td>
+</tr>
+<tr>
+<td>개당(지마켓·쿠팡 단위가격)</td>
+<td>34</td>
+</tr>
+<tr>
+<td>쿠팡 가격 비교 도우미</td>
+<td>미조회</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>판정 영향</strong>: 같은 기능 확장이 있다. C 유지.</li>
+</ul>
+<h2 id="6-차별화-포인트">6. 차별화 포인트</h2>
+<ol>
+<li>의무 대상이 아닌 마트몰까지 같은 기준 단위로 표시.</li>
+<li>몰 간 교차 비교 + 배송비·최소주문 포함 총액.</li>
+<li>반복 장보기 목록 템플릿(락인).</li>
+</ol>
+<h2 id="7-법률-리스크">7. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>단위가격 오계산</td>
+<td>가격표시제(산업통상부 고시) 기준과 다른 계산 표시 시 소비자 오인, 판매자 항의 가능</td>
+<td>중</td>
+<td>몰 표시값 우선, 계산값은 '계산값' 표기·근거 표시</td>
+</tr>
+<tr>
+<td>다사이트 가격 수집</td>
+<td>서버가 여러 몰을 수집하면 DB·성과도용 쟁점(서울중앙지법 2018가합508729, 네이버–다윈 항소심)</td>
+<td>중</td>
+<td>사용자가 담은 상품만 사용자 브라우저에서 갱신</td>
+</tr>
+<tr>
+<td>로그인·주소지별 가격</td>
+<td>몰마다 배송지에 따라 가격·재고가 다름</td>
+<td>하</td>
+<td>사용자 화면 값 기준임을 고지</td>
+</tr>
+<tr>
+<td>Limited Use</td>
+<td>다수 도메인 권한</td>
+<td>중</td>
+<td>대상 몰 도메인만, 선택 권한</td>
+</tr>
+<tr>
+<td>유료 판매</td>
+<td>통신판매업·정기결제 고지</td>
+<td>하</td>
+<td>표준 절차</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-사업화-가능성-평가">8. 사업화 가능성 평가</h2>
+<ul>
+<li>수요: 제도 도입으로 관심 증가. 지불 의사: 낮음. 유통: 육아·살림 커뮤니티. 경쟁: 플랫폼 자체 표시와 경쟁. 플랫폼 의존: 몰 5곳 화면 구조 → 유지보수 부담 큼.</li>
+<li><strong>종합 C</strong>: 제도가 핵심 가치를 플랫폼 기본 기능으로 만들었다. 용량 파서와 교차 비교는 E04의 단위가격 정규화 기능으로 흡수한다.</li>
+</ul>
+<h2 id="9-기술-구성">9. 기술 구성</h2>
+<ul>
+<li>MV3, 대상 몰 도메인 host 권한. Content script: 몰 표시 단위가격 우선 파싱, 없으면 상품명·옵션의 &quot;900ml x 2&quot;, &quot;30개입&quot; 등 정규식 파서.</li>
+<li>장보기 목록·기록: IndexedDB. 갱신: alarms + offscreen 파싱(담은 상품만).</li>
+<li>서버는 라이선스만.</li>
+</ul>
+<h2 id="10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</h2>
+<ul>
+<li>몰 5곳 × 화면 변경 → 파서 고장 빈도 높음. 원격 선택자·파서 규칙으로 비동기 수정.</li>
+<li>CS: &quot;단위가격이 틀리다&quot;(용량 표기 오류) → 사용자 수정 기능 제공.</li>
+<li>락인: 반복 목록(중).</li>
+</ul>
+<h2 id="11-중단-kill-기준">11. 중단(Kill) 기준</h2>
+<ul>
+<li>의무 대상 외 몰들도 단위가격 표시를 시작해 계산값 사용 비율이 20% 아래로 떨어지면 단독 배포 중단.</li>
+<li>교차 비교 기능 사용자가 활성 사용자의 10% 미만이면 E04로 흡수하고 단독 중단.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.ddaily.co.kr/page/view/2026040214162598785" target="_blank" rel="noopener noreferrer">단위가격 표시제 시행(디지털데일리)</a></li>
+<li><a href="https://www.newsis.com/view/NISX20260407_0003581002" target="_blank" rel="noopener noreferrer">플랫폼별 대응(뉴시스)</a></li>
+<li><a href="https://biz.sbs.co.kr/amp/article/20000338495" target="_blank" rel="noopener noreferrer">단위가격 기준 혼란·연말 기준(SBS Biz)</a></li>
+<li><a href="https://www.bizhankook.com/article/27383" target="_blank" rel="noopener noreferrer">11번가·G마켓 적용 보도(비즈한국)</a></li>
+<li><a href="https://mediahub.seoul.go.kr/archives/163105" target="_blank" rel="noopener noreferrer">참가격 소개(서울시 미디어허브)</a></li>
+<li><a href="https://www.khan.co.kr/article/202208290822001" target="_blank" rel="noopener noreferrer">가격비교 정보 불일치 22%(경향신문)</a></li>
+<li><a href="https://apps.apple.com/us/app/id6745574240" target="_blank" rel="noopener noreferrer">카트스캐너</a></li>
+<li><a href="https://tools.devcomma.com/calculators/unit-price" target="_blank" rel="noopener noreferrer">단위가격 계산기(devcomma)</a></li>
+<li><a href="https://www.lawtalk.co.kr/posts/171714" target="_blank" rel="noopener noreferrer">로톡 크롤링 판례 정리</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="E07_쿠팡_검색_결과_정리_필터.html">← E07. 쿠팡 검색 결과 정리 필터</a><a class="next" href="E09_결제_단계_할인_최적화.html">E09. 결제 단계 할인 최적화 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>149. 필름 카메라 롤 촬영·현상 기록 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">2차 기획 100선 (101~200)</a> <span>/</span> <strong>149</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="149-필름-카메라-롤-촬영-현상-기록">149. 필름 카메라 롤 촬영·현상 기록</h1>
+<blockquote>
+<p>필름 카메라 사용자가 롤별(카메라·필름·ISO·촬영 기간)로 촬영 메모를 남기고, 현상 맡긴 날·찾을 날·스캔 파일을 연결해 한 롤의 기록을 보관하는 필름 일지.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>취미 B2C / 사진</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>필름 카메라를 월 1롤 이상 쓰는 20~30대(입문~중급)</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android 앱</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 2 · 운영 1)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 롤 10개 / 프로 월 2,900원 / 연 19,000원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 기획 (2026-11-24) — C · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>148(프라모델), 072(스냅 작가), 141(수집 관리)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>필름 사진은 촬영 후 현상·스캔까지 시간이 걸려 어떤 카메라·필름·설정으로 찍었는지 기억하기 어렵다. 한 롤을 몇 달에 걸쳐 찍으면 날짜와 상황이 섞이고, 현상 맡긴 날과 찾을 날도 잊는다. 입문자는 필름 종류·감도·노출을 기록해야 실력이 늘지만 별도 기록 습관이 없다.</p>
+<p><strong>왜 지금인가</strong>: 필름 카메라가 Z세대·밀레니얼에게 인기를 얻었고 인스타 해시태그가 #필름카메라 305만 개, #필카 103만 개에 이른다(2026.8). 기록 도구 수요가 커졌다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 필름 카메라를 월 1롤 이상 사용하는 입문·중급 사용자</li>
+<li>페르소나 A — 27세 필름 입문자 '수아': 롤마다 카메라·필름·감도를 메모하지 않아 결과 사진과 연결이 안 됨</li>
+<li>페르소나 B — 33세 필름 사진가 '도현': 현상소 맡긴 날과 찾을 날을 놓침</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>롤 등록(카메라·필름·ISO·장수·시작일)과 촬영 노트(프레임별 간단 메모·노출·장소)</li>
+<li>현상 맡김·찾음·스캔 완료 상태 추적과 알림</li>
+<li>스캔 사진 폴더 연결(기기 내)과 롤별 갤러리</li>
+<li>장비·필름 지출 통계</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>프레임 번호별 메모 템플릿(촬영 순서)</li>
+<li>현상소 정보 메모</li>
+<li>스캔 사진에 메타데이터 일괄 삽입(옵션)</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>롤 시작 등록</li>
+<li>촬영 중 간단 메모(프레임·장소)</li>
+<li>현상 맡김 상태 갱신</li>
+<li>스캔 사진 연결</li>
+<li>롤 회고·공유</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료: 롤 10개</li>
+<li>프로 월 2,900원 / 연 19,000원: 무제한, 현상 알림, 메타데이터 삽입</li>
+<li>손익분기 추정: 서버비 월 3만 원 기준 유료 12명</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>필름 로그 앱(해외 다수)</td>
+<td>영문 중심. 한국어 UX·국내 현상소 흐름은 약함(지식 기반, 앱 확인 필요)</td>
+</tr>
+<tr>
+<td>일반 사진 앱·갤러리</td>
+<td>스캔 사진 관리는 되나 촬영 설정·현상 상태 기록은 없음</td>
+</tr>
+<tr>
+<td>수첩·메모장</td>
+<td>현재 방식</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>필름 카메라 인스타 해시태그가 #필름카메라 약 305만 개, #필카 약 103만 개(2026.8, KB Think)</li>
+<li>일회용·P&amp;S·SLR로 입문층이 넓고 현상·스캔은 전문 현상소 이용이 보통(KB Think) — 현상 상태 기록 수요의 근거</li>
+<li>필름 사용자 수·앱 지불 의사는 이번 조사에서 확인하지 못함 — 등급 C</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>'현상 맡김~스캔 완료' 상태 추적으로 필름 특유의 지연 문제 해결</li>
+<li>촬영 중 메모는 3탭 이내로 간단히</li>
+<li>롤 회고 카드로 SNS 공유</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>Android(Kotlin/Compose) + Room</li>
+<li>스캔 사진 연결: 기기 폴더 접근(SAF)</li>
+<li>결제: Google Play Billing</li>
+<li>보안: 사진은 기기 내 처리</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>필름 커뮤니티에서 롤 기록 시트 템플릿 배포</td>
+<td>다운로드 300, 계속 사용 20명</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~4주</td>
+<td>롤·메모·현상 상태·갤러리</td>
+<td>활성 150명</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>5~7주</td>
+<td>무제한·알림 유료화</td>
+<td>유료 전환 3%</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>8주~</td>
+<td>메타데이터 삽입</td>
+<td>유료 300명</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>지불 의사 낮음</td>
+<td>저가·템플릿 판매 병행</td>
+</tr>
+<tr>
+<td>사진 저작권·개인정보</td>
+<td>사진은 기기 내, 서버 업로드 없음</td>
+</tr>
+<tr>
+<td>트렌드 소멸</td>
+<td>진입 비용이 낮아 손실 제한</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>템플릿 다운로드가 300회 미만이거나 유료 전환 2% 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://kbthink.com/life/leisure/film-camera-trend-guide.html" target="_blank" rel="noopener noreferrer">KB Think — 필름 카메라 트렌드 정리</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="148_프라모델_적층_도색_레시피_관리.html">← 148. 프라모델 적층·도색 레시피 관리</a><a class="next" href="150_어항_수질_물갈이_기록.html">150. 어항 수질·물갈이 기록 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

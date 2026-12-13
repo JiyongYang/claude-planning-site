@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>M10. 문구점 진열장 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">모바일 게임 50선</a> <span>/</span> <strong>M10</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-기준-성공작-분석">1. 기준 성공작 분석</a></li><li><a href="#2-변형-공식">2. 변형 공식</a></li><li><a href="#3-핵심-루프">3. 핵심 루프</a></li><li><a href="#4-플레이-예시">4. 플레이 예시</a></li><li><a href="#5-기능-범위">5. 기능 범위</a></li><li><a href="#6-콘텐츠-아트-볼륨">6. 콘텐츠·아트 볼륨</a></li><li><a href="#7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</a></li><li><a href="#8-유사-게임-클론-분석">8. 유사 게임·클론 분석</a></li><li><a href="#9-차별화-포인트">9. 차별화 포인트</a></li><li><a href="#10-유저-획득">10. 유저 획득</a></li><li><a href="#11-법률-리스크">11. 법률 리스크</a></li><li><a href="#12-사업화-가능성-평가">12. 사업화 가능성 평가</a></li><li><a href="#13-기술-구성">13. 기술 구성</a></li><li><a href="#14-운영-부담-cs-비동기-대응">14. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#15-중단-kill-기준">15. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="m10-문구점-진열장">M10. 문구점 진열장</h1>
+<blockquote>
+<p>문구점 진열장에서 같은 물건 3개를 모아 정리하고, 계절마다 바뀌는 가게를 꾸미는 3매치 진열 퍼즐.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>굿즈 정리 3매치 + 꾸미기 메타</td>
+</tr>
+<tr>
+<td>기준 성공작</td>
+<td>Goods Sort(Shinrays Games, Google Play 다운로드 5,000만+, 평점 4.8, 리뷰 51.6만) · Goods Matching 3D(1,000만+)</td>
+</tr>
+<tr>
+<td>변형 공식</td>
+<td>Goods Sort의 '진열대에서 같은 물건 3개 모아 정리' + 문구점 소재 + 계절별 가게 꾸미기</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android·iOS</td>
+</tr>
+<tr>
+<td>수익 모델</td>
+<td>광고(IAA) + 광고 제거·꾸미기 구매(IAP)</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (코드 2 · 아트 3 · 콘텐츠 3)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>포화</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>중</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>C</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>M03, M05</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-기준-성공작-분석">1. 기준 성공작 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>근거(다운로드·매출·순위)</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goods Sort(Shinrays)</td>
+<td>5,000만+, 평점 4.8, 리뷰 51.6만(2026-12-13 detail)</td>
+<td><a href="https://play.google.com/store/apps/details?id=closet.match.pair.matching.games" target="_blank" rel="noopener noreferrer">Google Play</a></td>
+</tr>
+<tr>
+<td>Goods Matching 3D(Pleasure City)</td>
+<td>1,000만+, 평점 4.7, 리뷰 30.1만</td>
+<td><a href="https://play.google.com/store/apps/details?id=com.sorting.games.match3d.goods.triple.puzzle" target="_blank" rel="noopener noreferrer">Google Play</a></td>
+</tr>
+<tr>
+<td>Goods Sort Match(GamoVation)</td>
+<td>100만+, 평점 4.6, 리뷰 7.93만</td>
+<td><a href="https://play.google.com/store/apps/details?id=com.hypervation.goodssort" target="_blank" rel="noopener noreferrer">Google Play</a></td>
+</tr>
+<tr>
+<td>(참고) 이름이 같은 다른 개발사 Goods Sort</td>
+<td>2024년 2분기 매출 없음, 일부 지역 주간 다운로드 1~2천 수준(Sensor Tower, 해당 타이틀 한정)</td>
+<td><a href="https://sensortower.com/blog/2024-q1-unified-top-5-physics%20puzzle%20games-units-us-64bdb4e6e1714cfff199771b" target="_blank" rel="noopener noreferrer">Sensor Tower 퍼즐 게임 분기 리포트</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="왜-성공했나">왜 성공했나</h3>
+<ul>
+<li>핵심 루프: 진열대에서 같은 물건 3개를 같은 칸에 모아 지움. 선반 정리 만족감(ASMR).</li>
+<li>수익: 광고 중심(수치 확인 필요).</li>
+<li>확산: 키워드(굿즈·정리) 검색과 유료 유입으로 추정(확인 필요).</li>
+</ul>
+<h3 id="1인이-재현할-수-있는-것-없는-것">1인이 재현할 수 있는 것 / 없는 것</h3>
+<ul>
+<li>재현 가능: 규칙·UI·꾸미기 메타.</li>
+<li>재현 불가: 이미 대량 출시된 장르에서의 유입.</li>
+</ul>
+<h2 id="2-변형-공식">2. 변형 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>기준 성공작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3개 모아 정리</td>
+<td>Goods Sort</td>
+<td>같은 일반 규칙, 문구 소재</td>
+<td>원작 상품 아이콘·선반 구성·레벨</td>
+</tr>
+<tr>
+<td>꾸미기 메타</td>
+<td>(별도)</td>
+<td>시즌(입학·크리스마스)에 맞춰 문구점 인테리어 변경</td>
+<td>원작 UI</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-핵심-루프">3. 핵심 루프</h2>
+<ul>
+<li>한 판: 약 1~2분. 선반 물건 3개 모으기.</li>
+<li>진행: 선반 수·물건 종류 증가.</li>
+<li>메타: 시즌 인테리어 해금.</li>
+</ul>
+<h2 id="4-플레이-예시">4. 플레이 예시</h2>
+<ol>
+<li>선반에 연필·지우개·노트가 섞여 있다. 같은 연필 3개를 한 칸에 모아 지운다.</li>
+<li>시즌 별을 모아 입학 시즌 인테리어를 해금한다.</li>
+</ol>
+<h2 id="5-기능-범위">5. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>선반 정리 규칙, 레벨 JSON, 시즌 인테리어 1세트, 광고</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>시즌 세트 확장, 일일 레벨</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>인테리어 공유</li>
+</ul>
+<h2 id="6-콘텐츠-아트-볼륨">6. 콘텐츠·아트 볼륨</h2>
+<p>문구 아이콘 60종, 시즌 세트 4종, 레벨 120개. 2D 아이콘 중심.</p>
+<h2 id="7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>구조: 보상형 광고(부스터) + 전면 광고, 광고 제거·꾸미기 구매.</li>
+<li>스토어 수수료: 구글 플레이·애플 소규모 사업자 15%(공식 정책 확인 후 인용 필요). 광고 수익은 광고 네트워크 정산액 기준이며 스토어 수수료 대상이 아님. 부가세·종합소득세는 별도(세무 확인 필요).</li>
+<li>가정(모두 가정치이며 실측 아님): 일 광고 수익 60원/DAU(전면·보상형 혼합 eCPM 가정), 결제 매출 5원/DAU/일(결제 전환율 약 0.12% × 평균 결제 4,000원 가정), 결제분 수수료 15% 차감 후 순 ARPDAU 약 64원.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>목표</th>
+<th>필요 DAU(월 30일 기준)</th>
+<th>산식</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>월 순수익 50만 원</td>
+<td>약 260명</td>
+<td>500,000 / (64 x 30)</td>
+</tr>
+<tr>
+<td>월 순수익 300만 원</td>
+<td>약 1,560명</td>
+<td>3,000,000 / (64 x 30)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>해석: 위 DAU는 유입이 이어져야 유지된다. 장르 CPI가 높아 유료 광고로 DAU를 사는 구조는 목표 수익에 비해 합리적이지 않다(구체 CPI는 확인 필요).</li>
+</ul>
+<h2 id="8-유사-게임-클론-분석">8. 유사 게임·클론 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>다운로드</th>
+<th>겹치는 점</th>
+<th>다른 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sorting Store(Gamoper)</td>
+<td>10만+, 평점 4.9</td>
+<td>상점 정리</td>
+<td>확인 필요(<a href="https://play.google.com/store/apps/details?id=com.sortingstore.goods.sort.matching.puzzle" target="_blank" rel="noopener noreferrer">Google Play</a>)</td>
+</tr>
+<tr>
+<td>Goods Sort 계열 수십 종</td>
+<td>100만~5,000만+</td>
+<td>같은 규칙</td>
+<td>문구·계절 꾸미기 없음</td>
+</tr>
+<tr>
+<td>정리요정: 편의점 문구점 정리</td>
+<td>1+</td>
+<td>문구점 정리</td>
+<td>설치 없음(<a href="https://play.google.com/store/apps/details?id=com.pkk82.shelfsort" target="_blank" rel="noopener noreferrer">Google Play</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<p>(play.py search, Google Play 한국 스토어 기준. 상위 결과만 본 한계가 있고, 이름·패키지 정렬이 어긋나는 경우가 있어 인용한 앱은 detail로 재확인함)</p>
+<ul>
+<li><code>stationery store sort</code> -&gt; Store Sort, Shopping Sort 등 상점 소재 다수, 문구 특화는 확인 안 됨</li>
+<li><code>문구점 정리</code> -&gt; 정리요정(1+) 외 한국 문구점 정리 게임 거의 없음</li>
+<li><code>seasonal store decorate sort</code> -&gt; Sorting Store(10만+)·Goods Sort 계열 다수</li>
+</ul>
+<h2 id="9-차별화-포인트">9. 차별화 포인트</h2>
+<ul>
+<li>한국인에게 친숙한 문구 소재 + 계절 꾸미기. 차별이 얕아 Goods Sort 포화에 묻힐 위험이 크다.</li>
+</ul>
+<h2 id="10-유저-획득">10. 유저 획득</h2>
+<ul>
+<li>광고비 없이: 문구 취향 커뮤니티, 정리 ASMR 숏폼.</li>
+<li>한계: 포화 장르라 자연 유입이 매우 적다.</li>
+</ul>
+<h2 id="11-법률-리스크">11. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>확률형 아이템</td>
+<td>게임산업법 확률형 아이템 정보 공개 의무(2024.3.22 시행)</td>
+<td>하</td>
+<td>유료 확률형 아이템을 두지 않는다. 광고 보상은 고정 보상으로만 구성(해당 여부는 시행 전 공식 안내 재확인 필요)</td>
+</tr>
+<tr>
+<td>등급분류</td>
+<td>구글·애플 자체등급분류</td>
+<td>하</td>
+<td>폭력·도박 요소 없음, 설문 정직 응답</td>
+</tr>
+<tr>
+<td>광고 SDK·개인정보</td>
+<td>앱 추적 투명성(ATT), 구글 가족 정책</td>
+<td>중</td>
+<td>아동 대상으로 표기하지 않고, 광고 SDK는 동의 양식(UMP)·비개인화 옵션 적용, 개인정보처리방침 게시</td>
+</tr>
+<tr>
+<td>계정 요건</td>
+<td>구글 플레이 신규 개인 개발자 계정: 비공개 테스트 12명·14일</td>
+<td>중</td>
+<td>테스터 12명 확보 방법을 출시 전 준비. 요건 최신 여부는 공식 문서로 재확인 필요</td>
+</tr>
+<tr>
+<td>원작 유사</td>
+<td>대법원 2019.6.27. 2017다212095(규칙의 선택·배열·조합이 창작적이면 보호, 실질적 유사성이면 침해)</td>
+<td>중</td>
+<td>이름·캐릭터·아트·음악·레벨·수치를 가져오지 않고, 규칙 조합 자체를 바꾼다</td>
+</tr>
+<tr>
+<td>문구 상표</td>
+<td>상표법</td>
+<td>하</td>
+<td>실존 브랜드 로고 금지</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="공식-문서로-확인한-공통-정책-2026-12-13-보완">공식 문서로 확인한 공통 정책 (2026-12-13 보완)</h3>
+<p>아래는 Google Play 고객센터와 Apple 개발자 페이지를 직접 열어 확인한 내용이다. 이 문서 위쪽에 같은 항목이 <code>(확인 필요)</code>로 남아 있으면 이 표를 따른다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>공식 문서 내용</th>
+<th>이 기획에 주는 영향</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google Play 수수료(한국 등 나머지 시장)</td>
+<td><strong>15% 수수료 등급에 등록한 개발자는 연 수익 첫 100만 달러까지 15%</strong>, 초과분 30%. 자동 갱신 구독은 15%</td>
+<td>수익 계산의 15% 가정은 한국 사용자에 대해 맞다. 단 15% 등급 <strong>등록이 필요</strong></td>
+</tr>
+<tr>
+<td>Google Play 수수료(미국·EEA·영국·일본·호주)</td>
+<td>지역별 시행일(미국·EEA·영국 2026.6.30, 호주·일본 2026.9.30) 이후 새 구조: <strong>연 수익 첫 100만 달러는 10% + 결제 수수료 5%</strong>. 그 이상은 신규 설치 기준 20% + 5% 등. Play Games Level Up 참여 시 더 낮은 구간</td>
+<td>해외 매출은 사실상 약 15%로 비슷하지만 계산식이 다르다</td>
+</tr>
+<tr>
+<td>한국 대체 결제</td>
+<td>한국·인도에서 Google Play 결제 외 대체 결제 시스템을 함께 제공하면 그 거래 수수료는 4%p 낮음</td>
+<td>선택 사항. 구현·정산 부담과 비교</td>
+</tr>
+<tr>
+<td>Apple 수수료</td>
+<td><strong>App Store Small Business Program: 전년도 수익 100만 달러 이하 개발자는 유료 앱·인앱 결제 수수료 15%</strong> (가입 필요). 100만 달러를 넘으면 그해 남은 기간 표준 요율</td>
+<td>15% 가정 맞음, 가입 필요</td>
+</tr>
+<tr>
+<td>Google Play 신규 개인 계정 테스트 요건</td>
+<td><strong>2023.11.13 이후 만든 개인 계정은 최소 12명이 14일 이상 연속 참여한 비공개 테스트</strong>를 거쳐야 프로덕션 출시를 신청할 수 있다</td>
+<td>출시 전에 테스터 12명을 모으는 방법이 필요</td>
+</tr>
+<tr>
+<td>아동 대상 앱</td>
+<td>아동을 대상에 포함하면 Google Play 가족 정책(광고 SDK·데이터 수집 제한)이 적용</td>
+<td>광고 수익 모델이면 대상 연령 설정을 신중히</td>
+</tr>
+<tr>
+<td>확률형 아이템</td>
+<td>게임산업법상 유료 확률형 아이템은 종류·확률 공개 의무(2024.3.22 시행)</td>
+<td>이 사이클은 유료 확률형 아이템을 넣지 않는 것을 기본으로 한다</td>
+</tr>
+</tbody>
+</table></div>
+<p>출처: <a href="https://support.google.com/googleplay/android-developer/answer/112622?hl=en" target="_blank" rel="noopener noreferrer">Google Play 서비스 수수료</a>, <a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=en" target="_blank" rel="noopener noreferrer">신규 개인 계정 테스트 요건</a>, <a href="https://support.google.com/googleplay/android-developer/answer/9893335?hl=en" target="_blank" rel="noopener noreferrer">Google Play 가족 정책</a>, <a href="https://developer.apple.com/app-store/small-business-program/" target="_blank" rel="noopener noreferrer">Apple App Store Small Business Program</a></p>
+<h2 id="12-사업화-가능성-평가">12. 사업화 가능성 평가</h2>
+<ul>
+<li>기준 성공작은 5,000만+로 확실하나 클론이 포화이고 변형도 얕다. C(클론 포화).</li>
+</ul>
+<h2 id="13-기술-구성">13. 기술 구성</h2>
+<p>Unity/Godot, 서버 없음.</p>
+<h2 id="14-운영-부담-cs-비동기-대응">14. 운영 부담 (CS · 비동기 대응)</h2>
+<p>CS 하, 시즌 인테리어는 업데이트로 비동기(필수 의무 아님).</p>
+<h2 id="15-중단-kill-기준">15. 중단(Kill) 기준</h2>
+<p>시제품 시험에서 시즌 꾸미기가 지속 동기가 되지 못하면(재방문 지표 미달) 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://play.google.com/store/apps/details?id=closet.match.pair.matching.games" target="_blank" rel="noopener noreferrer">Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.sorting.games.match3d.goods.triple.puzzle" target="_blank" rel="noopener noreferrer">Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.hypervation.goodssort" target="_blank" rel="noopener noreferrer">Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.sortingstore.goods.sort.matching.puzzle" target="_blank" rel="noopener noreferrer">Google Play</a></li>
+<li><a href="https://sensortower.com/blog/2024-q1-unified-top-5-physics%20puzzle%20games-units-us-64bdb4e6e1714cfff199771b" target="_blank" rel="noopener noreferrer">Sensor Tower 퍼즐 게임 분기 리포트</a></li>
+<li>판례: 대법원 2019.6.27. 선고 2017다212095 판결(팜히어로사가 vs 포레스트매니아)</li>
+<li>다운로드 수치는 2026-12-13 조회한 Google Play 한국 스토어 표기(구간 표기이며 정확치 아님)</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="M09_뜨개_담요_정렬.html">← M09. 뜨개 담요 정렬</a><a class="next" href="M11_나무_블록_데일리.html">M11. 나무 블록 데일리 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>095. 데일리 한글 퍼즐 3종 (크로스워드·자모 워들·그림 퍼즐) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>095</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="095-데일리-한글-퍼즐-3종-크로스워드-자모-워들-그림-퍼즐">095. 데일리 한글 퍼즐 3종 (크로스워드·자모 워들·그림 퍼즐)</h1>
+<blockquote>
+<p>한국어 크로스워드(십자말풀이)·자모 워들(구 36번)·그림 퍼즐(구 40번)을 하루 3문제로 묶은 데일리 퍼즐 앱. 중장년층용 큰 글씨·광고 최소 모드를 유료로 판다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>게임 (인앱결제, Android/iOS)</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>낱말 퍼즐 유저</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android/iOS (Flutter)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●○○ <strong>3/5</strong> (개발 3 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료(광고 하단 배너만) / 광고 제거·큰 글씨 3,300원(1회)</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>유지(36·40번 흡수, 우선순위 낮음) — C · 보조/후순위</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>구 36·구 40번 흡수(자모 워들·그림 퍼즐), 96</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>한국어 낱말퍼즐 앱(가로세로 낱말퀴즈, 한글 십자말풀이 등)은 이미 여러 개 있고 오래 운영된 앱도 있다. 중장년층의 낱말퍼즐 수요는 꾸준하지만 광고가 많고 글씨가 작다는 불만이 흔하다(지식 기반). 퍼즐 종류를 묶어 '하루 3문제' 습관을 만들면 단일 퍼즐 앱보다 리텐션이 높다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 50~60대 낱말퍼즐 애호가, 출퇴근 퍼즐을 즐기는 20~30대</li>
+<li>페르소나 — '영순'(62): 신문 십자말풀이 애독자, 휴대폰 광고가 불편</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>매일 크로스워드 1·자모 워들 1·그림 퍼즐 1</li>
+<li>큰 글씨 모드·광고 없는 유료 모드</li>
+<li>연속 기록·주간 통계</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>테마 팩(속담·사자성어·신조어)</li>
+<li>가족 공유 기록</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>알림 → 오늘의 퍼즐 3종</li>
+<li>풀기 → 연속 기록</li>
+<li>주간 통계 확인</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료(광고 하단 배너만)</li>
+<li>광고 제거·큰 글씨 3,300원(1회)</li>
+<li>테마 팩 1,100원</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>가로세로 낱말퀴즈 (상식의 달인)</td>
+<td>한국어 낱말퀴즈 앱</td>
+</tr>
+<tr>
+<td>가로세로 낱말퀴즈! - 십자말풀이 (2025)</td>
+<td>최근 출시 경쟁작</td>
+</tr>
+<tr>
+<td>한글 십자말풀이 - 우리말 겨루기</td>
+<td>한국어 십자말풀이</td>
+</tr>
+<tr>
+<td>가로세로십자풀이</td>
+<td>오래된 앱</td>
+</tr>
+<tr>
+<td>기타 대체재</td>
+<td>한국어 크로스워드 앱 소수. 신조어/상식 팩.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>한국어 크로스워드 앱은 소수.</li>
+<li>한국어 크로스워드도 이미 여러 개 존재 → 단독 차별 어려움.</li>
+<li>다만 중장년층 낱말퍼즐 수요는 꾸준(오래 운영된 앱 존재).</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>36번(한글 워들)·40번(노노그램)을 합쳐 '데일리 한글 퍼즐 3종' 앱으로 만든다(하루 3문제, 연속 기록).</li>
+<li>중장년층 대상 큰 글씨·광고 최소 모드를 유료로 판다.</li>
+<li>우선순위는 낮게 두고, 개발 학습용 첫 게임 프로젝트로 활용한다.</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>Flutter 또는 Unity(UI 중심이면 Flutter 권장)</li>
+<li>퍼즐 생성: 단어 사전 + 크로스워드 자동 생성기, 자모 워들 단어 목록</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>웹 데일리 퍼즐 공개</td>
+<td>DAU 300</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~6주</td>
+<td>3종 앱</td>
+<td>D30 15%</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>7주~</td>
+<td>광고 제거</td>
+<td>전환 3%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>경쟁 앱 다수</td>
+<td>3종 묶음·시니어 UX로 차별</td>
+</tr>
+<tr>
+<td>단어 사전 저작권</td>
+<td>공개 사전·자체 구축</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>웹 버전 DAU 300 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.pocketgamer.biz/mobile-gaming-iap-dipped-2-as-ad-spend-climbed-in-h1-2026/" target="_blank" rel="noopener noreferrer">2026 H1 모바일 게임 IAP -2%, 광고비 증가</a></li>
+<li><a href="https://www.invenglobal.com/articles/27606/japan-mobile-game-revenue-surpasses-10-billion-in-2026-more-than-double-south-koreas" target="_blank" rel="noopener noreferrer">일본 모바일 게임 매출, 한국의 2배 이상</a></li>
+<li><a href="https://apps.apple.com/kr/app/id1560261225" target="_blank" rel="noopener noreferrer">가로세로 낱말퀴즈 (상식의 달인)</a></li>
+<li><a href="https://apps.apple.com/in/app/%ED%95%9C%EA%B8%80-%EC%8B%AD%EC%9E%90%EB%A7%90%ED%92%80%EC%9D%B4-%EC%9A%B0%EB%A6%AC%EB%A7%90-%EA%B2%A8%EB%A3%A8%EA%B8%B0/id6447067139?l=hi" target="_blank" rel="noopener noreferrer">한글 십자말풀이 - 우리말 겨루기</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="094_역직구_셀러_국가별_마진_계산기__큐텐_쇼피_아마존_.html">← 094. 역직구 셀러 국가별 마진 계산기 (큐텐·쇼피·아마존)</a><a class="next" href="096_한글_자모_합성_단어_퍼즐.html">096. 한글 자모 합성 단어 퍼즐 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

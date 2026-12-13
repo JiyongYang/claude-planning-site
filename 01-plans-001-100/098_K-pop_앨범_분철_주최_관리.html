@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>098. K-pop 앨범 분철 주최 관리 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>098</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="098-k-pop-앨범-분철-주최-관리">098. K-pop 앨범 분철 주최 관리</h1>
+<blockquote>
+<p>앨범 분철 주최자가 멤버별·구성품별 칸을 열고, 신청 → 입금 확인 → 개봉 결과(어떤 포카가 나왔는지) 공개 → 배송까지 처리하는 분철 전용 관리 도구. 28번 공구 엔진(입금 매칭·배송 상태)을 재사용한다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>K-pop</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>앨범 세트를 사서 멤버별 포카·구성품을 나눠 파는 '분철' 주최 팬</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>웹(PWA)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 2 · 운영 1)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>분철 1회 1,900원 / 월 4,900원 (28번과 통합 플랜)</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 대체 기획 (2026-11-05) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>28(공구 엔진 공유), 6, 60</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>'분철'은 랜덤 포카가 들어 있는 앨범 세트를 여러 명이 나눠 사는 K-pop 특유의 문화다. 주최자는 멤버별 신청 칸을 X·구글폼으로 받고, 입금 확인, 개봉 결과 사진 공유, 멤버별 배분, 배송을 수작업으로 한다. 칸 중복·미입금·'제 포카 뭐 나왔어요?' 문의가 반복된다. 분철 전용 도구는 검색에서 확인되지 않았다(28번 공구 조사에서 해외 GOM 도구만 확인).</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 앨범 5~30세트 규모 분철을 여는 팬</li>
+<li>페르소나 — 분철 주최 '채원'(23): 분철 1회 참여자 40명, 칸 정리·DM 응대에 주말 하루</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>분철 칸 설정(멤버별·구성품별 가격)</li>
+<li>신청(칸 선택·중복 방지·선착순)</li>
+<li>입금 매칭(28번 모듈)</li>
+<li>개봉 결과 공개 페이지(칸별 획득 포카 사진)</li>
+<li>배송 상태 공지</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>6번 포카 도감 자동 등록(참여자)</li>
+<li>해외 참여자 영어 페이지</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>주최자가 분철 생성 → X에 링크</li>
+<li>참여자 칸 신청·입금</li>
+<li>개봉 → 칸별 결과 사진 업로드</li>
+<li>배송·완료</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>분철 1회 1,900원(참여 50명까지)</li>
+<li>월 4,900원 무제한</li>
+<li>28번 공구와 통합 플랜 월 6,900원</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>구글폼 + X 스프레드시트</td>
+<td>분철 주최자의 실제 방법(지식 기반)</td>
+</tr>
+<tr>
+<td>GOMdrop, KpopTracker Host(28번 조사)</td>
+<td>해외 공구 주최 도구 — 분철 칸 구조는 아님</td>
+</tr>
+<tr>
+<td>번개장터·STAGE 포카 거래</td>
+<td>개별 포카 거래 — 분철 운영 기능 없음</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>28번 조사: 해외에서 공구 주최자 도구가 막 등장, 주최자들이 시트 템플릿을 구매</li>
+<li>번개장터 컬렉터블 거래액 2년 새 2배 — 포카 시장 성장</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>멤버별 칸 구조·선착순 중복 방지</li>
+<li>개봉 결과 공개로 신뢰 확보</li>
+<li>28번 엔진 재사용으로 개발비 최소</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>웹: Next.js(App Router) + Supabase(Postgres·Auth·Storage), Vercel 배포</li>
+<li>엑셀 처리: 브라우저에서 SheetJS로 파싱(원본 파일 서버 미저장), 양식별 매핑 프리셋 — 28번과 공통 입금 매칭</li>
+<li>칸 선착순: DB 트랜잭션 잠금으로 중복 방지</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>분철 주최자 5명 수작업 지원</td>
+<td>4명 재사용 의사</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~5주</td>
+<td>칸·신청·입금·결과 공개</td>
+<td>분철 30건</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>6주~</td>
+<td>회차권·통합 플랜</td>
+<td>유료 50건/월</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>개인 간 거래 분쟁</td>
+<td>결제 중개 없음, 기록 도구</td>
+</tr>
+<tr>
+<td>미성년 참여</td>
+<td>약관상 성인 이용, 주최자 책임 고지</td>
+</tr>
+<tr>
+<td>주소 개인정보</td>
+<td>배송 후 30일 삭제</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>수작업 지원 5명 중 재사용 의사 2명 이하면 28번의 모드로만 유지.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://fanlore.org/wiki/Group_order" target="_blank" rel="noopener noreferrer">GOM(공구 주최) 설명(Fanlore)</a></li>
+<li><a href="https://byline.network/2026/10/01_2918283/" target="_blank" rel="noopener noreferrer">번개장터 컬렉터블 거래액 2배</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="097_소규모_장비_렌터카_대여_예약장부.html">← 097. 소규모 장비·렌터카 대여 예약장부</a><a class="next" href="099_스트리머_시청자_사연_신청곡_접수_큐.html">099. 스트리머 시청자 사연·신청곡 접수 큐 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

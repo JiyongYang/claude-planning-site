@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>083. 인쇄소·현수막 업체 시안 확인·승인 링크 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>083</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="083-인쇄소-현수막-업체-시안-확인-승인-링크">083. 인쇄소·현수막 업체 시안 확인·승인 링크</h1>
+<blockquote>
+<p>인쇄소가 시안 이미지를 올리면 고객이 링크에서 위치를 찍어 수정 요청을 남기고, 버전별로 비교한 뒤 '이대로 인쇄' 승인 버튼을 누르게 해, 카톡 시안 왕복과 '승인한 적 없다' 분쟁을 없애는 시안 확인 도구.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>B2B 소규모</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>소규모 인쇄소·현수막·간판·굿즈 제작 업체</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>웹(PWA)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 2 · 운영 1)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>월 9,900원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 대체 기획 (2026-11-05) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>66(굿즈 작가 고객), 70</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>소규모 인쇄소·현수막 업체는 시안을 카톡으로 보내고 '여기 글씨 크게', '색 조금 진하게' 같은 수정 요청을 대화로 받는다. 버전이 섞여 이전 시안으로 인쇄하는 사고가 나고, 고객이 승인했는지 기록이 불분명해 재작업 분쟁이 생긴다. 해외에는 Printavo·YoPrint 같은 인쇄 주문 관리, Approval Studio 같은 시안 승인 도구가 있지만 국내 소형 업체용은 확인되지 않는다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 하루 시안 5~30건을 처리하는 현수막·스티커·명함·굿즈 제작 업체</li>
+<li>페르소나 — 현수막 업체 실장 '경민'(45): 시안 수정 왕복 하루 50회, 잘못된 버전 인쇄로 월 1~2회 재작업</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>주문별 시안 업로드(버전 자동 번호)</li>
+<li>고객 링크: 이미지 위 핀 코멘트, 버전 비교</li>
+<li>'이대로 인쇄' 승인 버튼(시각·이름 기록)</li>
+<li>주문 상태(시안 → 승인 → 인쇄 → 출고)</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>견적·입금 확인</li>
+<li>재주문(같은 시안 재인쇄)</li>
+<li>굿즈 작가 고객(66번)용 사양 체크리스트</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>주문 접수 → 시안 업로드</li>
+<li>고객에게 링크 전송</li>
+<li>핀 코멘트로 수정 요청 → 새 버전 업로드</li>
+<li>고객 승인 → 인쇄</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>월 9,900원(주문 무제한)</li>
+<li>무료: 월 10건</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Approval Studio (Shopify 연동)</td>
+<td>해외 시안 승인 도구</td>
+</tr>
+<tr>
+<td>Printavo, YoPrint</td>
+<td>해외 인쇄 주문 관리 SaaS</td>
+</tr>
+<tr>
+<td>PrintOS 등 인쇄 플랫폼</td>
+<td>대형 인쇄소용</td>
+</tr>
+<tr>
+<td>카톡 시안 전송</td>
+<td>국내 소형 업체의 실제 방법(지식 기반)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>해외 '인쇄 주문 관리 소프트웨어' 비교 페이지(2026) — 카테고리 형성</li>
+<li>Shopify 시안 승인 앱 존재 → 커스텀 인쇄 시장에서 승인 기록 수요</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>버전 번호·승인 기록으로 재작업 분쟁 예방</li>
+<li>고객은 앱 설치 없이 링크에서 핀 코멘트</li>
+<li>소형 업체용 저가 단일 기능</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>웹: Next.js(App Router) + Supabase(Postgres·Auth·Storage), Vercel 배포</li>
+<li>이미지 핀 코멘트: 좌표 저장 + 버전 비교 뷰어</li>
+<li>PDF 시안: 첫 페이지 이미지 변환(pdf.js)</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>인쇄 업체 5곳에 무료 링크 제공(수작업 업로드 지원)</td>
+<td>3곳 지속</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~5주</td>
+<td>버전·핀 코멘트·승인</td>
+<td>업체 15곳</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>6~8주</td>
+<td>구독</td>
+<td>유료 10곳</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>9주~</td>
+<td>견적·재주문</td>
+<td>유료 40곳</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>고객이 링크를 안 열고 카톡으로 답함</td>
+<td>카톡 미리보기 썸네일 + 승인 버튼 강조</td>
+</tr>
+<tr>
+<td>대용량 인쇄 파일</td>
+<td>시안은 미리보기 이미지만, 원본은 업체 보관</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>무료 제공 5곳 중 3곳 미만 지속 시 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://us.fitgap.com/search/order-management-software/print?page=1" target="_blank" rel="noopener noreferrer">인쇄 주문 관리 소프트웨어 비교(2026)</a></li>
+<li><a href="https://apps.shopify.com/approval-studio-integration?locale=ko" target="_blank" rel="noopener noreferrer">Approval Studio Integration(Shopify)</a></li>
+<li><a href="https://apps.shopify.com/yoprint?locale=ko" target="_blank" rel="noopener noreferrer">YoPrint(Shopify)</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="082_수리점_접수증_수리_진행_알림.html">← 082. 수리점 접수증·수리 진행 알림</a><a class="next" href="084_TCG_카드샵_싱글_재고_매장_대회_관리.html">084. TCG 카드샵 싱글 재고·매장 대회 관리 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

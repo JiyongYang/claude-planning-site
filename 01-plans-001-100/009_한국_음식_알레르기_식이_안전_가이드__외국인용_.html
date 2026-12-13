@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>009. 한국 음식 알레르기·식이 안전 가이드 (외국인용) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>009</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="009-한국-음식-알레르기-식이-안전-가이드-외국인용">009. 한국 음식 알레르기·식이 안전 가이드 (외국인용)</h1>
+<blockquote>
+<p>메뉴 '번역'은 파파고·관광공사·캐치테이블이 해결했으니, 한국 음식에 숨은 알레르기 재료(액젓·새우젓·땅콩 소스 등)를 판별하고 점원에게 보여줄 한국어 식이 카드를 주는 데 집중한다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>방한 관광객</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>알레르기·비건·할랄·종교 식단을 지키는 방한 외국인</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android 앱 + 웹</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●○○ <strong>3/5</strong> (개발 3 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 식이 카드 + 메뉴 50개 조회 / 여행 패스 $2.99(30일): 500개 DB 전체·오프라인</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>피벗(알레르기 특화) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>88(점원 응대 카드), 26(투어·체험 운영자)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>방한 외국인은 2026년 약 2,036만 명으로 전망되지만, 한국 음식은 육수·양념에 해산물·견과·돼지고기가 숨어 있어 번역만으로는 안전한지 알 수 없다. 여행 블로그마다 '식이 카드'를 직접 만들라고 안내할 만큼 정리된 도구가 없다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 견과·갑각류 알레르기, 비건, 할랄을 지키는 영미권·동남아·중동 여행객</li>
+<li>페르소나 — 32세 미국인 '에밀리': 땅콩 알레르기, 김밥·떡볶이에 뭐가 들었는지 몰라 편의점만 이용</li>
+<li>시장 신호: 알레르기 번역 앱(Allergy Translate)은 범용, 한국 음식 재료 DB 기반 앱은 확인되지 않음</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>대표 한국 음식 500개 재료 DB(숨은 재료 태깅: 멸치액젓, 새우젓, 굴소스, 돼지 육수 등)</li>
+<li>내 식이 프로필(알레르기·비건·할랄) → 메뉴별 위험도(안전/주의/위험)</li>
+<li>점원에게 보여주는 한국어 식이 카드(큰 글씨, 음성 재생)</li>
+<li>오프라인 동작</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>메뉴판 촬영 → 메뉴명 인식 → DB 매칭(번역은 외부 위임)</li>
+<li>88번 점원 카드와 연동한 '가게 쪽 확인' 흐름</li>
+<li>식당 예약 시 식이 요청 문구(구 26번 기능 흡수)</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>앱 설치 → 식이 프로필 선택</li>
+<li>메뉴 이름 검색 또는 촬영</li>
+<li>위험도와 숨은 재료 확인</li>
+<li>주문 시 한국어 식이 카드 보여주기</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료: 식이 카드 + 메뉴 50개 조회</li>
+<li>여행 패스 $2.99(30일): 500개 DB 전체·오프라인</li>
+<li>연 $9.99: 잦은 방문자</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>파파고 + 한국관광공사·캐치테이블 메뉴 번역</td>
+<td>관광공사와 캐치테이블이 협력해 식당 메뉴 번역을 강화(2022 보도). 가장 강한 무료 대체재</td>
+</tr>
+<tr>
+<td>MenuGuide, Menu Translator 등 메뉴 번역 앱</td>
+<td>AI 메뉴 촬영 번역 앱 다수</td>
+</tr>
+<tr>
+<td>ALMenu, Allergy Translate</td>
+<td>알레르기 중심 번역 앱</td>
+</tr>
+<tr>
+<td>haniseoul 등 식이 카드 가이드</td>
+<td>한국 여행 알레르기·식이 카드 가이드 블로그</td>
+</tr>
+<tr>
+<td>기타 대체재</td>
+<td>구글 렌즈/파파고가 대체. 음식 도메인 특화 정보와 알레르기 카드가 차별점.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>방한 외국인 2026년 약 2,036만명 전망(야놀자리서치) → 모수는 충분.</li>
+<li>결제·언어 불편 호소 보도가 이어짐 → 음식 주문 장벽도 지속.</li>
+<li>번역은 구글 렌즈/파파고가 강력한 무료 대체재.</li>
+<li>메뉴 '번역'은 파파고·구글·관광공사 협력으로 이미 레드오션.</li>
+<li>알레르기·식이 제한은 여행 블로그 가이드가 계속 만들어지는 영역 → 정보 수요는 있으나 한국 특화 앱은 약함.</li>
+<li>한국 음식은 숨은 알레르기 재료(액젓, 새우젓, 땅콩 소스 등)가 많아 일반 번역으로는 위험을 판단하기 어려움.</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>포지션을 '메뉴 번역'에서 '한국 음식 알레르기·식이 안전 가이드'로 좁힌다.</li>
+<li>대표 메뉴 500개에 숨은 재료(멸치액젓, 새우젓, 굴 소스 등)를 태깅한 DB가 핵심 자산.</li>
+<li>점원에게 보여주는 한국어 식이 카드(알레르기/비건/할랄/돼지고기 제외)를 무료로 주고, 메뉴 위험도 체크를 유료로 한다.</li>
+<li>88번(점원 응대 카드)과 짝을 이루면 손님-가게 양쪽을 연결할 수 있다.</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>Android: Kotlin + Jetpack Compose, Room(오프라인 저장), FCM 푸시 + iOS 대응(Kotlin Multiplatform 또는 Flutter 검토)</li>
+<li>DB: 정적 JSON 번들(오프라인), 업데이트는 원격 버전 관리</li>
+<li>면책: '의학적 판단 아님, 최종 확인은 점원에게' 고지</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~3주</td>
+<td>메뉴 100개 재료 가이드를 영어 웹페이지로 공개</td>
+<td>월 방문 3,000</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>4~8주</td>
+<td>앱·식이 카드·500개 DB</td>
+<td>설치 2,000</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>9~12주</td>
+<td>여행 패스</td>
+<td>결제 2%</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>13주~</td>
+<td>촬영 인식, 88번 연동</td>
+<td>월 결제 300건</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>재료 정보 오류로 인한 건강 사고</td>
+<td>식당별 레시피 차이 고지 + '위험/주의' 보수적 판정 + 점원 확인 카드 필수</td>
+</tr>
+<tr>
+<td>유입 채널 부족</td>
+<td>알레르기 커뮤니티(레딧 등)·여행 블로거 제휴</td>
+</tr>
+<tr>
+<td>범용 번역기와 비교</td>
+<td>번역이 아닌 재료 판별에 집중</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>영어 가이드 웹페이지 월 방문 3,000 미만, 또는 앱 출시 후 2개월간 여행 패스 결제 1% 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.newsis.com/view/NISX20251229_0003457679" target="_blank" rel="noopener noreferrer">2026 외국인 관광객 2,036만명 전망(야놀자리서치)</a></li>
+<li><a href="https://www.dailian.co.kr/news/view/1335427/" target="_blank" rel="noopener noreferrer">방한 외국인 만족 앱 보도</a></li>
+<li><a href="https://www.mt.co.kr/article/2026052413381924159" target="_blank" rel="noopener noreferrer">외국인 결제 불편 보도</a></li>
+<li><a href="https://sports.khan.co.kr/article/202607150304003" target="_blank" rel="noopener noreferrer">크리에이트립 2026 상반기 인바운드 트렌드</a></li>
+<li><a href="https://v.daum.net/v/20221229165605313" target="_blank" rel="noopener noreferrer">KTO-캐치테이블 메뉴 번역 협력</a></li>
+<li><a href="https://www.nationthailand.com/lifestyle/food/40023547" target="_blank" rel="noopener noreferrer">메뉴 번역 업그레이드 기사</a></li>
+<li><a href="https://apps.apple.com/app/id1366620257" target="_blank" rel="noopener noreferrer">Allergy Translate</a></li>
+<li><a href="https://www.haniseoul.com/travels/korea/korea-dietary-card-guide" target="_blank" rel="noopener noreferrer">한국 식이 카드 가이드</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="008_생일카페_대관_특전_현황_관리__카페_주최자용_.html">← 008. 생일카페 대관·특전 현황 관리 (카페·주최자용)</a><a class="next" href="010_K-뷰티_살롱_외국인_고객_상담_예약_시트.html">010. K-뷰티 살롱 외국인 고객 상담·예약 시트 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

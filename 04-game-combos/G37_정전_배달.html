@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G37. 정전 배달 (가칭) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G37</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g37-정전-배달-가칭">G37. 정전 배달 (가칭)</h1>
+<blockquote>
+<p>도시 전체가 정전된 밤, 배터리가 줄어드는 손전등 하나로 순찰 드론과 어둠을 피해 약·양초·분유를 배달하는 탑다운 잠입 경로 퍼즐.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>잠입 / 경로 계획 퍼즐 (탑다운 2D, 전투 없음)</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>빛·시야 기반 잠입(Mark of the Ninja·Intravenous 계열) + 배달 경로 계획(Death Stranding 계열의 &quot;길 고르기&quot;, 순회 경로 최적화) + 제약: 손전등 배터리, 손전등 빛은 길을 보여주지만 나도 드러낸다</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Steam(PC) — 마우스로 손전등 방향을 조준하는 조작과 조명 연출이 PC에 맞음. 모바일은 나중</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>전투 없는 잠입·퍼즐을 좋아하는 유저, 분위기 있는 짧은 소품 선호층, 스트리머(긴장 연출)</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>프리미엄 $7.99, 무료 데모(첫 동네 3밤)</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (코드 3 · 아트 2 · 콘텐츠 3)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>틈새</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>A</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G39(소음·잠입), G35(직접 공격 없는 유도)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>빛 안에 있으면 발각, 그림자는 안전</td>
+<td>Mark of the Ninja, Intravenous</td>
+<td>빛의 주인이 플레이어 자신. 손전등을 켜야 길·장애물이 보이지만 켜는 순간 순찰에 보인다</td>
+<td>닌자·총격 전투, 캐릭터, 아트, 레벨, 장비·스킬 체계</td>
+</tr>
+<tr>
+<td>배달 = 어떤 길로 갈지 고르는 재미</td>
+<td>DEATH STRANDING 계열</td>
+<td>출발 전 낮의 지도를 30초 보고 순서·경로를 정한 뒤, 어둠 속에서 기억으로 간다</td>
+<td>3D 지형 이동, 세계관, 연결 시스템, 비동기 구조물 공유</td>
+</tr>
+<tr>
+<td>순회 경로 최적화</td>
+<td>순회 판매원 문제형 퍼즐 일반</td>
+<td>주문마다 &quot;급함(약)·무거움(생수)·깨짐(계란)&quot; 속성 → 순서가 곧 난이도</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>잠입 게임은 &quot;어디가 어두운가&quot;를 읽는 게임인데, 이 게임은 어둠을 내가 지우는 데 배터리라는 비용이 든다. 빛이 정보이자 위험이자 자원이 된다.</li>
+<li>배달 경로 계획은 출발 전의 &quot;생각하는 재미&quot;, 잠입은 실행 중의 &quot;긴장하는 재미&quot;라 서로의 빈 곳을 채운다.</li>
+<li>배달을 마친 집은 창가에 촛불을 켠다 → 동네 빛 지도가 바뀌어 다음 배달 길이 쉬워지기도, 내가 더 잘 보이기도 한다. 한 밤 안에서 내 행동이 맵을 바꾸는 구조.</li>
+<li>전투가 없어 콘텐츠(적 종류·무기)가 적게 들고, 레벨은 &quot;블록 조합 + 순찰·주문 무작위&quot;로 늘린다.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간(1~5초)</strong>: 손전등을 끈 채 벽을 따라 걷다가, 갈림길에서 짧게 켜서 길을 확인하고 바로 끈다. 드론 탐조등이 지나가면 그림자에 멈춘다.</li>
+<li><strong>한 판(한 밤, 8~15분)</strong>: 주문 3~6건을 받고 낮 지도를 잠깐 본 뒤 출발 → 배달할 때마다 그 집에 불이 켜짐 → 배터리·시간 안에 모두 배달하고 귀가하면 성공. 들키면 배달물 하나를 잃고 가까운 안전 지점(편의점 발전기 앞)에서 재개.</li>
+<li><strong>판과 판 사이(메타)</strong>: 동네 주민 신뢰도가 쌓이면 도움이 열린다(사다리를 내려주는 집, 개를 묶어두는 집, 배터리를 충전해 주는 가게). 동네(블록 세트)가 바뀌며 새 장애물(물 고인 길의 늘어진 전선, 계단 많은 언덕)이 등장한다.</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>화면: 위에서 본 깜깜한 골목. 내 주변 반경 1칸만 희미하게 보인다. &quot;주문 3건 — 할머니 약(급함), 3층 분유, 편의점 앞 양초 수령&quot;.</li>
+<li>출발 전 낮 지도 30초: 순찰 드론 경로가 점선으로 보인다. 약 → 양초 → 분유 순서로 정한다.</li>
+<li>손전등을 켜자 앞이 넓게 보이지만 배터리 게이지가 줄고, 멀리 드론이 방향을 튼다. 바로 끄고 담벼락 그림자로 붙는다.</li>
+<li>드론 탐조등이 지나간 뒤 할머니 집 도착 → 약 전달. 창가에 촛불이 켜져 골목 일부가 밝아진다(이제 이 골목은 숨기 어렵다).</li>
+<li>편의점에서 양초를 받고 배터리를 30% 충전. 분유 집으로 가는 지름길은 방금 밝아진 골목 — 돌아갈지, 드론이 지나간 직후 뛰어갈지 고른다.</li>
+<li>뛰어서 통과하다 발소리에 개가 짖고 드론이 다가온다. 손전등을 끄고 계단 아래에 숨어 통과.</li>
+<li>3층 분유 배달 후 귀가. 결과: 배달 3/3, 배터리 12% 남음, 주민 신뢰 +2 → &quot;옆집이 사다리를 내려주기로 했습니다&quot;.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>탑다운 이동(걷기·뛰기·멈춤)과 2D 조명·그림자(손전등 원뿔, 창문 빛, 드론 탐조등)</li>
+<li>배터리 자원과 충전 지점</li>
+<li>순찰 드론 시야 판정(빛 안 + 시야 원뿔 = 발각), 소리 판정(뛰기 = 소음 반경)</li>
+<li>주문 속성(급함·무거움·깨짐)과 낮 지도 미리보기</li>
+<li>배달 완료 시 촛불 점등으로 빛 지도 변화</li>
+<li>블록 조합식 동네 1곳(밤 10개), 로컬 저장</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>동네 3곳, 주민 신뢰도 도움 시스템</li>
+<li>장애물 종류 확장(늘어진 전선 웅덩이, 계단, 셔터 소음)</li>
+<li>오프라인 데일리 밤(날짜 시드로 블록·주문 조합)</li>
+<li>접근성: 발각 경고 강조, 배터리 무제한 연습 모드</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>모바일 이식(손전등 = 드래그 조준)</li>
+<li>레벨 에디터</li>
+<li>순위표(온라인 — 개인정보 처리 필요, 기본 범위에서 제외)</li>
+<li>의존 관계: 조명·시야 판정 → 배터리·순찰 → 주문·지도 → 촛불 빛 지도 → 신뢰도·데일리.</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li><strong>아트</strong>: 위에서 본 골목 타일셋 1~3종, 주인공·드론·개 스프라이트 몇 개. 대부분 화면이 어두워 아트 디테일 요구가 낮고 조명이 분위기를 만든다 → 1인 제작 가능.</li>
+<li><strong>데이터 주도·절차 생성</strong>: 손으로 만든 &quot;블록&quot;(골목 한 구획) 30~50개를 조합해 동네를 만들고, 순찰 경로·주문 위치·충전 지점을 시드로 배치. 레벨을 통째로 손으로 만들 필요를 줄인다.</li>
+<li><strong>사운드</strong>: 정전된 도시의 앰비언스, 발소리, 드론 모터음 — 효과음 라이브러리로 충분. 음악은 최소.</li>
+<li><strong>외주</strong>: 필수 아님. 표지 일러스트(스토어 캡슐)만 외주 고려.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li><strong>가격 근거</strong>: 검색에서 확인한 유사 잠입·분위기 소품 가격대 — Intravenous ₩21,500, Corner Shop: NightShift ₩21,470(검색 시점 표시가). 1인 소품·전투 없음이라 그보다 낮은 $7.99로 잡는다.</li>
+<li><strong>순수입 계산(가정: 환율 1,400원/$, 부가세 10% 제외, Steam 30%)</strong>: 7.99 ÷ 1.1 × 0.7 × 1,400 ≈ <strong>7,120원/장</strong>. 할인·지역 가격 반영 실효가 70% 가정 시 ≈ 4,980원/장.</li>
+<li><strong>1차 목표 누적 600만 원</strong>: 약 <strong>850장</strong>(실효가 기준 약 1,210장).</li>
+<li><strong>확장 목표 누적 3,600만 원</strong>: 약 <strong>5,060장</strong>(실효가 기준 약 7,230장).</li>
+<li><strong>판매량 가정(모두 가정)</strong>: 위시리스트 → 출시 초기 구매 전환 10~20%로 보면 1차 목표에 위시리스트 약 4,300~8,500. 리뷰 1개당 판매 30~60장 추정이면 850장 ≈ 리뷰 15~30개. 데모(무료 3밤)의 위시리스트 전환이 핵심 지표.</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<blockquote>
+<p>&quot;(한국어)&quot;는 Steam이 한국어 리뷰만 집계한 값이라 전체 리뷰 수보다 작다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Last Courier</td>
+<td>Steam</td>
+<td>발표 예정(리뷰 없음)</td>
+<td>도시 배달 계약 + 잠입·호러</td>
+<td>1인칭 좀비 생존 호러. 손전등 배터리·빛 지도 구조인지 (확인 필요)</td>
+</tr>
+<tr>
+<td>Death Delivery</td>
+<td>Steam</td>
+<td>출시 예정(리뷰 없음)</td>
+<td>&quot;delivery&quot; 잠입 검색 상위</td>
+<td>내용 (확인 필요)</td>
+</tr>
+<tr>
+<td>Dreadful Delivery</td>
+<td>Steam</td>
+<td>리뷰 요약 없음(출시됨, ₩11,000)</td>
+<td>야간 위험 배달</td>
+<td>손전등·잠입 요소 (확인 필요)</td>
+</tr>
+<tr>
+<td>DEATH STRANDING 2: ON THE BEACH</td>
+<td>Steam</td>
+<td>93%·532(한국어)</td>
+<td>배달 경로 계획이 핵심 재미</td>
+<td>AAA 3D, 정전·손전등 제약 없음, 가격대 전혀 다름</td>
+</tr>
+<tr>
+<td>Intravenous</td>
+<td>Steam</td>
+<td>91%·2,937</td>
+<td>탑다운 시점, 빛·그림자 잠입</td>
+<td>총격 전투 중심, 배달·경로 계획 없음</td>
+</tr>
+<tr>
+<td>Corner Shop: NightShift</td>
+<td>Steam</td>
+<td>83%·226</td>
+<td>야간·도시 분위기</td>
+<td>편의점 운영, 잠입 아님</td>
+</tr>
+<tr>
+<td>Nightmare Courier</td>
+<td>itch.io</td>
+<td>(집계 없음)</td>
+<td>배달 + 손전등 배터리</td>
+<td>공장 내부 호러 소품, 상업 출시 아님</td>
+</tr>
+<tr>
+<td>Last Light</td>
+<td>Steam</td>
+<td>(확인 필요)</td>
+<td>손전등 배터리 + 숨기</td>
+<td>배달 없음, 호러</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li><strong>Steam &quot;blackout delivery&quot;</strong>: Corner Shop: NightShift(83%·226), Contract Cooks, NIGHT SHIFT: HAUNTED MALL 등. 정전 배달 게임은 상위에 없음.</li>
+<li><strong>Steam &quot;stealth delivery&quot;</strong>: DEATH STRANDING 2(93%·532 한국어), <strong>Death Delivery(출시 예정)</strong>, <strong>Last Courier(발표 예정)</strong>, Plains of Pain 등.</li>
+<li><strong>Steam &quot;flashlight stealth&quot;</strong>: Intravenous(91%·2,937), 침입자, Hunt Me 등 호러·잠입. 배달 결합은 없음.</li>
+<li><strong>Google Play &quot;정전 배달&quot;</strong>: 배달의민족·쿠팡이츠·요기요 등 실제 배달 앱만. 게임 없음.</li>
+<li><strong>Google Play &quot;delivery stealth&quot;</strong>: Uber Eats, DoorDash 등 배달 앱과 무관 앱. 게임 없음.</li>
+<li><strong>Google Play &quot;flashlight stealth game&quot;</strong>: Stealth Master, Stealth Hitman, Stealth Killer 등 암살 하이퍼캐주얼만. 손전등·배달 결합 없음.</li>
+<li><strong>이름 확인 검색(Steam)</strong>: &quot;Last Courier&quot; → 발표 예정. &quot;Dreadful Delivery&quot; → 출시됨, 리뷰 요약 없음, ₩11,000. 같은 검색에서 Tom the Postgirl(97%·363, 배달 서사), Totally Reliable Delivery Service(75%·1,766, 물리 배달 코미디)도 보였으나 잠입·정전 요소는 없음.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>빛·그림자 잠입은 검증된 장르(Intravenous 리뷰 약 2,900개). 배달 경로 계획은 대형작(DEATH STRANDING)이 &quot;배달도 게임이 된다&quot;는 인식을 만들어 두었다.</li>
+<li>&quot;정전 + 배달 + 손전등&quot;을 직접 묶은 상업작은 상위 결과에 없다. 가장 가까운 Last Courier는 1인칭 좀비 호러로 톤과 시점이 다르다(상위 결과만 본 한계).</li>
+<li>모바일에는 이 조합의 게임이 검색되지 않았다(검색어가 실제 배달 앱에 묻힘).</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ol>
+<li><strong>빛 = 정보·위험·자원</strong>: 손전등을 켜야 보이고, 켜면 보인다. 배터리가 그 선택에 비용을 매긴다.</li>
+<li><strong>내 배달이 맵을 바꾼다</strong>: 배달한 집의 촛불이 빛 지도를 바꿔 같은 밤 안에서 경로 판단이 계속 달라진다.</li>
+<li><strong>호러가 아닌 &quot;따뜻한 긴장&quot;</strong>: 좀비·괴물 없이, 정전된 동네에 필요한 물건을 가져다주는 이야기. 주민 신뢰도로 동네가 도와준다.</li>
+<li><strong>전투 없음</strong>: 들키면 실패가 아니라 배달물 하나를 잃고 재개 — 잠입 초심자도 끝까지 간다.</li>
+</ol>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임 규칙·구성 유사성</td>
+<td>대법원 2017다212095 — 규칙 자체는 아이디어, 선택·배열·조합이 창작적이면 보호</td>
+<td>하</td>
+<td>빛 잠입·경로 계획은 장르 일반 원리. 참고작의 레벨·장비·연출 순서를 옮기지 않는다</td>
+</tr>
+<tr>
+<td>이름·트레이드드레스</td>
+<td>원작 명칭·캐릭터·UI·아트 연상 금지</td>
+<td>하</td>
+<td>스토어 설명에 참고작 이름 사용 금지, 배달원·드론 디자인 독자 설계</td>
+</tr>
+<tr>
+<td>실제 기업·기관 연상</td>
+<td>배달 플랫폼 상표, 실제 단속 기관</td>
+<td>하</td>
+<td>가상의 동네·가상의 &quot;정전 통제 드론&quot;. 실제 배달 앱 로고·색상·명칭 사용 금지</td>
+</tr>
+<tr>
+<td>등급분류</td>
+<td>공통 기준 3</td>
+<td>하</td>
+<td>폭력 없음, 긴장 연출만. 스토어 설문 정확히 작성 (세부 확인 필요)</td>
+</tr>
+<tr>
+<td>에셋 라이선스</td>
+<td>공통 기준 6</td>
+<td>하</td>
+<td>효과음·폰트 상업 이용 라이선스 기록</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li><strong>재미 가설의 강도: 상</strong> — &quot;켜면 보이고, 켜면 보인다&quot;는 한 문장으로 설명되는 긴장. 배달 경로 계획이 판마다 다른 결정을 만든다.</li>
+<li><strong>유사작 밀도: 틈새</strong> — 빛 잠입·배달 각각은 흔하나 이 조합은 상위 결과에 드물다.</li>
+<li><strong>제작량: 중하</strong> — 어두운 화면이라 아트 부담이 낮고, 블록 조합으로 레벨을 늘린다. 잠입 AI 조정이 가장 손이 많이 간다.</li>
+<li><strong>유통: 중상</strong> — 트레일러 한 컷(어둠 속 손전등 원뿔과 드론 탐조등)이 강하고, 데모로 체험시키기 좋다.</li>
+<li><strong>1인 적합성: 상</strong> — 서버 없음, 싱글 프리미엄, 버그는 패치로 비동기 대응.</li>
+<li><strong>종합: A</strong> — 재미 가설이 분명하고, 조합이 비어 있으며, 1인이 감당할 제작량이다. 우선 검증 대상.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li><strong>엔진</strong>: Godot 4 — 2D 조명(PointLight2D)·그림자(LightOccluder2D)가 내장이라 구현 비용이 낮다.</li>
+<li><strong>핵심 시스템</strong>: 빛 노출도 계산(플레이어 위치의 밝기 샘플링 → 발각 판정), 순찰 상태 머신(순찰·의심·추적·복귀), 소음 반경, 배터리, 주문 큐.</li>
+<li><strong>데이터 주도</strong>: 블록 정의(타일·차폐물·숨을 곳), 동네 조합 규칙, 주문 속성 표, 순찰 경로 템플릿을 JSON/리소스로.</li>
+<li><strong>저장</strong>: 로컬 저장(진행·신뢰도·데일리 기록), Steam Cloud.</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>예상 문의: 발각 판정이 억울하다, 특정 블록 조합에서 길이 막힌다(절차 생성 버그).</li>
+<li>대응: 발각 직전 경고 연출로 억울함을 줄이고, 블록 조합 검증기(경로 존재 확인)를 빌드에 포함. 막힘 신고는 시드 번호로 재현 → 패치. 모두 비동기.</li>
+<li>서버·라이브 이벤트 없음.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>회색 상자 프로토타입(블록 5개, 밤 3개) 플레이테스트에서 &quot;한 판 더&quot; 비율 50% 미만이면 중단.</li>
+<li>손전등을 &quot;거의 안 켜고 깬다&quot; 또는 &quot;계속 켜고 깬다&quot;는 플레이가 과반이면(빛 선택이 의미 없음) 배터리·발각 규칙을 재설계하고, 재설계 후에도 같으면 중단.</li>
+<li>데모 공개 후 데모 플레이어 대비 위시리스트 전환이 낮고(예: 10% 미만) 위시리스트가 1차 목표 필요치(약 4,300)의 절반에 못 미치면 범위를 동네 1곳 소품으로 줄인다.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/4385370/" target="_blank" rel="noopener noreferrer">Last Courier — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2357920/" target="_blank" rel="noopener noreferrer">Death Delivery — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3280350/" target="_blank" rel="noopener noreferrer">DEATH STRANDING 2: ON THE BEACH — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1486630/" target="_blank" rel="noopener noreferrer">Intravenous — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3306990/" target="_blank" rel="noopener noreferrer">Corner Shop: NightShift — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3194940/" target="_blank" rel="noopener noreferrer">Dreadful Delivery — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2257440/" target="_blank" rel="noopener noreferrer">Tom the Postgirl — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1011670/" target="_blank" rel="noopener noreferrer">Totally Reliable Delivery Service — Steam</a></li>
+<li><a href="https://windowlessdev.itch.io/nightmare-courier" target="_blank" rel="noopener noreferrer">Nightmare Courier — itch.io</a></li>
+<li><a href="https://play.google.com/store/search?q=%EC%A0%95%EC%A0%84%20%EB%B0%B0%EB%8B%AC&amp;c=apps" target="_blank" rel="noopener noreferrer">Google Play 검색 &quot;정전 배달&quot;</a></li>
+<li>원작 명칭·캐릭터·아트·음악·레벨·고유 수치·고유 효과는 사용하지 않는다. 참고작은 원리(메커닉) 설명에만 언급한다.</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G36_공이_파티원.html">← G36. 공이 파티원 (가칭)</a><a class="next" href="G38_한_버튼_등반.html">G38. 한 버튼 등반 (가칭) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

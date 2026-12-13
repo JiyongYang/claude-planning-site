@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G05. 물길 정원 (가칭: 비탈 정원의 물길) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G05</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g05-물길-정원-가칭-비탈-정원의-물길">G05. 물길 정원 (가칭: 비탈 정원의 물길)</h1>
+<blockquote>
+<p>높이가 다른 육각 타일을 한 장씩 이어 붙여 산비탈 정원을 만든다. 샘에서 나온 물은 낮은 곳으로만 흐르고, 물이 닿은 타일에서만 꽃과 작물이 자란다. 물길이 막히면 웅덩이가 넘치고, 잘 이어진 물길은 점수와 새 타일을 준다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>퍼즐 / 타일 배치 (느긋한 전략)</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>타일을 한 장씩 이어 풍경을 넓히는 원리(Dorfromantik) + 파이프 연결로 물을 목적지까지 흘리는 원리(물 흐름 퍼즐 장르) + 제약: 타일마다 높이가 있고 물은 아래로만 흐른다</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Steam(PC) 우선 — 3D 지형 회전·확대가 마우스에 적합. 모바일은 '나중'</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>느긋한 타일 배치 게임 플레이어, 짧은 한 판(20~40분)을 원하는 퍼즐·정원 꾸미기 선호층</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>프리미엄 $7.99 (무료 데모: 첫 지형 1개)</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (코드 3 · 아트 3 · 콘텐츠 2) — 높이 있는 3D 타일과 물 표현</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>틈새</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>중 (원작 타일 미감·UI 연상 소지)</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G24(섬 배치 + 생태), G02(흐름 연결), G08(성장 퍼즐)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>무작위로 뽑힌 타일을 한 장씩 이어 붙이고, 가장자리 일치로 점수, 과제 달성 시 타일 보충</td>
+<td>Dorfromantik</td>
+<td>일치 기준이 '풍경 종류'가 아니라 <strong>물길 입·출구와 높이 차</strong>. 과제는 &quot;이 꽃밭까지 물 대기&quot;</td>
+<td>마을·숲·철도 타일 종류, 저채도 파스텔 미감, 퀘스트 깃발 UI, 음악, 고유 점수 규칙</td>
+</tr>
+<tr>
+<td>물이 연결된 경로를 따라 흐르고 끊기면 실패</td>
+<td>파이프·물 흐름 퍼즐(장르 일반)</td>
+<td>회전·교체가 아니라 '배치 후 고정', 흐름은 높이로 결정(물레·수차 타일만 한 단 올림)</td>
+<td>특정 앱의 레벨·타일 디자인</td>
+</tr>
+<tr>
+<td>신규 제약</td>
+<td>—</td>
+<td>타일 높이 0~4단. 물은 같은 높이 또는 아래로만, 높은 곳에 갇히면 웅덩이 → 넘치면 주변 타일 침수(감점)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Dorfromantik류의 약점은 &quot;어디 놓아도 대충 괜찮다&quot;는 느슨함이고, 물 흐름 퍼즐의 약점은 정답이 하나인 레벨 소모형이라는 점이다. 높이 + 중력 규칙은 느긋한 무한 배치에 '되돌릴 수 없는 결정'의 무게를 주고, 동시에 정답 레벨 없이도 퍼즐이 계속 생긴다.</li>
+<li>물이 흐르는 모습과 꽃이 피는 반응이 즉각적인 시각 보상이 된다. 계단식 논·산비탈 정원이라는 그림이 스크린샷에 강하다.</li>
+<li>웅덩이·침수는 실패를 '한 판 종료'가 아니라 '풍경이 변하는 결과'로 만들어 느긋함을 해치지 않는다.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간(초 단위)</strong>: 손에 든 타일을 회전하며 놓을 자리 미리보기 → 물이 어디로 흘러갈지 반투명 예측 선 표시 → 배치 → 물이 흘러 들어가며 꽃 개화.</li>
+<li><strong>한 판(20~40분)</strong>: 남은 타일 더미가 0이 될 때까지 배치. 샘 2~3개, 목적지(꽃밭·논·연못) 과제 달성 시 타일 보충. 끝에 정원 전체 점수.</li>
+<li><strong>판과 판 사이(메타 진행)</strong>: 점수 누적으로 새 타일 종류(수차·대나무 홈통·저수지·폭포) 해금, 새 지형(계곡·화산 기슭·섬) 해금. 완성 정원 사진 앨범.</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>첫 판: 화면 가운데 높이 3단짜리 샘 타일 하나. 손에는 높이 2단 물길 타일. 미리보기에서 물이 샘 → 새 타일로 흐르는 선이 보인다.</li>
+<li>배치하자 물이 흘러 내려가고, 타일 위 풀밭에 작은 꽃이 핀다.</li>
+<li>다음 타일은 높이 3단. 샘 옆에 놓으면 물이 갈 곳이 없어 웅덩이가 생긴다는 경고. 반대편에 놓는다.</li>
+<li>오른쪽 아래에 '연꽃 연못까지 물 대기' 과제 깃발이 나타난다. 높이 1단 타일을 찾기 위해 타일 더미의 다음 3장을 확인한다.</li>
+<li>계단처럼 2단 → 1단 → 0단으로 내려가는 물길이 이어지고 연못에 도달. 타일 5장 보충.</li>
+<li>실수로 높이 2단 막힘 타일을 물길 끝에 놓아 웅덩이가 생기고, 넘친 물이 옆 작물 타일을 침수시켜 감점.</li>
+<li>타일이 바닥나 판 종료. 완성된 계단 정원을 회전시켜 앨범에 저장. 점수로 '수차' 타일이 해금된다.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>육각 격자, 타일 회전·배치, 가장자리 입출구 데이터</li>
+<li>높이 기반 흐름 계산(그래프 탐색), 웅덩이·넘침 처리</li>
+<li>물이 닿은 타일의 식생 상태 변화(단계 2~3개)</li>
+<li>타일 더미(가중 무작위), 과제(목적지 물 대기), 점수</li>
+<li>타일 종류 12개, 지형 1개, 저장(진행 중 판 이어하기)</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>특수 타일(수차: 한 단 올림, 홈통: 높이 무시 연결, 저수지)</li>
+<li>지형 3개 추가, 메타 해금</li>
+<li>퍼즐 모드(고정 타일 세트로 모든 목적지 물 대기 — 정답형 레벨 30개)</li>
+<li>사진 모드</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>
+<p>오늘의 시드(로컬 생성)</p>
+</li>
+<li>
+<p>모바일 이식</p>
+</li>
+<li>
+<p>계절 변화(물 증발·비)</p>
+</li>
+<li>
+<p>의존 관계: 격자·타일 데이터 → 흐름 계산 → 식생 반응 → 과제·점수 → 특수 타일·메타 해금(추가) → 퍼즐 모드(흐름 계산 재사용).</p>
+</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li><strong>1인 제작 가능성</strong>: 중. 높이 있는 육각 타일 3D 모델이 필요하나, 단순한 로우폴리 + 정점 색상이면 1인 제작 가능(타일 12~20종).</li>
+<li><strong>절차적·데이터 주도로 줄일 수 있는 부분</strong>: 타일 = 높이 + 6면 입출구 비트마스크 + 지면 종류 데이터. 모델은 '기본 기둥 + 위 장식'을 조합해 생성. 식생은 파티클·인스턴싱으로 처리. 물은 흐름 경로를 따라가는 셰이더 하나로 통일.</li>
+<li><strong>외주가 필요한 부분</strong>: 음악·환경음, 스토어 캡슐 아트.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li><strong>가격</strong>: $7.99. 근거 — Dorfromantik $13.99, River Towns $14.99, Zenden $5.99, One Drop Garden $7.99, Planetiles ₩2,200.</li>
+<li><strong>1장당 순수입(가정)</strong>: $7.99 ÷ 1.1 × 0.7 × 0.75 × ₩1,400 ≈ <strong>₩5,339</strong></li>
+<li><strong>1차 목표 600만 원</strong>: ≈ <strong>1,124장</strong></li>
+<li><strong>확장 목표 3,600만 원</strong>: ≈ <strong>6,743장</strong></li>
+<li><strong>판매량 가정(모두 가정)</strong>: 누적 판매 ≈ 위시리스트 × 0.5~1 → 위시리스트 약 1,100~2,250개 필요. 느긋한 타일 배치 장르는 '코지 게임' 할인 행사·큐레이터 노출이 크다고 가정(효과 확인 필요). River Towns(리뷰 186개)처럼 중간 규모 성과가 나면 확장 목표 근처(리뷰당 30~60장 경험칙 가정 시 5,600~11,000장).</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dorfromantik</td>
+<td>Steam</td>
+<td>영어 리뷰 15,880개 중 96% (한국어 311개 중 91%)</td>
+<td>타일 한 장씩 잇기, 과제로 타일 보충</td>
+<td>높이·물 흐름 없음. 원리 참고작이자 장르 기준점</td>
+</tr>
+<tr>
+<td>River Towns</td>
+<td>Steam</td>
+<td>186개 중 88% ($14.99)</td>
+<td>강가 퍼즐 배치</td>
+<td>건물 모양 배치 퍼즐, 물 흐름 시뮬 아님</td>
+</tr>
+<tr>
+<td>One Drop Garden</td>
+<td>Steam</td>
+<td>리뷰 없음(신작, $7.99)</td>
+<td>물 한정·꽃 연쇄 개화 정원 퍼즐</td>
+<td>물방울 낙하 지점 선택형, 타일 배치 아님. 가장 가까운 '물+정원' 신작</td>
+</tr>
+<tr>
+<td>Plentiful</td>
+<td>Steam</td>
+<td>매우 긍정적, 97개 중 91%</td>
+<td>지형을 바꾸면 물·식물이 반응</td>
+<td>블록 샌드박스 생존, 퍼즐 아님</td>
+</tr>
+<tr>
+<td>Plan B: Terraform</td>
+<td>Steam</td>
+<td>매우 긍정적, 3,705개 중 91%</td>
+<td>물·지형 시뮬</td>
+<td>행성 테라포밍 경영</td>
+</tr>
+<tr>
+<td>Flow Water 3D Puzzle</td>
+<td>Steam</td>
+<td>리뷰 없음</td>
+<td>3D 물 흐름 퍼즐</td>
+<td>정답형 파이프 퍼즐 추정 (세부 확인 필요)</td>
+</tr>
+<tr>
+<td>Zenden</td>
+<td>Steam</td>
+<td>11개 중 100%</td>
+<td>정원 꾸미기 퍼즐</td>
+<td>장식 배치, 물 흐름 없음</td>
+</tr>
+<tr>
+<td>Bloomflow: Garden Pipes Puzzle</td>
+<td>Google Play</td>
+<td>10+ 다운로드</td>
+<td>파이프 연결로 정원에 물 대기</td>
+<td>슬라이드 타일 정답형 100레벨</td>
+</tr>
+<tr>
+<td>Cherry Creek / Riverside / Vandstrom</td>
+<td>itch.io(웹 검색)</td>
+<td>스토어 리뷰 없음</td>
+<td>강 타일 회전·배치로 물길 연결</td>
+<td>높이·중력 규칙 없음, 소품·잼 규모</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li><strong>Steam</strong>
+<ul>
+<li><code>water flow tile</code>: Flow Water 3D Puzzle, Plan B: Terraform(3,705개 91%), Water TD(217개 85%), Dirt Town, Dorfromantik.</li>
+<li><code>river tile placement</code>: Dorfromantik, Tiny Kingdoms·Hexscapes·Crowns &amp; Tiles(출시 전), Planetiles(73개 78%), Tower Dominion — 타일 배치 신작이 다수 대기 중.</li>
+<li><code>water garden puzzle</code>: Saikei(데스크톱 수조 샌드박스, 출시 예정), Flow Water 3D Puzzle, One Drop Garden, Zenden, The Greenening(591개 95%).</li>
+<li><code>water flows downhill</code>: Plentiful(97개 91%), Terraglass(출시 예정), Water TD.</li>
+<li><code>elevation water puzzle</code>: 관련작 없음.</li>
+</ul>
+</li>
+<li><strong>Google Play</strong>
+<ul>
+<li><code>물 흐름 퍼즐</code>: 물 정렬(Water Sort)류가 상위를 독점. 흐름 연결 퍼즐은 Water Loop Puzzle 정도.</li>
+<li><code>water flow tile garden</code>: Garden Sort, Tile Garden(매치3), Water Flow, Bloomflow: Garden Pipes Puzzle 등. 높이 기반 배치형 없음.</li>
+</ul>
+</li>
+<li><strong>웹 검색(1회)</strong>: itch.io에 Cherry Creek(강 타일 회전으로 체리나무에 물 대기, 200+ 퍼즐), Riverside, Vandstrom, River Tiles 등. 높이·하향 흐름을 명시한 게임은 확인 안 됨.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>느긋한 타일 배치는 Dorfromantik 이후 신작이 계속 나오는 경쟁 장르(검색에서 출시 전 타일 게임만 4개 이상).</li>
+<li>물·정원 퍼즐도 소품이 꾸준하지만 흥행작은 없다. '높이 + 중력 흐름'을 핵심 규칙으로 한 타일 배치는 확인 안 됨 → 조합은 틈새.</li>
+<li>장르가 붐빈다는 것은 노출 경쟁이 크다는 뜻이기도 하다. 첫 스크린샷에서 '계단식 물길'이 바로 보여야 한다.</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ul>
+<li><strong>높이 + 중력</strong>으로 타일 배치에 퍼즐성 부여: &quot;이 타일을 여기 놓으면 물이 갇힌다&quot;는 판단이 매 수마다 생긴다.</li>
+<li>실패가 **풍경 변화(웅덩이·침수)**로 남아 느긋함 유지.</li>
+<li>계단식 논·산비탈 정원이라는 시각적 정체성(입체 지형) — 평면 타일 게임과 첫인상부터 구분.</li>
+<li>무한 배치 모드 + 정답형 퍼즐 모드를 같은 흐름 엔진으로 제공.</li>
+</ul>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임 규칙의 저작물성</td>
+<td>대법원 2017다212095: 규칙의 선택·배열·조합이 창작적이면 보호</td>
+<td>중</td>
+<td>Dorfromantik의 '타일 잇기·과제 보충' 원리만 차용. 타일 종류 체계, 점수 공식, 퀘스트 숫자 표기, 무한 모드 구조를 그대로 옮기지 않는다</td>
+</tr>
+<tr>
+<td>트레이드드레스</td>
+<td>원작의 저채도 육각 타일 미감, 하단 타일 더미 UI</td>
+<td>중</td>
+<td>입체 계단 지형·물 반사 중심의 다른 색 체계, UI 배치 신규 설계</td>
+</tr>
+<tr>
+<td>상표</td>
+<td>원작명 비교 문구</td>
+<td>하</td>
+<td>스토어 문구에 원작명 미사용</td>
+</tr>
+<tr>
+<td>게임물 등급분류</td>
+<td>자체등급분류 (세부 확인 필요)</td>
+<td>하</td>
+<td>설문 작성</td>
+</tr>
+<tr>
+<td>에셋 라이선스</td>
+<td>3D 에셋·음원</td>
+<td>하</td>
+<td>상업 이용 가능 확인</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>이 기획은 Dorfromantik과 물 흐름 퍼즐의 <strong>원리만</strong> 가져오며, 이름·아트·음악·타일 디자인·고유 수치·UI 배치는 가져오지 않는다. 제목은 가칭이다.</li>
+</ul>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li><strong>재미 가설의 강도</strong>: 중상. 높이 규칙이 느긋한 배치에 긴장을 더한다는 가설은 분명하나, 흐름 예측이 너무 복잡해지면 느긋함이 깨질 수 있다(예측 선 표시로 완화).</li>
+<li><strong>유사작 밀도</strong>: 틈새 — 조합은 드물지만 타일 배치 장르 자체가 붐빈다.</li>
+<li><strong>제작량</strong>: 중. 3D 타일·물 셰이더가 코드·아트 부담. 개발 범위 3/5.</li>
+<li><strong>유통</strong>: 코지 게임 행사·스크린샷 친화적. 데모로 핵심 전달 쉬움.</li>
+<li><strong>1인 적합성</strong>: 중상(서버 없음).</li>
+<li><strong>종합: B</strong> — 조합은 신선하고 1인 제작 가능하나, 장르 포화로 노출 경쟁이 크고 3D 아트 품질이 판매를 좌우한다. 회색 박스 프로토타입에서 '한 판 더' 반응이 확인되면 A.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li><strong>엔진</strong>: Godot 4(3D) 또는 Unity. 육각 격자·인스턴싱·셰이더가 핵심.</li>
+<li><strong>핵심 시스템</strong>: 타일 그래프(노드 = 타일, 간선 = 맞닿은 입출구). 물 흐름 = 샘에서 BFS, 간선 조건 '출구 높이 ≥ 입구 높이'. 막힌 노드 누적량 &gt; 용량이면 넘침 → 인접 타일 침수 상태.</li>
+<li><strong>데이터 주도 설계</strong>: 타일 정의 JSON(높이, 입출구 비트마스크, 지면, 특수 효과), 지형 정의(샘 위치, 목적지, 타일 더미 가중치).</li>
+<li><strong>저장</strong>: 판 상태 직렬화(타일 배치 목록 + 시드), Steam 클라우드.</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>서버 없음. 예상 CS: 흐름 판정이 직관과 다르다는 문의(예측 선 표시로 사전 완화), 판 저장 손상(이중 저장). 모두 패치로 비동기 대응.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>회색 박스 프로토타입(타일 8종, 지형 1개) 테스트에서 '한 판 더' 비율이 50% 미만이면 중단.</li>
+<li>테스터 과반이 '물길 예측이 어렵다'고 답하고 예측 선 도입 후에도 개선되지 않으면 높이 단계를 줄여 재검증, 그래도 낮으면 중단.</li>
+<li>데모 공개 후 위시리스트가 1차 목표 필요치(약 1,100개)의 절반 미만이면 지형·특수 타일 추가 범위를 접는다.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/1455840/Dorfromantik/" target="_blank" rel="noopener noreferrer">Dorfromantik — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2485350" target="_blank" rel="noopener noreferrer">River Towns — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/5588230/One_Drop_Garden/" target="_blank" rel="noopener noreferrer">One Drop Garden — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3044790/" target="_blank" rel="noopener noreferrer">Plentiful — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1894430/" target="_blank" rel="noopener noreferrer">Plan B: Terraform — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/5145440/Flow_Water_3D_Puzzle/" target="_blank" rel="noopener noreferrer">Flow Water 3D Puzzle — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/5226290/Zenden/" target="_blank" rel="noopener noreferrer">Zenden — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/5470040/Saikei_A_Zen_Water_Garden/" target="_blank" rel="noopener noreferrer">Saikei: A Zen Water Garden — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2447030/Planetiles/" target="_blank" rel="noopener noreferrer">Planetiles — Steam</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.sripra.bloomflow" target="_blank" rel="noopener noreferrer">Bloomflow: Garden Pipes Puzzle — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.water.loop.puzzle" target="_blank" rel="noopener noreferrer">Water Loop Puzzle — Google Play</a></li>
+<li><a href="https://seconddimension.itch.io/cherry-creek" target="_blank" rel="noopener noreferrer">Cherry Creek — itch.io</a></li>
+<li><a href="https://t0bst3r.itch.io/riverside" target="_blank" rel="noopener noreferrer">Riverside — itch.io</a></li>
+<li><a href="https://obi1cannoli.itch.io/vandstrom" target="_blank" rel="noopener noreferrer">Vandstrom — itch.io</a></li>
+<li><a href="https://nylepudding.itch.io/river-tiles" target="_blank" rel="noopener noreferrer">River Tiles — itch.io</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G04_되감기_메이트.html">← G04. 되감기 메이트 (가칭: 세 수 전의 왕)</a><a class="next" href="G06_그림자_해시계.html">G06. 그림자 해시계 (가칭: 해 그림자 공방) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

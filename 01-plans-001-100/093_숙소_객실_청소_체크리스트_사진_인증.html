@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>093. 숙소 객실 청소 체크리스트·사진 인증 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>093</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="093-숙소-객실-청소-체크리스트-사진-인증">093. 숙소 객실 청소 체크리스트·사진 인증</h1>
+<blockquote>
+<p>숙소 청소 담당자가 앱 설치 없이 링크로 객실별 체크리스트와 사진을 올리고, 분실물·파손을 기록해 호스트가 게스트 분쟁 시 증빙으로 쓰는 청소 관리 도구(15·30번 번들).</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>자영업자</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>펜션·게스트하우스·단기임대 운영자와 청소 담당</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>웹(PWA) + Android</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●○○ <strong>3/5</strong> (개발 3 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>월 6,900원(객실 10개) / 15·30·93 번들 월 14,900원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>강화 후 유지(숙소 번들) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>15, 30(외국인 숙소 운영 번들)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>게스트하우스·에어비앤비 호스트는 청소 상태를 메신저 사진으로 확인하고, 분실물·파손 기록이 남지 않아 게스트 분쟁 때 증빙이 어렵다. 해외에서는 Turno·Breezeway·Properly처럼 청소 체크리스트 + 사진 검수가 단독 SaaS 카테고리로 검증됐지만, 국내 소규모 숙소용 한국어 저가 도구는 없다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 객실 2~10개, 청소 아르바이트·업체를 쓰는 숙소</li>
+<li>페르소나 — 호스트 '정민': 청소 이모님과 카톡 사진 50장 주고받음</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>객실별 체크리스트(침구·욕실·소모품·쓰레기)</li>
+<li>필수 사진 항목</li>
+<li>분실물·파손 기록(사진·메모)</li>
+<li>청소 완료 알림 → 호스트 확인</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>30번 예약 캘린더에서 청소 일정 자동 생성</li>
+<li>소모품 재고 알림</li>
+<li>청소 담당자별 기록</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>호스트가 객실 체크리스트 설정</li>
+<li>청소 담당자에게 링크</li>
+<li>담당자가 체크·사진 업로드</li>
+<li>호스트 확인·분쟁 시 기록 출력</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>월 6,900원(객실 10개)</li>
+<li>15·30·93 번들 월 14,900원</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Turno (구 TurnoverBnB)</td>
+<td>단기임대 청소 매칭·체크리스트 — 해외 표준</td>
+</tr>
+<tr>
+<td>Breezeway</td>
+<td>숙소 운영·청소 자동화 플랫폼</td>
+</tr>
+<tr>
+<td>Properly</td>
+<td>사진 기반 청소 체크리스트·품질관리</td>
+</tr>
+<tr>
+<td>STR 청소 소프트웨어 비교(strhub, capterra)</td>
+<td>카테고리 형성</td>
+</tr>
+<tr>
+<td>기타 대체재</td>
+<td>숙박 PMS는 고가·무거움. 청소 단일 기능 경량이 틈.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>숙박 PMS는 고가. 청소 단일 기능 경량이 틈.</li>
+<li>해외에서 '청소 체크리스트 + 사진 검수'는 단독 SaaS 카테고리로 검증(Properly, Turno).</li>
+<li>국내 소규모 숙소(게스트하우스·한옥·에어비앤비)용 한국어 저가 도구는 검색에서 확인되지 않음.</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>15번(가이드북)·30번(이중예약)과 묶은 '외국인 대상 소규모 숙소 운영 번들'의 한 축으로 둔다.</li>
+<li>청소 담당자는 앱 설치 없이 링크로 체크·사진 업로드(국내 청소 아르바이트 현실 반영).</li>
+<li>분실물·파손 사진 기록을 남겨 게스트 분쟁 시 증빙으로 쓰게 한다.</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>웹: Next.js(App Router) + Supabase(Postgres·Auth·Storage), Vercel 배포</li>
+<li>사진: 리사이즈 후 Storage, 90일 보관</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>숙소 3곳 파일럿</td>
+<td>2곳 지속</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~5주</td>
+<td>체크리스트·사진·분실물</td>
+<td>숙소 15곳</td>
+</tr>
+<tr>
+<td>번들</td>
+<td>6주~</td>
+<td>30번 연동</td>
+<td>번들 유료 20곳</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>청소 담당자 디지털 숙련도</td>
+<td>큰 버튼·사진 위주 UI</td>
+</tr>
+<tr>
+<td>사진 저장 비용</td>
+<td>90일 자동 삭제</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>파일럿 3곳 중 1곳 미만 지속 시 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.smartorder.ai/resources/ko/blog/do-small-vacation-rental-owners-need-a-channel-manager-ko/" target="_blank" rel="noopener noreferrer">소규모 숙소 채널매니저 필요성 글</a></li>
+<li><a href="https://ainora.lt/blog/turno-breezeway-ai-review-alternatives-2026" target="_blank" rel="noopener noreferrer">Turno vs Breezeway 2026</a></li>
+<li><a href="https://strspecialist.com/reviews/properly-cleaning-checklist-review" target="_blank" rel="noopener noreferrer">Properly 리뷰</a></li>
+<li><a href="https://strhub.com/cleaning-and-property-care/" target="_blank" rel="noopener noreferrer">STR 청소 소프트웨어 비교</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="092_뷰티샵_전자_동의서_시술_후_주의사항_안내.html">← 092. 뷰티샵 전자 동의서·시술 후 주의사항 안내</a><a class="next" href="094_역직구_셀러_국가별_마진_계산기__큐텐_쇼피_아마존_.html">094. 역직구 셀러 국가별 마진 계산기 (큐텐·쇼피·아마존) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

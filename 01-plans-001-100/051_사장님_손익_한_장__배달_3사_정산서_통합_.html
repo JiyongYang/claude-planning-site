@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>051. 사장님 손익 한 장 (배달 3사 정산서 통합) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>051</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="051-사장님-손익-한-장-배달-3사-정산서-통합">051. 사장님 손익 한 장 (배달 3사 정산서 통합)</h1>
+<blockquote>
+<p>배민·쿠팡이츠·요기요 정산서를 올리기만 하면 수수료·광고비·쿠폰 분담을 분해해 '배달 채널별로 실제 남는 돈'을 보여주고, 현금·이체 매출(구 13번)과 메뉴별 실마진(구 16번)까지 합친 월간 손익 한 장을 카톡으로 보내주는 서비스.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>자영업자</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>배민·쿠팡이츠·요기요를 함께 쓰는 사장님</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>웹(PWA)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●○○ <strong>3/5</strong> (개발 3 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 최근 1개월 1개 채널 / 월 4,900원: 3사 통합·월간 리포트·현금 입력</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>강화 후 유지(우선 검증 후보) — A · 우선 검증</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>구 13·구 16번 기능 흡수(현금 입력·채널별 실마진), 76(노쇼 방지), 13(명절 단체 주문)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>배달 앱 3사는 정산서 형식·주기가 모두 다르고, 무료배달 → 구독 경쟁으로 수수료·광고비·배달비 구조가 계속 바뀐다. 사장님은 매출은 늘었는데 통장에 남는 돈이 왜 적은지 모르고, 이를 정리하려고 크몽에서 '정산 엑셀 자동화'를 외주로 산다. 선정산 핀테크(얼리페이)·POS(토스플레이스)·캐시노트는 매출·정산금은 보여주지만 '채널별 실제 마진'까지 분해하지는 않는다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 배달 앱 2개 이상, 월 배달 매출 500만~5,000만 원 매장</li>
+<li>페르소나 — 치킨집 사장 '병철'(47): 배달 비중 70%, 수수료가 정확히 얼마인지 모름</li>
+<li>페르소나 — 샐러드 가게 '지혜'(34): 쿠팡이츠 쿠폰 분담이 이익을 깎는지 확인하고 싶음</li>
+<li>시장 신호: 크몽에 배달 정산 자동화 외주 상품이 거래 중, 배달 앱 수수료 구조 변경 기사 지속</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>정산서 업로드(배민·쿠팡이츠·요기요 엑셀) → 표준 항목으로 자동 변환</li>
+<li>채널별 매출·수수료·광고비·쿠폰 분담·배달비·순정산액 대시보드</li>
+<li>현금·계좌이체 간편 입력(구 13번 흡수)</li>
+<li>월간 '손익 한 장' PDF + 카톡 공유 링크(세무사 전달용 시트 포함)</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>메뉴×채널 실마진·가격 인상 시뮬레이션(구 16번 흡수)</li>
+<li>광고비 효율(광고 1만 원당 주문 수)</li>
+<li>땡겨요·자사 주문 채널 추가</li>
+<li>76번 노쇼 방지와 묶은 사장님 번들</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>가입 → 사용 중인 배달 앱 선택</li>
+<li>각 앱 사장님 사이트에서 정산 엑셀 다운로드 → 업로드(가이드 영상 제공)</li>
+<li>채널별 실제 마진 확인</li>
+<li>매달 업로드 알림 → 손익 한 장 카톡 수신</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료: 최근 1개월 1개 채널</li>
+<li>월 4,900원: 3사 통합·월간 리포트·현금 입력</li>
+<li>월 9,900원: 메뉴 실마진·광고 효율·세무사 시트</li>
+<li>크몽 외주(건당 수만 원) 대비 저가 구독을 핵심 메시지로</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>얼리페이</td>
+<td>배달앱 정산금 선정산 서비스 — 땡겨요까지 연동 확대</td>
+</tr>
+<tr>
+<td>토스플레이스</td>
+<td>배달앱 비교 콘텐츠 + POS 생태계</td>
+</tr>
+<tr>
+<td>크몽 '배달 정산 엑셀 자동화' 외주</td>
+<td>사장님이 정산 자동화를 돈 주고 외주 맡기는 사례 — 수요 신호</td>
+</tr>
+<tr>
+<td>캐시노트</td>
+<td>카드·배달 매출 통합 조회(13번 조사)</td>
+</tr>
+<tr>
+<td>기타 대체재</td>
+<td>배달 통합 정산/장부 서비스 존재 가능(확인 필요). 파일 업로드 방식이라 연동 승인 없이 시작 가능.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>배달 3사 정산서 양식이 서로 달라 사장님이 수기로 합산한다는 문제는 장부/정산 앱 경쟁이 있음(직접 검색 미확인).</li>
+<li>사장님 앱 시장은 장부대장, 매출 조회/정산 앱 등이 존재.</li>
+<li>배달 정산 데이터를 다루는 핀테크(선정산)와 POS가 이미 사장님 데이터를 모으는 중 → 정면 경쟁은 어려움.</li>
+<li>그러나 크몽에서 '정산 엑셀 자동화'가 외주로 거래된다는 건 기성 서비스가 채우지 못한 니즈가 있다는 뜻.</li>
+<li>무료 배달 → 구독 경쟁으로 배민·쿠팡이츠 수수료/광고 구조가 계속 바뀜(고구마팜) → 사장님의 '실제 남는 돈' 계산 수요 증가.</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>크몽 외주 수요를 겨냥해 '설치 없이 업로드만 하면 되는 정산 자동화'를 9,900원 이하 월 구독으로 판다.</li>
+<li>수수료·광고비·쿠폰 분담·배달팁을 분해해 '배달 채널별 실제 마진'을 보여준다(16번 흡수).</li>
+<li>현금·계좌이체 매출 간편 입력(13번 흡수)을 더해 '사장님 손익 한 장'을 월말에 카톡으로 보내준다.</li>
+<li>우선 검증 후보 — 크몽에서 같은 서비스를 수작업 외주로 먼저 팔아 보며 수요를 확인한다.</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>웹: Next.js(App Router) + Supabase(Postgres·Auth·Storage), Vercel 배포</li>
+<li>엑셀 처리: 브라우저에서 SheetJS로 파싱(원본 파일 서버 미저장), 양식별 매핑 프리셋 — 3사 정산서 양식별 파서, 양식 변경 감지 시 경고</li>
+<li>데이터: 매장별 RLS 격리, 정산 원본 파일은 저장하지 않고 집계값만 저장</li>
+<li>결제: 토스페이먼츠 정기결제(웹) / Google Play Billing(앱)</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~3주</td>
+<td>크몽·사장님 카페에서 '정산서 무료 분석 리포트' 20건 수작업 제공</td>
+<td>재요청·유료 의사 5곳</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>4~7주</td>
+<td>3사 파서·대시보드·현금 입력·월간 PDF</td>
+<td>사용 매장 30곳</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>8~11주</td>
+<td>4,900원·9,900원 플랜</td>
+<td>유료 30곳(월 20만 원)</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>12주~</td>
+<td>메뉴 실마진·광고 효율·번들</td>
+<td>유료 150곳</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>정산서 양식 변경</td>
+<td>파서 버전 관리 + 실패 시 수동 매핑 UI</td>
+</tr>
+<tr>
+<td>POS·핀테크의 기능 확장</td>
+<td>채널별 '실마진' 분석과 사장님 언어의 한 장 리포트로 차별</td>
+</tr>
+<tr>
+<td>세무 조언 오인</td>
+<td>정리·분석 도구임을 명시, 세무사 공유 기능으로 연계</td>
+</tr>
+<tr>
+<td>정산 데이터 민감성</td>
+<td>원본 미저장·암호화·접근 로그</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>정산서 업로드 사용자 20명 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.venturesquare.net/1112466/" target="_blank" rel="noopener noreferrer">캐치테이블 1,500만 돌파 보도</a></li>
+<li><a href="https://www.venturesquare.net/1057684" target="_blank" rel="noopener noreferrer">얼리페이 땡겨요 연동</a></li>
+<li><a href="https://tossplace.com/story/delivery_app" target="_blank" rel="noopener noreferrer">토스플레이스 배달앱 총정리</a></li>
+<li><a href="https://kmong.com/gig/526057" target="_blank" rel="noopener noreferrer">크몽 배달 정산 관련 외주</a></li>
+<li><a href="https://gogumafarm.kr/%EB%AC%B4%EB%A3%8C-%EB%B0%B0%EB%8B%AC%EC%97%90%EC%84%9C-%EA%B5%AC%EB%8F%85-%EA%B2%BD%EC%9F%81%EC%9C%BC%EB%A1%9C-%EB%B0%B0%EB%AF%BC-%EC%BF%A0%ED%8C%A1%EC%9D%B4%EC%B8%A0-%EC%9A%94%EA%B8%B0%EC%9A%94" target="_blank" rel="noopener noreferrer">배민·쿠팡이츠 구독 경쟁</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="050_데일리_시드_던전__하루_한_판_로그라이크_.html">← 050. 데일리 시드 던전 (하루 한 판 로그라이크)</a><a class="next" href="052_스마트스토어_정산_순이익_분석.html">052. 스마트스토어 정산 순이익 분석 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

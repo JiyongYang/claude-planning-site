@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>139. 밴드 스테이지 플롯·인풋 리스트 생성기 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">2차 기획 100선 (101~200)</a> <span>/</span> <strong>139</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="139-밴드-스테이지-플롯-인풋-리스트-생성기">139. 밴드 스테이지 플롯·인풋 리스트 생성기</h1>
+<blockquote>
+<p>소규모 공연을 하는 밴드·연주자가 악기·마이크·모니터 구성을 드래그로 배치하면 무대 배치도(스테이지 플롯)와 PA 엔지니어용 인풋 리스트 PDF를 만들어 주는 도구.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>공연·음악 B2B+B2C</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>소극장·클럽·페스티벌에 서는 밴드·솔로 연주자·공연 기획자</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>웹(PWA)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 2 · 운영 1)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 1개 저장 / 프로 월 3,900원 / 연 29,000원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 기획 (2026-11-24) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>100(티켓 예매), 140(공연 정산), 122(합주실 대관)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>밴드가 공연장에 보내는 요구사항(인풋 리스트, 무대 위치, 모니터 수, DI/마이크 요구)은 메신저 텍스트나 수기 그림으로 전달된다. 공연장 PA 엔지니어는 정보가 불완전해 리허설에서 시간이 낭비되고, 밴드는 매번 같은 구성을 새로 그려야 한다. 영어권에는 스테이지 플롯 도구가 있으나 한국어·국내 공연장 관행에 맞는 도구는 약하다.</p>
+<p><strong>왜 지금인가</strong>: 소규모 공연·인디 밴드 활동이 활발하고, 공연장 섭외·협업 과정이 디지털로 이동 중이다. 구성 템플릿 하나로 반복 사용이 가능하다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 소규모 공연을 하는 인디 밴드·솔로 연주자·공연 기획자</li>
+<li>페르소나 A — 26세 인디 밴드 베이시스트 '하준': 공연장마다 인풋 리스트를 새로 작성해 메신저로 보냄</li>
+<li>페르소나 B — 33세 소극장 PA 엔지니어 '민경': 밴드 요구사항이 불완전해 리허설 시간이 길어짐</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>악기·마이크·모니터·DI 아이콘 드래그 배치(무대 크기 설정)</li>
+<li>인풋 리스트 자동 생성(채널·악기·마이크·위치·팬텀 전원 여부)</li>
+<li>PDF·이미지 내보내기와 링크 공유</li>
+<li>밴드 프리셋(3~6인 편성) 저장·복제</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>조명 큐 메모</li>
+<li>공연장별 구성 저장</li>
+<li>합주 영상 링크 첨부</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>무대 크기·편성 선택</li>
+<li>아이콘 배치·채널 입력</li>
+<li>인풋 리스트 자동 생성</li>
+<li>PDF/링크로 공연장에 전달</li>
+<li>다음 공연에 복제</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료: 구성 1개 저장</li>
+<li>프로 월 3,900원 / 연 29,000원: 저장 무제한, 팀 공유, 로고 삽입</li>
+<li>공연장용 팀 요금(후순위)</li>
+<li>손익분기 추정: 서버비 월 3만 원 기준 유료 8명</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>해외 스테이지 플롯 도구(StagePlot, Stage Plot Pro 등)</td>
+<td>영어·편성 기능 위주. 한국 공연장 관행·한국어 지원은 약함(지식 기반)</td>
+</tr>
+<tr>
+<td>PPT·그림판 수기 작성</td>
+<td>현재 방식. 재사용·인풋 리스트 자동화 없음</td>
+</tr>
+<tr>
+<td>공연장 자체 양식</td>
+<td>공연장별 파일 양식. 밴드가 반복 입력</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>소규모 공연·인디 활동은 계속 이어지고 공연 시장 전체는 2025년 1.7조 원 규모(뮤지컬·대중음악 중심)로 성장(공연 시장 통계)</li>
+<li>스테이지 플롯 전용 도구는 해외에 존재하나 한국어 특화 서비스는 확인하지 못함</li>
+<li>인디 밴드 수·지불 의사는 이번 조사에서 확인하지 못함</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>공연장·PA 엔지니어가 바로 읽을 수 있는 양식으로 출력</li>
+<li>한국어 UI·국내 공연 관행(DI·모니터 명칭)에 맞춤</li>
+<li>합주실 예약(122번)과 공연 정산(140번)을 연결한 밴드 도구 세트</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>웹 PWA: React + 캔버스(Konva), PDF 내보내기</li>
+<li>결제: 토스페이먼츠 / Google Play Billing(후순위 앱)</li>
+<li>저장: Supabase 또는 로컬</li>
+<li>보안: 공유 링크 토큰</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>밴드 8팀에게 대행 제작한 스테이지 플롯 제공</td>
+<td>다음 공연에 사용 5팀</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~5주</td>
+<td>배치·인풋 리스트·PDF·프리셋</td>
+<td>활성 팀 50</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>6~8주</td>
+<td>저장 한도 유료화</td>
+<td>유료 전환 5%</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>9주~</td>
+<td>공연장 협업 기능</td>
+<td>유료 150</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>지불 의사 낮음</td>
+<td>저가·무료 기본 + 공연장 B2B 요금(후순위)</td>
+</tr>
+<tr>
+<td>로고·아이콘 저작권</td>
+<td>자체 제작 아이콘만 사용</td>
+</tr>
+<tr>
+<td>시장 한계</td>
+<td>140번 정산과 묶어 객단가 확대</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>밴드 8팀 중 5팀 미만이 실제 공연에 사용하거나 유료 전환 2% 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.etoday.co.kr/news/view/2564145" target="_blank" rel="noopener noreferrer">이투데이 — 2025 공연시장 매출 1.7조(뮤지컬 4,989억)</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="138_인디_게임_출시_로드맵_스팀_페이지_점검.html">← 138. 인디 게임 출시 로드맵·스팀 페이지 점검</a><a class="next" href="140_밴드_공연_수익_배분_정산_장부.html">140. 밴드 공연 수익 배분 정산 장부 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

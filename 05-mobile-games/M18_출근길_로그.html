@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>M18. 출근길 로그 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">모바일 게임 50선</a> <span>/</span> <strong>M18</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-기준-성공작-분석">1. 기준 성공작 분석</a></li><li><a href="#2-변형-공식">2. 변형 공식</a></li><li><a href="#3-핵심-루프">3. 핵심 루프</a></li><li><a href="#4-플레이-예시">4. 플레이 예시</a></li><li><a href="#5-기능-범위">5. 기능 범위</a></li><li><a href="#6-콘텐츠-아트-볼륨">6. 콘텐츠·아트 볼륨</a></li><li><a href="#7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</a></li><li><a href="#8-유사-게임-클론-분석">8. 유사 게임·클론 분석</a></li><li><a href="#9-차별화-포인트">9. 차별화 포인트</a></li><li><a href="#10-유저-획득">10. 유저 획득</a></li><li><a href="#11-법률-리스크">11. 법률 리스크</a></li><li><a href="#12-사업화-가능성-평가">12. 사업화 가능성 평가</a></li><li><a href="#13-기술-구성">13. 기술 구성</a></li><li><a href="#14-운영-부담-cs-비동기-대응">14. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#15-중단-kill-기준">15. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="m18-출근길-로그">M18. 출근길 로그</h1>
+<blockquote>
+<p>직장인의 하루(출근길·회의·점심·퇴근)를 텍스트 로그로 보며 선택만 내리는, 하루 한 판짜리 로그 RPG.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>텍스트 로그 방치 RPG</td>
+</tr>
+<tr>
+<td>기준 성공작</td>
+<td>카피바라 Go! (Capybara Go, Habby) (Google Play 다운로드 1,000만+, 평점 4.8, 리뷰 46.6만 — 2026-12-13 조회). 매출: AppMagic 추정 누적 플레이어 지출 약 1.09억 달러(2025.2.10 기준, PocketGamer.biz 보도), 해외 매출 4,000만 달러(출시 2개월, TechNode 보도)</td>
+</tr>
+<tr>
+<td>변형 공식</td>
+<td>텍스트·단순 로그 전투로 진행되는 방치 RPG 루프 + 소재를 직장인 하루로, 하루 한 판으로 제한</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android·iOS</td>
+</tr>
+<tr>
+<td>수익 모델</td>
+<td>광고(IAA) + 고정가 IAP (확률형 없음)</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●○○○ 2/5 (코드 2 · 아트 1 · 콘텐츠 4)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>틈새 (방치 RPG는 포화, 직장인 하루 소재는 검색에서 못 찾음)</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>M40, M19</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-기준-성공작-분석">1. 기준 성공작 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>근거(다운로드·매출·순위)</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>카피바라 Go!</td>
+<td>Google Play 1,000만+ (평점 4.8, 리뷰 46.6만)</td>
+<td><a href="https://play.google.com/store/apps/details?id=com.habby.capybara&amp;hl=ko&amp;gl=KR" target="_blank" rel="noopener noreferrer">Play</a></td>
+</tr>
+<tr>
+<td>카피바라 Go! 매출</td>
+<td>AppMagic 추정 누적 1.09억 달러(2025.2.10)</td>
+<td><a href="https://www.pocketgamer.biz/habbys-capybara-go-surpasses-100m-in-gross-player-spending" target="_blank" rel="noopener noreferrer">PocketGamer.biz</a></td>
+</tr>
+<tr>
+<td>〃 해외 매출</td>
+<td>출시 2개월 4,000만 달러</td>
+<td><a href="https://technode.com/2024/12/19/capybara-go-takes-40-million-in-overseas-revenue-within-two-months-of-launch/" target="_blank" rel="noopener noreferrer">TechNode</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="왜-성공했나">왜 성공했나</h3>
+<ul>
+<li>자동 진행에 선택 몇 번이라는 낮은 조작 부담, 귀여운 캐릭터(카피바라)로 폭넓은 층 확보.</li>
+<li>한국이 초기 지출 비중이 높은 시장(첫 달 41%, Sensor Tower 한국어 블로그 인용)이라는 보도가 있어 한국 이용 습관과 맞았다 (확인 필요).</li>
+<li>확산 경로: Habby의 대규모 UA와 스토어 추천 (확인 필요).</li>
+</ul>
+<h3 id="1인이-재현할-수-있는-것-없는-것">1인이 재현할 수 있는 것 / 없는 것</h3>
+<ul>
+<li>재현 가능: 텍스트 로그, 선택지, 하루 시간 슬롯 시스템. 아트 부담이 가장 작음.</li>
+<li>재현 불가: Habby의 UA·라이브 운영·대량 콘텐츠. 이 기획은 규모 경쟁을 포기하고 소재 공감으로 틈새를 노린다.</li>
+</ul>
+<h2 id="2-변형-공식">2. 변형 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>기준 성공작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>자동 진행 + 선택</td>
+<td>카피바라 Go! 구성</td>
+<td>하루 슬롯(출근·회의·점심·야근·퇴근)마다 선택, 결과가 로그로</td>
+<td>카피바라·원작 아트·스킬 구성·수치</td>
+</tr>
+<tr>
+<td>반복 성장</td>
+<td>단계 진행</td>
+<td>하루 결과가 다음 날 능력치(체력·평판·월급)에 반영</td>
+<td>원작 상점 구조</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-핵심-루프">3. 핵심 루프</h2>
+<ul>
+<li>한 판: 하루 한 번, 약 2~3분. 슬롯 5개마다 선택 1~2회.</li>
+<li>레벨 진행: 직급(사원→대리→...)이 오르며 사건이 바뀜.</li>
+<li>메타: 업적(커피 100잔), 로그 보관함, 엔딩 수집.</li>
+</ul>
+<h2 id="4-플레이-예시">4. 플레이 예시</h2>
+<ol>
+<li>[07:40] 지하철이 만원이다. 선택: 서서 버틴다 / 한 대 보낸다 → 체력-1, 지각 가능성+.</li>
+<li>[14:00] 회의에서 팀장이 부른다. 선택: 발표 자청 / 자료 미루기 → 평판 변화.</li>
+<li>퇴근 시 하루 요약 로그 한 줄이 쌓이고 내일 사건이 바뀐다.</li>
+</ol>
+<h2 id="5-기능-범위">5. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>하루 슬롯 시스템, 사건 80개, 능력치·직급, 로그 UI</li>
+<li>광고 + 광고 제거</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>사건 추가, 다회차 엔딩, 월급 정산 화면</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>사용자 사건 공유</li>
+</ul>
+<h2 id="6-콘텐츠-아트-볼륨">6. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li>사건 텍스트 80~150개(콘텐츠 부담 큼), 아이콘 20종 정도. 아트는 단순.</li>
+</ul>
+<h2 id="7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>
+<p>광고: 하루 결과 후 보상형(재도전·보너스), 광고 제거 1회. 확률 요소 없음.</p>
+</li>
+<li>
+<p>스토어 수수료: 구글 플레이·앱스토어 모두 소규모 사업자(연 매출 100만 달러 이하 등 조건) 15% 적용 프로그램이 있음. 가입·적용 조건은 각 스토어 공식 문서에서 확인 필요. 적용 전제로 15%, 미적용 시 30%.</p>
+</li>
+<li>
+<p>부가세: 인앱 결제 금액에는 한국 부가세 10%가 포함되어 스토어가 징수하는 구조(확인 필요). 광고 수익은 네트워크 정산 기준이며 세무 처리는 세무사 확인 필요.</p>
+</li>
+<li>
+<p>아래 목표는 '순수익'이며 소득세·건강보험 등 개인 세금은 제외.</p>
+</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>목표</th>
+<th>계산</th>
+<th>필요 DAU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>월 순수익 50만 원</td>
+<td>가정 ARPDAU 순 40원 x 30일 = DAU당 월 1,200원</td>
+<td>약 417명</td>
+</tr>
+<tr>
+<td>월 순수익 300만 원</td>
+<td>위와 동일</td>
+<td>약 2,500명</td>
+</tr>
+</tbody>
+</table></div>
+<p>가정: 하루 한 판이라 광고 노출 2회/DAU, 광고 제거 전환 1%. 순 ARPDAU 40원 (확인 필요). 세션이 짧아 단가 낮음.</p>
+<h2 id="8-유사-게임-클론-분석">8. 유사 게임·클론 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>다운로드</th>
+<th>겹치는 점</th>
+<th>다른 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>카피바라 Go!</td>
+<td>1,000만+</td>
+<td>원작</td>
+<td>카피바라</td>
+</tr>
+<tr>
+<td>극한직업 용사의 매니저 (Bigshot)</td>
+<td>확인 필요</td>
+<td>직업 테마 방치</td>
+<td>확인 필요</td>
+</tr>
+<tr>
+<td>오피스 라이프 (Supercent)</td>
+<td>1,000만+</td>
+<td>직장 소재</td>
+<td>방치 타이쿤</td>
+</tr>
+<tr>
+<td>글란츠로그 외 텍스트 방치 RPG</td>
+<td>확인 필요</td>
+<td>텍스트 방치</td>
+<td>판타지</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<p>조회: 2026-12-13 play.py detail 조회 (Google Play 한국 스토어, 상위 12개만 확인한 한계 있음)</p>
+<ul>
+<li>검색 1: <code>Capybara Go</code> → 카피바라 Go!(1,000만+) 및 카피바라 소재 클론.</li>
+<li>검색 2: <code>출근길 텍스트 RPG 직장인</code> → 텍스트 RPG 일부, 직장인 소재는 확인 안 됨.</li>
+<li>검색 3: <code>workday text RPG office worker idle</code> → 오피스 라이프(1,000만+, 타이쿤), Idle Office 계열.</li>
+<li>결론: 직장인 하루 텍스트 로그 RPG는 검색 상위에서 확인 안 됨(공백~틈새). 직장 소재 방치 타이쿤은 대형 존재.</li>
+</ul>
+<h2 id="9-차별화-포인트">9. 차별화 포인트</h2>
+<ul>
+<li>공감 가능한 한국 직장인 소재와 '하루 한 판'이라는 습관 설계. 텍스트라 제작 비용이 낮다.</li>
+<li>한계: 사건 텍스트 양이 곧 콘텐츠 한계. 카피바라 같은 캐릭터 IP 힘은 없다.</li>
+</ul>
+<h2 id="10-유저-획득">10. 유저 획득</h2>
+<ul>
+<li>광고비 없이: 직장인 커뮤니티(블라인드 등)·SNS에 로그 캡처 공유, 웃긴 사건 숏폼.</li>
+<li>한계: 방치 RPG CPI 높음. 공감형 바이럴이 성공하지 않으면 노출이 어렵다.</li>
+</ul>
+<h2 id="11-법률-리스크">11. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>확률형 아이템 정보 공개 의무</td>
+<td>게임산업법 개정(2024.3.22 시행). 유료 확률형 아이템을 팔면 확률 공개 의무 (공식 조문 확인 필요)</td>
+<td>하</td>
+<td>유료 랜덤 요소를 아예 두지 않는다. 결제는 고정 가격 상품만.</td>
+</tr>
+<tr>
+<td>게임물 등급분류</td>
+<td>구글 플레이 등급 설문(IARC), 애플 연령 등급 설문. 국내 자체등급분류 대상 여부는 게임물관리위원회 안내 확인 필요</td>
+<td>하</td>
+<td>폭력·도박·실제 화폐 요소 없이 설문을 정직하게 작성.</td>
+</tr>
+<tr>
+<td>광고 SDK·아동·개인정보</td>
+<td>구글 플레이 가족 정책, 애플 앱 추적 투명성(ATT), 개인정보 보호법. 12세 미만 대상으로 표기하면 광고 제한 강화</td>
+<td>중</td>
+<td>전체 이용가라도 아동 직접 대상 앱으로 신고하지 않고, 인증된 광고 네트워크만 사용. 개인정보처리방침 페이지 게시. 동의 화면(UMP) 적용.</td>
+</tr>
+<tr>
+<td>신규 개인 개발자 계정 요건</td>
+<td>구글 플레이 신규 개인 개발자 계정은 비공개 테스트 12명 이상·14일 유지 후 프로덕션 신청 (최신 요건 확인 필요)</td>
+<td>중</td>
+<td>테스트 참여자 12명을 지인·커뮤니티에서 모으는 일이 선행 조건. 기획 단계에서 범위에 포함.</td>
+</tr>
+<tr>
+<td>실존 기업·인물 풍자</td>
+<td>명예훼손·상표 문제 가능</td>
+<td>하</td>
+<td>가상 회사·직급만 사용, 실제 기업명 금지.</td>
+</tr>
+<tr>
+<td>원작 이식</td>
+<td>캐릭터·UI 구성·수치를 옮기면 2017다212095 쟁점</td>
+<td>하</td>
+<td>카피바라 사용 금지, 구성 자체 설계.</td>
+</tr>
+<tr>
+<td>원작 구조 이식(저작권·부정경쟁)</td>
+<td>대법원 2019.6.27. 선고 2017다212095 (규칙의 선택·배열·조합이 창작적이고 실질적 유사성이 있으면 침해)</td>
+<td>하</td>
+<td>이름·캐릭터·아트·음악·레벨·고유 수치를 쓰지 않고 구조를 통째로 옮기지 않는다.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="공식-문서로-확인한-공통-정책-2026-12-13-보완">공식 문서로 확인한 공통 정책 (2026-12-13 보완)</h3>
+<p>아래는 Google Play 고객센터와 Apple 개발자 페이지를 직접 열어 확인한 내용이다. 이 문서 위쪽에 같은 항목이 <code>(확인 필요)</code>로 남아 있으면 이 표를 따른다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>공식 문서 내용</th>
+<th>이 기획에 주는 영향</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google Play 수수료(한국 등 나머지 시장)</td>
+<td><strong>15% 수수료 등급에 등록한 개발자는 연 수익 첫 100만 달러까지 15%</strong>, 초과분 30%. 자동 갱신 구독은 15%</td>
+<td>수익 계산의 15% 가정은 한국 사용자에 대해 맞다. 단 15% 등급 <strong>등록이 필요</strong></td>
+</tr>
+<tr>
+<td>Google Play 수수료(미국·EEA·영국·일본·호주)</td>
+<td>지역별 시행일(미국·EEA·영국 2026.6.30, 호주·일본 2026.9.30) 이후 새 구조: <strong>연 수익 첫 100만 달러는 10% + 결제 수수료 5%</strong>. 그 이상은 신규 설치 기준 20% + 5% 등. Play Games Level Up 참여 시 더 낮은 구간</td>
+<td>해외 매출은 사실상 약 15%로 비슷하지만 계산식이 다르다</td>
+</tr>
+<tr>
+<td>한국 대체 결제</td>
+<td>한국·인도에서 Google Play 결제 외 대체 결제 시스템을 함께 제공하면 그 거래 수수료는 4%p 낮음</td>
+<td>선택 사항. 구현·정산 부담과 비교</td>
+</tr>
+<tr>
+<td>Apple 수수료</td>
+<td><strong>App Store Small Business Program: 전년도 수익 100만 달러 이하 개발자는 유료 앱·인앱 결제 수수료 15%</strong> (가입 필요). 100만 달러를 넘으면 그해 남은 기간 표준 요율</td>
+<td>15% 가정 맞음, 가입 필요</td>
+</tr>
+<tr>
+<td>Google Play 신규 개인 계정 테스트 요건</td>
+<td><strong>2023.11.13 이후 만든 개인 계정은 최소 12명이 14일 이상 연속 참여한 비공개 테스트</strong>를 거쳐야 프로덕션 출시를 신청할 수 있다</td>
+<td>출시 전에 테스터 12명을 모으는 방법이 필요</td>
+</tr>
+<tr>
+<td>아동 대상 앱</td>
+<td>아동을 대상에 포함하면 Google Play 가족 정책(광고 SDK·데이터 수집 제한)이 적용</td>
+<td>광고 수익 모델이면 대상 연령 설정을 신중히</td>
+</tr>
+<tr>
+<td>확률형 아이템</td>
+<td>게임산업법상 유료 확률형 아이템은 종류·확률 공개 의무(2024.3.22 시행)</td>
+<td>이 사이클은 유료 확률형 아이템을 넣지 않는 것을 기본으로 한다</td>
+</tr>
+</tbody>
+</table></div>
+<p>출처: <a href="https://support.google.com/googleplay/android-developer/answer/112622?hl=en" target="_blank" rel="noopener noreferrer">Google Play 서비스 수수료</a>, <a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=en" target="_blank" rel="noopener noreferrer">신규 개인 계정 테스트 요건</a>, <a href="https://support.google.com/googleplay/android-developer/answer/9893335?hl=en" target="_blank" rel="noopener noreferrer">Google Play 가족 정책</a>, <a href="https://developer.apple.com/app-store/small-business-program/" target="_blank" rel="noopener noreferrer">Apple App Store Small Business Program</a></p>
+<h2 id="12-사업화-가능성-평가">12. 사업화 가능성 평가</h2>
+<ul>
+<li>기준작 근거(1,000만+, 누적 지출 1.09억 달러 추정) 확실. 소재가 틈새고 제작 부담이 작은 편(아트 거의 없음). 사건 텍스트가 핵심 부담.</li>
+<li>판정 B: 하루 한 판이라 ARPDAU 상한이 낮음. 수익보다 공감 확산이 열쇠.</li>
+</ul>
+<h2 id="13-기술-구성">13. 기술 구성</h2>
+<ul>
+<li>Flutter 또는 Unity UI. 사건은 JSON/CSV. 서버 없음. 하루 판정은 기기 날짜.</li>
+</ul>
+<h2 id="14-운영-부담-cs-비동기-대응">14. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>라이브 운영 불필요. 사건 추가는 업데이트로. 오탈자·불쾌 표현 신고 접수.</li>
+</ul>
+<h2 id="15-중단-kill-기준">15. 중단(Kill) 기준</h2>
+<ul>
+<li>비공개 테스트 12명 이상이 끝까지 플레이한 뒤에도 첫 세션 이탈(튜토리얼 종료 전 이탈)이 절반을 넘으면 핵심 루프 재설계 대상. 두 번 재설계해도 같으면 중단.</li>
+<li>공개 후 설치 1,000건 누적 시점에서 D1 리텐션이 가정치(25%) 미만이고 개선 패치 두 번 뒤에도 같으면 중단.</li>
+<li>광고 + 결제 합산 ARPDAU가 가정치의 절반 미만으로 DAU 300 구간까지 개선되지 않으면 수익 목표 포기하고 유지 보수 모드로 전환 판단.</li>
+<li>스토어 정책 위반 경고나 원작 권리자 항의가 접수되면 내용 확인 즉시 해당 요소 교체, 교체 불가하면 중단.</li>
+<li>사건 80개를 완주한 테스터가 절반 미만이면 텍스트 구조 재설계.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://play.google.com/store/apps/details?id=com.habby.capybara&amp;hl=ko&amp;gl=KR" target="_blank" rel="noopener noreferrer">카피바라 Go! Google Play</a></li>
+<li><a href="https://www.pocketgamer.biz/habbys-capybara-go-surpasses-100m-in-gross-player-spending" target="_blank" rel="noopener noreferrer">PocketGamer.biz: Habby's Capybara Go surpasses $100M</a></li>
+<li><a href="https://technode.com/2024/12/19/capybara-go-takes-40-million-in-overseas-revenue-within-two-months-of-launch/" target="_blank" rel="noopener noreferrer">TechNode: Capybara Go 4,000만 달러</a></li>
+<li>대법원 2019.6.27. 선고 2017다212095 판결</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="M17_방치_대장장이.html">← M17. 방치 대장장이</a><a class="next" href="M19_펭귄_우동집.html">M19. 펭귄 우동집 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

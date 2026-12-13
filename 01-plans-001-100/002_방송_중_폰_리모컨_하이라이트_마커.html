@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>002. 방송 중 폰 리모컨 하이라이트 마커 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>002</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="002-방송-중-폰-리모컨-하이라이트-마커">002. 방송 중 폰 리모컨 하이라이트 마커</h1>
+<blockquote>
+<p>방송 중 폰을 한 번 누르면 '지금이 클립감'이 기록되고, 방송이 끝나면 편집 프로그램용 마커·유튜브 챕터 파일이 자동으로 만들어지는 앱.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>방송/스트리밍</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>혼자 방송하는 소규모 스트리머·편집자</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android 앱 + 웹 컨트롤러</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 2 · 운영 1)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 방송당 마커 20개, 챕터 텍스트 내보내기 / 프로 월 2,900원: 무제한, 편집 프로그램 마커 파일, 편집자 공유</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>강화 후 유지 — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>1, 3, 87(챕터 내보내기 흡수)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>혼자 방송하는 스트리머는 방송 중 재미있는 장면이 나와도 표시할 방법이 없어, 방송 후 4~6시간짜리 다시보기를 처음부터 훑어 하이라이트를 찾는다. 트위치에는 방송 마커가 기본 기능으로 있고 OBS 플러그인·스트림덱 버튼도 있지만, 한국 플랫폼 스트리머가 휴대폰 하나로 쓰기 좋은 도구는 드물다. 편집자를 쓰는 경우에도 '몇 분쯤 그 장면'이라는 메모가 카톡으로 오가며 시간이 낭비된다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 직접 편집하거나 편집자를 쓰는 치지직·SOOP 스트리머</li>
+<li>페르소나 — 31세 토크 스트리머 '하늘': 4시간 방송 후 하이라이트를 찾느라 2시간을 다시 봄</li>
+<li>시장 신호: 트위치는 마커가 기본 기능이고 Stream Deck·OBS 플러그인도 있지만, 모바일 원탭 + 한국 플랫폼 대응은 공백</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>방송 시작 버튼(또는 플랫폼 방송 시작 시각 불러오기) 기준 경과 시간 기록</li>
+<li>원탭 마커 + 태그 3종(웃김·사고·명장면) + 음성 메모</li>
+<li>방송 종료 후 마커 목록 편집</li>
+<li>내보내기: 프리미어 마커(CSV), 다빈치 EDL, 유튜브 챕터 텍스트</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>채팅 반응 급증·후원 발생 시점 자동 마커(공식 데이터 범위)</li>
+<li>방송 종료 후 하이라이트 목록 디스코드 웹훅 자동 게시(구 62번 기능 흡수)</li>
+<li>편집자 공유 링크(3번 작업 보드로 전송)</li>
+<li>워치(Wear OS) 버튼 마킹</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>방송 시작 시 앱에서 '시작' 탭(또는 자동 동기화)</li>
+<li>재미있는 순간마다 화면 아무 곳이나 탭</li>
+<li>방송 종료 후 마커 목록에서 제목 수정</li>
+<li>내보내기 형식 선택 → 파일 공유</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료: 방송당 마커 20개, 챕터 텍스트 내보내기</li>
+<li>프로 월 2,900원: 무제한, 편집 프로그램 마커 파일, 편집자 공유</li>
+<li>3번과 묶은 '스트리머 편집 번들' 월 5,900원</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Twitch Stream Markers (기본 기능 + API)</td>
+<td>트위치는 방송 중 마커와 API를 기본 제공. 한국 플랫폼에는 같은 기능이 있는지 재확인 필요</td>
+</tr>
+<tr>
+<td>OBS 'Local Stream Marker' 플러그인</td>
+<td>OBS에서 단축키로 로컬 마커 기록. PC 단축키 방식</td>
+</tr>
+<tr>
+<td>Streamlabs Desktop 북마크</td>
+<td>Streamlabs 녹화/방송 중 북마크 기능</td>
+</tr>
+<tr>
+<td>Elgato Stream Deck Timestamp 플러그인</td>
+<td>스트림덱 하드웨어 버튼으로 타임스탬프</td>
+</tr>
+<tr>
+<td>Pulsoid 심박 자동 마커</td>
+<td>심박수 급상승 시 트위치 마커 자동 생성</td>
+</tr>
+<tr>
+<td>markerforcreators.com, iOS 마커 앱(App Store id6755014404)</td>
+<td>크리에이터용 마커 앱/서비스가 이미 등장</td>
+</tr>
+<tr>
+<td>기타 대체재</td>
+<td>OBS 단축키 플러그인, 스트림덱 사용자는 가능하나 별도 하드웨어 필요. 모바일 전용 단순 도구는 드묾.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>이미 'Chzzk VOD Highlighter' 같은 VOD 하이라이트 확장이 존재 → 사후 하이라이트 탐색은 경쟁 있음.</li>
+<li>방송 '중' 실시간 마킹 + 편집점 내보내기 조합은 검색에서 뚜렷한 전용 앱을 확인하지 못함(스트림덱 등 하드웨어 대체).</li>
+<li>해외(트위치)에서는 '방송 중 마킹 → 편집'이 표준 워크플로이며 도구가 다수 존재. 아이디어 자체는 검증됐지만 경쟁도 있음.</li>
+<li>한국 플랫폼(치지직/SOOP) 대응과 모바일 원탭 UX는 해외 도구가 약한 부분.</li>
+<li>자동 마킹(심박·채팅 반응)이 차별 요소로 쓰이고 있음.</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>치지직/SOOP 스트리머 전용으로 포지셔닝하고, 방송 시작 시각을 플랫폼에서 자동으로 맞춘다(수동 시작 버튼 제거).</li>
+<li>채팅 반응 급증, 후원 발생 시점을 자동 마커로 추가해 '버튼을 깜빡해도 남는 마커'를 제공한다.</li>
+<li>프리미어/다빈치/캡컷 마커 형식과 유튜브 챕터 형식으로 내보낸다.</li>
+<li>3번(편집자 작업 보드)과 묶어 '마커 → 편집 요청 → 정산' 흐름을 만들면 단독 앱보다 결제 이유가 커진다.</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>Android: Kotlin + Jetpack Compose, Room(오프라인 저장), FCM 푸시 (Wear OS 확장 가능)</li>
+<li>웹: 내보내기 파일 생성은 클라이언트에서 처리(서버 비용 최소화)</li>
+<li>타임코드 정확도: 방송 시작 시각 오차 보정 슬라이더</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1주</td>
+<td>Figma 시제품 + 스트리머 5명 인터뷰</td>
+<td>'써보겠다' 4명 이상</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>2~4주</td>
+<td>원탭 마커·편집·CSV/챕터 내보내기</td>
+<td>베타 10명 중 3명 3회 이상 사용</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>5~7주</td>
+<td>편집 프로그램 마커·공유 링크</td>
+<td>유료 전환 5%</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>8주~</td>
+<td>자동 마커, 워치 버튼</td>
+<td>월 활성 200명</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>방송 시작 시각 불일치로 타임코드 오차</td>
+<td>시작 시각 수동 보정 + 첫 마커 기준 오프셋 조정</td>
+</tr>
+<tr>
+<td>트위치식 기본 기능을 국내 플랫폼이 도입</td>
+<td>도입 시 내보내기·편집자 협업 기능으로 차별</td>
+</tr>
+<tr>
+<td>시장 규모가 작음</td>
+<td>3번과 번들로 객단가 상승</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>베타 사용자 10명 중 3명 미만이 3회 이상 쓰면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://extensionauditor.com/scan/chzzk-vod-highlighter-ncdocabahdggcmpdacfjnkgdalmcmdpi" target="_blank" rel="noopener noreferrer">Chzzk VOD Highlighter 확장</a></li>
+<li><a href="https://dev.twitch.tv/docs/api/markers/" target="_blank" rel="noopener noreferrer">Twitch Stream Markers API</a></li>
+<li><a href="https://obsproject.com/forum/resources/local-stream-marker.1457" target="_blank" rel="noopener noreferrer">OBS Local Stream Marker</a></li>
+<li><a href="https://streamlabs.com/ja-jp/content-hub/post/bookmarking-for-streamlabs-desktop" target="_blank" rel="noopener noreferrer">Streamlabs 북마크</a></li>
+<li><a href="https://marketplace.elgato.com/product/timestamp-76bd699e-cded-44d8-aaa5-a7e863657b93" target="_blank" rel="noopener noreferrer">Elgato Timestamp</a></li>
+<li><a href="https://blog.pulsoid.net/post/how-to-automatically-create-twitch-stream-markers-using-heart-rate" target="_blank" rel="noopener noreferrer">Pulsoid 자동 마커</a></li>
+<li><a href="https://www.producthunt.com/products/markerforcreators-com" target="_blank" rel="noopener noreferrer">markerforcreators</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="001_스트리머_수익_장부_대시보드.html">← 001. 스트리머 수익 장부 대시보드</a><a class="next" href="003_스트리머-편집자_작업_보드.html">003. 스트리머-편집자 작업 보드 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G17. 늙는 카드 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G17</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g17-늙는-카드">G17. 늙는 카드</h1>
+<blockquote>
+<p>한 판은 한 사람의 생애다. 사람·습관·재능·물건 카드로 '인생 덱'을 쌓고, 매 장면 좌우로 넘겨 선택하는 동안 해가 바뀌면 카드도 함께 늙어 효과가 바뀐다. 끝나면 그 생애가 한 장의 부고로 남는다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>서사 / 덱빌딩 (스와이프 선택)</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>좌우 스와이프 이분 선택·수치 균형(Reigns) + 덱빌딩(덱이 등장 장면을 결정) + 신규 요소: 시간이 지나면 카드가 늙어 효과가 바뀌고, 한 판 = 한 생애</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>둘 다 — 스와이프는 모바일에 최적, Steam(PC)도 마우스 드래그로 동일</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>Reigns·인생 시뮬(BitLife류) 플레이어, 짧은 서사 게임을 좋아하는 사람, 출퇴근 모바일 사용자</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>Steam 프리미엄 $4.99 / 모바일 무료 체험(첫 생애 청년기까지) 후 전체 해금 $3.99</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (코드 2 · 아트 2 · 콘텐츠 4) — 콘텐츠 4는 장면 텍스트 분량 때문</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>경쟁</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G16(시간에 따라 변하는 유닛), G11(한 판 = 한 시기) / 이미 다룬 '조선 왕 스와이프', '3대 가족 단편'과 구분 필요</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>카드 한 장 = 한 장면, 좌우 스와이프로 결정, 수치 4개가 바닥나거나 넘치면 끝</td>
+<td>Reigns</td>
+<td>수치 4개 = 건강·마음·돈·관계. 장면 카드는 무작위가 아니라 <strong>내 인생 덱</strong>에서 뽑힘</td>
+<td>왕·왕국 설정, 캐릭터·문장·아트, 원작 수치 체계 이름·아이콘</td>
+</tr>
+<tr>
+<td>덱빌딩(카드 획득·제거로 경험을 설계)</td>
+<td>덱빌더 일반</td>
+<td>선택 결과로 카드가 덱에 들어오고 빠짐(친구를 사귀면 '친구 카드', 담배를 피우면 '흡연 습관 카드')</td>
+<td>—</td>
+</tr>
+<tr>
+<td>(신규) 카드 노화</td>
+<td>—</td>
+<td>매 해 덱의 모든 카드 나이 +1. 단계(새것 → 익숙 → 낡음 → 추억)마다 효과가 바뀜. '친구'는 오래될수록 든든하지만 '자전거'는 낡아 고장, '야근 습관'은 오래될수록 건강을 깎음</td>
+<td>—</td>
+</tr>
+<tr>
+<td>(신규) 한 판 = 한 생애, 부고</td>
+<td>—</td>
+<td>10세부터 사망까지 약 60~90장면. 엔딩은 덱에 남은 카드로 자동 작성되는 부고(묘비 문장)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Reigns류는 장면이 무작위라 &quot;내가 만든 인생&quot;이라는 감각이 약하다. 덱빌딩을 넣으면 선택이 앞으로 볼 장면을 바꾼다.</li>
+<li>덱빌더는 판이 끝나면 덱이 사라져 감정이 남지 않는다. 카드가 함께 늙으면 오래 들고 있던 카드에 애착과 상실감이 생긴다.</li>
+<li>노화는 '좋던 것이 나빠지고, 나쁘던 것이 추억이 되는' 반전으로 매 장면에 다음 해를 생각하게 만든다.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간</strong>: 장면 카드(&quot;오랜 친구가 이사를 간다며 송별회에 오래&quot;) → 좌(가지 않는다)/우(간다) 스와이프 → 수치 변화 미리보기(넘기는 중 수치 아이콘이 흔들림) → 결정.</li>
+<li><strong>한 판(생애 1회, 약 15~25분)</strong>: 유년·청년·중년·노년 4막. 막 사이 '인생 정리' 단계에서 카드 1~2장을 버리거나 지킬 수 있음. 수치가 0 또는 최대가 되면 그 사건으로 생애 종료(이른 죽음·파산·고립 등).</li>
+<li><strong>판과 판 사이</strong>: 부고 앨범(지난 생애 기록), 다음 생애 시작 시 '물려받는 물건' 1장 선택(가보 카드 — 나이가 이어짐), 새 장면 묶음 해금.</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>시작(10세): 덱 8장 — 부모, 동네 친구, 낡은 자전거, 호기심, 겁 많음, 도서관 카드, 용돈, 이웃 강아지.</li>
+<li>장면 &quot;동네 친구가 몰래 학교를 빠지자고 한다&quot; → 우(따라간다): 관계 +, 마음 +, 덱에 '말썽 습관(새것)' 추가.</li>
+<li>15세: 해가 바뀌며 '낡은 자전거'가 '고장 난 자전거'로 노화 → 이동 장면에서 돈 −.</li>
+<li>청년기 '인생 정리': '겁 많음'(익숙)을 버리고 '말썽 습관'(익숙 — 이제 '배짱'으로 변함)을 지킴.</li>
+<li>28세 장면 &quot;회사에서 해외 발령 제안&quot; → 우(간다): 돈 ++, 관계 −, '동네 친구' 카드가 '멀어진 친구'로 변함.</li>
+<li>중년: '야근 습관'(낡음)이 매 해 건강 −2. 건강이 위험 구간으로 내려감 → '산책' 카드를 얻는 장면을 선택.</li>
+<li>71세, 관계 수치 0 → '고독'으로 생애 종료. 부고: &quot;배짱 있게 떠났고, 늦게 걷기 시작했으며, 멀어진 친구에게 끝내 전화하지 못했다.&quot;</li>
+<li>다음 생애 가보로 '산책 지팡이(추억)' 선택 → 새 생애가 그 카드를 들고 시작.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>스와이프 선택 UI, 수치 4개·종료 조건</li>
+<li>인생 덱(획득·제거), 카드 노화 4단계 효과 전환</li>
+<li>장면 데이터 엔진(조건: 나이·덱에 있는 카드·수치), 장면 250개 이상</li>
+<li>4막 구조·인생 정리, 부고 자동 작성(문장 조각 조합), 저장</li>
+<li>한국어·영어</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>가보 카드 계승, 부고 앨범, 해금 장면 묶음(시대·장소 테마)</li>
+<li>모바일 이식</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>장면 편집기(모드), 추가 언어</li>
+<li>의존: 장면 조건 엔진 → 카드 노화 → 막 구조 → 부고 생성기 → 계승·앨범.</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li>아트: 카드 일러스트가 필요하지만 '실루엣 + 색 + 소품 아이콘' 스타일로 단순화 가능. 노화 단계는 같은 그림에 필터(색 바램·금)를 입혀 4배 제작을 피함.</li>
+<li>텍스트: 장면 250~400개와 노화 변형 문장이 가장 큰 비용(콘텐츠 4점 이유). 장면 템플릿에 덱의 카드 이름을 끼워 넣는 방식(예: &quot;{오래된 친구}가 결혼한다&quot;)으로 문장 재사용.</li>
+<li>1인 제작 가능하지만 글쓰기 비중이 크다. 영어 번역은 외주 필요.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>가격 Steam $4.99 / 모바일 $3.99 해금. 근거 — Reigns $2.99(₩3,400), Reigns: The Witcher ₩6,700, Next Reign: Kingdom ₩5,450 (7절). 스와이프 장르는 저가대.</li>
+<li>Steam 1장당 순수입(가정): $4.99 ÷ 1.1 × 0.7 × 0.75 × ₩1,400 ≈ <strong>₩3,334</strong> → 1차 600만 원 <strong>약 1,800장</strong>, 확장 3,600만 원 <strong>약 10,798장</strong></li>
+<li>모바일 1건당 순수입(가정): $3.99 ÷ 1.1 × 0.85 × 0.85 × ₩1,400 ≈ <strong>₩3,669</strong> → 600만 원 <strong>약 1,636건</strong>, 3,600만 원 <strong>약 9,812건</strong></li>
+<li>가정(확인 필요): 모바일 무료 체험 → 해금 전환 2~5%면 1,636건에 설치 약 3.3만~8.2만 회. Steam은 위시리스트 → 첫 달 구매 10~20%. 저가 장르라 판매량 요구치가 높아 모바일 비중이 중요.</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reigns</td>
+<td>Steam</td>
+<td>대체로 긍정적 76%·510(한국어 리뷰만) / 전체 리뷰 7,536개 · ₩3,400</td>
+<td>스와이프 이분 선택·수치 균형의 원형</td>
+<td>왕의 통치, 장면 무작위, 카드 노화 없음</td>
+</tr>
+<tr>
+<td>Reigns 시리즈(Her Majesty 82%·1,141 / Game of Thrones 77%·942 / The Witcher 84%·251 / Three Kingdoms 52%·338 / Beyond 82%·69)</td>
+<td>Steam</td>
+<td>표기대로</td>
+<td>같은 원리 시리즈</td>
+<td>판권 IP·테마 변주</td>
+</tr>
+<tr>
+<td>Next Reign: Kingdom</td>
+<td>Steam</td>
+<td>매우 긍정적 93%·200 · ₩5,450</td>
+<td>Reigns류</td>
+<td>왕국 테마</td>
+</tr>
+<tr>
+<td>One Life, One Chronicle (한 생, 하나의 연대기)</td>
+<td>Steam(발표 예정)</td>
+<td>—</td>
+<td><strong>&quot;한 판 = 한 생애 = 한 연대기&quot;</strong>, 행적·인연·기술·상처가 덱을 형성하는 서사 덱빌딩</td>
+<td>적 행동이 공개된 전투(클래시) 중심. 카드 노화 여부는 설명에 없음</td>
+</tr>
+<tr>
+<td>7 DAYS: 인생 시뮬레이션 카드 게임</td>
+<td>Google Play</td>
+<td>다운로드 10+, 평점 4.2</td>
+<td>하루 세 번 선택하는 인생 카드 게임</td>
+<td>7일 단위 생존, 덱빌딩·노화 없음</td>
+</tr>
+<tr>
+<td>인생 한 판 - 인생 시뮬레이션</td>
+<td>Google Play</td>
+<td>(확인 필요)</td>
+<td>한 판 인생 시뮬</td>
+<td>세부 확인 필요</td>
+</tr>
+<tr>
+<td>80억 분의 1 - 인생 시뮬레이터</td>
+<td>Google Play</td>
+<td>(확인 필요)</td>
+<td>출생~사망 인생 시뮬</td>
+<td>BitLife류 텍스트 메뉴형</td>
+</tr>
+<tr>
+<td>What The Fate! / AnotherLife / Ambition</td>
+<td>Google Play</td>
+<td>(확인 필요)</td>
+<td>BitLife류 인생 시뮬</td>
+<td>메뉴형, 카드 아님</td>
+</tr>
+<tr>
+<td>Card Dungeon</td>
+<td>모바일(App Store)</td>
+<td>(확인 필요)</td>
+<td>카드가 사용할수록 닳아 쓸모없어짐</td>
+<td>던전 크롤러, 시간이 아닌 사용 횟수로 마모</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li>Steam &quot;Reigns&quot;: Reigns 시리즈 6종, Next Reign: Kingdom, Rogue Reigns(출시 예정) 등.</li>
+<li>Steam &quot;aging card game&quot;: 일반 TCG 위주, 카드 노화 게임 없음.</li>
+<li>Steam &quot;aging cards roguelike&quot;: Inscryption, Slay the Spire 등 일반 덱빌더 — 노화 메커닉 없음.</li>
+<li>Steam &quot;life simulation card&quot; / &quot;card life simulation&quot;: 카드숍 시뮬, 카드 서바이벌: 몽환의 숲 등 — 직접 경쟁 없음.</li>
+<li>Steam &quot;swipe deckbuilder&quot;: 결과 없음 / &quot;swipe card deckbuilder&quot;: 일반 덱빌더와 Reigns: Three Kingdoms.</li>
+<li>Steam &quot;One Life One Chronicle&quot;: <strong>한 생, 하나의 연대기</strong>(발표 예정) 확인.</li>
+<li>Google Play &quot;swipe card game life&quot;: The Game of Life 2, 솔리테어류 — Reigns류 노출 적음.</li>
+<li>Google Play &quot;인생 카드 게임&quot;: 7 DAYS, 알바에서 건물주까지, 80억 분의 1, 인생 한 판 등 인생 시뮬 다수.</li>
+<li>Google Play &quot;bitlife&quot;: What The Fate!, AnotherLife, Ambition 등 BitLife류.</li>
+<li>한계: 상위 12개만 확인.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>Reigns 시리즈는 판권 IP까지 붙여 계속 나오는 검증된 형식(전체 리뷰 7,500개 수준). 단가가 낮다.</li>
+<li>모바일에는 인생 시뮬(BitLife류) 수요가 크고 한국어 신작도 계속 나옴.</li>
+<li>&quot;한 판 = 한 생애&quot; 서사 덱빌딩은 발표 예정작(한 생, 하나의 연대기)이 있어 문구 차별화가 필요. '카드 노화' 메커닉은 상위 결과에서 확인되지 않음(사용 마모형 Card Dungeon만).</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ul>
+<li><strong>카드 노화</strong>: 같은 카드가 해마다 다른 의미가 됨 — Reigns류·인생 시뮬 어디에도 상위 결과에서 없음.</li>
+<li><strong>내 덱이 내 인생의 장면을 결정</strong>: 무작위 장면 대신 내가 들고 있는 사람·습관이 다음 장면을 부름.</li>
+<li><strong>부고 엔딩</strong>: 공유하고 싶은 한 줄 결과물(스크린샷 바이럴 요소).</li>
+<li>이미 다룬 기획과의 차이: '조선 왕 스와이프'는 통치 수치 균형, '3대 가족 단편'은 가족 서사 단편 — 이 기획은 덱빌딩 + 카드 노화 메커닉이 중심.</li>
+<li>'한 생, 하나의 연대기'와의 차이: 전투(클래시)가 아니라 일상 선택, 그리고 노화.</li>
+</ul>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>메커닉 유사성</td>
+<td>대법원 2017다212095</td>
+<td>하~중</td>
+<td>스와이프·수치 4개는 일반 원리지만 Reigns의 수치 테마(교회·민중·군대·재정)와 화면 배치를 쓰지 않음</td>
+</tr>
+<tr>
+<td>트레이드드레스</td>
+<td>상표·부정경쟁</td>
+<td>하</td>
+<td>Reigns의 평면 카드 일러스트 스타일·UI 배치 회피, &quot;Reigns 같은&quot; 문구 금지</td>
+</tr>
+<tr>
+<td>민감 소재(죽음·질병·중독)</td>
+<td>등급분류</td>
+<td>하~중</td>
+<td>표현 수위 조절, 등급 설문 정확히(세부 확인 필요), 자해 등 묘사 배제</td>
+</tr>
+<tr>
+<td>폰트·에셋</td>
+<td>라이선스</td>
+<td>하</td>
+<td>상업 이용 가능 에셋만</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Reigns의 이름·캐릭터·아트·음악·장면 문장·고유 수치·고유 효과는 가져오지 않는다. 가져오는 것은 &quot;좌우 스와이프로 이분 선택, 수치가 한계에 닿으면 종료&quot;라는 일반 원리뿐이다.</li>
+</ul>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li>재미 가설의 강도: 중상 — '늙는 카드'는 한 줄로 이해되고 감정을 건드림. 단, 덱빌딩 판단과 서사 몰입이 서로 방해하지 않는지 검증 필요.</li>
+<li>유사작 밀도: 경쟁 — 스와이프·인생 시뮬은 흔하고 '한 생애' 덱빌딩 발표작도 있으나 노화 메커닉은 없음.</li>
+<li>제작량: 중상 — 글쓰기 분량.</li>
+<li>유통: 부고 공유, 모바일 판로. 단가가 낮아 판매량 요구가 큼.</li>
+<li>1인 적합성: 중상 — 글을 직접 쓸 수 있다면 적합. 서버 없음.</li>
+<li><strong>종합: B</strong> — 메커닉은 신선하고 제작은 가능하지만, 저가 장르의 판매량 요구와 텍스트 분량이 조건. 장면 템플릿 재사용률을 프로토타입에서 확인.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li>엔진: Godot 4 또는 Unity(모바일 우선이면 Unity도 적합). 2D 카드 UI.</li>
+<li>핵심 시스템: 스와이프 입력·미리보기, 장면 선택기(나이·덱·수치 조건 가중치), 카드 노화 상태기계, 템플릿 문장 렌더러(카드 이름·조사 처리 — 한국어 은/는·이/가 자동), 부고 생성기.</li>
+<li>데이터 주도: 장면·카드·노화 변형을 스프레드시트 → JSON으로 변환. 작가 툴로 장면 조건 검증(도달 불가 장면 탐지).</li>
+<li>저장: 생애 진행 자동 저장, 부고 앨범 로컬, 클라우드 저장.</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>서버 없음. 예상 문의: 오탈자·조사 오류, 장면 조건 버그 → 데이터 패치.</li>
+<li>민감 소재에 대한 피드백 → 문장 수정 패치.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>텍스트 프로토타입(장면 60개, 카드 20장)에서 '한 판(생애) 더' 비율 40% 미만이면 중단.</li>
+<li>테스터가 &quot;카드가 늙어서 결정이 달라졌다&quot;고 답한 비율이 50% 미만이면 핵심 가설 실패로 중단.</li>
+<li>장면 하나당 작성 비용이 커서 장면 250개 확보가 불가능하다고 판단되면(템플릿 재사용률 50% 미만) 범위 축소 또는 중단.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/474750/Reigns/" target="_blank" rel="noopener noreferrer">Reigns — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/717640/Reigns_Her_Majesty/" target="_blank" rel="noopener noreferrer">Reigns: Her Majesty — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1651600/Reigns_The_Witcher/" target="_blank" rel="noopener noreferrer">Reigns: The Witcher — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2437040/Reigns_Three_Kingdoms/" target="_blank" rel="noopener noreferrer">Reigns: Three Kingdoms — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4536900/Next_Reign_Kingdom/" target="_blank" rel="noopener noreferrer">Next Reign: Kingdom — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4892030/" target="_blank" rel="noopener noreferrer">One Life, One Chronicle (한 생, 하나의 연대기) — Steam</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.formruntime.sevendays" target="_blank" rel="noopener noreferrer">7 DAYS: 인생 시뮬레이션 카드 게임 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.eigenlabs.lifegame" target="_blank" rel="noopener noreferrer">인생 한 판 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=games.hayo.whilewelive" target="_blank" rel="noopener noreferrer">80억 분의 1 - 인생 시뮬레이터 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.moonfrog.bitlife.wtfate" target="_blank" rel="noopener noreferrer">What The Fate! — Google Play</a></li>
+<li><a href="https://techraptor.net/content/card-dungeon-review-roguelike-beginners" target="_blank" rel="noopener noreferrer">Card Dungeon 리뷰 — TechRaptor</a></li>
+<li><a href="https://store.steampowered.com/app/2023500/Deck_of_Life_No_Turns_Individual_Card_Permadeath/" target="_blank" rel="noopener noreferrer">Deck of Life — Steam</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G16_화분_오토배틀러.html">← G16. 화분 오토배틀러</a><a class="next" href="G18_휠_빌더.html">G18. 휠 빌더 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>M40. 루틴 펫 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">모바일 게임 50선</a> <span>/</span> <strong>M40</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-기준-성공작-분석">1. 기준 성공작 분석</a></li><li><a href="#2-변형-공식">2. 변형 공식</a></li><li><a href="#3-핵심-루프">3. 핵심 루프</a></li><li><a href="#4-플레이-예시">4. 플레이 예시</a></li><li><a href="#5-기능-범위">5. 기능 범위</a></li><li><a href="#6-콘텐츠-아트-볼륨">6. 콘텐츠·아트 볼륨</a></li><li><a href="#7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</a></li><li><a href="#8-유사-게임-클론-분석">8. 유사 게임·클론 분석</a></li><li><a href="#9-차별화-포인트">9. 차별화 포인트</a></li><li><a href="#10-유저-획득">10. 유저 획득</a></li><li><a href="#11-법률-리스크">11. 법률 리스크</a></li><li><a href="#12-사업화-가능성-평가">12. 사업화 가능성 평가</a></li><li><a href="#13-기술-구성">13. 기술 구성</a></li><li><a href="#14-운영-부담-cs-비동기-대응">14. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#15-중단-kill-기준">15. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="m40-루틴-펫">M40. 루틴 펫</h1>
+<blockquote>
+<p>물 마시기·스트레칭 같은 실제 생활 루틴을 체크하면 가상 펫이 자라는 펫 키우기 앱. 건강 효과는 표시하지 않는다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>가상 펫 + 루틴 체크</td>
+</tr>
+<tr>
+<td>기준 성공작</td>
+<td>Pou(Google Play 다운로드 10억+, 평점 4.4, 리뷰 1,100만개)</td>
+</tr>
+<tr>
+<td>변형 공식</td>
+<td>Pou의 '가상 펫을 먹이고 씻기고 놀아 주기' + 현실 루틴 체크가 펫의 먹이·상태가 되는 구조</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android·iOS</td>
+</tr>
+<tr>
+<td>수익 모델</td>
+<td>광고(IAA) + 인앱(IAP: 꾸미기·구독 소량)</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (코드 2 · 아트 3 · 콘텐츠 3)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 중 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>포화(Finch 1,000만+ 등 루틴·펫 앱 다수)</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>중</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>C</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>M38(잠자는 동안 정원), M39(걸음으로 키우는 숲), M18(출근길 로그)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-기준-성공작-분석">1. 기준 성공작 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>근거(다운로드·매출·순위)</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pou</td>
+<td>Google Play 다운로드 10억+, 평점 4.4, 리뷰 1,100만개(play.py detail me.pou.app). 2017년 5억 다운로드 보도(Android Police), 10억 표기는 AppBrain 등 스토어 표기 기반</td>
+<td><a href="https://play.google.com/store/apps/details?id=me.pou.app&amp;hl=ko&amp;gl=KR" target="_blank" rel="noopener noreferrer">Play</a>, <a href="https://www.androidpolice.com/2017/05/15/pou-lebanese-developed-tamagotchi-like-game-reaches-500-million-downloads-play-store/" target="_blank" rel="noopener noreferrer">Android Police</a>, <a href="https://www.appbrain.com/dev/Zakeh/" target="_blank" rel="noopener noreferrer">AppBrain</a></td>
+</tr>
+<tr>
+<td>Finch(참고: 직접 경쟁작)</td>
+<td>다운로드 1,000만+, 평점 4.9(play.py detail com.finch.finch)</td>
+<td><a href="https://play.google.com/store/apps/details?id=com.finch.finch&amp;hl=ko&amp;gl=KR" target="_blank" rel="noopener noreferrer">Play</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="왜-성공했나">왜 성공했나</h3>
+<ul>
+<li>핵심 루프: 펫의 상태(배고픔·청결·재미)를 돌보고 미니게임으로 코인을 벌어 꾸밈</li>
+<li>리텐션: 상태가 줄어드는 알림과 꾸밈 수집, 미니게임</li>
+<li>수익: 광고·소량 결제(구체 구조 확인 필요)</li>
+<li>확산: 2012년경 출시 후 입소문(구체 경로 확인 필요), 1인 개발자의 성공 사례(Wikipedia 요약)</li>
+</ul>
+<h3 id="1인이-재현할-수-있는-것-없는-것">1인이 재현할 수 있는 것 / 없는 것</h3>
+<ul>
+<li>재현 가능: 펫 상태 시스템, 루틴 체크 UI</li>
+<li>재현 불가: 10억 다운로드 수준의 자연 유입</li>
+<li>1인 방식: 미니게임 소수 + 루틴 3종으로 시작</li>
+</ul>
+<h2 id="2-변형-공식">2. 변형 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>기준 성공작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>상태 관리 펫</td>
+<td>Pou(먹이·씻기·놀기)</td>
+<td>실제 루틴(물 마시기·스트레칭 체크)이 펫의 먹이·활력이 됨</td>
+<td>Pou 캐릭터 모양·미니게임 구성</td>
+</tr>
+<tr>
+<td>코인·꾸밈</td>
+<td>옷·집 꾸미기</td>
+<td>루틴 연속 기록이 꾸밈 해금 조건</td>
+<td>—</td>
+</tr>
+<tr>
+<td>건강 표현</td>
+<td>없음</td>
+<td>건강 개선 효과 표기 금지</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-핵심-루프">3. 핵심 루프</h2>
+<ul>
+<li>한 세션: 1분. 루틴 체크 → 펫 상태 반응 → 코인 → 꾸밈</li>
+<li>진행: 연속 달성 보상, 펫 성장 단계</li>
+<li>메타: 꾸밈 도감, 미니게임</li>
+</ul>
+<h2 id="4-플레이-예시">4. 플레이 예시</h2>
+<ol>
+<li>아침 물 한 컵 체크 → 펫이 물을 마심. 2) 스트레칭 체크 → 펫 활력 +. 3) 코인으로 모자 해금. 4) 미니게임 1판.</li>
+</ol>
+<h2 id="5-기능-범위">5. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>루틴 3종 체크(자유 입력 포함)</li>
+<li>펫 상태·성장</li>
+<li>꾸밈 도감 20종</li>
+<li>광고, 광고 제거</li>
+<li>개인정보 처리방침, 건강 효과 금지 문구</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>미니게임 2종</li>
+<li>로컬 알림</li>
+<li>위젯</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>친구 펫 비교</li>
+<li>구독 팩</li>
+</ul>
+<h2 id="6-콘텐츠-아트-볼륨">6. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li>스크립트: 상태·루틴·알림</li>
+<li>아트: 펫 1종 × 표정 12, 꾸밈 20종</li>
+<li>사운드 소수</li>
+</ul>
+<h2 id="7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>스토어 수수료: 구글 플레이·애플 모두 소규모 사업자(연 매출 100만 달러 이하) 15% 구간 적용 가능 — 공식 안내 <a href="https://support.google.com/googleplay/android-developer/answer/112622" target="_blank" rel="noopener noreferrer">Google</a>, <a href="https://developer.apple.com/app-store/small-business-program/" target="_blank" rel="noopener noreferrer">Apple</a> (본 작성 중 페이지를 직접 열람하지는 않았으므로 신청 조건은 확인 필요). 앱 내 결제 매출에는 부가세 10%가 포함되므로 순수익은 결제액 × 0.85 ÷ 1.1로 가정한다. 광고 수익은 광고 네트워크가 직접 지급하며 수수료율은 네트워크별로 다르다(확인 필요).</li>
+<li>아래 eCPM·노출 횟수·전환율은 실측이 아닌 <strong>가정</strong>이다(한국 실제 eCPM은 네트워크·시기별로 달라 확인 필요). 개발비·세금·계정 비용은 제외한 스토어 수수료 후 매출 기준이다.</li>
+<li>가정: DAU 1명당 보상형 1.5회(회당 12원)=18원/일 → 월 540원 + 구독·IAP(월 결제자 DAU 대비 2%, 1인 월 3,300원 → 순 약 51원) = 월 약 591원</li>
+<li>월 순수익 50만 원 → DAU 약 846명, 300만 원 → DAU 약 5,076명</li>
+<li>참고: Finch가 상위를 차지해 광고 없이 유입 확보가 어렵다(확인 필요)</li>
+</ul>
+<h2 id="8-유사-게임-클론-분석">8. 유사 게임·클론 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>다운로드</th>
+<th>겹치는 점</th>
+<th>다른 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Finch: Self-Care Pet(com.finch.finch)</td>
+<td>1,000만+, 평점 4.9</td>
+<td>루틴 체크 + 펫 키우기(거의 동일 개념)</td>
+<td>셀프케어 서사</td>
+</tr>
+<tr>
+<td>하비몬(com.devnine.habimon)</td>
+<td>1천+, 평점 4.9</td>
+<td>습관 + 펫</td>
+<td>소규모</td>
+</tr>
+<tr>
+<td>습관펫 Pro(biz.cloudex.android.habit_pet_pro)</td>
+<td>50+</td>
+<td>습관 + 펫</td>
+<td>소규모</td>
+</tr>
+<tr>
+<td>HabiPaw</td>
+<td>5+</td>
+<td>습관 + 펫</td>
+<td>소규모</td>
+</tr>
+<tr>
+<td>하루젤리</td>
+<td>1+</td>
+<td>습관 + 도트 펫</td>
+<td>소규모</td>
+</tr>
+<tr>
+<td>핏버디(com.mycompany.dailyfit)</td>
+<td>50+</td>
+<td>운동 습관 + 펫</td>
+<td>소규모</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li>검색어 '습관 펫 키우기': 습관펫 Pro, HabiPaw, 핏버디, 하루젤리, 하비몬 등 소규모 다수</li>
+<li>검색어 'habit tracker virtual pet', '물 마시기 알림 캐릭터 키우기', '루틴 체크 펫': Finch(1,000만+), Habitotchi, Chore Pet 등</li>
+<li>한계: Finch가 사실상 같은 개념을 선점. 추가 차별 요소가 없으면 클론</li>
+</ul>
+<h2 id="9-차별화-포인트">9. 차별화 포인트</h2>
+<ul>
+<li>Pou식 상태 관리 + 미니게임과 루틴 체크 결합(Finch는 셀프케어 서사 중심)</li>
+<li>건강 효과 표기 금지, 로컬만</li>
+<li>그러나 변형의 독창성은 약하다</li>
+</ul>
+<h2 id="10-유저-획득">10. 유저 획득</h2>
+<ul>
+<li>광고비 없이: 습관 커뮤니티·숏폼</li>
+<li>ASO: '습관 펫'(경쟁 다수)</li>
+<li>한계: 상위 선점작이 강함</li>
+</ul>
+<h2 id="11-법률-리스크">11. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>원작 구조 모방</td>
+<td>대법원 2019.6.27. 선고 2017다212095 판결(팜히어로사가 vs 포레스트매니아): 규칙의 선택·배열·조합이 창작적이면 보호, 실질적 유사성이 있으면 침해 판단</td>
+<td>중</td>
+<td>원작의 이름·캐릭터·아트·음악·레벨·고유 수치를 쓰지 않고, 변형 공식으로 규칙의 조합 자체를 다르게 구성한다.</td>
+</tr>
+<tr>
+<td>확률형 아이템 정보 공개</td>
+<td>게임산업법 확률형 아이템 정보 공개 의무(2024.3.22 시행)</td>
+<td>하</td>
+<td>유료 확률형 아이템을 두지 않는다. 결제 상품은 내용이 확정된 것만 판매한다.</td>
+</tr>
+<tr>
+<td>게임물 등급분류</td>
+<td>구글 플레이·앱스토어 자체등급분류(설문형)</td>
+<td>하</td>
+<td>폭력·도박성 요소가 없으므로 설문에 사실대로 응답하고 결과를 유지한다.</td>
+</tr>
+<tr>
+<td>광고 SDK·아동·개인정보</td>
+<td>앱 추적 투명성(iOS ATT), 구글 플레이 가족 정책, 개인정보 처리방침 필수</td>
+<td>중</td>
+<td>대상 연령을 일반 사용자로 설정하고 광고 식별자 수집 고지·동의(유럽·iOS)를 넣는다. 아동 대상으로 표기하면 인증된 광고 SDK만 사용해야 하므로 그렇게 표기하지 않는다.</td>
+</tr>
+<tr>
+<td>신규 개인 개발자 계정 테스트 요건</td>
+<td>구글 플레이 신규 개인 계정: 비공개 테스트 12명·14일 요건 (https://support.google.com/googleplay/android-developer/answer/14151465)</td>
+<td>하</td>
+<td>지인·커뮤니티에서 테스터 12명을 확보해 요건을 충족한 뒤 프로덕션을 신청한다(요건 세부는 확인 필요).</td>
+</tr>
+<tr>
+<td>건강 표현</td>
+<td>건강 개선 표기 시 표시광고법 문제(확인 필요)</td>
+<td>중</td>
+<td>건강 효과 문구 금지</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="공식-문서로-확인한-공통-정책-2026-12-13-보완">공식 문서로 확인한 공통 정책 (2026-12-13 보완)</h3>
+<p>아래는 Google Play 고객센터와 Apple 개발자 페이지를 직접 열어 확인한 내용이다. 이 문서 위쪽에 같은 항목이 <code>(확인 필요)</code>로 남아 있으면 이 표를 따른다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>공식 문서 내용</th>
+<th>이 기획에 주는 영향</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google Play 수수료(한국 등 나머지 시장)</td>
+<td><strong>15% 수수료 등급에 등록한 개발자는 연 수익 첫 100만 달러까지 15%</strong>, 초과분 30%. 자동 갱신 구독은 15%</td>
+<td>수익 계산의 15% 가정은 한국 사용자에 대해 맞다. 단 15% 등급 <strong>등록이 필요</strong></td>
+</tr>
+<tr>
+<td>Google Play 수수료(미국·EEA·영국·일본·호주)</td>
+<td>지역별 시행일(미국·EEA·영국 2026.6.30, 호주·일본 2026.9.30) 이후 새 구조: <strong>연 수익 첫 100만 달러는 10% + 결제 수수료 5%</strong>. 그 이상은 신규 설치 기준 20% + 5% 등. Play Games Level Up 참여 시 더 낮은 구간</td>
+<td>해외 매출은 사실상 약 15%로 비슷하지만 계산식이 다르다</td>
+</tr>
+<tr>
+<td>한국 대체 결제</td>
+<td>한국·인도에서 Google Play 결제 외 대체 결제 시스템을 함께 제공하면 그 거래 수수료는 4%p 낮음</td>
+<td>선택 사항. 구현·정산 부담과 비교</td>
+</tr>
+<tr>
+<td>Apple 수수료</td>
+<td><strong>App Store Small Business Program: 전년도 수익 100만 달러 이하 개발자는 유료 앱·인앱 결제 수수료 15%</strong> (가입 필요). 100만 달러를 넘으면 그해 남은 기간 표준 요율</td>
+<td>15% 가정 맞음, 가입 필요</td>
+</tr>
+<tr>
+<td>Google Play 신규 개인 계정 테스트 요건</td>
+<td><strong>2023.11.13 이후 만든 개인 계정은 최소 12명이 14일 이상 연속 참여한 비공개 테스트</strong>를 거쳐야 프로덕션 출시를 신청할 수 있다</td>
+<td>출시 전에 테스터 12명을 모으는 방법이 필요</td>
+</tr>
+<tr>
+<td>아동 대상 앱</td>
+<td>아동을 대상에 포함하면 Google Play 가족 정책(광고 SDK·데이터 수집 제한)이 적용</td>
+<td>광고 수익 모델이면 대상 연령 설정을 신중히</td>
+</tr>
+<tr>
+<td>확률형 아이템</td>
+<td>게임산업법상 유료 확률형 아이템은 종류·확률 공개 의무(2024.3.22 시행)</td>
+<td>이 사이클은 유료 확률형 아이템을 넣지 않는 것을 기본으로 한다</td>
+</tr>
+</tbody>
+</table></div>
+<p>출처: <a href="https://support.google.com/googleplay/android-developer/answer/112622?hl=en" target="_blank" rel="noopener noreferrer">Google Play 서비스 수수료</a>, <a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=en" target="_blank" rel="noopener noreferrer">신규 개인 계정 테스트 요건</a>, <a href="https://support.google.com/googleplay/android-developer/answer/9893335?hl=en" target="_blank" rel="noopener noreferrer">Google Play 가족 정책</a>, <a href="https://developer.apple.com/app-store/small-business-program/" target="_blank" rel="noopener noreferrer">Apple App Store Small Business Program</a></p>
+<h2 id="12-사업화-가능성-평가">12. 사업화 가능성 평가</h2>
+<ul>
+<li>Pou 근거 확실하나 변형은 Finch와 거의 같다</li>
+<li>클론 포화로 판단, 사업화 C</li>
+</ul>
+<h2 id="13-기술-구성">13. 기술 구성</h2>
+<ul>
+<li>Unity 또는 Godot(확인 필요)</li>
+<li>로컬 저장, 로컬 알림</li>
+<li>서버 없음</li>
+</ul>
+<h2 id="14-운영-부담-cs-비동기-대응">14. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>CS: 알림 설정 문의</li>
+<li>운영: 꾸밈 추가 패치</li>
+<li>서버 없음</li>
+</ul>
+<h2 id="15-중단-kill-기준">15. 중단(Kill) 기준</h2>
+<ul>
+<li>Finch와 구분되는 한 가지 핵심 차별을 정하지 못하면 시작하지 않는다</li>
+<li>비공개 테스트 D1 유지율 30% 미만이면 중단</li>
+<li>DAU 300 미만 정체면 중단</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://play.google.com/store/apps/details?id=me.pou.app&amp;hl=ko&amp;gl=KR" target="_blank" rel="noopener noreferrer">Google Play Pou</a></li>
+<li><a href="https://www.androidpolice.com/2017/05/15/pou-lebanese-developed-tamagotchi-like-game-reaches-500-million-downloads-play-store/" target="_blank" rel="noopener noreferrer">Android Police 5억</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.finch.finch&amp;hl=ko&amp;gl=KR" target="_blank" rel="noopener noreferrer">Google Play Finch</a></li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/112622" target="_blank" rel="noopener noreferrer">Google 수수료</a>, <a href="https://developer.apple.com/app-store/small-business-program/" target="_blank" rel="noopener noreferrer">Apple 소규모 사업자</a></li>
+<li>play.py search/detail 직접 조회</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="M39_걸음으로_키우는_숲.html">← M39. 걸음으로 키우는 숲</a><a class="next" href="M41_예산_인테리어.html">M41. 가칭 &#x27;오천만 원 집들이&#x27; →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

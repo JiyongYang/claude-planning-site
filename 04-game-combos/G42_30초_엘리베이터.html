@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G42. 30초 엘리베이터 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G42</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g42-30초-엘리베이터">G42. 30초 엘리베이터</h1>
+<blockquote>
+<p>아파트 엘리베이터 안의 30초(실시간)만 플레이한다. 같은 동 이웃이 층마다 타고 내리는 짧은 순간에 인사·버튼·자리·대화 조각을 골라, 수십 번의 탑승 끝에 이웃과의 관계와 동네의 한 해를 쌓는 짧은 서사 게임.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>서사·관계 시뮬 / 짧은 인터랙티브 스토리</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>대화를 손으로 조작하는 미니 인터랙션으로 표현하는 연출(Florence) + 관계 수치가 누적되는 관계 시뮬(일반 데이팅·관계 시뮬 장르) + 제약: 한 번의 장면은 엘리베이터 30초, 공간·버튼·침묵도 선택지</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>둘 다 — 세로 화면·짧은 세션이 모바일에 맞고, 서사 단편은 Steam에서도 팔린다. 같은 Godot 빌드로 출시</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>Florence류 단편 서사 게임 선호층, 아파트 생활을 아는 20~40대, 퇴근길 10~20분 플레이어</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>프리미엄 Steam $4.99 / 모바일 $3.99(첫 탑승 10회 무료 체험 후 전체 해금)</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●○○○ 2/5 (코드 2 · 아트 2 · 콘텐츠 3)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>틈새 (엘리베이터 배경 게임은 많지만 대부분 공포·이상현상 찾기. 관계 서사형은 itch.io 소품 수준만 확인)</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B (재미 가설은 분명하나 단편 서사는 가격이 낮고 아트 완성도가 판매를 좌우)</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G48(층간소음 중재, 같은 아파트 배경), G47(하루 한 장 사진관, 하루 한 인물 구조)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>대화를 손으로 조작하는 작은 인터랙션으로 표현하고, 관계가 깊어질수록 그 조작이 쉬워진다</td>
+<td>Florence</td>
+<td>대화 조각을 '맞추는' 대신 30초 안에 인사·버튼 누르기·자리 비켜주기·침묵 중 고른다. 친해질수록 이웃의 층 버튼을 미리 눌러줄 수 있게 되는 식으로 '기억'이 조작을 바꾼다</td>
+<td>이름, 캐릭터, 수채화 아트 스타일, 음악, 말풍선 퍼즐의 구체 형태, 장(章) 구성, 이야기</td>
+</tr>
+<tr>
+<td>인물별 호감·신뢰가 누적돼 이벤트가 열린다</td>
+<td>관계 시뮬 장르 전반(특정 작품 구조를 옮기지 않음)</td>
+<td>수치는 숨기고, 이웃이 먼저 말을 거는지·문을 잡아주는지 같은 행동으로만 보여준다</td>
+<td>특정 작품의 호감도 UI, 선물 시스템</td>
+</tr>
+<tr>
+<td>제약: 실시간 30초</td>
+<td>신규</td>
+<td>탑승 시간이 곧 대화 시간. 층 버튼을 늦게 누르면 이웃이 먼저 내리고 대화가 끊긴다</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>관계 시뮬의 약점은 반복되는 대화가 지루해지는 것이고, 30초라는 강한 시간 제약이 매 장면을 짧고 긴장감 있게 만든다.</li>
+<li>반대로 30초 장면만으로는 서사가 얕아지는데, 수십 번의 탑승이 누적되며 '지난번에 들은 이야기'를 기억해 쓰는 재미가 깊이를 준다.</li>
+<li>엘리베이터는 누구나 아는 어색한 공간이라 설명 없이 바로 이해되고, 공간(서는 위치)·버튼·문 같은 사물이 자연스러운 선택지가 된다.</li>
+<li>한국 아파트의 생활감(택배, 이사, 재건축 공고, 반상회 쪽지)이 서사 재료가 된다.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간(초 단위)</strong>: 문이 열리고 이웃이 탄다 → 3초 안에 인사 여부, 버튼을 대신 누를지, 자리를 비킬지 → 남은 시간에 대화 조각 하나를 고르거나 침묵 → 이웃이 내린다.</li>
+<li><strong>한 판(탑승 1회, 30초~1분)</strong>: 출근·귀가·주말 장보기 등 탑승 상황 하나. 하루에 2~3회 탑승.</li>
+<li><strong>판과 판 사이(메타)</strong>: 이웃마다 '기억 수첩'이 채워진다(층, 이름, 강아지 이름, 지난주 이사 소식). 수첩 내용을 다음 탑승에서 대화 조각으로 쓸 수 있다. 계절이 바뀌며 이사·출산·이별·재건축 공고 같은 사건이 생기고, 마지막 탑승(엔딩)에서 관계 결과가 정리된다.</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>주인공은 15층으로 이사 온 직장인. 첫 출근길, 12층에서 문이 열리고 유모차를 민 이웃이 탄다.</li>
+<li>화면 하단에 '열림 버튼 누르고 있기 / 구석으로 비키기 / 휴대폰 보기'가 뜬다. 열림 버튼을 누른 채 유지한다.</li>
+<li>이웃이 고개를 숙인다. 남은 20초. 대화 조각 '몇 개월이에요?'와 '날씨 춥네요'가 떠오른다. '날씨'를 고른다. 짧은 대답만 돌아온다.</li>
+<li>7층에서 학생이 타서 공간이 좁아진다. 주인공이 자리를 옮길지 선택해야 한다. 늦게 반응해 학생이 유모차에 부딪힐 뻔하고 12층 이웃의 반응이 차가워진다.</li>
+<li>1층 도착. 기억 수첩에 '12층, 아기 있음'이 자동 기록된다.</li>
+<li>다음날 귀가길, 1층에서 같은 이웃이 탄다. 수첩을 열 시간은 없다. 기억에 의존해 12층 버튼을 먼저 누른다. 이웃이 놀라며 처음으로 먼저 말을 건다.</li>
+<li>몇 주 뒤(게임 안 시간), 엘리베이터 게시판에 '재건축 조합 설립 동의서' 공고가 붙고 이웃들의 대화 주제가 바뀐다.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>30초 실시간 탑승 장면(문 열림/닫힘, 층 표시, 버튼 패널, 서는 위치 3~4칸)</li>
+<li>선택지 3종: 행동(버튼·문·자리), 대화 조각, 침묵</li>
+<li>이웃 6명 이상, 각자 숨은 관계 수치와 사건 흐름</li>
+<li>기억 수첩(자동 기록 + 다음 탑승에서 대화 조각으로 사용)</li>
+<li>게임 안 한 해 분량의 탑승 시간표(게임 안)(데이터 파일)와 엔딩 3종 이상</li>
+<li>저장/이어하기, 한국어·영어 텍스트</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>게시판 공고·택배 상자 등 엘리베이터 내부 소품으로 전하는 배경 사건</li>
+<li>회차 플레이: 다른 층으로 이사 온 주인공(같은 이웃을 다른 시간대에 만남)</li>
+<li>장면별 사운드(층 도착음, 환기팬)로 분위기 연출</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>
+<p>사용자 제작 이웃 대본(데이터 파일 공개)</p>
+</li>
+<li>
+<p>다른 건물(오피스, 병원) 확장팩</p>
+</li>
+<li>
+<p>의존 관계: 탑승 장면 → 대화 데이터 형식 → 기억 수첩 → 사건·엔딩. 수첩이 없으면 누적 관계가 드러나지 않으므로 수첩은 엔딩보다 먼저 만든다.</p>
+</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li>배경은 엘리베이터 내부 한 장(조명·게시판만 바꿈). 인물 6~8명 × 표정 4~5종 상반신. 1인이 단순한 플랫 일러스트로 감당 가능.</li>
+<li>가장 큰 볼륨은 대본: 이웃당 탑승 장면 10~15개 × 분기. 장면 데이터를 표(층, 상황, 조각, 반응)로 만들고 공통 반응을 재사용하면 줄일 수 있다.</li>
+<li>절차적 요소: 누가 어느 층에서 타는지는 게임 안 시간표 + 약간의 무작위로 조합해 반복 장면을 줄인다.</li>
+<li>외주 후보: 인물 일러스트(스타일 통일), 영어 번역 감수.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li><strong>가격</strong>: Steam $4.99. 근거 — Florence는 Steam 한국 가격 ₩7,600의 소액 단편이고, 엘리베이터 배경 단편들은 ₩1,100~₩4,500(One Way: The Elevator ₩4,500, The elevator ₩2,300)으로 형성돼 있다. 모바일은 $3.99 전체 해금.</li>
+<li><strong>1장당 순수입(가정)</strong>: 환율 1,400원/$, 부가세·환불·지역 가격 보정으로 10% 차감 가정.
+<ul>
+<li>Steam $4.99 × (1−0.30) × 0.9 ≈ $3.14 ≈ <strong>4,400원</strong></li>
+<li>모바일 $3.99 × (1−0.15) × 0.9 ≈ $3.05 ≈ <strong>4,270원</strong> (연 매출 100만 달러 이하 15% 구간 가정)</li>
+</ul>
+</li>
+<li><strong>1차 목표 누적 600만 원</strong>: Steam만이면 약 <strong>1,364장</strong>, 모바일만이면 약 <strong>1,405건</strong>.</li>
+<li><strong>확장 목표 누적 3,600만 원</strong>: Steam만이면 약 <strong>8,180장</strong>, 모바일만이면 약 <strong>8,425건</strong>.</li>
+<li><strong>판매 가정(가정)</strong>: Steam 누적 판매 ≈ 위시리스트 수 × 0.3~0.5로 가정하면 1차 목표에 위시리스트 약 3,000~4,500개가 필요. 모바일은 무료 체험 → 해금 전환율 2~4% 가정 시 설치 약 3.5만~7만 건 필요. 모두 가정이며 데모로 검증해야 한다.</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Florence</td>
+<td>Steam</td>
+<td>매우 긍정적, 87%·310개 (Steam이 '사용자 언어 리뷰 기준'으로 표시한 한국어 리뷰 집계. 전체 언어 리뷰 수는 확인 필요)</td>
+<td>대화를 조작으로 표현하는 단편 관계 서사</td>
+<td>연인 한 명의 이야기. 이웃 여럿·실시간 제약·공간 선택은 없음</td>
+</tr>
+<tr>
+<td>One Way: The Elevator</td>
+<td>Steam</td>
+<td>매우 긍정적, 94%·448개</td>
+<td>엘리베이터 배경, 소액 단편</td>
+<td>장면마다 구슬을 찾아 엘리베이터를 올리는 포인트 앤 클릭(앱 설명 기준). 관계 서사 없음</td>
+</tr>
+<tr>
+<td>The elevator</td>
+<td>Steam</td>
+<td>매우 긍정적, 85%·105개</td>
+<td>이사한 집의 엘리베이터 배경</td>
+<td>'엘리베이터에서 뭔가 일어난다'는 이상현상 계열(앱 설명 기준). 관계 서사 없음</td>
+</tr>
+<tr>
+<td>ELEVATOR: AVICI</td>
+<td>Steam</td>
+<td>매우 긍정적, 93%·65개</td>
+<td>엘리베이터 배경</td>
+<td>공포 계열로 추정(확인 필요)</td>
+</tr>
+<tr>
+<td>No Ghost in Sky Elevator</td>
+<td>Steam</td>
+<td>매우 긍정적, 96%·59개</td>
+<td>엘리베이터 배경</td>
+<td>장르 다름(확인 필요)</td>
+</tr>
+<tr>
+<td>미스터 엘리베이터 / MR.ELEVATOR</td>
+<td>Steam</td>
+<td>긍정적, 88%·27개</td>
+<td>엘리베이터에 탄 다섯 사람</td>
+<td>기호·소리로 수수께끼를 풀며 깊은 층으로 내려가는 기묘한 퍼즐(앱 설명 기준). 관계 시뮬 아님, ₩25,000</td>
+</tr>
+<tr>
+<td>elevator talks / The Elevator (splintz)</td>
+<td>itch.io</td>
+<td>리뷰 집계 없음</td>
+<td>회사 엘리베이터에서 층마다 동료가 타고, 말을 걸지 침묵할지 고르는 구조 — 가장 가까운 개념</td>
+<td>무료 소품. 누적 관계·기억 수첩·한 해 서사·아파트 생활감은 확인 안 됨</td>
+</tr>
+<tr>
+<td>Elevator Simulator 류</td>
+<td>Google Play</td>
+<td>—</td>
+<td>엘리베이터 소재</td>
+<td>엘리베이터 운행 시뮬레이터. 관계 서사 없음</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li>Steam <code>elevator</code>: 엘리베이터 공포·생존·방치형이 대부분(Elevator, Cam4Z, Infinite Elevator, No Elevator 등). 관계 서사형은 상위 12개에서 확인 안 됨.</li>
+<li>Steam <code>neighbors story</code>: Hello Neighbor 계열(잠입 공포), Apartment 3502(공포) 등. 이웃 관계 서사형은 상위에서 확인 안 됨.</li>
+<li>Steam <code>Florence</code>: Florence 본편(87%·310개) 외 무관 결과.</li>
+<li>Steam <code>elevator story</code>: 대형 게임이 섞여 나오고 엘리베이터 관련은 ELEVATOR: AVICI(93%·65), The Elevator: Beyond the Doors(출시 예정) 정도. 관계 서사형은 확인 안 됨.</li>
+<li>Google Play <code>엘리베이터 대화 게임</code>: Elevator Simulator(Gentle Motion), Hotel Elevator, 엘리베이터 시뮬레이터 2, Idle Elevator 등 운행 시뮬·방치형만.</li>
+<li>Google Play <code>neighbor story game</code>: Hello Neighbor, Dark Riddle, That's Not My Neighbor 등 공포·잠입 계열만.</li>
+<li>Google Play <code>Florence story game</code>: Florence 본편은 상위에 나오지 않음(피렌체 관광 앱 등). 모바일 판 존재 여부·가격은 확인 필요.</li>
+<li>웹 검색 1회(elevator conversations neighbors narrative): itch.io에 elevator talks, The Elevator(splintz), The Elevator(비주얼노벨), Elevator Hitch(오피스 공포) 등 소품 확인.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>엘리베이터는 Steam에서 '짧은 공포·이상현상' 소재로 자주 쓰이고 소액(₩1,100~₩4,500)에 리뷰 수십~수백 개 규모로 팔린다. 소재 자체의 클릭 유인은 있다.</li>
+<li>관계 서사형 단편의 대표 성공작(Florence)은 한국어 리뷰만 310개(87%)로 확인됐다. 전체 언어 리뷰 수는 확인 필요.</li>
+<li>개념이 가까운 작품은 itch.io 무료 소품 수준이라, 완성도 있는 유료판은 빈칸에 가깝다. 다만 무료 소품이 있다는 것은 '아이디어는 쉽게 떠올린다'는 뜻이라 연출과 누적 서사로 차별해야 한다.</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ul>
+<li>실시간 30초 제약: 대화 선택이 시간 압박 속 행동이 된다(버튼·문·자리·침묵).</li>
+<li>기억 수첩: 지난 탑승에서 들은 것을 다음 탑승에서 써야 관계가 진전된다. 플레이어의 실제 기억력이 관계 수치를 대신한다.</li>
+<li>한국 아파트 생활감: 재건축 공고, 택배, 반상회, 이사 사다리차 같은 재료. 해외에도 '공동주택의 이웃'이라는 보편성이 있다.</li>
+<li>공포가 아닌 엘리베이터: 같은 소재의 공포 게임이 많아 오히려 따뜻한 톤이 눈에 띈다.</li>
+</ul>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임 구조 모방</td>
+<td>대법원 2019.6.27. 2017다212095 — 규칙 자체는 아이디어지만 선택·배열·조합의 창작적 개성은 보호</td>
+<td>하</td>
+<td>Florence에서는 '대화를 조작으로 표현'이라는 원리만 가져오고 장 구성·퍼즐 형태·이야기는 가져오지 않는다</td>
+</tr>
+<tr>
+<td>이름·트레이드드레스</td>
+<td>원작 명칭·아트 스타일 연상 금지</td>
+<td>하</td>
+<td>스토어 설명에 'Florence 같은' 표현을 쓰지 않는다. 수채화 대신 플랫 그래픽</td>
+</tr>
+<tr>
+<td>실존 아파트 브랜드</td>
+<td>상표</td>
+<td>하</td>
+<td>가상의 단지명 사용, 실존 브랜드 로고·명칭 금지</td>
+</tr>
+<tr>
+<td>등급분류</td>
+<td>국내 유통 게임물 등급분류, 스토어 자체등급분류(세부 확인 필요)</td>
+<td>하</td>
+<td>각 스토어 설문 정확히 작성</td>
+</tr>
+<tr>
+<td>폰트·음원</td>
+<td>상업 이용 라이선스</td>
+<td>하</td>
+<td>무료 상업용 폰트(예: 오픈 라이선스) 출처 기록</td>
+</tr>
+<tr>
+<td>개인정보</td>
+<td>온라인 기능 없음</td>
+<td>하</td>
+<td>해당 없음(분석 도구 붙이면 처리방침 작성)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li><strong>재미 가설의 강도</strong>: 중상. '30초 안에 버튼을 먼저 눌러주는 기쁨'은 짧은 프로토타입으로 바로 검증 가능하다.</li>
+<li><strong>유사작 밀도</strong>: 틈새. 소재는 흔하지만 관계 서사형 유료작은 확인되지 않음(상위 결과만 본 한계).</li>
+<li><strong>제작량</strong>: 낮음~중간. 배경 1장, 인물 소수, 대본이 핵심.</li>
+<li><strong>유통</strong>: 짧고 감성적인 클립(버튼 먼저 눌러주기, 마지막 탑승)이 쇼츠·SNS에 맞는다. 스트리머용으로는 짧아서 한 방송 분량.</li>
+<li><strong>1인 적합성</strong>: 높음.</li>
+<li><strong>종합: B</strong> — 1인 제작에는 최적이지만, 단편 서사는 가격이 낮아 목표 판매량(1,364장~8,180장)이 높고, 판매가 아트·문장 완성도에 크게 좌우된다.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li>엔진: Godot 4(세로 화면, 모바일·PC 동시 빌드).</li>
+<li>핵심 시스템: 30초 타이머 장면 상태기계(열림→탑승→선택→도착), 위치 칸 시스템, 대화 조각 선택 UI.</li>
+<li>데이터 주도: 탑승 시간표(게임 안)(CSV: 날짜, 시간대, 탑승자, 층), 대화 장면(JSON 또는 대화 스크립트 형식), 이웃별 숨은 수치·사건 조건.</li>
+<li>저장: 로컬 JSON(수첩, 수치, 진행). 클라우드 저장은 Steam 기본 기능만.</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>싱글 플레이, 서버 없음. 버그는 주로 대본 분기 누락·저장 문제로, 패치로 비동기 대응 가능.</li>
+<li>CS는 오탈자·번역 제보 위주. Steam 토론 게시판 + 이메일 하나로 충분.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>프로토타입(이웃 3명, 탑승 15회) 플레이테스트에서 끝까지 플레이한 비율 60% 미만이면 중단 또는 구조 재검토.</li>
+<li>테스트 후 &quot;이웃 이름이나 층을 기억했다&quot;고 답한 비율 50% 미만이면 기억 수첩 원리가 작동하지 않는 것으로 보고 재설계.</li>
+<li>데모 공개 후 Steam 넥스트 페스트 1회 참가에서 위시리스트 1,500개 미만이면 모바일 단독 소규모 출시로 축소하거나 중단.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/1102130/Florence/" target="_blank" rel="noopener noreferrer">Florence (Steam)</a></li>
+<li><a href="https://store.steampowered.com/app/1347420/One_Way_The_Elevator/" target="_blank" rel="noopener noreferrer">One Way: The Elevator (Steam)</a></li>
+<li><a href="https://store.steampowered.com/app/3090860/The_elevator/" target="_blank" rel="noopener noreferrer">The elevator (Steam)</a></li>
+<li><a href="https://store.steampowered.com/app/4790520/ELEVATOR_AVICI/" target="_blank" rel="noopener noreferrer">ELEVATOR: AVICI (Steam)</a></li>
+<li><a href="https://store.steampowered.com/app/2412050/No_Ghost_in_Sky_Elevator/" target="_blank" rel="noopener noreferrer">No Ghost in Sky Elevator (Steam)</a></li>
+<li><a href="https://store.steampowered.com/app/2387470/" target="_blank" rel="noopener noreferrer">미스터 엘리베이터 / MR.ELEVATOR (Steam)</a></li>
+<li><a href="https://loboodst.itch.io/elevator-talks" target="_blank" rel="noopener noreferrer">elevator talks (itch.io)</a></li>
+<li><a href="https://splintz.itch.io/the-elevator" target="_blank" rel="noopener noreferrer">The Elevator — splintz (itch.io)</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.elevatorrisa.app" target="_blank" rel="noopener noreferrer">Elevator Simulator — Gentle Motion (Google Play)</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.tinybuildgames.helloneighbor" target="_blank" rel="noopener noreferrer">Hello Neighbor (Google Play)</a></li>
+<li>대법원 2019.6.27. 선고 2017다212095 판결(팜히어로사가 사건)</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G41_전화_교환원.html">← G41. 전화 교환원</a><a class="next" href="G43_팩트체크_편집국.html">G43. 팩트체크 편집국 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

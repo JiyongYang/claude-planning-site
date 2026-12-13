@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G16. 화분 오토배틀러 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G16</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g16-화분-오토배틀러">G16. 화분 오토배틀러</h1>
+<blockquote>
+<p>화분 다섯 개에 씨앗을 심어 팀을 꾸리면 식물들이 자동으로 싸운다. 계절이 바뀔 때마다 식물은 싹 → 개화 → 결실 → 시듦을 거치고, 시든 식물이 남긴 씨앗이 다음 세대를 강하게 만드는 싱글 플레이 오토배틀러.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>오토배틀러 / 로그라이크</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>상점·팀 배치·인접 시너지 오토배틀러(Super Auto Pets) + 식물 성장 단계 + 신규 요소: 계절이 지나면 유닛이 피고 지며, 시든 유닛이 씨앗(유산)을 남김</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>둘 다 — Steam(PC) 우선, 화면이 단순해 모바일 이식 적합</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>Super Auto Pets류 짧은 오토배틀러 팬, 식물·정원 소재를 좋아하는 캐주얼층</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>프리미엄 $6.99 (Steam) / 모바일 무료 체험(첫 계절) 후 전체 해금 $3.99</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (코드 2 · 아트 3 · 콘텐츠 3)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음(PvP 없음, 미리 만든 상대 팀 데이터 사용)</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>경쟁</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G17(시간이 지나면 카드가 변함), G08(식물 성장)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>상점에서 유닛 구매 → 일렬 배치 → 자동 전투, 같은 유닛 합치기, 인접 발동 능력</td>
+<td>Super Auto Pets</td>
+<td>유닛 = 식물. 합치기 대신 '접붙이기'. 일렬 대신 화분 5칸 + 흙 종류(물빠짐·양지)</td>
+<td>동물 캐릭터·이름·능력·수치, 비동기 PvP·서버, 아트 스타일</td>
+</tr>
+<tr>
+<td>식물 생애 주기</td>
+<td>원예 일반</td>
+<td>유닛마다 성장 단계 4개. 단계마다 능력이 다름(싹: 방어, 개화: 공격, 결실: 아군 버프, 시듦: 씨앗 남기고 퇴장)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>(신규) 계절</td>
+<td>—</td>
+<td>3라운드마다 계절 전환. 봄꽃·여름 덩굴·가을 열매·겨울 상록 등 계절 친화 태그가 단계 진행 속도를 바꿈</td>
+<td>—</td>
+</tr>
+<tr>
+<td>(신규) 씨앗 유산</td>
+<td>—</td>
+<td>시든 식물의 씨앗을 화분에 다시 심으면 부모 능력 일부를 물려받은 2세대</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>오토배틀러의 재미는 &quot;언제 무엇을 사고팔지&quot;인데, 팀이 완성되면 정체된다. 유닛이 계절에 따라 저절로 변하면 완성된 팀도 계속 재편해야 한다.</li>
+<li>식물 성장은 '기다림' 소재라 단독으로는 느리다. 전투 라운드가 성장 단계를 압축해 보여 주면 기다림이 전략(지금 피울지, 다음 계절을 노릴지)이 된다.</li>
+<li>씨앗 유산은 손실(시듦)을 투자로 바꿔, 오토배틀러의 '팔기' 결정을 서사적으로 만든다.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간</strong>: 상점에서 씨앗 3개 중 하나 구매 → 화분에 심기 → 옆 화분과 시너지 표시 → 전투 재생(자동, 2배속 가능).</li>
+<li><strong>한 판(약 20분)</strong>: 1년 = 4계절 × 3라운드 = 12라운드 + 연말 품평회(보스 정원). 목숨 5개, 10승이면 우승.</li>
+<li><strong>판과 판 사이</strong>: 식물 도감(발견한 품종·2세대 변이 기록), 시작 화분 세트(사막·습지·고산), 난이도 단계. 미리 만든 상대 정원(수백 팀, 데이터로 동봉)과 대전.</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>봄 1라운드, 화분 5칸. 상점: 민들레 씨앗(싹일 때 방어, 시들면 씨앗 3개를 흩뿌림), 해바라기 씨앗, 이끼.</li>
+<li>민들레와 이끼 구매. 이끼는 '그늘' 칸에 두면 체력 +2.</li>
+<li>전투: 상대 정원(선인장·토끼풀). 싹 단계 민들레가 버티다 패배, 목숨 −1.</li>
+<li>봄 3라운드: 민들레가 개화 → 공격력 상승, 해바라기 추가로 '양지' 시너지.</li>
+<li>여름 전환: 민들레가 결실 단계 → 아군 전체 +1/+1. 덩굴 식물이 여름 친화로 성장 가속.</li>
+<li>가을: 민들레 시듦 → 씨앗 3개를 상점 슬롯에 남김. 씨앗을 해바라기 옆에 심자 '2세대 민들레(양지 적응)'가 됨.</li>
+<li>겨울: 상록수가 없는 팀이라 대부분 휴면 → 상점에서 소나무를 급히 들여와 연말 품평회 통과.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>상점·구매·판매·배치, 자동 전투 시뮬(결정적, 시드 기반)</li>
+<li>성장 단계 4개 × 식물 30종, 계절 4개·친화 태그</li>
+<li>씨앗 유산(2세대 능력 상속 규칙)</li>
+<li>미리 생성한 상대 정원 데이터(시뮬로 대량 생성 후 선별), 저장</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>식물 50종, 흙 종류·화분 특성, 도감, 난이도 단계</li>
+<li>모바일 이식</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>비동기 고스트 대전(내 정원 업로드) — 서버·개인정보 필요하므로 수요 확인 후</li>
+<li>사용자 정의 품종(모드)</li>
+<li>의존: 결정적 전투 시뮬 → 성장 단계 → 계절 → 씨앗 유산 → 상대 정원 생성기 → 메타.</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li>식물 30종 × 성장 단계 4 = 스프라이트 약 120장이 아트 비용의 핵심(아트 3점 이유). 단계별로 같은 실루엣에 부분 변화(꽃·열매·잎 색)를 주는 '레이어 조합' 방식으로 줄임.</li>
+<li>데이터 주도: 식물(단계별 능력·계절 친화·상속 규칙)을 표로. 상대 정원은 시뮬레이터로 자동 생성 → 제작 비용 거의 없음.</li>
+<li>외주 후보: 식물 원화(기본 실루엣 30종), 효과음.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>가격 Steam $6.99 / 모바일 $3.99 해금. 근거 — Grove Grown Guardians $4.99(₩5,600), Tiny Atolls $9.99(₩11,000), 백팩 몬스터 오토체스 ₩11,000, Super Auto Pets는 무료+유료 팩(7절).</li>
+<li>Steam 1장당 순수입(가정): $6.99 ÷ 1.1 × 0.7 × 0.75 × ₩1,400 ≈ <strong>₩4,671</strong> → 1차 600만 원 <strong>약 1,285장</strong>, 확장 3,600만 원 <strong>약 7,708장</strong></li>
+<li>모바일 1건당 순수입(가정): $3.99 ÷ 1.1 × 0.85 × 0.85 × ₩1,400 ≈ <strong>₩3,669</strong> → 600만 원 <strong>약 1,636건</strong>, 3,600만 원 <strong>약 9,812건</strong></li>
+<li>가정(확인 필요): Steam 위시리스트 → 첫 달 구매 10~20%, 리뷰 1개당 30~60장. 모바일 무료 체험 → 해금 전환 2~5%라면 1,636건에 설치 약 3.3만~8.2만 회 필요.</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Super Auto Pets</td>
+<td>Steam·Google Play</td>
+<td>매우 긍정적 85%·438(한국어 리뷰만, 전체 확인 필요)</td>
+<td>상점·일렬 배치·자동 전투의 원형</td>
+<td>동물, 비동기 PvP(서버), 유닛이 변하지 않음</td>
+</tr>
+<tr>
+<td>Fruit Auto Fighters</td>
+<td>Steam(출시 예정)</td>
+<td>—</td>
+<td><strong>과일 팀을 기르며 &quot;과일이 썩기 전에&quot; 이겨야 하는 오토배틀러</strong> — 시간에 따른 부패 요소가 겹침</td>
+<td>비동기 PvP, 정원사·비료·무기 조합</td>
+</tr>
+<tr>
+<td>Grove Grown Guardians</td>
+<td>Steam</td>
+<td>리뷰 요약 없음 · ₩5,600</td>
+<td>식물을 키워 배치, 퇴비·판매, 오토배틀</td>
+<td>식물을 수호자에게 먹여 싸우게 함 — 식물 자체가 유닛·생애 주기는 아님</td>
+</tr>
+<tr>
+<td>Critter Tactics</td>
+<td>Steam(출시 예정)</td>
+<td>—</td>
+<td>농작물 재배 + 오토배틀러</td>
+<td>크리터 유닛, 그리드 농장</td>
+</tr>
+<tr>
+<td>Magica Planta Botanica</td>
+<td>Steam(데모)</td>
+<td>—</td>
+<td>씨앗에서 나무 키우기, 계절 적응</td>
+<td>덱빌더 + 디펜스</td>
+</tr>
+<tr>
+<td>Tiny Atolls</td>
+<td>Steam</td>
+<td>긍정적 81%·38 · ₩11,000</td>
+<td>미니멀 오토배틀러</td>
+<td>섬 문명</td>
+</tr>
+<tr>
+<td>Supinaa: Rogue Sapling</td>
+<td>Steam</td>
+<td>리뷰 요약 없음 · $16.99</td>
+<td>묘목 주인공이 성장</td>
+<td>액션 로그라이크</td>
+</tr>
+<tr>
+<td>백팩 몬스터 오토체스</td>
+<td>Steam</td>
+<td>대체로 긍정적 73%·482</td>
+<td>배치 시너지 오토배틀</td>
+<td>가방·몬스터</td>
+</tr>
+<tr>
+<td>Plants Battle</td>
+<td>Google Play</td>
+<td>다운로드 5천+, 평점 4.6</td>
+<td>식물 소재 대전</td>
+<td>병합 타워디펜스</td>
+</tr>
+<tr>
+<td>플랜츠 온 파이어</td>
+<td>Google Play</td>
+<td>(확인 필요)</td>
+<td>식물 소재</td>
+<td>대형 퍼블리셔(Nuverse) 작품, 장르 확인 필요</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li>Steam &quot;plant auto battler&quot; / &quot;garden auto battler&quot;: 일반 오토배틀러(Moonbow Idle, 민간군사기업 매니저 등) — 식물 오토배틀러 상위 노출 없음.</li>
+<li>Steam &quot;flower autobattler&quot;: 결과 없음(재시도에도 없음).</li>
+<li>Steam &quot;Super Auto Pets&quot;: 원작 + 무관 결과.</li>
+<li>Steam &quot;plant battler&quot;: Tiny Atolls, Supinaa, <strong>Fruit Auto Fighters</strong>(출시 예정) 발견.</li>
+<li>Steam &quot;seed deckbuilder&quot;: 직접 경쟁 없음.</li>
+<li>Steam &quot;Grove Grown Guardians&quot;: 원작 + Garden Story 등 정원 소재.</li>
+<li>Google Play &quot;plant auto battler&quot; / &quot;식물 오토배틀러&quot;: Plants Battle, 플랜츠 온 파이어, Super Auto Pets, TFT 등.</li>
+<li>Google Play &quot;garden battle&quot; / &quot;꽃 오토배틀러&quot;: Garden War, Garden Clash 등 디펜스 — 식물 생애 주기 오토배틀러 없음.</li>
+<li>한계: 상위 12개만 확인. Super Auto Pets 전체 리뷰 수는 수집 실패(확인 필요).</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>오토배틀러는 수요가 크지만 대형작(TFT 등)과 SAP류 소품이 공존. 1인 개발자에게는 SAP식 '짧고 귀여운' 쪽이 현실적.</li>
+<li>식물·과일 소재 오토배틀러가 출시 예정으로 2~3개 보임(Fruit Auto Fighters, Critter Tactics) → 소재 자체는 경쟁이 붙기 시작함.</li>
+<li>'유닛이 시간에 따라 변하고 대를 잇는' 구조는 상위 결과에서 확인되지 않음(Fruit Auto Fighters의 '썩음'이 가장 가까움, 세부 확인 필요).</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ul>
+<li><strong>계절 생애 주기</strong>: 유닛이 저절로 피고 진다 → 완성된 팀도 계속 재편.</li>
+<li><strong>씨앗 유산</strong>: 시듦이 손실이 아니라 2세대 투자. 오토배틀러의 판매 결정에 세대 서사를 부여.</li>
+<li><strong>싱글 플레이 프리미엄</strong>: PvP 서버 없이 미리 생성한 상대 정원 → 라이브 운영 없음, 1인 운영 적합(Fruit Auto Fighters·SAP는 비동기 PvP).</li>
+<li>도감 수집(2세대 변이)으로 판 사이 동기 부여.</li>
+</ul>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>메커닉 유사성</td>
+<td>대법원 2017다212095</td>
+<td>하~중</td>
+<td>SAP의 상점 슬롯 수·유닛 능력·티어 구조를 그대로 쓰지 않음. 화분·흙·계절로 배치 규칙 재설계</td>
+</tr>
+<tr>
+<td>아트·트레이드드레스</td>
+<td>상표·부정경쟁</td>
+<td>하</td>
+<td>SAP의 이모지풍 동물 아트와 다른 식물 일러스트</td>
+</tr>
+<tr>
+<td>실존 품종명</td>
+<td>일반 명사</td>
+<td>하</td>
+<td>식물 일반명은 사용 가능, 상표 등록된 품종명(원예 브랜드)은 피함</td>
+</tr>
+<tr>
+<td>고스트 대전(나중)</td>
+<td>개인정보</td>
+<td>하</td>
+<td>도입 시 닉네임·기기 식별자 처리, 개인정보 처리방침</td>
+</tr>
+<tr>
+<td>등급분류</td>
+<td>자체등급분류</td>
+<td>하</td>
+<td>설문 정확히(세부 확인 필요)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Super Auto Pets의 이름·캐릭터·아트·음악·고유 수치·고유 효과는 가져오지 않는다. 가져오는 것은 &quot;상점 구매 → 배치 → 자동 전투&quot;라는 장르 일반 원리뿐이다.</li>
+</ul>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li>재미 가설의 강도: 중상 — &quot;피고 지는 팀&quot;은 새로운 결정 축. 다만 자동 변화가 '통제 불가' 불만이 되지 않게 예고 UI가 중요.</li>
+<li>유사작 밀도: 경쟁 — 식물·과일 오토배틀러가 출시 예정으로 등장.</li>
+<li>제작량: 중 — 성장 단계 스프라이트.</li>
+<li>유통: 계절 변화 타임랩스 연출이 짧은 영상·스크린샷에 강함. 모바일 동시 출시로 판로 이원화.</li>
+<li>1인 적합성: 중상 — 서버 없는 싱글 설계 덕분.</li>
+<li><strong>종합: B</strong> — 차별화 축은 분명하지만 소재 경쟁이 붙고 있고 아트 볼륨이 중간. 레이어 조합 아트로 볼륨을 줄이는 것이 전제.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li>엔진: Godot 4 또는 Unity(모바일 동시 고려 시 Unity도 적합).</li>
+<li>핵심 시스템: 결정적 전투 시뮬(고정 시드, 재생 가능), 성장 단계 상태기계, 계절 이벤트 버스, 상속 규칙 엔진, 상대 정원 생성기(오프라인 시뮬로 강도별 팀 수천 개 생성 → 선별해 동봉).</li>
+<li>데이터 주도: 식물·계절·흙을 표로. 능력은 트리거(전투 시작·피격·시듦) + 효과식.</li>
+<li>저장: 라운드 단위 로컬 저장, 클라우드 저장.</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>서버·PvP 없음 → 메타 붕괴·매칭 문의가 없음. 밸런스는 데이터 패치.</li>
+<li>결정적 시뮬이라 버그 제보 시 시드 + 팀 구성으로 재현 가능.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>프로토타입(식물 12종, 4계절) 테스트에서 '한 판 더' 비율 40% 미만이면 중단.</li>
+<li>&quot;유닛이 멋대로 변해 짜증난다&quot; 응답이 과반이면 계절 규칙 재설계, 재테스트에서도 과반이면 중단.</li>
+<li>데모 위시리스트 전환율이 업계 통상치(확인 필요)의 절반 이하이면 모바일 우선 출시로 전환 검토.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/1714040/Super_Auto_Pets/" target="_blank" rel="noopener noreferrer">Super Auto Pets — Steam</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.teamwood.spacewood.unity" target="_blank" rel="noopener noreferrer">Super Auto Pets — Google Play</a></li>
+<li><a href="https://store.steampowered.com/app/4272380/Fruit_Auto_Fighters/" target="_blank" rel="noopener noreferrer">Fruit Auto Fighters — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3037550/Grove_Grown_Guardians/" target="_blank" rel="noopener noreferrer">Grove Grown Guardians — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4395560" target="_blank" rel="noopener noreferrer">Critter Tactics — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2516010" target="_blank" rel="noopener noreferrer">Magica Planta Botanica Demo — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2246640/Tiny_Atolls/" target="_blank" rel="noopener noreferrer">Tiny Atolls — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4758150/Supinaa_Rogue_Sapling/" target="_blank" rel="noopener noreferrer">Supinaa: Rogue Sapling — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3141720/" target="_blank" rel="noopener noreferrer">백팩 몬스터 오토체스 — Steam</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.zen.plants.battle" target="_blank" rel="noopener noreferrer">Plants Battle — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.nvsgames.pt" target="_blank" rel="noopener noreferrer">플랜츠 온 파이어 — Google Play</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G15_짐꾼_원정대.html">← G15. 짐꾼 원정대</a><a class="next" href="G17_늙는_카드.html">G17. 늙는 카드 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

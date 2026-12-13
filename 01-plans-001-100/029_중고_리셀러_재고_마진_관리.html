@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>029. 중고 리셀러 재고·마진 관리 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>029</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="029-중고-리셀러-재고-마진-관리">029. 중고 리셀러 재고·마진 관리</h1>
+<blockquote>
+<p>KREAM·번개장터·솔드아웃·당근에서 파는 리셀러가 매입가·수수료·검수비·배송비를 넣어 실제 마진과 장기 재고를 보고, 여러 플랫폼 동시 판매글까지 관리하는 리셀 장부.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>쇼핑/셀러</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>번개장터·당근 리셀러, 한정판 거래자</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android 앱 + 웹</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 2 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 30건 / 월 3,900원: 무제한·리포트</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>강화 후 유지 — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>27, 52, 6</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>리셀러는 플랫폼마다 수수료·검수비·배송비 구조가 달라 실제 마진을 정확히 모르고, 같은 물건을 여러 플랫폼에 올렸다가 한 곳에서 팔리면 나머지를 내리는 걸 잊는다. 해외에는 리셀러 재고 앱(Closo 등)이 카테고리로 존재하지만, 국내 플랫폼 수수료 구조를 반영한 앱은 확인되지 않는다. 번개장터 컬렉터블 거래액이 2년 새 2배로 늘 만큼 리셀 시장은 커지고 있다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 월 20건 이상 거래하는 스니커즈·명품·피규어·포카 리셀러</li>
+<li>페르소나 — 직장인 부업 리셀러 '현우'(30): 엑셀 장부, 연말에 실제 남은 돈을 모름</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>매입 등록(사진·매입가·매입처)</li>
+<li>플랫폼별 수수료·검수비 프리셋 → 예상 마진</li>
+<li>판매 완료 시 다른 플랫폼 글 내리기 체크리스트</li>
+<li>월간 마진·장기 재고(30/60/90일) 리포트</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>여러 플랫폼용 판매글 동시 생성(구 27번 기능 흡수)</li>
+<li>연간 리셀 수익 리포트(종합소득세 대비, 조언 아님)</li>
+<li>시세 메모(사용자 입력)</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>매입 시 사진·가격 입력</li>
+<li>판매 플랫폼 선택 → 예상 마진 확인</li>
+<li>판매 완료 입력 → 다른 플랫폼 내리기 알림</li>
+<li>월말 리포트</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료: 30건</li>
+<li>월 3,900원: 무제한·리포트</li>
+<li>연 39,000원</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Closo Reseller Inventory App</td>
+<td>해외 리셀러 재고 앱</td>
+</tr>
+<tr>
+<td>With Margin, Margin Maker, ProCalc</td>
+<td>마진 계산 앱</td>
+</tr>
+<tr>
+<td>리셀러 회계 소프트웨어 비교 글</td>
+<td>해외는 리셀러 회계 도구 카테고리 존재</td>
+</tr>
+<tr>
+<td>기타 대체재</td>
+<td>일반 재고 앱은 리셀 특화 없음. 번개장터 컬렉터블 거래액이 2년 새 2배로 늘어 수요 확인.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>번개장터 컬렉터블 거래액 2년 새 2배(보도) → 리셀러 모수 확대.</li>
+<li>일반 재고 앱은 플랫폼 수수료/택배비 반영이 약함.</li>
+<li>해외에는 리셀러용 재고·회계 앱 카테고리가 있음 → 수요 검증.</li>
+<li>국내 플랫폼(KREAM·번개장터·솔드아웃·당근) 수수료/정산 구조를 반영한 앱은 검색에서 확인 안 됨.</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>KREAM·번개장터·솔드아웃 수수료와 검수비·배송비 프리셋을 핵심으로 둔다.</li>
+<li>여러 플랫폼 동시 판매글 생성(27번 기능 흡수)과 판매 완료 시 다른 플랫폼 글 내리기 체크리스트를 추가한다.</li>
+<li>종합소득세 대비 연간 리셀 수익 리포트(세무 조언 아님)를 유료 기능으로 둔다.</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>Android: Kotlin + Jetpack Compose, Room(오프라인), FCM 푸시</li>
+<li>웹: Next.js(App Router) + Supabase(Postgres·Auth·Storage), Vercel 배포 (리포트·엑셀 내보내기)</li>
+<li>수수료 프리셋: 원격 설정으로 업데이트</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>리셀 커뮤니티에 엑셀 장부 템플릿 배포</td>
+<td>다운로드 300</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~6주</td>
+<td>매입·마진·내리기 체크리스트</td>
+<td>주간 활성 100</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>7~9주</td>
+<td>구독</td>
+<td>유료 3%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>플랫폼 수수료 변경</td>
+<td>원격 프리셋 + 사용자 수정</td>
+</tr>
+<tr>
+<td>과세 오해</td>
+<td>정보 정리 도구임을 명시</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>템플릿 다운로드 300 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://byline.network/2026/10/01_2918283/" target="_blank" rel="noopener noreferrer">번개장터 컬렉터블 거래액 2년 새 2배</a></li>
+<li><a href="https://closo.co/blogs/blog/reseller-inventory-app" target="_blank" rel="noopener noreferrer">Closo 리셀러 재고 앱</a></li>
+<li><a href="https://apps.apple.com/kr/app/id1522222769" target="_blank" rel="noopener noreferrer">With Margin</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="028_K-pop_앨범_공구_주최자_관리_툴.html">← 028. K-pop 앨범 공구 주최자 관리 툴</a><a class="next" href="030_숙박_소규모_이중예약_방지_캘린더_동기화.html">030. 숙박 소규모 이중예약 방지 캘린더 동기화 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

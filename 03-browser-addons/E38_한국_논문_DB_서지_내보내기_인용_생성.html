@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>E38. 한국 논문 DB 서지 내보내기·인용 생성 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">브라우저 애드온 50선</a> <span>/</span> <strong>E38</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-기능">3. 기능</a></li><li><a href="#4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</a></li><li><a href="#5-유사-서비스-분석">5. 유사 서비스 분석</a></li><li><a href="#6-차별화-포인트">6. 차별화 포인트</a></li><li><a href="#7-법률-리스크">7. 법률 리스크</a></li><li><a href="#8-사업화-가능성-평가">8. 사업화 가능성 평가</a></li><li><a href="#9-기술-구성">9. 기술 구성</a></li><li><a href="#10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</a></li><li><a href="#11-중단-kill-기준">11. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="e38-한국-논문-db-서지-내보내기-인용-생성">E38. 한국 논문 DB 서지 내보내기·인용 생성</h1>
+<blockquote>
+<p>RISS·DBpia·KCI 논문 페이지에서 한 번 클릭으로 정확한 서지(한글·영문 저자명, 학술지, 권호, 쪽, DOI)를 Zotero·BibTeX·RIS로 보내고, 한국 학회 인용 양식으로 바로 복사하게 해 주는 확장.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>학습</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>국내 대학원생(특히 인문·사회·교육·간호), 학부 졸업논문 작성자, 연구원·연구 보조원</td>
+</tr>
+<tr>
+<td>지원 브라우저</td>
+<td>Chrome·Edge·Whale (필요 시 Firefox)</td>
+</tr>
+<tr>
+<td>대상 사이트</td>
+<td>riss.kr, kci.go.kr, dbpia.co.kr (나중: ScienceON, KISS, earticle, 국회도서관)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: RIS·BibTeX 내보내기, Zotero 저장 / 유료: 연 9,900원(목록 일괄 내보내기·한국 학회 인용 양식·한영 병기 저자 정리·중복 정리)</td>
+</tr>
+<tr>
+<td>경쟁 강도</td>
+<td>경쟁</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>C (보완 조사 후 B→C: Zotero 범용 번역기로 상당 부분 대체 추정)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음(로컬) ~ 경량(라이선스 확인)</td>
+</tr>
+<tr>
+<td>락인</td>
+<td>중</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>E42(대학 LMS 마감 모아보기), E47(웹 표 → 엑셀 추출)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>보완 조사(2026-12-01)</strong>: 전용 번역기는 없지만, KCI 논문 페이지에 citation_* 메타 태그(제목·저자·권호·쪽·DOI)가, RISS 상세 페이지에 DC.* 메타 태그(제목·저자·발행처·연도)가 있다. Zotero 범용 번역기가 이런 태그를 읽으므로 &quot;비어 있는 곳을 메운다&quot;는 전제가 약하다. 남는 것은 품질 차이다(확인한 KCI 1건은 제목·저자 태그가 영문, RISS 1건은 학술지명·권호·쪽 태그가 없음). Zotero에서 실제 저장해 보지는 않았다. 아래 본문과 다르면 5장의 보완 내용을 따른다.</p>
+</blockquote>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<ul>
+<li>Zotero는 600개 넘는 사이트 번역기(translator)를 제공하지만, Zotero 공식 translators 저장소를 직접 확인한 결과 <strong>DBpia.js는 있으나(마지막 수정 2021-09-14) RISS·KCI 전용 번역기 파일은 없다</strong>(한국 관련은 DBpia, Korean National Library, Encyclopedia of Korean Culture뿐).</li>
+<li>한국 사용자 블로그에서도 &quot;초기에 RISS·DBpia에서 서지 저장이 잘 안 됐다&quot;는 경험이 보인다. RIS 파일 수입 시 EUC-KR 인코딩으로 한글이 깨지는 포럼 보고도 있다.</li>
+<li>RISS는 상세 페이지에 '내보내기' 메뉴가 있고(형식 목록 확인 필요), DBpia는 '서지 반출'과 국내 학회 인용 양식을 제공한다. 그러나 사이트마다 방식·형식이 다르고, 결과를 Zotero로 옮기려면 파일 다운로드·가져오기를 거친다.</li>
+<li>DBpia 운영사 누리미디어는 한국형 서지관리 프로그램 Citeasy(싸이티지, 국내 학회 인용 양식 약 240종, 한글(HWP) 연동)를 내놨다 → 한국 연구자 수요 확인. 다만 DBpia 생태계 중심이고 RISS·KCI 지원은 기사에서 확인되지 않음.</li>
+</ul>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>페르소나 A — 28세 교육학 석사과정 '유진': RISS에서 학위논문 40편을 찾았는데 Zotero로 하나씩 수동 입력 중.</li>
+<li>페르소나 B — 31세 간호학 박사과정 '세훈': 학회지마다 인용 양식이 달라 투고할 때마다 참고문헌을 다시 고친다.</li>
+</ul>
+<h2 id="3-기능">3. 기능</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>페이지 인식: RISS·KCI·DBpia 상세 페이지에서 서지 메타데이터 추출(페이지 내 meta 태그·구조화 데이터 우선, 없으면 DOM).</li>
+<li>내보내기: RIS(UTF-8)·BibTeX 다운로드, 클립보드 복사, Zotero 로컬 커넥터로 바로 저장(Zotero 데스크톱이 열려 있을 때).</li>
+<li>한글·영문 저자명 분리, 학위논문(학위수여기관·학위종류) 필드 정확 매핑.</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>검색 결과 목록에서 여러 건 선택 일괄 내보내기(유료).</li>
+<li>한국 학회 인용 양식: 주요 학회 CSL 스타일로 바로 복사(유료). 기존 공개 CSL 스타일을 우선 활용.</li>
+<li>중복·누락 점검: DOI·제목 기준 중복 표시, 쪽수·권호 누락 경고.</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>ScienceON·KISS·earticle·국회도서관.</li>
+<li>추출 규칙을 Zotero 번역기 형태로 공개 기여(평판·유입용).</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>RISS 논문 상세 → 확장 아이콘 'Zotero로 저장' 또는 'BibTeX 복사'</li>
+<li>(유료) 검색 결과에서 20건 체크 → 일괄 RIS</li>
+<li>(유료) '○○학회 양식으로 복사' → 참고문헌 붙여넣기</li>
+</ol>
+<h2 id="4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>과금 방식: 연 9,900원(학생 가격) 1회 결제형 연간 라이선스. 연구실 단위 라이선스(나중).</li>
+<li>비용 구조: 서버 없음(로컬 추출) + 라이선스 확인 서버리스 월 1만 원 내외(추정).</li>
+<li>손익분기: 연 9,900원 → 월 환산 825원 → 유료 13명.</li>
+<li>1차 목표 월 50만 원(연 600만 원): 연 9,900원 × <strong>연 607명</strong>(월 평균 약 51건 결제). 가정: 누적 설치 2만 명, 유료 전환 3%.</li>
+<li>확장 목표 월 300만 원(연 3,600만 원): 연 9,900원 × <strong>연 3,637명</strong>. 가정: 누적 설치 12만 명, 유료 전환 3% — 국내 대학원생 규모를 고려하면 개인 판매만으로는 매우 어렵고 연구실·도서관 라이선스가 필요.</li>
+</ul>
+<h2 id="5-유사-서비스-분석">5. 유사 서비스 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>형태</th>
+<th>가격</th>
+<th>강점</th>
+<th>약점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zotero Connector</td>
+<td>브라우저 확장 + 데스크톱</td>
+<td>무료(오픈소스)</td>
+<td>600+ 번역기, 세계 표준</td>
+<td>RISS·KCI 번역기 없음, DBpia 번역기 마지막 수정 2021</td>
+</tr>
+<tr>
+<td>Citeasy(싸이티지, 누리미디어)</td>
+<td>서지관리 프로그램</td>
+<td>출시 기념 무료(2024.12까지), 이후 확인 필요</td>
+<td>국내 학회 인용 양식 약 240종, 한글(HWP) 연동</td>
+<td>DBpia 중심(RISS·KCI 지원 확인 필요), Zotero 사용자 흐름과 별개</td>
+</tr>
+<tr>
+<td>DBpia 서지 반출·인용하기</td>
+<td>사이트 기능</td>
+<td>무료</td>
+<td>국내 대표 학회 인용 양식 제공(2017 공지 기준)</td>
+<td>DBpia 논문만</td>
+</tr>
+<tr>
+<td>RISS 내보내기</td>
+<td>사이트 기능</td>
+<td>무료</td>
+<td>EndNote·RefWorks 등(대학 도서관 안내 기준, 형식 확인 필요)</td>
+<td>파일 다운로드·가져오기 단계, 인코딩 문제 가능</td>
+</tr>
+<tr>
+<td>EndNote·RefWorks·Mendeley</td>
+<td>서지관리</td>
+<td>유료(기관)·무료</td>
+<td>기관 구독</td>
+<td>한국 DB 연동 약함(확인 필요)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>누리미디어가 직접 한국형 서지관리 프로그램을 만들 만큼 국내 수요가 있다.</li>
+<li>Zotero 저장소에 RISS·KCI 번역기가 없다는 점은 직접 확인된 빈틈이다.</li>
+</ul>
+<h3 id="크롬-웹스토어-직접-검색-보완-2026-12-01">크롬 웹스토어 직접 검색 보완 (2026-12-01)</h3>
+<p>검색어: RISS 논문 / KCI 인용 / DBpia. 사용자 수는 스토어 표시값이고, &quot;미조회&quot;는 상세 페이지를 열지 않은 항목, &quot;표시 없음&quot;은 스토어에 수치가 없는 항목이다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>확장·서비스</th>
+<th>사용자 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DBpia Connect</td>
+<td>276</td>
+</tr>
+<tr>
+<td>RISS Paper Surfer(숭실대 한정)</td>
+<td>미조회</td>
+</tr>
+<tr>
+<td>Zotero 범용 번역기 Embedded Metadata</td>
+<td>Zotero 내장</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>판정 영향</strong>: 전용 번역기는 없지만, KCI 논문 페이지에 citation_* 메타 태그(제목·저자·권호·쪽·DOI)가, RISS 상세 페이지에 DC.* 메타 태그(제목·저자·발행처·연도)가 있다. Zotero 범용 번역기가 이런 태그를 읽으므로 &quot;비어 있는 곳을 메운다&quot;는 전제가 약하다. 남는 것은 품질 차이다(확인한 KCI 1건은 제목·저자 태그가 영문, RISS 1건은 학술지명·권호·쪽 태그가 없음). Zotero에서 실제 저장해 보지는 않았다.</li>
+<li><strong>새로 확인한 사실</strong>:
+<ul>
+<li>KCI 인용 정보 서비스 API <strong>이용허락범위 제한 없음</strong> 확인(<a href="https://www.data.go.kr/data/15084727/openapi.do" target="_blank" rel="noopener noreferrer">데이터셋</a>).</li>
+<li>Zotero 공식 translators 저장소 재확인: 번역기 771개 중 DBpia.js는 있고 RISS·KCI 전용은 없다.</li>
+</ul>
+</li>
+</ul>
+<h2 id="6-차별화-포인트">6. 차별화 포인트</h2>
+<ol>
+<li>RISS·KCI 지원: Zotero가 비어 있는 곳을 정확히 메운다(학위논문은 RISS가 핵심).</li>
+<li>Zotero 흐름 유지: 새 서지관리 프로그램을 강요하지 않고 이미 쓰는 Zotero·BibTeX로 보낸다(Citeasy와 반대 전략).</li>
+<li>한글 품질: UTF-8 보장, 한영 저자명 분리, 학위논문 필드 정확도.</li>
+<li>일괄 내보내기·학회 양식은 유료, 단건 저장은 무료 → 무료로 퍼지고 논문 쓰는 단계에서 결제.</li>
+</ol>
+<ul>
+<li>위협: Zotero 커뮤니티가 RISS·KCI 번역기를 무료로 추가하면 핵심 가치가 사라진다. 이 경우 일괄·양식 기능만 남는다.</li>
+</ul>
+<h2 id="7-법률-리스크">7. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거(법령·판례·약관·스토어 정책)</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DB 사이트 자동 수집</td>
+<td>데이터베이스제작자 권리(저작권법), 야놀자–여기어때 성과도용 판례</td>
+<td>하</td>
+<td>사용자가 연 페이지·선택한 목록의 서지만 추출, 서버 수집·DB화 없음, 원문 PDF 자동 다운로드 금지</td>
+</tr>
+<tr>
+<td>사이트 이용약관</td>
+<td>RISS·KCI·DBpia 약관의 자동화 접근 조항 원문 확인 못함(확인 필요)</td>
+<td>하</td>
+<td>사용자 클릭 기반, 대량 페이지 순회 금지</td>
+</tr>
+<tr>
+<td>인용 양식(CSL) 라이선스</td>
+<td>공개 CSL 스타일은 CC BY-SA 3.0(Zotero 스타일 저장소 관행, 확인 필요)</td>
+<td>하</td>
+<td>라이선스 표기, 수정 양식 공개</td>
+</tr>
+<tr>
+<td>브라우징 데이터</td>
+<td>크롬 웹스토어 Limited Use</td>
+<td>하</td>
+<td>대상 3개 도메인 host permission만, 로컬 처리</td>
+</tr>
+<tr>
+<td>유료 판매</td>
+<td>전자상거래법</td>
+<td>하</td>
+<td>통신판매업 신고, 연간 라이선스 환불 규정</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-사업화-가능성-평가">8. 사업화 가능성 평가</h2>
+<blockquote>
+<p>보완 조사 후 <strong>C로 하향</strong>. 아래 종합 B는 하향 전 판단이다.</p>
+</blockquote>
+<ul>
+<li>수요: 확실(국내 대학원생·연구자, 학위논문 작성 단계).</li>
+<li>지불 의사: 학생은 가격 민감, 연 1만 원 이하라면 가능성. 검증 필요.</li>
+<li>유통 채널: 대학 도서관 이용 교육·연구방법론 수업·대학원 커뮤니티. 도서관이 추천하면 강력.</li>
+<li>경쟁: 틈새(Zotero 빈칸, Citeasy는 다른 전략).</li>
+<li>플랫폼 의존: RISS·KCI·DBpia DOM 변경. 단 사이트 3개로 범위가 작고 비동기 수정 가능.</li>
+<li><strong>종합: B</strong> — 빈틈은 직접 확인됐고 법적·운영 부담이 낮지만, 학생 지불 의사와 Zotero 무료 대체 가능성이 조건.</li>
+</ul>
+<h2 id="9-기술-구성">9. 기술 구성</h2>
+<ul>
+<li>Manifest V3, content script(사이트별 추출기), popup·side panel.</li>
+<li>Zotero 연동: Zotero 데스크톱 로컬 커넥터 서버(127.0.0.1:23119)로 저장(가능 범위 확인 필요), 실패 시 RIS 파일.</li>
+<li>인용 생성: citeproc-js + CSL 스타일 로컬 번들.</li>
+<li>서버: 라이선스 확인용 서버리스만.</li>
+<li>결제: 토스페이먼츠 또는 Paddle·Lemon Squeezy(연간 라이선스 키).</li>
+</ul>
+<h2 id="10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</h2>
+<ul>
+<li>장애 영향: 추출기 깨짐 → 저장 실패. 원문 사이트 기능(내보내기)로 대체 가능해 치명적이지 않음.</li>
+<li>비동기 대응: 사이트별 추출 규칙만 고쳐 업데이트, 깨짐 신고 버튼.</li>
+<li>CS: 낮음(학회 양식 세부 요청이 주된 문의).</li>
+<li>락인: 중. 자주 쓰는 학회 양식 설정·내보내기 습관. 단 데이터는 Zotero에 쌓이므로 강하지 않음.</li>
+</ul>
+<h2 id="11-중단-kill-기준">11. 중단(Kill) 기준</h2>
+<ul>
+<li>Zotero 공식 저장소에 RISS·KCI 번역기가 추가되고 품질이 동등하면 무료 기능 중단·유료 기능만 재평가.</li>
+<li>표본 논문 100건 기준 필드 정확도 95% 미만이면 중단.</li>
+<li>누적 설치 3,000명 기준 유료 전환 1% 미만이면 유료 사업 중단(무료 공개 유지 검토).</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://github.com/zotero/translators" target="_blank" rel="noopener noreferrer">Zotero translators 저장소(GitHub)</a></li>
+<li><a href="https://github.com/zotero/translators/blob/master/DBpia.js" target="_blank" rel="noopener noreferrer">Zotero DBpia.js 번역기</a></li>
+<li><a href="https://www.zotero.org/support/dev/translators" target="_blank" rel="noopener noreferrer">Zotero Translators 안내</a></li>
+<li><a href="https://velog.io/@go00od/zotero-%EC%A1%B0%ED%85%8C%EB%A1%9C-7-%EC%82%AC%EC%9A%A9%EB%B2%95zoteroGoogle-DriveNotion-%EC%97%B0%EB%8F%99" target="_blank" rel="noopener noreferrer">조테로 7 사용법(RISS·DBpia 저장 경험)</a></li>
+<li><a href="https://forums.zotero.org/discussion/comment/112444" target="_blank" rel="noopener noreferrer">Zotero 포럼: 한글 깨짐(RIS 인코딩)</a></li>
+<li><a href="https://m.seoul.co.kr/news/2024/03/12/20240312500028" target="_blank" rel="noopener noreferrer">누리미디어 Citeasy 출시 보도</a></li>
+<li><a href="https://www.dbpia.co.kr/faq/faqView?fbId=31" target="_blank" rel="noopener noreferrer">DBpia FAQ: 서지 반출</a></li>
+<li><a href="https://www.dbpia.co.kr/notice/noticeView?nId=809" target="_blank" rel="noopener noreferrer">DBpia 공지: 국내 대표 학회 인용 양식</a></li>
+<li><a href="https://library.dhu.ac.kr/upload/webdb/1.%20RISS%202019.12.pdf" target="_blank" rel="noopener noreferrer">대학 도서관 RISS 이용 안내(내보내기)</a></li>
+<li><a href="https://knowledge.exlibrisgroup.com/RefWorks/Knowledge_Articles/DB%EB%B3%84_%EB%A0%88%ED%8D%BC%EB%9F%B0%EC%8A%A4_%EB%B0%98%EC%9E%85%ED%95%98%EA%B8%B0" target="_blank" rel="noopener noreferrer">RefWorks: DB별 레퍼런스 반입하기</a></li>
+<li><a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use?hl=ko" target="_blank" rel="noopener noreferrer">크롬 웹스토어 Limited Use 정책</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="E37_한국어_비즈니스_이메일_메신저_톤_다듬기.html">← E37. 한국어 비즈니스 이메일·메신저 톤 다듬기</a><a class="next" href="E39_공공_금융_웹_접근성_도우미.html">E39. 공공·금융 웹 접근성 도우미 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

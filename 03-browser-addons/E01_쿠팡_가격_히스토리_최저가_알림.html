@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>E01. 쿠팡 가격 히스토리·최저가 알림 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">브라우저 애드온 50선</a> <span>/</span> <strong>E01</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-기능">3. 기능</a></li><li><a href="#4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</a></li><li><a href="#5-유사-서비스-분석">5. 유사 서비스 분석</a></li><li><a href="#6-차별화-포인트">6. 차별화 포인트</a></li><li><a href="#7-법률-리스크">7. 법률 리스크</a></li><li><a href="#8-사업화-가능성-평가">8. 사업화 가능성 평가</a></li><li><a href="#9-기술-구성">9. 기술 구성</a></li><li><a href="#10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</a></li><li><a href="#11-중단-kill-기준">11. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="e01-쿠팡-가격-히스토리-최저가-알림">E01. 쿠팡 가격 히스토리·최저가 알림</h1>
+<blockquote>
+<p>쿠팡 상품 페이지에 옵션별 가격 그래프와 목표가 알림을 붙이는 데스크톱 확장. 가격은 사용자 브라우저가 사용자가 본 상품과 담은 상품만 기록한다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>쇼핑·가격 추적</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>PC로 쿠팡을 자주 보는 직장인·대학생, 로켓배송·와우 할인을 기다렸다 사는 사용자</td>
+</tr>
+<tr>
+<td>지원 브라우저</td>
+<td>Chrome·Edge·Whale</td>
+</tr>
+<tr>
+<td>대상 사이트</td>
+<td>coupang.com 상품 상세·장바구니</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 추적 상품 15개, 브라우저 알림 / 프로 월 2,900원·연 29,000원: 추적 무제한, 옵션별 알림, 모바일 알림 중계, 내보내기</td>
+</tr>
+<tr>
+<td>경쟁 강도</td>
+<td>포화 (무료 쿠팡 가격 알림 앱 6개 이상 + AliPrice 확장)</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>중 (사용자 브라우저 수집 유지 조건. 서버 크롤링·공유 이력은 상)</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>C (단독 사업으로는 무료 강자에 막힘. E04의 쿠팡 모듈로 흡수 권장)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 중 · 서버 경량(라이선스·알림 중계)</td>
+</tr>
+<tr>
+<td>락인</td>
+<td>중 (개인 가격 기록 누적)</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>E04(통합 트래커), E07(쿠팡 검색 필터), E10(리뷰 신뢰도)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<ul>
+<li>쿠팡은 같은 상품이라도 시간대·재고·쿠폰에 따라 가격이 자주 바뀌고, 옵션(수량·용량)별 가격 차이가 크다. 사용자는 &quot;지금이 싼 때인지&quot;를 알 수 없다.</li>
+<li>이미 해결책이 많다: 폴센트(모바일 앱, 가격 그래프·목표가·재입고 알림), 특가요정·똑소·로우차트·언제사·역대가(iOS 앱). 크롬 확장은 AliPrice '쿠팡 쇼핑 도우미'가 3·6개월 이력을 보여 주지만 가격 하락 알림은 '출시 예정', 마지막 업데이트 2024.2.27로 표시된다. 사용자 4명 규모의 '쿠팡가격추적기' 확장도 있다(쿠팡 파트너스 링크 사용 고지).</li>
+<li>빈틈: <strong>데스크톱에서 보던 페이지 그대로</strong> 옵션별 기록·알림을 주는 확장이 사실상 비어 있다. 다만 이 빈틈은 &quot;앱으로 링크 공유&quot; 한 단계 차이라 지불 의사로 이어지기 어렵다.</li>
+</ul>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>페르소나 A — 31세 마케터 '도윤': 회사 PC로 쿠팡을 보다가 마음에 든 상품을 휴대폰 폴센트로 옮기기 귀찮아 그냥 산다.</li>
+<li>페르소나 B — 26세 대학원생 '서연': 생수·세제 같은 반복 구매 상품을 '24개입' 옵션 기준으로만 추적하고 싶다.</li>
+<li>시장 신호: 쿠팡 가격 알림 앱이 다수 존재해 수요는 검증. 모두 무료라 유료화 근거는 약함.</li>
+</ul>
+<h2 id="3-기능">3. 기능</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>상품 페이지 오버레이: 사용자가 이 상품을 본 이후의 가격 그래프(옵션별), 최저·최고·현재가, 추적 시작일 배지</li>
+<li>목표가·하락률·재입고 알림(브라우저 알림)</li>
+<li>사용자가 담은 상품만 브라우저가 켜져 있을 때 낮은 빈도로 갱신(끌 수 있음)</li>
+<li>와우 회원가·쿠폰 적용가는 화면에 표시된 값만 별도 기록(계산하지 않음)</li>
+<li>JSON 백업·복원</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>장바구니 페이지에서 담긴 상품의 현재가 vs 내 기록 최저가 비교 배지</li>
+<li>모바일 알림 중계(이메일·텔레그램·웹 푸시) — 서버는 이벤트 전달만</li>
+<li>단위가격 기준 정렬(2026.4.7 시행 단위가격 표시값을 읽어 사용)</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>E04 통합 리스트로 이관(쿠팡 어댑터 공유)</li>
+<li>개인 기록 기반 &quot;행사 직전 인상&quot; 표시(E02 로직 공유)</li>
+</ul>
+<p><strong>의존 관계</strong>: 쿠팡 어댑터(가격·옵션 파서) → 로컬 기록 → 그래프·알림 → 장바구니 비교 → 라이선스 서버 → 모바일 중계.</p>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>설치 → 첫 실행 고지(기기 안 저장, 서버 수집·제휴 링크 없음) 동의</li>
+<li>쿠팡 상품 페이지 → 오른쪽 위 '추적' → 옵션 선택 → 목표가 입력</li>
+<li>이후 방문할 때마다 그래프가 쌓이고, 목표가 도달 시 알림 → 클릭하면 원래 상품 URL로 이동</li>
+<li>15개 한도 도달 → 프로 안내</li>
+</ol>
+<h2 id="4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>과금: 구독(월 2,900원 / 연 29,000원). 제휴 수익은 넣지 않음(쿠팡 파트너스 제재·스토어 정책).</li>
+<li>비용: 서버리스 라이선스·알림 중계 월 1만 원 이하, 이메일 무료 구간~1만 원, 도메인 → 월 약 2만 원. 가격 수집 서버 0원.</li>
+<li>손익분기: 1명 순수입 약 2,540원(부가세 10%·결제수수료 3.5% 가정) → <strong>유료 8명</strong></li>
+<li>1차 목표 월 매출 50만 원: 50만 ÷ 2,900원 = <strong>유료 173명</strong>(순수입 기준 197명). 전환율 1.5% 가정 → 활성 약 11,500~13,100명, 설치 대비 활성 50% → 설치 약 23,000~26,000명.</li>
+<li>확장 목표 월 매출 300만 원: <strong>유료 1,035명</strong>(순수입 기준 1,180명) → 활성 약 69,000~79,000명, 설치 약 14만~16만 명. 국내 AliPrice 다사이트 확장 사용자가 2만 명으로 표시되는 점을 보면 단독 달성은 어렵다.</li>
+</ul>
+<h2 id="5-유사-서비스-분석">5. 유사 서비스 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>형태</th>
+<th>가격</th>
+<th>강점</th>
+<th>약점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>폴센트</td>
+<td>모바일 앱</td>
+<td>무료(앱스토어 기준)</td>
+<td>역대가 그래프, 목표가·재입고·핫딜 키워드 알림, 결제 시 적립 이벤트</td>
+<td>PC 페이지에서 바로 쓰기 어려움, 공유 링크로 상품 추가</td>
+</tr>
+<tr>
+<td>AliPrice 쿠팡 쇼핑 도우미</td>
+<td>크롬 확장</td>
+<td>무료</td>
+<td>3·6개월 가격 이력, 이미지로 네이버·타오바오 동일품, 4.9(195개)</td>
+<td>하락 알림 '출시 예정', 2024.2.27 이후 업데이트 표시 없음</td>
+</tr>
+<tr>
+<td>쿠팡가격추적기</td>
+<td>크롬 확장</td>
+<td>무료</td>
+<td>상품 등록 시 이력·최저가 저장, 하락 시 알림</td>
+<td>사용자 4명·v0.1.0, 쿠팡 파트너스 링크 사용</td>
+</tr>
+<tr>
+<td>특가요정</td>
+<td>iOS 앱</td>
+<td>무료</td>
+<td>목표가 도달 알림</td>
+<td>앱 전용</td>
+</tr>
+<tr>
+<td>똑소</td>
+<td>iOS 앱</td>
+<td>무료</td>
+<td>6개월 그래프, 메일·푸시 알림</td>
+<td>앱 전용</td>
+</tr>
+<tr>
+<td>로우차트</td>
+<td>iOS 앱</td>
+<td>무료</td>
+<td>차트·목표가</td>
+<td>로켓배송 상품만 지원 표시</td>
+</tr>
+<tr>
+<td>언제사·역대가</td>
+<td>iOS 앱</td>
+<td>무료</td>
+<td>쿠팡 가격 변동 알림</td>
+<td>앱 전용, 옵션 단위 여부 확인 필요</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>무료 앱이 최소 6개 → 포화. 대부분 쿠팡 파트너스 등 제휴로 수익을 내는 구조로 추정(확인 필요).</li>
+<li>2026.6 쿠팡이 파트너스 위반 170개 계정을 제재하고 재적발 시 수익금 몰수 방침을 밝혀, 제휴 의존 경쟁자는 수익 모델 압박을 받는다.</li>
+<li>쿠팡 자체가 2026년 AI 상품 비교·리뷰 요약 등 기능을 늘리는 중 → 플랫폼 기본 기능이 확장 가치를 잠식할 수 있다.</li>
+</ul>
+<h3 id="크롬-웹스토어-직접-검색-보완-2026-12-01">크롬 웹스토어 직접 검색 보완 (2026-12-01)</h3>
+<p>검색어: 쿠팡 가격 / 쿠팡 최저가 알림. 사용자 수는 스토어 표시값이고, &quot;미조회&quot;는 상세 페이지를 열지 않은 항목, &quot;표시 없음&quot;은 스토어에 수치가 없는 항목이다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>확장·서비스</th>
+<th>사용자 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>쿠스피</td>
+<td>210</td>
+</tr>
+<tr>
+<td>알려ZUM</td>
+<td>40</td>
+</tr>
+<tr>
+<td>AlarmBot</td>
+<td>837</td>
+</tr>
+<tr>
+<td>바닥가, 쇼핑 최저가 판독기</td>
+<td>표시 없음</td>
+</tr>
+<tr>
+<td>dealrun, 쿠팡가격추적기</td>
+<td>미조회</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>판정 영향</strong>: 쿠팡 전용 추적 확장이 이전 조사보다 훨씬 많다. C 유지, 포화 근거 강화.</li>
+</ul>
+<h2 id="6-차별화-포인트">6. 차별화 포인트</h2>
+<ol>
+<li>데스크톱 상품 페이지에 바로 붙는 옵션별 그래프·알림(앱으로 옮기는 단계 없음).</li>
+<li>사용자가 실제로 보는 가격(로그인·와우 상태 반영) 기록.</li>
+<li>제휴 링크·자동 이동 없음, 서버 크롤링 없음 → 신뢰 메시지.</li>
+<li>E04로 자연스럽게 확장(쿠팡 외 채널 묶기).</li>
+</ol>
+<h2 id="7-법률-리스크">7. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거(법령·판례·약관·스토어 정책)</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>가격 수집 방식</td>
+<td>대법원 2022.5.12. 2021도1533(공개 정보 크롤링 형사 무죄), 서울중앙지법 2018가합508729(성과도용 10억 배상), 네이버–다윈프로퍼티 항소심(DB 복제 금지·배상)</td>
+<td>중</td>
+<td>서버 크롤링·공유 이력 DB 없음. 사용자 브라우저가 사용자 목록만 낮은 빈도로 갱신. 봇 차단 우회 금지(E04 7-1 표 참조)</td>
+</tr>
+<tr>
+<td>쿠팡 파트너스</td>
+<td>2025.10 '납치광고' 파트너 업무방해 고소 발표, 2026.6 170개 계정 제재·수익금 몰수</td>
+<td>중</td>
+<td>제휴 링크·리다이렉트 없음</td>
+</tr>
+<tr>
+<td>크롬 웹스토어 제휴 정책</td>
+<td>2025.6.10 시행, 공개·사용자 조치·실제 혜택 조건</td>
+<td>하</td>
+<td>제휴 미사용으로 해당 없음</td>
+</tr>
+<tr>
+<td>크롬 웹스토어 Limited Use</td>
+<td>최소 권한, 목적 외 사용 금지, UI 내 고지·동의</td>
+<td>중</td>
+<td>host 권한을 coupang.com으로 한정, 첫 실행 동의</td>
+</tr>
+<tr>
+<td>개인정보(국외 이전)</td>
+<td>알림 중계용 이메일 등 수집 시 처리방침·국외 이전 고지</td>
+<td>하</td>
+<td>최소 수집, 고지</td>
+</tr>
+<tr>
+<td>표시 정확성</td>
+<td>'역대 최저가' 오표시</td>
+<td>하</td>
+<td>&quot;내 기록 기준&quot; 표기</td>
+</tr>
+<tr>
+<td>상표·제휴 오인</td>
+<td>쿠팡 명칭·로고</td>
+<td>하</td>
+<td>&quot;쿠팡과 무관&quot; 고지</td>
+</tr>
+<tr>
+<td>유료 판매</td>
+<td>통신판매업 신고, 정기결제 고지·청약철회</td>
+<td>하</td>
+<td>결제 전 고지, 1단계 해지</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-사업화-가능성-평가">8. 사업화 가능성 평가</h2>
+<ul>
+<li>수요: 높음(앱 다수). 지불 의사: 낮음(전부 무료). 유통: 크롬 웹스토어 검색, 핫딜 커뮤니티. 경쟁: 포화. 플랫폼 의존: 쿠팡 화면 구조·봇 탐지에 전적으로 의존.</li>
+<li><strong>종합 C</strong>: 단독 유료 확장으로는 무료 앱과 AliPrice를 넘을 근거가 약하다. 대신 E04의 첫 어댑터로 만들면 개발 재사용 가치가 크다.</li>
+</ul>
+<h2 id="9-기술-구성">9. 기술 구성</h2>
+<ul>
+<li>Manifest V3, host 권한 <code>*://*.coupang.com/*</code>만. <code>storage</code>·<code>alarms</code>·<code>notifications</code>·<code>offscreen</code>.</li>
+<li>Content script: 상품 ID·vendorItemId(옵션) 단위로 가격·배송비·품절 여부 파싱. 구조화 데이터 → 원격 JSON 선택자 → 텍스트 순.</li>
+<li>Service worker: <code>chrome.alarms</code> 갱신, offscreen document에서 HTML 파싱. 차단 페이지 응답 시 즉시 중단.</li>
+<li>저장: IndexedDB. 서버: 라이선스·알림 중계만(서버리스). 결제: 토스페이먼츠 빌링 또는 판매대행형(Paddle·Lemon Squeezy).</li>
+</ul>
+<h2 id="10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</h2>
+<ul>
+<li>쿠팡 화면 변경 시 파싱 실패 → 원격 선택자로 비동기 수정, 기존 기록은 보존.</li>
+<li>예상 CS: 알림 미수신(브라우저 꺼짐), 가격 불일치(쿠폰·와우) → FAQ와 화면 표시가 병기.</li>
+<li>락인: 개인 기록 누적은 중간 수준(폴센트로 옮겨도 새로 쌓으면 되므로).</li>
+</ul>
+<h2 id="11-중단-kill-기준">11. 중단(Kill) 기준</h2>
+<ul>
+<li>설치 5,000명 시점에 활성 대비 유료 전환 0.5% 미만이면 단독 유료화 중단, E04 모듈로 전환.</li>
+<li>쿠팡 봇 탐지로 백그라운드 갱신 실패율 50% 초과가 원격 수정 3회 후에도 계속되면 백그라운드 갱신 제거.</li>
+<li>쿠팡 또는 크롬 웹스토어의 서면 중단 요구 시 중단.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://chrome.google.com/webstore/detail/cchjdgbabijeikbdgldplhhbbbkeeaei" target="_blank" rel="noopener noreferrer">AliPrice 쿠팡 쇼핑 도우미</a></li>
+<li><a href="https://chromeboard.com/extension/%EC%BF%A0%ED%8C%A1%EA%B0%80%EA%B2%A9%EC%B6%94%EC%A0%81%EA%B8%B0-gllakjpbdlnackhkllekcblgdananamk" target="_blank" rel="noopener noreferrer">쿠팡가격추적기(chromeboard)</a></li>
+<li><a href="https://apps.apple.com/kr/app/id1638569789" target="_blank" rel="noopener noreferrer">폴센트 앱스토어</a>, <a href="https://weolbu.com/community/3323255" target="_blank" rel="noopener noreferrer">폴센트 사용 후기</a></li>
+<li><a href="https://apps.apple.com/kr/app/id6736928434" target="_blank" rel="noopener noreferrer">특가요정</a>, <a href="https://apps.apple.com/kr/app/id6505107835" target="_blank" rel="noopener noreferrer">똑소</a>, <a href="https://apps.apple.com/us/app/id1526620985" target="_blank" rel="noopener noreferrer">로우차트</a>, <a href="https://apps.apple.com/kr/app/id6502254707" target="_blank" rel="noopener noreferrer">언제사</a>, <a href="https://apps.apple.com/kr/app/id1526792542" target="_blank" rel="noopener noreferrer">역대가</a></li>
+<li><a href="https://www.insight.co.kr/news/522642" target="_blank" rel="noopener noreferrer">쿠팡 파트너스 제재(인사이트)</a>, <a href="https://biz.sbs.co.kr/amp/article/20000263503" target="_blank" rel="noopener noreferrer">SBS Biz 고소 보도</a></li>
+<li><a href="https://developer.chrome.com/blog/cws-policy-update-affiliate-ads-2025?hl=ko" target="_blank" rel="noopener noreferrer">크롬 웹스토어 제휴 정책</a>, <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use/" target="_blank" rel="noopener noreferrer">Limited Use</a></li>
+<li><a href="https://v.daum.net/v/Fi3RbZBWW5" target="_blank" rel="noopener noreferrer">야놀자 대법원 무죄</a>, <a href="https://www.lawtalk.co.kr/posts/171714" target="_blank" rel="noopener noreferrer">로톡 판례 정리</a>, <a href="https://www.hankyung.com/article/202601040488i" target="_blank" rel="noopener noreferrer">네이버–다윈 항소심</a></li>
+<li><a href="https://byline.network/2026/08/07_2928173/" target="_blank" rel="noopener noreferrer">쿠팡 AI 기능 확대(바이라인)</a></li>
+<li><a href="https://www.ddaily.co.kr/page/view/2026040214162598785" target="_blank" rel="noopener noreferrer">단위가격 표시제(디지털데일리)</a></li>
+</ul>
+</article></div><nav class="pager"><span></span><a class="next" href="E02_알리익스프레스_가격_추적_가짜_할인_판별.html">E02. 알리익스프레스 가격 추적·가짜 할인 판별 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

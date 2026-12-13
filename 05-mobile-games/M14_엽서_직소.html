@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>M14. 엽서 직소 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">모바일 게임 50선</a> <span>/</span> <strong>M14</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-기준-성공작-분석">1. 기준 성공작 분석</a></li><li><a href="#2-변형-공식">2. 변형 공식</a></li><li><a href="#3-핵심-루프">3. 핵심 루프</a></li><li><a href="#4-플레이-예시">4. 플레이 예시</a></li><li><a href="#5-기능-범위">5. 기능 범위</a></li><li><a href="#6-콘텐츠-아트-볼륨">6. 콘텐츠·아트 볼륨</a></li><li><a href="#7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</a></li><li><a href="#8-유사-게임-클론-분석">8. 유사 게임·클론 분석</a></li><li><a href="#9-차별화-포인트">9. 차별화 포인트</a></li><li><a href="#10-유저-획득">10. 유저 획득</a></li><li><a href="#11-법률-리스크">11. 법률 리스크</a></li><li><a href="#12-사업화-가능성-평가">12. 사업화 가능성 평가</a></li><li><a href="#13-기술-구성">13. 기술 구성</a></li><li><a href="#14-운영-부담-cs-비동기-대응">14. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#15-중단-kill-기준">15. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="m14-엽서-직소">M14. 엽서 직소</h1>
+<blockquote>
+<p>직소 퍼즐을 완성하면 그림이 여행 엽서가 되고, 엽서 뒷면 글이 이어져 짧은 서사를 만드는 퍼즐 앱.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>직소 퍼즐 + 짧은 서사</td>
+</tr>
+<tr>
+<td>기준 성공작</td>
+<td>Jigsaw Puzzles Epic (Google Play 1,000만+, 평점 4.2, 리뷰 39.3만) · 매직 직소 퍼즐 Jigsaw Puzzle (ZiMAD) (1억+, 평점 4.6, 리뷰 81.6만) — 2026-12-13 조회</td>
+</tr>
+<tr>
+<td>변형 공식</td>
+<td>조각을 맞춰 그림을 완성하는 직소 루프 + 완성 시 엽서 뒷면 편지로 서사가 이어지는 구성</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android·iOS</td>
+</tr>
+<tr>
+<td>수익 모델</td>
+<td>광고(IAA) + 콘텐츠 팩(IAP) 혼합</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (코드 2 · 아트 4 · 콘텐츠 4)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음(팩은 앱 번들) 또는 경량(원격 콘텐츠)</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>경쟁 (직소는 포화, 엽서+서사는 소형 앱만)</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>중</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>M50, M11</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-기준-성공작-분석">1. 기준 성공작 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>근거(다운로드·매출·순위)</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>매직 직소 퍼즐 (ZiMAD)</td>
+<td>Google Play 1억+ (평점 4.6, 리뷰 81.6만)</td>
+<td><a href="https://play.google.com/store/apps/details?id=com.bandagames.mpuzzle.gp&amp;hl=ko&amp;gl=KR" target="_blank" rel="noopener noreferrer">Play</a></td>
+</tr>
+<tr>
+<td>Jigsaw Puzzles Epic</td>
+<td>1,000만+ (평점 4.2, 리뷰 39.3만)</td>
+<td><a href="https://play.google.com/store/apps/details?id=com.kristanix.android.jigsawpuzzleepic&amp;hl=ko&amp;gl=KR" target="_blank" rel="noopener noreferrer">Play</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="왜-성공했나">왜 성공했나</h3>
+<ul>
+<li>직소 퍼즐은 학습 비용이 없고 사진 콘텐츠가 곧 상품. 사진 수천 장으로 콘텐츠 양이 크다.</li>
+<li>한 판의 길이를 조각 수로 조절하여 다양한 연령·세션을 흡수.</li>
+<li>확산 경로: 스토어 검색·장기 업데이트·대형 UA (확인 필요). 매출 근거는 확인 필요.</li>
+</ul>
+<h3 id="1인이-재현할-수-있는-것-없는-것">1인이 재현할 수 있는 것 / 없는 것</h3>
+<ul>
+<li>재현 가능: 조각 생성(이미지 기반 직소 컷), 드래그·스냅, 조각 수 선택. 엔진 지식 낮음.</li>
+<li>재현 불가: 수천 장 사진 콘텐츠와 라이선스. 따라서 소수의 직접 그린 일러스트로 한정한다.</li>
+</ul>
+<h2 id="2-변형-공식">2. 변형 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>기준 성공작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>직소 맞추기</td>
+<td>원작 조각 컷·스냅</td>
+<td>엽서 한 장 = 한 판, 엽서 뒷면 편지 해금</td>
+<td>원작 사진, 카테고리·UI, 이벤트</td>
+</tr>
+<tr>
+<td>콘텐츠 해금</td>
+<td>이미지 팩</td>
+<td>여행 서사(편지 15~30통 연작)</td>
+<td>원작 서사 없음</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-핵심-루프">3. 핵심 루프</h2>
+<ul>
+<li>한 판: 조각 24~100개, 3~10분.</li>
+<li>레벨 진행: 엽서 순서대로 해금(여정). 편지가 다음 도시를 알려 줌.</li>
+<li>메타: 엽서 앨범, 도장 모으기.</li>
+</ul>
+<h2 id="4-플레이-예시">4. 플레이 예시</h2>
+<ol>
+<li>첫 엽서: 항구 마을 일러스트 36조각. 조각을 맞추면 엽서 뒷면에 '도착했어' 편지 3줄.</li>
+<li>편지 마지막에 '다음엔 산' 힌트, 앨범에 도장이 찍힘.</li>
+<li>어려운 엽서(100조각)는 보상형 광고로 가장자리 정렬 보조.</li>
+</ol>
+<h2 id="5-기능-범위">5. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>직소 컷 생성·드래그·스냅, 조각 수 선택</li>
+<li>엽서 15개 + 편지 텍스트, 앨범</li>
+<li>광고 + 광고 제거</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>엽서 추가 팩, 회전 모드(옵션), 색약 옵션</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>사용자 사진 불러오기(저작권·개인정보 별도 검토)</li>
+</ul>
+<h2 id="6-콘텐츠-아트-볼륨">6. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li>일러스트 엽서 15~30장(직접 제작 또는 CC0/라이선스 확인된 이미지). 편지 텍스트 15~30통(한국어).</li>
+<li>이미지는 라이선스가 명확한 것만. 사진 크롤링 금지.</li>
+</ul>
+<h2 id="7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>
+<p>광고: 한 판 종료 시 전면, 힌트 보상형. 인앱: 광고 제거, 엽서 팩(고정가).</p>
+</li>
+<li>
+<p>스토어 수수료: 구글 플레이·앱스토어 모두 소규모 사업자(연 매출 100만 달러 이하 등 조건) 15% 적용 프로그램이 있음. 가입·적용 조건은 각 스토어 공식 문서에서 확인 필요. 적용 전제로 15%, 미적용 시 30%.</p>
+</li>
+<li>
+<p>부가세: 인앱 결제 금액에는 한국 부가세 10%가 포함되어 스토어가 징수하는 구조(확인 필요). 광고 수익은 네트워크 정산 기준이며 세무 처리는 세무사 확인 필요.</p>
+</li>
+<li>
+<p>아래 목표는 '순수익'이며 소득세·건강보험 등 개인 세금은 제외.</p>
+</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>목표</th>
+<th>계산</th>
+<th>필요 DAU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>월 순수익 50만 원</td>
+<td>가정 ARPDAU 순 70원 x 30일 = DAU당 월 2,100원</td>
+<td>약 239명</td>
+</tr>
+<tr>
+<td>월 순수익 300만 원</td>
+<td>위와 동일</td>
+<td>약 1,429명</td>
+</tr>
+</tbody>
+</table></div>
+<p>가정: 광고 노출 3회/DAU, 광고 제거·팩 전환 합 1.5%, 순 ARPDAU 70원 (확인 필요).</p>
+<h2 id="8-유사-게임-클론-분석">8. 유사 게임·클론 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>다운로드</th>
+<th>겹치는 점</th>
+<th>다른 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jigsaw Postcards (CAHAYAINDONESIAPRO)</td>
+<td>5천+</td>
+<td>엽서+직소</td>
+<td>서사 여부 확인 필요</td>
+</tr>
+<tr>
+<td>Postcardia: Jigsaw Puzzles</td>
+<td>1+</td>
+<td>엽서+직소</td>
+<td>출시 직후 소형</td>
+</tr>
+<tr>
+<td>Puzzle Postcards (funemlabs)</td>
+<td>5+</td>
+<td>엽서 퍼즐</td>
+<td>소형</td>
+</tr>
+<tr>
+<td>Postcard Tour - Sticker Puzzle</td>
+<td>100+</td>
+<td>엽서 여행</td>
+<td>스티커 퍼즐</td>
+</tr>
+<tr>
+<td>Jigsaw Story (T.Societe)</td>
+<td>확인 필요</td>
+<td>직소 + 이야기</td>
+<td>엽서 아님</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<p>조회: 2026-12-13 play.py detail 조회 (Google Play 한국 스토어, 상위 12개만 확인한 한계 있음)</p>
+<ul>
+<li>검색 1: <code>Jigsaw postcard travel story</code> → Jigsaw Postcards(5천+), Jigsaw Story, Postcardia 등 확인.</li>
+<li>검색 2: <code>Postcard puzzle</code> → Postcard Puzzle, Puzzle Postcards, Postcard Tour 등 소형 앱.</li>
+<li>검색 3: <code>엽서 직소 퍼즐 여행</code> → 일반 직소 퍼즐만.</li>
+<li>결론: 엽서 소재 직소는 존재하나 모두 소형(5천+ 이하). 같은 변형이 대중화된 사례는 확인 안 됨. 서사 연결 방식은 앱 내부 확인 필요.</li>
+</ul>
+<h2 id="9-차별화-포인트">9. 차별화 포인트</h2>
+<ul>
+<li>직접 그린 엽서와 짧은 편지 서사로 정체성. 퍼즐 외 읽을거리가 있어 힐링 포지션.</li>
+<li>한계: 직소 시장은 사진 양으로 경쟁하므로 소수 엽서로는 콘텐츠 양에서 불리.</li>
+</ul>
+<h2 id="10-유저-획득">10. 유저 획득</h2>
+<ul>
+<li>광고비 없이: 엽서 완성 이미지가 공유 소재(SNS 공유 버튼), 여행·일러스트 커뮤니티.</li>
+<li>한계: 직소 키워드는 대형 앱이 점유. 소규모 서사 콘텐츠로 상위 검색 진입은 어렵다.</li>
+</ul>
+<h2 id="11-법률-리스크">11. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>확률형 아이템 정보 공개 의무</td>
+<td>게임산업법 개정(2024.3.22 시행). 유료 확률형 아이템을 팔면 확률 공개 의무 (공식 조문 확인 필요)</td>
+<td>하</td>
+<td>유료 랜덤 요소를 아예 두지 않는다. 결제는 고정 가격 상품만.</td>
+</tr>
+<tr>
+<td>게임물 등급분류</td>
+<td>구글 플레이 등급 설문(IARC), 애플 연령 등급 설문. 국내 자체등급분류 대상 여부는 게임물관리위원회 안내 확인 필요</td>
+<td>하</td>
+<td>폭력·도박·실제 화폐 요소 없이 설문을 정직하게 작성.</td>
+</tr>
+<tr>
+<td>광고 SDK·아동·개인정보</td>
+<td>구글 플레이 가족 정책, 애플 앱 추적 투명성(ATT), 개인정보 보호법. 12세 미만 대상으로 표기하면 광고 제한 강화</td>
+<td>중</td>
+<td>전체 이용가라도 아동 직접 대상 앱으로 신고하지 않고, 인증된 광고 네트워크만 사용. 개인정보처리방침 페이지 게시. 동의 화면(UMP) 적용.</td>
+</tr>
+<tr>
+<td>신규 개인 개발자 계정 요건</td>
+<td>구글 플레이 신규 개인 개발자 계정은 비공개 테스트 12명 이상·14일 유지 후 프로덕션 신청 (최신 요건 확인 필요)</td>
+<td>중</td>
+<td>테스트 참여자 12명을 지인·커뮤니티에서 모으는 일이 선행 조건. 기획 단계에서 범위에 포함.</td>
+</tr>
+<tr>
+<td>이미지·사진 저작권</td>
+<td>저작권법상 타인 사진·일러스트 이용은 허락 필요. 스톡·CC0도 라이선스 조건(출처 표기·상업 이용) 확인 필요</td>
+<td>중</td>
+<td>직접 제작 일러스트 위주, 외부 이미지는 상업 이용 가능 라이선스만 사용하고 목록 보관.</td>
+</tr>
+<tr>
+<td>실존 명소·상표</td>
+<td>랜드마크 외관이라도 상표·디자인 보호 대상이 아닌지 확인 필요</td>
+<td>하</td>
+<td>일반적 풍경·가상 마을 위주.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="공식-문서로-확인한-공통-정책-2026-12-13-보완">공식 문서로 확인한 공통 정책 (2026-12-13 보완)</h3>
+<p>아래는 Google Play 고객센터와 Apple 개발자 페이지를 직접 열어 확인한 내용이다. 이 문서 위쪽에 같은 항목이 <code>(확인 필요)</code>로 남아 있으면 이 표를 따른다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>공식 문서 내용</th>
+<th>이 기획에 주는 영향</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google Play 수수료(한국 등 나머지 시장)</td>
+<td><strong>15% 수수료 등급에 등록한 개발자는 연 수익 첫 100만 달러까지 15%</strong>, 초과분 30%. 자동 갱신 구독은 15%</td>
+<td>수익 계산의 15% 가정은 한국 사용자에 대해 맞다. 단 15% 등급 <strong>등록이 필요</strong></td>
+</tr>
+<tr>
+<td>Google Play 수수료(미국·EEA·영국·일본·호주)</td>
+<td>지역별 시행일(미국·EEA·영국 2026.6.30, 호주·일본 2026.9.30) 이후 새 구조: <strong>연 수익 첫 100만 달러는 10% + 결제 수수료 5%</strong>. 그 이상은 신규 설치 기준 20% + 5% 등. Play Games Level Up 참여 시 더 낮은 구간</td>
+<td>해외 매출은 사실상 약 15%로 비슷하지만 계산식이 다르다</td>
+</tr>
+<tr>
+<td>한국 대체 결제</td>
+<td>한국·인도에서 Google Play 결제 외 대체 결제 시스템을 함께 제공하면 그 거래 수수료는 4%p 낮음</td>
+<td>선택 사항. 구현·정산 부담과 비교</td>
+</tr>
+<tr>
+<td>Apple 수수료</td>
+<td><strong>App Store Small Business Program: 전년도 수익 100만 달러 이하 개발자는 유료 앱·인앱 결제 수수료 15%</strong> (가입 필요). 100만 달러를 넘으면 그해 남은 기간 표준 요율</td>
+<td>15% 가정 맞음, 가입 필요</td>
+</tr>
+<tr>
+<td>Google Play 신규 개인 계정 테스트 요건</td>
+<td><strong>2023.11.13 이후 만든 개인 계정은 최소 12명이 14일 이상 연속 참여한 비공개 테스트</strong>를 거쳐야 프로덕션 출시를 신청할 수 있다</td>
+<td>출시 전에 테스터 12명을 모으는 방법이 필요</td>
+</tr>
+<tr>
+<td>아동 대상 앱</td>
+<td>아동을 대상에 포함하면 Google Play 가족 정책(광고 SDK·데이터 수집 제한)이 적용</td>
+<td>광고 수익 모델이면 대상 연령 설정을 신중히</td>
+</tr>
+<tr>
+<td>확률형 아이템</td>
+<td>게임산업법상 유료 확률형 아이템은 종류·확률 공개 의무(2024.3.22 시행)</td>
+<td>이 사이클은 유료 확률형 아이템을 넣지 않는 것을 기본으로 한다</td>
+</tr>
+</tbody>
+</table></div>
+<p>출처: <a href="https://support.google.com/googleplay/android-developer/answer/112622?hl=en" target="_blank" rel="noopener noreferrer">Google Play 서비스 수수료</a>, <a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=en" target="_blank" rel="noopener noreferrer">신규 개인 계정 테스트 요건</a>, <a href="https://support.google.com/googleplay/android-developer/answer/9893335?hl=en" target="_blank" rel="noopener noreferrer">Google Play 가족 정책</a>, <a href="https://developer.apple.com/app-store/small-business-program/" target="_blank" rel="noopener noreferrer">Apple App Store Small Business Program</a></p>
+<h2 id="12-사업화-가능성-평가">12. 사업화 가능성 평가</h2>
+<ul>
+<li>기준작 근거(1억+) 확실. 변형(엽서 서사)은 틈새. 콘텐츠 제작량(일러스트·편지)이 1인에게 부담이지만 범위를 15장으로 한정하면 가능.</li>
+<li>판정 B: 콘텐츠 양 경쟁에서 밀리는 점이 한계.</li>
+</ul>
+<h2 id="13-기술-구성">13. 기술 구성</h2>
+<ul>
+<li>Flutter/Unity 2D. 이미지 → 직소 컷(베지어 곡선 조각 생성), 스냅 판정. 엽서 데이터 JSON, 서버 없음.</li>
+</ul>
+<h2 id="14-운영-부담-cs-비동기-대응">14. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>라이브 운영 불필요. 엽서 팩은 업데이트로 추가. 라이선스 목록 관리.</li>
+</ul>
+<h2 id="15-중단-kill-기준">15. 중단(Kill) 기준</h2>
+<ul>
+<li>비공개 테스트 12명 이상이 끝까지 플레이한 뒤에도 첫 세션 이탈(튜토리얼 종료 전 이탈)이 절반을 넘으면 핵심 루프 재설계 대상. 두 번 재설계해도 같으면 중단.</li>
+<li>공개 후 설치 1,000건 누적 시점에서 D1 리텐션이 가정치(25%) 미만이고 개선 패치 두 번 뒤에도 같으면 중단.</li>
+<li>광고 + 결제 합산 ARPDAU가 가정치의 절반 미만으로 DAU 300 구간까지 개선되지 않으면 수익 목표 포기하고 유지 보수 모드로 전환 판단.</li>
+<li>스토어 정책 위반 경고나 원작 권리자 항의가 접수되면 내용 확인 즉시 해당 요소 교체, 교체 불가하면 중단.</li>
+<li>엽서 15장 제작 후에도 완성률(첫 엽서 완료율)이 낮으면 서사 구성 폐기.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://play.google.com/store/apps/details?id=com.bandagames.mpuzzle.gp&amp;hl=ko&amp;gl=KR" target="_blank" rel="noopener noreferrer">매직 직소 퍼즐 Google Play</a> · <a href="https://play.google.com/store/apps/details?id=com.kristanix.android.jigsawpuzzleepic&amp;hl=ko&amp;gl=KR" target="_blank" rel="noopener noreferrer">Jigsaw Puzzles Epic Google Play</a></li>
+<li>play.py search 결과(2026-12-13): <code>Jigsaw postcard travel story</code>, <code>Postcard puzzle</code>, Jigsaw Postcards <code>com.harbor.solace26189</code></li>
+<li>대법원 2019.6.27. 선고 2017다212095 판결</li>
+<li>매출·순위 근거: 확인 필요</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="M13_엉킨_줄_정리.html">← M13. 엉킨 줄 정리</a><a class="next" href="M15_단어_시장_여행.html">M15. 단어 시장 여행 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>R12. 자라는 걸음 (가칭) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">로블록스 게임 50선</a> <span>/</span> <strong>R12</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-기준-성공작-분석">1. 기준 성공작 분석</a></li><li><a href="#2-변형-공식">2. 변형 공식</a></li><li><a href="#3-핵심-루프-세션-서버-안-상호작용-재방문-장치">3. 핵심 루프 (세션, 서버 안 상호작용, 재방문 장치)</a></li><li><a href="#4-플레이-예시">4. 플레이 예시</a></li><li><a href="#5-기능-범위-필수-추가-나중">5. 기능 범위 (필수/추가/나중)</a></li><li><a href="#6-제작-볼륨-luau-에셋-creator-store-무료-모델은-악성-스크립트-라이선스-확인">6. 제작 볼륨 (Luau, 에셋 — Creator Store 무료 모델은 악성 스크립트·라이선스 확인)</a></li><li><a href="#7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</a></li><li><a href="#8-유사-경험-클론-분석">8. 유사 경험·클론 분석</a></li><li><a href="#9-차별화-포인트">9. 차별화 포인트</a></li><li><a href="#10-유입-전략-추천-알고리즘-지표-썸네일-아이콘-테스트-로블록스-광고-유튜버">10. 유입 전략 (추천 알고리즘 지표, 썸네일·아이콘 테스트, 로블록스 광고, 유튜버)</a></li><li><a href="#11-정책-법적-리스크">11. 정책·법적 리스크</a></li><li><a href="#12-사업화-가능성-평가">12. 사업화 가능성 평가</a></li><li><a href="#13-기술-구성-datastore-서버-권한-치트-방지">13. 기술 구성 (DataStore, 서버 권한, 치트 방지)</a></li><li><a href="#14-운영-부담-라이브-업데이트-기대치와-1인-직장인의-현실">14. 운영 부담 (라이브 업데이트 기대치와 1인 직장인의 현실)</a></li><li><a href="#15-중단-kill-기준">15. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="r12-자라는-걸음-가칭">R12. 자라는 걸음 (가칭)</h1>
+<blockquote>
+<p>걸을수록 몸이 커지는 방치형 달리기에, 큰 몸이어야 하는 문과 작은 몸이어야 하는 틈이 섞인 구간을 통과하는 성장 오비.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>증분 시뮬레이터 + 오비</td>
+</tr>
+<tr>
+<td>기준 성공작</td>
+<td>+1 Speed Keyboard Escape(누적 방문 68억, 2026-12-13 13:07 현재 접속 17,018)</td>
+</tr>
+<tr>
+<td>변형 공식</td>
+<td>걸음 수·속도 누적 성장(기준작의 +1 성장 루프) + 크기 변화에 따른 통과 조건</td>
+</tr>
+<tr>
+<td>서버 인원</td>
+<td>1~12명(개인 진행, 같은 서버에서 보임)</td>
+</tr>
+<tr>
+<td>수익 모델</td>
+<td>게임패스(성장 속도 보너스) / 개발자 상품(Robux 소액 부스트) / 프리미엄 페이아웃</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●○○○ 2/5 (스크립트 2 · 에셋 2 · 콘텐츠 3)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>업데이트 기대 주기: 월드(구간) 추가 요구가 높음 · 익스플로잇: 성장치 조작 대응 필요 · CS: 하~중(결제 문의)</td>
+</tr>
+<tr>
+<td>유사 경험 밀도</td>
+<td>포화 (+1 Speed 계열이 대량, 크기 변화 오비도 이미 존재)</td>
+</tr>
+<tr>
+<td>정책·법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>C</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>R11, R46</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-기준-성공작-분석">1. 기준 성공작 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>경험</th>
+<th>누적 방문</th>
+<th>현재 접속(조회 시각)</th>
+<th>생성일</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[X50] +1 Speed Keyboard Escape</td>
+<td>Candy &amp; Chocolate</td>
+<td>6,797,539,016 (약 68억)</td>
+<td>17,018 (2026-12-13 13:07)</td>
+<td>2026-01-18</td>
+</tr>
+<tr>
+<td>Mega Easy Obby</td>
+<td>1,732,205,604 (약 17.3억)</td>
+<td>43 (2026-12-13 13:07)</td>
+<td>2019-08-03</td>
+<td>roblox.py detail 1261193936</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="왜-성공했나">왜 성공했나</h3>
+<ul>
+<li>핵심 루프: +1 단위로 능력이 누적되고 새 구역이 열리는 증분 구조(장르 분류: Incremental Simulator, 조회값). 숫자가 올라가는 보상이 즉각적이다.</li>
+<li>수치: 생성 2026-01-18인데 누적 68억, 즐겨찾기 7,400,458, 갱신 2026-12-13(조회값). 약 11개월에 이 규모라는 점은 장르 자체의 폭발력과 추천 노출을 시사한다(원인 단정은 못함).</li>
+<li>유튜버·틱톡 확산 규모와 추천 지표는 확인하지 못했다(확인 필요).</li>
+</ul>
+<h3 id="1인이-재현할-수-있는-것-없는-것">1인이 재현할 수 있는 것 / 없는 것</h3>
+<ul>
+<li>재현 가능: 성장 수치 저장, 구간 해금, 크기 스케일 적용 같은 단순 스크립트.</li>
+<li>재현 불가·위험: 구간·월드의 지속적 추가와 이벤트(기준작은 월드 이름에 반영된 잦은 갱신으로 보임), 이미 포화된 유입 경쟁.</li>
+</ul>
+<h2 id="2-변형-공식">2. 변형 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>기준 성공작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>걸으며 +1 단위로 성장·해금</td>
+<td>+1 Speed Keyboard Escape</td>
+<td>성장 대상을 '속도'에서 '몸 크기'로 바꾸고 구간마다 큰 몸/작은 몸 조건이 번갈아 나옴</td>
+<td>기준작의 월드 구성·이름·아트·수치 곡선</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-핵심-루프-세션-서버-안-상호작용-재방문-장치">3. 핵심 루프 (세션, 서버 안 상호작용, 재방문 장치)</h2>
+<ul>
+<li>세션: 5~15분(게임 안 시간) 반복. 걷기 → 크기 성장 → 막힌 구간 해금 → 다음 구간.</li>
+<li>서버 안 상호작용: 서로의 크기가 보이고 큰 몸끼리 좁은 통로에서 밀림(충돌 최소화 설정 필요).</li>
+<li>재방문 장치: 일일 접속 보너스(걸음), 해금한 구간 도감.</li>
+</ul>
+<h2 id="4-플레이-예시">4. 플레이 예시</h2>
+<ol>
+<li>시작 구역에서 걸을수록 몸이 커진다. 2) 3구간의 문은 일정 크기 이상이어야 열려 대기하며 걷는다. 3) 4구간의 좁은 틈은 작아져야 통과 가능, 보상으로 크기를 줄이는 구역이 있다. 4) 5구간에서 크기와 속도를 모두 맞춰 통과 후 다음 월드 해금.</li>
+</ol>
+<h2 id="5-기능-범위-필수-추가-나중">5. 기능 범위 (필수/추가/나중)</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>걸음 누적과 크기 스케일링</li>
+<li>구간 해금 조건(큰 몸/작은 몸)</li>
+<li>DataStore 저장</li>
+<li>게임패스 2~3종</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>월드 3개</li>
+<li>크기 줄이기 장치</li>
+<li>일일 보너스</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>이벤트 월드</li>
+<li>펫 대신 외형 슬롯</li>
+</ul>
+<h2 id="6-제작-볼륨-luau-에셋-creator-store-무료-모델은-악성-스크립트-라이선스-확인">6. 제작 볼륨 (Luau, 에셋 — Creator Store 무료 모델은 악성 스크립트·라이선스 확인)</h2>
+<p>Luau 모듈 약 4~5개(성장, 구간 판정, 상점). 에셋은 단순 파트·문. 콘텐츠: 구간은 반복형이라 추가 비용이 낮지만 추가 요구량이 큼.</p>
+<ul>
+<li>Creator Store 무료 모델·플러그인은 숨은 스크립트(백도어)와 라이선스를 모델별로 열어 확인하고, 가능하면 직접 만든 기본 파트와 자체 에셋만 쓴다.</li>
+</ul>
+<h2 id="7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>구조: 성장 속도 게임패스와 소액 Robux 부스트. 확률 상자는 넣지 않음.</li>
+<li>로블록스 공식 문서: 자기 경험에서 패스를 팔면 개발자가 지출 Robux의 70%를 받고 나머지 30%는 마켓플레이스 수수료(출처: 수익 구조 문서). 현금화는 DevEx로, 문서 기준 최소 보유 30,000 적립(earned) Robux와 만 13세 이상 등 요건이 있고 심사 후 승인되며 표준 환율은 적립 Robux당 0.0038 USD(문서·검색 요약 기준, 이전 적립분은 0.0035). 미국 18세 이상 인증 유저의 구매분에는 별도 0.0054 환율이 있음. 나머지 자격 요건은 DevEx 이용약관 원문에서 재확인(확인 필요).</li>
+<li>계산 가정(내 가정, 공식 수치 아님): 1 USD = 1,400원, 환율 0.0038 USD/Robux 적용, 세금·결제 수수료·환전 비용 제외, 한 달 30일, DAU 1인당 일 평균 결제 = 결제 전환율 3.0% x 평균 결제 150 Robux = 4.5 Robux.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>월 순수익 목표</th>
+<th>필요 적립 Robux/월</th>
+<th>필요 지출 Robux/월(70% 몫 역산)</th>
+<th>일 지출 Robux</th>
+<th>필요 DAU(가정 기준)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50만 원</td>
+<td>약 94,000</td>
+<td>약 134,000</td>
+<td>약 4,500</td>
+<td>약 1,000</td>
+</tr>
+<tr>
+<td>300만 원</td>
+<td>약 564,000</td>
+<td>약 806,000</td>
+<td>약 26,900</td>
+<td>약 6,000</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>전환율·평균 결제액은 확인된 수치가 아니라 가정이므로, 출시 후 실측으로 대체한다. 프리미엄 페이아웃은 플레이 시간에 비례한 보상이며 단가는 (확인 필요)라 위 표에서 제외했다.</li>
+</ul>
+<h2 id="8-유사-경험-클론-분석">8. 유사 경험·클론 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>경험</th>
+<th>누적 방문</th>
+<th>겹치는 점</th>
+<th>다른 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Easy Size Obby</td>
+<td>1.81억</td>
+<td>크기 변화 오비(제목·검색 결과 기준)</td>
+<td>실제 규칙은 확인 필요</td>
+</tr>
+<tr>
+<td>Eat Pizza to Grow GIGACHAD</td>
+<td>1.26억</td>
+<td>먹으며 커지는 구조(제목 기준)</td>
+<td>내용 확인 필요</td>
+</tr>
+<tr>
+<td>+1 Speed Evolve</td>
+<td>(미조회)</td>
+<td>+1 계열</td>
+<td>진화 소재</td>
+</tr>
+<tr>
+<td>Speed Clicker</td>
+<td>(미조회)</td>
+<td>+ 속도 성장</td>
+<td>방치 클릭형</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="roblox-py-검색-기록">roblox.py 검색 기록</h3>
+<ul>
+<li><code>roblox.py search &quot;+1 Speed&quot;</code> → +1 Speed 계열 다수(Beach, Evolve, Anime Evolve, Wings Escape 등)</li>
+<li><code>roblox.py search &quot;Mega Easy Obby&quot;</code> → Mega Easy Obby 계열 다수</li>
+<li><code>roblox.py search &quot;grow obby size&quot;</code> → Easy Size Obby(1.81억), obby but you shrink every stage, Eat Pizza to Grow GIGACHAD 등 확인</li>
+<li>한계: 검색은 상위 결과 위주이며 내부 플레이를 직접 해보지 못해 &quot;겹치는 점&quot;은 이름·장르 기반 추정이다(확인 필요 표시).</li>
+<li>가장 가까운 클론: Easy Size Obby(누적 1.81억, 즐겨찾기 24,143,470) — 크기 변화 오비이며 거의 같은 변형일 수 있다. 직접 플레이 확인 전이라 정확한 중복도는 확인 필요. 변형이 겹치면 C 유지.</li>
+</ul>
+<h2 id="9-차별화-포인트">9. 차별화 포인트</h2>
+<ul>
+<li>큰 몸과 작은 몸이 모두 필요한 '양방향' 구간 설계가 차별점이나, Easy Size Obby가 이미 비슷할 수 있어 약함.</li>
+<li>약한 차별화를 솔직히 인정한다.</li>
+<li>원작을 베끼지 않는다: 기준 성공작의 이름·캐릭터·아트·음악·맵·고유 수치는 가져오지 않는다. 가져오는 것은 장르 수준의 아이디어(대법원 2019.6.27. 2017다212095 취지상 보호되지 않는 아이디어)뿐이며 규칙의 배열·조합은 이 기획 고유의 것으로 새로 짠다.</li>
+</ul>
+<h2 id="10-유입-전략-추천-알고리즘-지표-썸네일-아이콘-테스트-로블록스-광고-유튜버">10. 유입 전략 (추천 알고리즘 지표, 썸네일·아이콘 테스트, 로블록스 광고, 유튜버)</h2>
+<ul>
+<li>+1 계열은 포화라 추천 노출 경쟁이 치열(검색에서 변형 다수 확인).</li>
+<li>아이콘은 키가 커진 캐릭터를 크게 보여 클릭률 테스트.</li>
+<li>유튜버 의존 불가.</li>
+<li>로블록스 광고(Robux로 집행)는 효율 수치를 확인하지 못해(확인 필요) 필수로 보지 않는다. 초기 지표(접속 후 첫 세션 길이, 재방문, 즐겨찾기 비율)가 낮으면 아이콘·썸네일·첫 1분 흐름부터 고친다.</li>
+</ul>
+<h2 id="11-정책-법적-리스크">11. 정책·법적 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>커뮤니티 기준·콘텐츠</td>
+<td>폭력 없음</td>
+<td>하</td>
+<td>유지</td>
+</tr>
+<tr>
+<td>아동 대상 결제 유도</td>
+<td>(확인 필요)</td>
+<td>중</td>
+<td>시간 압박 문구 금지</td>
+</tr>
+<tr>
+<td>콘텐츠 성숙도 설문</td>
+<td>공식 문서: 성숙도 설문으로 라벨을 받으며, 라벨이 없으면 플레이할 수 없다는 개발자 공지, 부정확 답변 시 노출 제한·정지 가능(검색 확인)</td>
+<td>중</td>
+<td>실제 콘텐츠 기준으로 정직하게 답하고 변경 시 재응시</td>
+</tr>
+<tr>
+<td>유료 랜덤 아이템</td>
+<td>공식 문서: Robux로 직·간접 구매하는 랜덤 아이템은 모든 결과와 실제 확률 공개, 확률 변경 아이템 반영</td>
+<td>하</td>
+<td>랜덤 상자 미사용</td>
+</tr>
+<tr>
+<td>에셋·코드 복제</td>
+<td>타 경험의 맵·코드를 가져오면 DMCA·정책 위반 가능(공식 문서 미확인, 확인 필요)</td>
+<td>중</td>
+<td>모든 맵·스크립트 직접 제작, 무료 모델 출처 기록</td>
+</tr>
+<tr>
+<td>연령 확인·채팅 제한</td>
+<td>최신 규정 미확인(확인 필요)</td>
+<td>중</td>
+<td>자유 채팅 의존 기능 배제, 로블록스 기본 채팅 설정을 따름</td>
+</tr>
+<tr>
+<td>아동 대상 결제 유도 표현</td>
+<td>공식 문서 미확인(확인 필요)</td>
+<td>중</td>
+<td>&quot;지금 안 사면 손해&quot; 류 압박 문구·타이머 금지</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="공식-문서로-확인한-공통-정책-2026-12-13-보완">공식 문서로 확인한 공통 정책 (2026-12-13 보완)</h3>
+<p>아래는 로블록스 크리에이터 공식 문서(2026-12-11 갱신본)를 직접 열어 확인한 내용이다. 이 문서의 위쪽에 같은 항목이 <code>(확인 필요)</code>로 남아 있으면 이 표를 따른다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>공식 문서 내용</th>
+<th>이 기획에 주는 영향</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임 안 판매 수익</td>
+<td>게임패스·개발자 상품은 사용된 Robux의 <strong>70%를 개발자가 받고 30%는 로블록스 마켓 수수료</strong></td>
+<td>수익 계산의 70% 가정이 맞다</td>
+</tr>
+<tr>
+<td>DevEx 환율</td>
+<td>표준 <strong>0.0038달러/Earned Robux</strong>(30,000 Robux = 114달러). 미국에서 18세 이상으로 연령 확인된 사용자의 개발자 상품·패스·구독·비공개 서버 구매분은 0.0054달러</td>
+<td>한국 기준 수익 계산은 0.0038 사용</td>
+</tr>
+<tr>
+<td>DevEx 자격</td>
+<td>만 13세 이상, Earned Robux 30,000 이상, 인증된 이메일, DevEx 포털 계정, 미국 W-9 또는 비미국 W-8(세금 양식)</td>
+<td>30,000 Robux를 모으기 전에는 현금화 불가</td>
+</tr>
+<tr>
+<td><strong>16세 미만에게 공개하는 조건</strong></td>
+<td>계정 타입은 Roblox Kids(5~8세), Roblox Select(9~15세), Roblox(연령 확인된 16세 이상). 16세 미만에게 공개하려면 ① 정상 계정 ② 18세 이상은 <strong>정부 신분증 인증</strong> ③ <strong>2단계 인증</strong> ④ <strong>콘텐츠 등급 설문 완료</strong>(Kids는 Minimal·Mild, Select는 Moderate까지) ⑤ <strong>환불 가능한 1회 게시 수수료 또는 Roblox Plus·Premium 2개월 연속 구독</strong> ⑥ <strong>평가</strong>: 처음에는 연령 확인된 16세 이상에게만 공개 → 최근 60일 안에 <strong>몰입도 높은 실제 사용자 100명의 고유 플레이</strong> → 안전 검토 통과</td>
+<td><strong>가장 큰 영향.</strong> 이 기획의 기준 성공작은 대부분 아동·청소년이 주 이용층이다. 새 게임은 출시 직후 16세 이상에게만 보이므로, 첫 100명의 몰입 사용자를 16세 이상에서 확보하는 전략이 필요하다</td>
+</tr>
+<tr>
+<td>설문 일부만 답한 경우</td>
+<td>연령 제한 콘텐츠 질문에 '없음'만 답하고 게시하면 등급이 <strong>Content May Vary</strong>가 되고 <strong>연령 확인된 16세 이상에게만</strong> 공개. 설문 전체를 작성해야 Kids·Select와 일부 지역에 노출</td>
+<td>설문 전체 작성이 필수 작업</td>
+</tr>
+<tr>
+<td>콘텐츠 등급 정확성</td>
+<td>등급 정보가 부정확하면 게임과 계정이 조치 대상</td>
+<td>공포·전투 요소는 실제 수위대로 답한다</td>
+</tr>
+<tr>
+<td>유료 랜덤 아이템</td>
+<td>Robux 또는 Robux로 산 재화로 구매하는 랜덤 아이템은 <strong>모든 결과와 실제 확률(%)을 구매 전에 표시</strong>, 합계 100%. 확률 보정 상품(행운 부스트·천장 등)도 포함</td>
+<td>이 사이클은 유료 랜덤 상품을 넣지 않는 것을 기본으로 한다</td>
+</tr>
+<tr>
+<td>오디언스 확장 보상</td>
+<td>직접 링크·검색으로 들어와 10분 이상 플레이한 신규·복귀 사용자의 구매 중 첫 100달러분에 35% 수익 배분</td>
+<td>외부 유입(유튜브·커뮤니티 링크)이 추가 수익이 된다</td>
+</tr>
+</tbody>
+</table></div>
+<p>확인하지 못한 것: 게시 수수료 금액, 한국 거주자의 DevEx 세금 처리, DMCA 신고 절차의 세부.</p>
+<p>출처: <a href="https://create.roblox.com/docs/production/monetization/developer-exchange" target="_blank" rel="noopener noreferrer">Developer Exchange</a>, <a href="https://create.roblox.com/docs/production/monetization/18-plus-devex-rate" target="_blank" rel="noopener noreferrer">U.S. 18+ exchange rate</a>, <a href="https://create.roblox.com/docs/production/publishing/kids-and-select" target="_blank" rel="noopener noreferrer">Roblox Kids and Select</a>, <a href="https://create.roblox.com/docs/get-started/monetization" target="_blank" rel="noopener noreferrer">How do I make money?</a>, <a href="https://create.roblox.com/docs/production/publishing/publish-games-and-places" target="_blank" rel="noopener noreferrer">Publish games and places</a>, <a href="https://create.roblox.com/docs/production/promotion/content-maturity" target="_blank" rel="noopener noreferrer">Content maturity</a>, <a href="https://create.roblox.com/docs/production/monetization/paid-random-items" target="_blank" rel="noopener noreferrer">Paid random items</a></p>
+<h2 id="12-사업화-가능성-평가">12. 사업화 가능성 평가</h2>
+<p>기준작은 매우 크지만 같은 계열이 포화이고 크기 변화 오비가 이미 존재해 변형이 틈새가 아니다. 제작은 쉬우나 C. 이 기획을 계속하려면 '크기 양방향 통과'만의 차별 퍼즐이 분명해야 한다.</p>
+<h2 id="13-기술-구성-datastore-서버-권한-치트-방지">13. 기술 구성 (DataStore, 서버 권한, 치트 방지)</h2>
+<ul>
+<li>크기 스케일링: 서버가 Humanoid 크기 값 적용(클라이언트 신뢰 금지).</li>
+<li>DataStore: 성장·해금 저장.</li>
+<li>치트 방지: 성장 수치는 서버 증가, 클라이언트 요청으로 값 변경 불가.</li>
+</ul>
+<h2 id="14-운영-부담-라이브-업데이트-기대치와-1인-직장인의-현실">14. 운영 부담 (라이브 업데이트 기대치와 1인 직장인의 현실)</h2>
+<p>월드 추가 요구가 높은 장르라 직장인에게 부담. 월 1회 수준 추가로 유지될지는 미지수.</p>
+<h2 id="15-중단-kill-기준">15. 중단(Kill) 기준</h2>
+<ul>
+<li>출시 후 +1 계열 대비 접속이 하위에 머무르고 아이콘 테스트 후에도 개선이 없으면 중단</li>
+<li>Easy Size Obby와 규칙이 사실상 같다고 확인되면 시작 전 중단</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li>+1 Speed Keyboard Escape: https://www.roblox.com/games/95082159892680</li>
+<li>Easy Size Obby: https://www.roblox.com/games/14337656835</li>
+<li>Eat Pizza to Grow GIGACHAD: https://www.roblox.com/games/86688009497733</li>
+<li>DevEx 공식 문서: https://create.roblox.com/docs/production/monetization/developer-exchange</li>
+<li>U.S. 18+ 환율 문서: https://create.roblox.com/docs/production/monetization/18-plus-devex-rate</li>
+<li>유료 랜덤 아이템 정책: https://create.roblox.com/docs/production/monetization/paid-random-items</li>
+<li>콘텐츠 성숙도 문서: https://create.roblox.com/docs/production/promotion/content-maturity</li>
+<li>경험 가이드라인: https://create.roblox.com/docs/production/promotion/experience-guidelines</li>
+<li>수익 구조(70% 개발자 몫): https://create.roblox.com/docs/production/earn-on-roblox</li>
+<li>로블록스 공개 API 직접 조회(roblox.py search/detail), 조회 시각 2026-12-13 13:07~13:09 (현재 접속은 이 시각 값)</li>
+<li>대법원 2019.6.27. 선고 2017다212095 판결(게임 규칙의 선택·배열·조합과 실질적 유사성 기준)</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="R11_맴도는_탑.html">← R11. 맴도는 탑 (가칭)</a><a class="next" href="R13_방파_대피소.html">R13. 방파 대피소 (가칭) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

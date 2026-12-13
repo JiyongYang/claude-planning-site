@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>185. 걷기 연동 오디오 모험 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">2차 기획 100선 (101~200)</a> <span>/</span> <strong>185</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="185-걷기-연동-오디오-모험">185. 걷기 연동 오디오 모험</h1>
+<blockquote>
+<p>걷거나 달리는 동안 이어폰으로 스토리와 효과음이 흘러나오는 오디오 모험. 걸음 수에 따라 이야기가 진행되고 한국 도시·산책로를 배경으로 한다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>게임 (인앱결제, Android/iOS)</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>걷기·러닝을 하는 20~45세 유저</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android/iOS (네이티브/Unity)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●○○ <strong>3/5</strong> (개발 3 · 운영 3)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료 + 구독 월 4,900원 / 시즌 팩 3,300원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 기획 (2026-11-24) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>145(백패킹), 146(마라톤), 150(생활 기록)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>걷기·러닝 동기 부여 앱은 많지만 이야기와 결합한 한국어 오디오 모험은 적다. 오디오 제작비가 주요 비용이다.</p>
+<p><strong>왜 지금인가</strong>: Zombies, Run!은 무료+구독 전환으로 성장한 사례가 있다(Engadget). 걷기 연동 오디오 장르의 수요가 확인된다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 걷기·러닝 습관이 있는 유저</li>
+<li>페르소나 A — 36세 직장인 '정우': 점심 산책 동기를 찾음</li>
+<li>페르소나 B — 28세 러너 '수아': 러닝 중 오디오 콘텐츠 선호</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>미션형 에피소드 5개(15~30분)</li>
+<li>걸음·속도 연동 이벤트(추격·수집)</li>
+<li>걷기 기록과 스토리 진행</li>
+<li>오프라인 재생</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>시즌 스토리</li>
+<li>친구 협동</li>
+<li>다국어</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>에피소드 선택</li>
+<li>걷기 시작</li>
+<li>이야기 진행</li>
+<li>미션 완료</li>
+<li>기록 확인</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료 + 구독 월 4,900원</li>
+<li>시즌 팩 3,300원</li>
+<li>에피소드 단건 구매</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zombies, Run!</td>
+<td>걷기·러닝 연동 오디오 게임. 무료+구독 전환(Engadget)</td>
+</tr>
+<tr>
+<td>러닝·걷기 동기 앱 다수</td>
+<td>게이미피케이션 앱 존재(앱스토어 확인 필요)</td>
+</tr>
+<tr>
+<td>직접 대체재</td>
+<td>한국어 오디오 모험은 확인하지 못함</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>Zombies, Run!이 무료+구독 모델로 전환한 사례(Engadget)</li>
+<li>한국어 오디오 제작·성우 비용이 핵심</li>
+<li>수익 규모는 확인하지 못함 — 등급 B</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>한국 지명·산책로를 활용한 이야기</li>
+<li>걸음 연동 이벤트</li>
+<li>구독 모델</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>Android 네이티브 또는 Unity</li>
+<li>센서: 걸음·GPS</li>
+<li>오디오: 외주/합성음 검토</li>
+<li>결제: IAP 구독</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>10분 에피소드 수동 제작·10명 걷기 테스트</td>
+<td>완주 7명</td>
+</tr>
+<tr>
+<td>프로토</td>
+<td>3~8주</td>
+<td>에피소드 2개·센서</td>
+<td>D7 15%</td>
+</tr>
+<tr>
+<td>출시</td>
+<td>9~18주</td>
+<td>에피소드 5·구독</td>
+<td>구독 전환 2%</td>
+</tr>
+<tr>
+<td>운영</td>
+<td>19주~</td>
+<td>시즌</td>
+<td>유지율 10%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>오디오 제작비</td>
+<td>합성음 병행</td>
+</tr>
+<tr>
+<td>안전(걷는 중 이용)</td>
+<td>안전 고지, 화면 불필요 설계</td>
+</tr>
+<tr>
+<td>원작 모방</td>
+<td>독자 세계관</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>완주가 7/10 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.engadget.com/2015/05/15/zombies-run-marks-latest-update-by-going-free-to-play/" target="_blank" rel="noopener noreferrer">Engadget — Zombies, Run! 무료+구독 전환</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="184_분재_연못_정원_방치형.html">← 184. 분재·연못 정원 방치형</a><a class="next" href="186_배달_로봇_프로그래밍_퍼즐.html">186. 배달 로봇 프로그래밍 퍼즐 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

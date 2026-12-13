@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>166. 소규모 비영리 후원자·기부금영수증 관리 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">2차 기획 100선 (101~200)</a> <span>/</span> <strong>166</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="166-소규모-비영리-후원자-기부금영수증-관리">166. 소규모 비영리 후원자·기부금영수증 관리</h1>
+<blockquote>
+<p>소규모 비영리단체·모금 모임이 후원자 명부, 정기·일시 후원 기록, 기부금영수증 발급 이력, 후원 감사 메시지를 관리하는 가벼운 후원자 관리 도구.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>비영리 B2B</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>후원자 50~1,000명 규모의 소규모 비영리단체·사회적 모임</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>웹(PWA)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●○○ <strong>3/5</strong> (개발 3 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>단체 월 14,900원(후원자 500명) / 연 149,000원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 기획 (2026-11-24) — C · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>170(연구실), 129(기록), 160(소모임)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>소규모 비영리단체는 후원자 명단과 후원 내역을 엑셀로 관리하고 기부금영수증을 수동으로 발급한다. 연말에 영수증 요청이 몰리고, 정기 후원 해지와 감사 메시지가 누락된다. 대형 모금 플랫폼은 수수료·도입 장벽이 있다.</p>
+<p><strong>왜 지금인가</strong>: 소규모 단체도 후원 투명성과 영수증 요건을 요구받는다. 기부금영수증 발급은 법령·세제 요건이 있어 정확한 도구 수요가 있다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 후원자 50~1,000명 규모의 소규모 비영리단체</li>
+<li>페르소나 A — 43세 소규모 NGO 간사 '은정': 후원자 명부를 엑셀로 관리하고 연말 영수증을 수동 발급</li>
+<li>페르소나 B — 36세 동물구조 단체 운영자 '태호': 정기 후원 해지와 감사 인사 누락</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>후원자·후원 내역(정기·일시) 입력·업로드</li>
+<li>기부금영수증 발급 이력과 연말 일괄 생성(양식 템플릿)</li>
+<li>후원 감사 메시지·소식 발송</li>
+<li>후원 통계(월별·후원자별)</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>정기 후원 해지 알림</li>
+<li>후원 캠페인 페이지</li>
+<li>회계 연동</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>후원자 등록</li>
+<li>후원 기록</li>
+<li>감사 메시지</li>
+<li>연말 영수증 일괄 생성</li>
+<li>통계 확인</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>단체 월 14,900원 / 연 149,000원</li>
+<li>무료: 후원자 50명</li>
+<li>손익분기 추정: 서버비 월 3만 원 기준 유료 3곳</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>모금 플랫폼(같이가치·카카오같이가치 등)</td>
+<td>모금·결제 플랫폼. 소규모 단체 자체 후원자 관리와는 다름(지식 기반)</td>
+</tr>
+<tr>
+<td>비영리 CRM(해외)</td>
+<td>영어·고가(지식 기반)</td>
+</tr>
+<tr>
+<td>엑셀</td>
+<td>현재 방식</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>기부금영수증은 법령상 요건이 있는 서식이며 지정기부금단체 요건 확인 필요(법령 확인 필요)</li>
+<li>소규모 단체 수와 지불 의사는 이번 조사에서 확인하지 못함 — 등급 C</li>
+<li>기존 조사 자료(donation)를 참고했으나 세부는 확인 필요</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>소규모 단체에 맞춘 저가 후원자 관리</li>
+<li>연말 영수증 일괄 생성</li>
+<li>법령 요건은 단체가 확인하도록 안내</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>웹 PWA: Next.js + Supabase</li>
+<li>PDF 생성: 템플릿</li>
+<li>결제: 토스페이먼츠</li>
+<li>보안: 후원자 개인정보 암호화, 접근 권한</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>단체 4곳 영수증 작업 지원</td>
+<td>사용 의향 3곳</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~6주</td>
+<td>후원자·내역·영수증·감사</td>
+<td>활성 단체 5곳</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>7~9주</td>
+<td>구독</td>
+<td>유료 3곳</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>10주~</td>
+<td>캠페인 페이지</td>
+<td>유료 15곳</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기부금영수증 법령 요건 위반</td>
+<td>양식은 단체 책임, 법령 확인 안내, 세무사 검토</td>
+</tr>
+<tr>
+<td>후원자 개인정보</td>
+<td>암호화·접근 권한</td>
+</tr>
+<tr>
+<td>시장 작음</td>
+<td>저가·낮은 개발량</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>단체 4곳 중 3곳 미만이 의향을 보이거나 유료 의향이 2곳 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://blog.iquest.co.kr/entry/%EC%A0%84%EC%9E%90%EA%B8%B0%EB%B6%80%EA%B8%88%EC%98%81%EC%88%98%EC%A6%9D" target="_blank" rel="noopener noreferrer">아이퀘스트 — 2025 전자기부금영수증 의무화 정리</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="165_업종별_개업_인허가_체크리스트.html">← 165. 업종별 개업 인허가 체크리스트</a><a class="next" href="167_합창단_오케스트라_출석_파트_악보_관리.html">167. 합창단·오케스트라 출석·파트·악보 관리 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

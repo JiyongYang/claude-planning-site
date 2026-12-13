@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>E16. 쇼핑 다크패턴 경고 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">브라우저 애드온 50선</a> <span>/</span> <strong>E16</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-기능">3. 기능</a></li><li><a href="#4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</a></li><li><a href="#5-유사-서비스-분석">5. 유사 서비스 분석</a></li><li><a href="#6-차별화-포인트">6. 차별화 포인트</a></li><li><a href="#7-법률-리스크">7. 법률 리스크</a></li><li><a href="#8-사업화-가능성-평가">8. 사업화 가능성 평가</a></li><li><a href="#9-기술-구성">9. 기술 구성</a></li><li><a href="#10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</a></li><li><a href="#11-중단-kill-기준">11. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="e16-쇼핑-다크패턴-경고">E16. 쇼핑 다크패턴 경고</h1>
+<blockquote>
+<p>결제·가입·해지 화면에서 미리 체크된 유료 옵션, 숨은 정기결제, 마지막 단계에서 늘어나는 금액, 찾기 어려운 해지 경로를 감지해 경고하고, 개정 전자상거래법의 6개 다크패턴 유형 기준으로 설명해 주는 확장 프로그램.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>보안</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>(소비자) 온라인 정기결제·멤버십을 쓰는 사람 / (사업자) 다크패턴 규제 대응이 필요한 중소 쇼핑몰·구독 서비스 운영자</td>
+</tr>
+<tr>
+<td>지원 브라우저</td>
+<td>Chrome·Edge·Whale</td>
+</tr>
+<tr>
+<td>대상 사이트</td>
+<td>국내 쇼핑몰·구독 서비스 결제·가입·해지 화면 전반(규칙 기반 + 주요 서비스별 해지 경로 DB)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>소비자: 무료 / 사업자 자가점검 리포트: 건당 19,000원 또는 월 9,900원(사이트 3개 반복 점검)</td>
+</tr>
+<tr>
+<td>경쟁 강도</td>
+<td>틈새</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>중</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 중 · 서버 경량(해지 경로 DB·리포트 발급)</td>
+</tr>
+<tr>
+<td>락인</td>
+<td>중(사업자) / 약(소비자)</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>E15, E49, E50</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<ul>
+<li><strong>개정 전자상거래법과 하위법령이 2025.2.14 시행</strong>되면서 6개 다크패턴 유형이 규제 대상이 됐다: ① 숨은 갱신 ② 순차공개 가격책정 ③ 특정옵션 사전선택 ④ 잘못된 계층구조 ⑤ 취소·탈퇴 등의 방해 ⑥ 반복간섭.
+<ul>
+<li>숨은 갱신: 정기결제 대금 증액·무료→유료 전환 시 소비자의 추가 동의와 고지 의무(법 제13조 제6항, 시행령 제20조의2). 동의는 명시적이어야 하고, 거부하지 않으면 동의로 보거나 가입 시 일괄 동의받는 방식은 인정되지 않는다는 해설.</li>
+<li>나머지 5개 유형은 온라인 인터페이스 운영 금지행위(법 제21조의2 제1항).</li>
+<li>제재: 시정조치, 불이행 시 영업정지·과징금. 과태료는 500만 원 이하(숨은 갱신 1차 100만·2차 200만·3차 이상 500만 원이라는 해설). 2026.7.21 시행 개정으로 과태료 상한이 1천만 원으로 올랐다는 2차 자료가 있다(법령 원문 확인 필요). 같은 시행령 개정으로 반복 위반 시 과징금 가중(최대 100%), 자진시정 감경 상한 30%→10% 축소(MTN 보도).</li>
+<li>소비자가 7일 이상 같은 변경 요청을 받지 않도록 설정할 수 있으면 반복간섭에 해당하지 않는다는 시행령 규정이 소개됐다.</li>
+</ul>
+</li>
+<li><strong>실제 집행</strong>: 공정위는 2025.10 쿠팡(와우 멤버십 가격 인상 '즉시 동의' 버튼 유도, 과태료 250만 원), 웨이브(400만 원)·NHN벅스(300만 원, 중도해지 안내 미흡 등 해지 방해), 스포티파이(100만 원, 신원 표시 미흡)에 시정명령과 과태료 총 1,050만 원을 부과했다. 공정위 모니터링(2025.2~7)에서 의심 사례 45건, 유형별로 취소·탈퇴 방해 15건, 숨은 갱신 9건, 잘못된 계층구조 6건이 적발됐다는 보도.</li>
+<li>규제는 생겼지만 소비자가 화면에서 바로 알아차리기는 어렵다. 해외 'Dark Pattern Detector'류 확장은 영어 문구 기반이라 한국어 화면과 국내 법 기준을 모른다.</li>
+<li>동시에 중소 쇼핑몰·구독 서비스는 자기 화면이 규제에 걸리는지 점검할 수단이 마땅치 않다 → <strong>B2B 자가점검</strong>이 실제 지불 의사가 있는 쪽이다.</li>
+</ul>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>소비자 페르소나 — 32세 '예린': OTT·음원·멤버십 6개를 구독. 무료 체험이 유료로 넘어간 걸 카드 명세서에서야 알았다.</li>
+<li>사업자 페르소나 — 41세 '김 대표': 카페24 기반 정기배송 쇼핑몰 운영. 공정위 제재 기사를 보고 자기 해지 화면이 괜찮은지 불안하다. 변호사 자문은 비싸다.</li>
+<li>사업자 페르소나 B — 구독형 SaaS PM: 결제 화면 개편 전에 다크패턴 체크리스트가 필요하다.</li>
+</ul>
+<h2 id="3-기능">3. 기능</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>결제·가입 화면 규칙 감지(한국어):
+<ul>
+<li>미리 체크된 유료 옵션·마케팅 동의·정기결제 체크박스(특정옵션 사전선택)</li>
+<li>결제 단계에서 처음 나타나는 추가 금액·수수료(순차공개 가격책정 — 단계별 총액 비교)</li>
+<li>&quot;무료 체험 후 자동 결제&quot; 문구, 갱신 주기·금액 고지 누락(숨은 갱신)</li>
+<li>동의 버튼은 크고 거부·해지는 작고 흐린 배치(잘못된 계층구조 — 버튼 크기·대비 비교)</li>
+</ul>
+</li>
+<li>경고 패널: 감지 항목, 해당 유형 설명(법 조항 인용), &quot;위법 판단 아님, 확인 권장&quot; 표시</li>
+<li>해지 경로 안내: 주요 구독 서비스(OTT·음원·쇼핑 멤버십 등)별 해지 메뉴 경로와 바로가기</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>사업자 자가점검 모드: 자기 사이트의 가입→결제→해지 흐름을 따라가며 화면별 점검표·스크린샷이 담긴 PDF 리포트</li>
+<li>반복간섭 감지: 같은 팝업이 거절 후 다시 뜨는 횟수 기록</li>
+<li>구독 메모: 사용자가 가입한 구독의 다음 결제일 기록·알림(기기 안)</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>해지 단계 수 측정(해지 버튼까지 클릭 수) — 사용자 제보 기반 해지 난이도 지표</li>
+<li>E15 주문내역에서 정기결제 상품 탐지 연동</li>
+<li>E50 가짜 쇼핑몰 판별과 신원 표시(사업자 정보 미표시) 점검 통합</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ul>
+<li>소비자: 결제 화면 진입 → 확장 아이콘에 경고 배지 → 패널에서 &quot;사전 체크된 유료 옵션 1건&quot; 확인 → 사용자가 직접 해제</li>
+<li>사업자: 자가점검 시작 → 자기 사이트 흐름을 직접 클릭하며 진행 → 화면별 감지 결과 확인 → 리포트 PDF 결제·다운로드</li>
+</ul>
+<p><strong>의존 관계</strong>: 사업자 리포트는 필수의 규칙 감지 엔진에 의존. 해지 난이도 지표는 해지 경로 DB와 제보 흐름에 의존.</p>
+<h2 id="4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>과금: 소비자 무료(유통·신뢰 확보용). 사업자 리포트 건당 19,000원 또는 월 9,900원 구독(사이트 3개 반복 점검·리포트 무제한).</li>
+<li>비용 구조(월 추정): 해지 경로 DB 정적 호스팅·리포트 발급 서버 1~2만 원, 결제대행 수수료 약 3~5%</li>
+<li>손익분기: 고정비 약 2만 원 ÷ 9,900원 ≈ <strong>유료 사업자 3곳</strong></li>
+<li>1차 목표 월 50만 원: 500,000 ÷ 9,900 ≈ <strong>사업자 구독 51곳</strong>(또는 건당 리포트 월 27건). 가정: 사업자 자가점검 모드 체험 1,000곳 × 전환 5%</li>
+<li>확장 목표 월 300만 원: 3,000,000 ÷ 9,900 ≈ <strong>사업자 구독 304곳</strong>. 가정: 쇼핑몰 빌더·컨설팅사 대상 B2B 라이선스 병행(예: 대행사 1곳 월 9만 9천 원 × 10곳 + 개인 구독 200곳)</li>
+<li>소비자 구독은 지불 의사가 낮다고 보고 수익 계산에 넣지 않는다.</li>
+</ul>
+<h2 id="5-유사-서비스-분석">5. 유사 서비스 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>형태</th>
+<th>가격</th>
+<th>강점</th>
+<th>약점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dark Pattern Detector (여러 개)</td>
+<td>크롬 확장(해외)</td>
+<td>확인 필요</td>
+<td>확인 강요 문구, 숨은 비용, 가짜 긴급성 강조</td>
+<td>영어 문구 기반, 한국 법 기준 없음. 일부는 페이지 전체 텍스트를 외부 서버로 전송</td>
+</tr>
+<tr>
+<td>Dark Pattern Scanner (Lensari)</td>
+<td>크롬 확장(해외)</td>
+<td>확인 필요</td>
+<td>버튼 클릭 스캔, 카운트다운·숨은 수수료 감지</td>
+<td>한국어·국내 규제 미대응</td>
+</tr>
+<tr>
+<td>Deceptive Pattern Detector (UC Berkeley 캡스톤)</td>
+<td>연구 프로젝트</td>
+<td>무료</td>
+<td>8개 유형 ML 분류</td>
+<td>연구용, 운영 서비스 아님</td>
+</tr>
+<tr>
+<td>Subscription Cancellation Assistant</td>
+<td>크롬 확장(해외)</td>
+<td>확인 필요</td>
+<td>구독 페이지 감지 → 해지 페이지 바로 열기</td>
+<td>해외 서비스 중심, 대신 해지하지 않음</td>
+</tr>
+<tr>
+<td>Rocket Money / Trim</td>
+<td>앱(미국)</td>
+<td>프리미엄 유료</td>
+<td>결제 내역에서 구독 탐지, 대신 해지(프리미엄)</td>
+<td>미국 전용</td>
+</tr>
+<tr>
+<td>왓섭 등 구독 관리 앱</td>
+<td>앱(국내)</td>
+<td>확인 필요</td>
+<td>결제수단 연동으로 구독 찾기</td>
+<td>결제 화면에서의 실시간 경고 없음, 직접 해지 불가가 일반적</td>
+</tr>
+<tr>
+<td>imweb 등 쇼핑몰 빌더 안내 글</td>
+<td>콘텐츠</td>
+<td>무료</td>
+<td>운영자용 체크리스트</td>
+<td>자기 사이트 자동 점검 도구 아님</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>공정위의 실제 제재(4개사, 총 1,050만 원)와 과징금 가중·자진시정 감경 축소 개정으로 사업자의 점검 수요가 커진다.</li>
+<li>쇼핑몰 빌더(imweb)가 &quot;다크패턴 6가지 유형, 쇼핑몰이 당장 체크할 것&quot; 글을 낼 만큼 운영자 관심이 있다.</li>
+<li>한국어·국내법 기준 다크패턴 확장은 확인되지 않았다(틈새).</li>
+</ul>
+<h3 id="크롬-웹스토어-직접-검색-보완-2026-12-01">크롬 웹스토어 직접 검색 보완 (2026-12-01)</h3>
+<p>검색어: 다크패턴 / 구독 해지. 사용자 수는 스토어 표시값이고, &quot;미조회&quot;는 상세 페이지를 열지 않은 항목, &quot;표시 없음&quot;은 스토어에 수치가 없는 항목이다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>확장·서비스</th>
+<th>사용자 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>다크 패턴 탐지기</td>
+<td>25</td>
+</tr>
+<tr>
+<td>다크패턴 탐지기(한국어 페이지)</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Donna(해외 구독 결제 전 알림, 유료 구간 있음)</td>
+<td>미조회</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>판정 영향</strong>: 소비자용 확장은 있다. 사업자 자가점검 리포트는 이번 검색에서 나오지 않아 B 유지.</li>
+</ul>
+<h2 id="6-차별화-포인트">6. 차별화 포인트</h2>
+<ol>
+<li><strong>국내법 6개 유형 그대로 매핑</strong>: 경고마다 해당 조항과 공정위 해설을 붙인다.</li>
+<li><strong>한국어 화면 규칙</strong>: &quot;동의하고 계속&quot;, &quot;혜택 포기하기&quot; 같은 국내식 문구·버튼 배치 패턴.</li>
+<li><strong>소비자 무료 + 사업자 유료</strong>: 소비자 설치 기반으로 규칙을 다듬고, 돈은 컴플라이언스 수요에서.</li>
+<li>기기 안 분석(페이지 텍스트를 외부로 보내지 않음) — 해외 일부 확장과 정반대.</li>
+</ol>
+<h2 id="7-법률-리스크">7. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거(법령·판례·약관·스토어 정책)</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>사업자 명예훼손·업무방해</td>
+<td>형법·정보통신망법 명예훼손(사실 적시 포함), 업무방해</td>
+<td>중</td>
+<td>&quot;위법&quot; 단정 금지. &quot;확인 권장 패턴&quot; 표현, 특정 사업자 위반 순위·공개 목록 만들지 않음</td>
+</tr>
+<tr>
+<td>법률 자문 오인</td>
+<td>변호사법(법률 사무 취급 제한)</td>
+<td>중</td>
+<td>사업자 리포트는 &quot;자가점검 체크리스트&quot;로 명시, 법률 의견 아님 표시, 변호사 자문 권장</td>
+</tr>
+<tr>
+<td>오탐·미탐</td>
+<td>잘못된 경고로 거래 방해 주장, 미탐 시 &quot;통과했다&quot; 오인</td>
+<td>중</td>
+<td>감지 근거(요소 위치) 표시, 리포트에 &quot;자동 감지 한계&quot; 고지</td>
+</tr>
+<tr>
+<td>페이지 데이터 처리</td>
+<td>크롬 웹스토어 Limited Use, 개인정보보호법</td>
+<td>하</td>
+<td>모든 분석 기기 안. 결제 화면의 개인정보 서버 전송 금지</td>
+</tr>
+<tr>
+<td>화면 수정</td>
+<td>확장이 결제 UI를 자동 변경(체크 해제 등)하면 거래 방해 소지</td>
+<td>중</td>
+<td>자동 해제하지 않고 강조·안내만. 사용자가 직접 조치</td>
+</tr>
+<tr>
+<td>유료 판매</td>
+<td>전자상거래법 정기결제 고지·청약철회 — 이 서비스 자체가 다크패턴을 쓰면 안 됨</td>
+<td>하</td>
+<td>해지 버튼을 결제 버튼과 같은 위계로, 갱신 고지 명확히</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-사업화-가능성-평가">8. 사업화 가능성 평가</h2>
+<ul>
+<li>수요: 소비자 — 정황(규제·보도·구독 앱). 사업자 — 제재 사례·빌더 안내 글로 신호 확인.</li>
+<li>지불 의사: 소비자 낮음, 사업자 중(과태료·과징금 회피 비용 대비 저렴).</li>
+<li>유통 채널: 소비자 — 절약·재테크 커뮤니티. 사업자 — 쇼핑몰 운영자 카페, 빌더 앱스토어(카페24·아임웹 앱 입점 가능 여부 확인 필요).</li>
+<li>경쟁: 국내 공백에 가까운 틈새. 법무법인·컨설팅의 수동 점검이 대체재.</li>
+<li>플랫폼 의존: 낮음(특정 사이트 의존 없음).</li>
+<li><strong>종합: B</strong> — 규제 근거가 분명하고 국내 경쟁이 없다. 다만 소비자 측 수익화는 어렵고, 사업자 측 지불 의사는 아직 검증 전이며 &quot;법률 자문 아님&quot; 경계 관리가 필요하다.</li>
+</ul>
+<h2 id="9-기술-구성">9. 기술 구성</h2>
+<ul>
+<li>Manifest V3. content script: DOM 규칙 엔진(체크박스 상태·라벨 문구, 버튼 크기·대비 계산, 단계별 금액 추출), MutationObserver로 팝업 감지.</li>
+<li>service worker: 결제 흐름 단계별 금액을 탭 단위로 보관(<code>chrome.storage.session</code>) → 순차공개 비교.</li>
+<li>해지 경로 DB: 정적 JSON(서비스별 해지 메뉴 경로), 원격 갱신.</li>
+<li>사업자 리포트: 기기 안에서 스크린샷(<code>chrome.tabs.captureVisibleTab</code>)·점검표 → PDF 생성. 서버는 결제·라이선스만.</li>
+<li>결제: 토스페이먼츠(사업자 세금계산서 발행 필요 시 국내 PG가 유리).</li>
+</ul>
+<h2 id="10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</h2>
+<ul>
+<li>장애 시 영향: 경고가 안 뜨거나 오탐. 결제 자체는 방해하지 않으므로 피해가 작다.</li>
+<li>비동기 대응: 규칙은 데이터(JSON)로 분리해 원격 갱신. 오탐 제보 버튼 → 규칙 수정.</li>
+<li>락인: 사업자 — 점검 이력·리포트 보관·반복 점검 비교(중). 소비자 — 구독 메모(약).</li>
+</ul>
+<h2 id="11-중단-kill-기준">11. 중단(Kill) 기준</h2>
+<ul>
+<li>소비자 설치 3,000명 이상에서 경고 패널 열람률 20% 미만(경고가 쓸모없음)</li>
+<li>오탐 제보 비율이 감지 건수의 30% 이상</li>
+<li>사업자 자가점검 체험 200곳 이상에서 유료 전환 2% 미만</li>
+<li>변호사법 등 법률 검토에서 리포트 형태 자체가 문제라는 의견</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.newsis.com/view/NISX20250213_0003063585" target="_blank" rel="noopener noreferrer">다크패턴 6개 유형 Q&amp;A(뉴시스)</a></li>
+<li><a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=205545" target="_blank" rel="noopener noreferrer">온라인 다크패턴, 개정 전자상거래법 시행(법률신문)</a></li>
+<li><a href="https://www.lawtimes.co.kr/news/articleViewAmp.html?idxno=228371" target="_blank" rel="noopener noreferrer">다크패턴 방지 가이드라인 쟁점(법률신문)</a></li>
+<li><a href="https://imweb.me/blog?idx=496" target="_blank" rel="noopener noreferrer">다크패턴 6가지 유형 &amp; 쇼핑몰 체크(imweb)</a></li>
+<li><a href="https://www.ddaily.co.kr/page/view/2025101510553140123" target="_blank" rel="noopener noreferrer">쿠팡·웨이브·벅스·스포티파이 제재(디지털데일리)</a></li>
+<li><a href="https://v.daum.net/v/20251015120255116?f=p" target="_blank" rel="noopener noreferrer">쿠팡 과태료 250만 원 보도(다음)</a></li>
+<li><a href="https://www.khan.co.kr/article/202512072054005/" target="_blank" rel="noopener noreferrer">쿠팡 탈퇴 절차 후속 보도(경향신문)</a></li>
+<li><a href="https://news.mtn.co.kr/news-detail/2026071410254592074" target="_blank" rel="noopener noreferrer">전자상거래법 시행령 개정 국무회의 통과(MTN)</a></li>
+<li><a href="https://cheongchul.com/blog/%EC%A0%84%EC%9E%90%EC%83%81%EA%B1%B0%EB%9E%98%EB%B2%95-%EC%8B%9C%ED%96%89%EB%A0%B9-%EA%B0%9C%EC%A0%95-%EC%82%AC%EC%9A%A9%ED%9B%84%EA%B8%B0-%EA%B5%AD%EB%82%B4%EB%8C%80%EB%A6%AC%EC%9D%B8-%EA%B3%BC%EC%A7%95%EA%B8%88-%EA%B0%95%ED%99%94" target="_blank" rel="noopener noreferrer">전자상거래법 시행령 개정 2026.7.21 시행 해설(청출)</a></li>
+<li><a href="https://www.lawtalk.co.kr/posts/131447" target="_blank" rel="noopener noreferrer">다크패턴 공정위 가이드라인(로톡)</a></li>
+<li><a href="https://chromewebstore.google.com/detail/dark-pattern-detector/hflbnjnhcpbgljocmpfgpfgjgmjpjdhj" target="_blank" rel="noopener noreferrer">Dark Pattern Detector</a></li>
+<li><a href="https://chromewebstore.google.com/detail/lcabnoajckngbokljlonecbbadgbgajj" target="_blank" rel="noopener noreferrer">Dark Pattern Scanner by Lensari</a></li>
+<li><a href="https://www.ischool.berkeley.edu/projects/2026/deceptive-pattern-detector" target="_blank" rel="noopener noreferrer">Deceptive Pattern Detector (UC Berkeley)</a></li>
+<li><a href="https://chromewebstore.google.com/detail/subscription-cancellation/ecffennbeabinhkhjgeikealildhdjkb" target="_blank" rel="noopener noreferrer">Subscription Cancellation Assistant</a></li>
+<li><a href="https://rocketmoney.com/feature/manage-subscriptions" target="_blank" rel="noopener noreferrer">Rocket Money 구독 관리</a></li>
+<li><a href="https://apps.apple.com/kr/app/%EC%99%93%EC%84%AD-%EB%8F%88%EC%9D%84-%EA%B4%80%EB%A6%AC%ED%95%98%EB%8A%94-%EC%83%88%EB%A1%9C%EC%9A%B4-%EB%B0%A9%EB%B2%95/id1497514753" target="_blank" rel="noopener noreferrer">왓섭 (App Store)</a></li>
+<li><a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use" target="_blank" rel="noopener noreferrer">크롬 웹스토어 Limited Use 정책</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="E15_쇼핑_주문내역_내보내기_지출_분석.html">← E15. 쇼핑 주문내역 내보내기·지출 분석</a><a class="next" href="E17_해외_쇼핑몰_배대지_자동_입력_한국_배송_가능_여부.html">E17. 해외 쇼핑몰 배대지 자동 입력·한국 배송 가능 여부 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

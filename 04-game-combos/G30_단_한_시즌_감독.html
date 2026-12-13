@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G30. 단 한 시즌 감독 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G30</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g30-단-한-시즌-감독">G30. 단 한 시즌 감독</h1>
+<blockquote>
+<p>해체 위기의 가상 하부리그 축구팀을 단 한 시즌 동안 맡아, 선수마다 다른 '순간 카드'로 경기를 풀고 훈련·대화로 선수들의 성장 이야기를 쌓아 한 번뿐인 시즌 엔딩을 맞는 카드 전술 감독 게임.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>로그라이크 덱빌더 성격의 스포츠 경영 / 서사</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>축구 감독 경영 라이트(Football Manager) + 카드 전술 + 제약: 단 한 시즌(리그 경기 수 고정), 선수 성장 서사, 단판 엔딩(이어하기 시즌 없음)</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Steam(PC) 우선 — 카드·스탯·대화 화면이 많아 큰 화면 적합. 모바일은 나중</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>감독 게임을 좋아하지만 긴 시즌 반복이 부담스러운 플레이어, 덱빌더·스포츠 서사 선호층</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>프리미엄 $12.99</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (코드 3 · 아트 2 · 콘텐츠 4)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>포화</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>중 (실존 리그·구단·선수 연상 위험)</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>C</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G11, G17</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>선수 기용·훈련·사기 관리, 경기 결과가 시즌 순위로 누적</td>
+<td>Football Manager</td>
+<td>데이터베이스·이적시장·스카우트망 없음. 선수 16명 고정 + 시즌 중 1~2명 합류. 숫자 대신 선수별 성격·관계·고민</td>
+<td>실존 선수 DB, 3D 경기 엔진, 메뉴 구조·UI, 상표</td>
+</tr>
+<tr>
+<td>카드로 경기 상황을 해결하는 전술</td>
+<td>카드 전술·덱빌더 일반</td>
+<td>카드는 '선수의 순간'(예: 주장의 롱스로인, 신인의 무모한 돌파). 선수가 성장·부상·갈등하면 카드가 바뀜</td>
+<td>특정 작품의 카드 효과·수치</td>
+</tr>
+<tr>
+<td>정해진 기간의 서사 아크</td>
+<td>단편 서사 게임 일반</td>
+<td>시즌 = 한 판. 엔딩은 순위 + 선수들 각자의 결말(이적·은퇴·화해)의 조합</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>감독 게임은 깊지만 길고 반복적인데, '단 한 시즌'이 한 판을 하나의 완결된 이야기로 만든다.</li>
+<li>카드 전술은 경기 시뮬레이션을 짧고 손에 잡히는 결정으로 바꾼다.</li>
+<li>선수 성장이 카드 변화로 보이기 때문에 '사람을 키운다'는 감독 게임의 핵심 감정이 덱에 그대로 남는다.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간(초 단위)</strong>: 경기 구간(전반 3구간·후반 3구간)마다 손패 5장 중 2장 사용 → 상대 압박 카드에 대응 → 구간 결과(찬스·실점 위험)가 표시.</li>
+<li><strong>한 판(시즌 전체, 2~4시간 / 경기 하나 5~8분)</strong>: 리그 경기 14~18개. 경기 사이 주간에 훈련 선택(카드 강화)·선수 대화(관계·고민 해결)·구단 사건(재정, 팬, 언론).</li>
+<li><strong>판과 판 사이(메타)</strong>: 시즌이 끝나면 엔딩 기록(선수별 결말) 수집. 다음 시즌은 다른 팀(가상 구단) 또는 같은 팀의 '다른 해'로 새로 시작. 감독 성향(전술 철학) 해금은 시작 덱 변형만 바꿈.</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>시즌 시작: 가상 3부리그 바닷가 소도시 팀. 목표는 강등 면하기. 선수 16명, 시작 덱 20장.</li>
+<li>개막전 전반 1구간: 손패에 '주장의 지휘'(수비 안정), '19세 윙어의 돌파'(찬스 생성, 실패 시 역습 위험). 상대는 압박형.</li>
+<li>'주장의 지휘'로 압박을 버티고, 2구간에서 '돌파'를 써 찬스 → 판정 성공, 1:0.</li>
+<li>후반, 윙어가 체력 부족으로 카드가 '지친 돌파'로 바뀐다. 교체 카드를 써 노장 공격수를 넣는다.</li>
+<li>경기 후 주간: 노장 공격수가 &quot;마지막 시즌&quot;이라 털어놓는다. 대화 선택에 따라 그의 카드가 '마지막 불꽃'(강력, 시즌 중 1회)으로 진화할 수 있다.</li>
+<li>훈련은 수비 조직력(카드 2장 강화) vs 윙어 개인 훈련(돌파 카드 성공률↑) 중 하나만.</li>
+<li>시즌 중반 구단 재정 사건: 주전 수비수를 팔면 해체 위기를 넘기지만 덱에서 핵심 카드가 빠진다.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>경기 카드 전투(구간·손패·상대 압박·판정)</li>
+<li>선수 데이터(능력·체력·성격)와 선수 → 카드 매핑, 카드 변화(성장·피로·부상)</li>
+<li>주간 화면(훈련 1택, 대화 1~2회)</li>
+<li>리그 일정·순위표(가상 팀), 시즌 엔딩</li>
+<li>저장</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>선수별 서사 연작과 결말 조합 엔딩</li>
+<li>구단 사건(재정·언론·팬)</li>
+<li>감독 성향별 시작 덱</li>
+<li>시즌 기록 앨범</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>다른 가상 구단·리그 시나리오</li>
+<li>모바일 포트</li>
+<li>다국어</li>
+<li>의존 관계: 카드 전투 → 선수 → 카드 매핑 → 카드 변화 → 주간 화면 → 리그·순위 → 엔딩 → 서사 연작·사건</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li><strong>1인 제작 가능성</strong>: 가능. 경기는 카드와 간단한 전술판(점·화살표)으로 표현해 경기 그래픽이 필요 없다.</li>
+<li><strong>절차 생성·데이터 주도</strong>: 일반 선수는 능력·성격 조합 생성, 카드 효과는 데이터. 상대 팀 성향도 데이터.</li>
+<li><strong>수작업</strong>: 핵심 선수 6~8명 서사, 카드 일러스트(선수 초상 기반 공용 프레임), 엔딩 텍스트.</li>
+<li><strong>외주 후보</strong>: 선수 초상 세트, 스토어 캡슐.</li>
+<li><strong>이전 기획과의 구분</strong>: '프로야구 텍스트 시뮬'(텍스트 중계 시뮬)과 달리 카드 결정과 단판 시즌 서사가 중심.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li><strong>가격</strong>: $12.99. 근거: Football Drama ₩12,500, Squiggle Football ₩18,500, CARDED: Groups to Glory ₩16,000, NUTMEG! ₩27,000, Football, Tactics &amp; Glory ₩3,900(할인가로 보임, 확인 필요).</li>
+<li><strong>1장당 순수입(가정)</strong>: $12.99 × 0.75 = $9.74 → 부가세 10% 제외 $8.86 → 수수료 30% 제외 $6.20 → 약 <strong>8,680원</strong>.</li>
+<li><strong>1차 목표(누적 600만 원)</strong>: 약 <strong>690장</strong>.</li>
+<li><strong>확장 목표(누적 3,600만 원)</strong>: 약 <strong>4,150장</strong>.</li>
+<li><strong>판매량 가정(가정)</strong>: 위시리스트 × 0.3~0.5 → 1차 약 1,400~2,300, 확장 약 8,300~13,800. 같은 조합 작품이 많아 위시리스트 확보 난도가 높다고 본다.</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Football Drama</td>
+<td>Steam</td>
+<td>복합적 58% · 72</td>
+<td>서사 중심 축구 감독, 카드 전술, 18주 한 시즌 — 공식이 거의 같음</td>
+<td>고정 주인공 이야기. 반응이 갈려 '같은 조합의 수요가 크지 않다'는 신호이기도 함</td>
+</tr>
+<tr>
+<td>NUTMEG! A Nostalgic Deckbuilding Football Manager</td>
+<td>Steam</td>
+<td>90% · 421</td>
+<td>덱빌딩 축구 감독</td>
+<td>80~90년대 향수 콘셉트, 대형 개발사</td>
+</tr>
+<tr>
+<td>Squiggle Football</td>
+<td>Steam</td>
+<td>93% · 144</td>
+<td>덱빌딩 축구 경영 로그라이크</td>
+<td>리그 정복 중심, 서사 약함</td>
+</tr>
+<tr>
+<td>CARDED: Groups to Glory</td>
+<td>Steam</td>
+<td>(리뷰 요약 확인 필요)</td>
+<td>축구 카드 로그라이트, 선수 성장·딜레마·사기 관리</td>
+<td>국가대표 토너먼트 런</td>
+</tr>
+<tr>
+<td>Flipping Football Clubs</td>
+<td>Steam(출시 예정)</td>
+<td>리뷰 없음</td>
+<td>1~2시간짜리 시즌 단위 로그라이트 경영</td>
+<td>구단 인수·매각 경영</td>
+</tr>
+<tr>
+<td>Cartagol: Football Card Career</td>
+<td>Steam(출시 예정)</td>
+<td>리뷰 없음</td>
+<td>경기 = 카드 배틀, 덱빌딩</td>
+<td>선수 커리어 시점</td>
+</tr>
+<tr>
+<td>Joga Bonito: Football Roguelike</td>
+<td>Steam(출시 예정)</td>
+<td>리뷰 없음</td>
+<td>축구 로그라이크 덱빌딩</td>
+<td>직접 킥 조작·룰렛 규칙</td>
+</tr>
+<tr>
+<td>Super Kickmen</td>
+<td>Steam(출시 예정)</td>
+<td>리뷰 없음</td>
+<td>덱 구성 로그라이크 × 턴제 축구</td>
+<td>격자판 턴제</td>
+</tr>
+<tr>
+<td>Football, Tactics &amp; Glory</td>
+<td>Steam</td>
+<td>매우 긍정적 87% · 4,025</td>
+<td>간결한 축구 감독 + 턴제 전술</td>
+<td>장기 커리어, 카드 아님</td>
+</tr>
+<tr>
+<td>축구 매니저: 오토체스</td>
+<td>Steam</td>
+<td>긍정적 86% · 44</td>
+<td>축구 감독 + 다른 장르 결합</td>
+<td>오토체스</td>
+</tr>
+<tr>
+<td>Matchday: 축구 카드 게임</td>
+<td>Google Play</td>
+<td>다운로드 10만+</td>
+<td>축구 카드</td>
+<td>수집형 카드</td>
+</tr>
+<tr>
+<td>축구감독 키우기(2종) / Soccer Manager 2027 / OSM 27</td>
+<td>Google Play</td>
+<td>(확인 필요)</td>
+<td>축구 감독</td>
+<td>장기 시즌·온라인 운영형</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li><strong>Steam &quot;football manager card&quot;</strong>: Football Manager 27(82%·3,984), International Football Manager 27(93%·29), Football Academy Manager(92%·310), HALFTIME Manager(81%·11), Soccer Manager 2027(73%·4,505), SEGA FOOTBALL CLUB CHAMPIONS(34%·769).</li>
+<li><strong>Steam &quot;soccer manager&quot;</strong>: Soccer Manager 2027, Academy Soccer Manager, 포켓 리그 스토리(88%·166), Charrua Soccer(85%·105).</li>
+<li><strong>Steam &quot;one season football&quot;</strong>: Football, Tactics &amp; Glory(87%·4,025) 등. 단판 시즌 콘셉트 작품은 이 검색어로는 안 잡힘.</li>
+<li><strong>Steam &quot;football deckbuilder&quot;</strong>: Joga Bonito: Football Roguelike(출시 예정).</li>
+<li><strong>Steam &quot;Football Drama&quot;</strong>: Football Drama(58%·72), Football Agent(83%·144).</li>
+<li><strong>Steam &quot;soccer card roguelike&quot;</strong>: 일반 덱빌더(Slay the Spire 등) + Super Kickmen(출시 예정).</li>
+<li><strong>Steam &quot;CARDED football&quot; / &quot;Nutmeg football&quot; / &quot;Squiggle Football&quot;</strong>: 검색 결과에 해당 작품이 노출되지 않아 웹 검색으로 확인 후 스토어 페이지에서 리뷰 요약 직접 확인(NUTMEG! 90%·421, Squiggle Football 93%·144, CARDED 리뷰 요약 없음).</li>
+<li><strong>Google Play &quot;축구 감독 카드&quot;</strong>: 심판 카드 앱, 축구감독 키우기 2종, Soccer Manager 2027, Matchday: 축구 카드 게임(10만+), Soccer Eleven - Card Game.</li>
+<li><strong>Google Play &quot;football manager card game&quot; / &quot;Football Drama&quot; / &quot;soccer card roguelike&quot;</strong>: Football Manager 27 Mobile, Pro 11, FMU, RFM, OSM 27, eDirector, Topps Total Football / 미식축구 앱 다수 / 일반 카드 로그라이크.</li>
+<li><strong>웹 검색(보조 1회)</strong>: Football Drama가 18주 단일 시즌 서사 감독 게임임을 확인. NUTMEG!, CARDED, Squiggle Football 등 축구 카드 로그라이트가 여럿 있음을 확인.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>축구 × 덱빌딩/로그라이트 조합은 이미 여러 작품이 출시·출시 예정 → 포화.</li>
+<li>가장 가까운 Football Drama(서사 + 카드 + 한 시즌)는 리뷰 72개·복합적 → 이 정확한 조합의 수요가 크다는 증거는 없다.</li>
+<li>덱빌딩 축구 감독은 NUTMEG!(421), Squiggle(144) 수준의 리뷰 → 니치 수요.</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ul>
+<li><strong>선수 = 카드, 선수의 변화 = 카드의 변화</strong>: 성장·피로·갈등이 덱에 그대로 반영.</li>
+<li><strong>단판 엔딩 조합</strong>: 순위 + 선수별 결말.</li>
+<li>하부리그 해체 위기라는 생존 목표.</li>
+<li>다만 위 요소의 상당 부분이 기존작(Football Drama, CARDED)과 겹쳐 차별화 폭이 좁다.</li>
+</ul>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>실존 리그·구단·엠블럼·선수 이름·초상</td>
+<td>상표권·퍼블리시티권(초상·성명 상업 이용)</td>
+<td>중</td>
+<td>모든 리그·구단·선수는 가상. 실존 선수를 연상시키는 이름·외모·등번호 조합 회피. 실존 대회명 사용 금지</td>
+</tr>
+<tr>
+<td>축구 단체 상표</td>
+<td>상표</td>
+<td>중</td>
+<td>대회·협회 명칭을 일반 명사(리그, 컵)로만 표기</td>
+</tr>
+<tr>
+<td>감독 게임 구조 유사성</td>
+<td>대법원 2017다212095</td>
+<td>하</td>
+<td>특정 작품의 메뉴 구조·UI·카드 효과를 옮기지 않음</td>
+</tr>
+<tr>
+<td>스토어 설명의 참고작명</td>
+<td>상표</td>
+<td>하</td>
+<td>&quot;○○ 같은&quot; 표현 금지</td>
+</tr>
+<tr>
+<td>등급분류</td>
+<td>자체등급분류 설문(세부 확인 필요)</td>
+<td>하</td>
+<td>정확히 작성</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li><strong>재미 가설의 강도</strong>: 중. 카드로 사람을 키우는 감정은 분명하지만, 같은 가설로 만든 작품의 반응이 갈렸다.</li>
+<li><strong>유사작 밀도</strong>: 포화. 같은 조합이 다수, 출시 예정작도 많다.</li>
+<li><strong>제작량</strong>: 중간(서사 텍스트가 큼).</li>
+<li><strong>유통</strong>: 축구 팬층은 넓지만 감독 게임 팬은 대형 시리즈에 묶여 있고, 덱빌딩 축구는 이미 경쟁작이 노출을 나눠 가진다.</li>
+<li><strong>1인 적합성</strong>: 중상. 서버 없음.</li>
+<li><strong>종합: C</strong> — 만들 수는 있지만 같은 조합이 이미 많고 가장 가까운 작품의 반응도 약하다. 선수→카드 변화 시스템은 다른 소재(예: G17 늙는 카드)에서 재활용을 권한다.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li><strong>엔진</strong>: Godot 4 (2D 카드 UI, 전술판).</li>
+<li><strong>핵심 시스템</strong>: 경기 구간 판정(카드 효과 + 선수 능력 + 상대 성향), 선수 상태 → 카드 변환 규칙, 주간 사건 스케줄러, 순위 계산, 엔딩 조합.</li>
+<li><strong>데이터 주도</strong>: 선수·카드·상대 팀·사건·엔딩 조건을 스프레드시트 → JSON.</li>
+<li><strong>저장</strong>: 시즌 진행 자동 저장(경기 단위), 엔딩 기록, Steam 클라우드.</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>서버 없음. 예상 CS: 경기 판정 불만(운 요소), 밸런스 → 판정 확률 표시와 데이터 패치.</li>
+<li>실존 선수 연상 신고가 들어오면 데이터 수정으로 즉시 대응 가능하도록 이름·외모를 데이터로 분리.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>프로토타입(경기 4개 + 주간 3회) 테스트에서 테스터가 &quot;기존 축구 카드 게임과 다른 점&quot;을 설명하지 못하는 비율 50% 이상이면 중단.</li>
+<li>시즌 절반 지점까지 플레이를 이어가는 테스터 비율 40% 미만이면 중단.</li>
+<li>스토어 페이지 공개 후 방문 대비 위시리스트 전환율 8% 미만이면 중단.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/876190/" target="_blank" rel="noopener noreferrer">Football Drama — Steam</a></li>
+<li><a href="https://www.pcgamer.com/au/football-drama-is-a-story-driven-football-manager" target="_blank" rel="noopener noreferrer">Football Drama is a story-driven Football Manager — PC Gamer</a></li>
+<li><a href="https://store.steampowered.com/app/3590560/" target="_blank" rel="noopener noreferrer">NUTMEG! A Nostalgic Deckbuilding Football Manager — Steam</a></li>
+<li><a href="https://www.pcgamer.com/games/sports/nutmeg-is-a-brilliant-concept-that-at-its-best-is-almost-football-balatro-but-boy-is-this-a-game-of-two-halves" target="_blank" rel="noopener noreferrer">Nutmeg 리뷰 — PC Gamer</a></li>
+<li><a href="https://store.steampowered.com/app/1543960/" target="_blank" rel="noopener noreferrer">Squiggle Football — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4785220/" target="_blank" rel="noopener noreferrer">CARDED: Groups to Glory — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4823560/" target="_blank" rel="noopener noreferrer">Flipping Football Clubs — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/5038830/" target="_blank" rel="noopener noreferrer">Cartagol: Football Card Career — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/5614280/" target="_blank" rel="noopener noreferrer">Joga Bonito: Football Roguelike — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4847170/" target="_blank" rel="noopener noreferrer">Super Kickmen — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/375530/" target="_blank" rel="noopener noreferrer">Football, Tactics &amp; Glory — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3873760/" target="_blank" rel="noopener noreferrer">축구 매니저: 오토체스 — Steam</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.matchday.matchday" target="_blank" rel="noopener noreferrer">Matchday: 축구 카드 게임 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.catanddogsoft.soccermanager" target="_blank" rel="noopener noreferrer">축구감독 키우기 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.invinciblesstudioltd.soccermanager2025" target="_blank" rel="noopener noreferrer">Soccer Manager 2027 — Google Play</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G29_열차_다이어그램.html">← G29. 열차 다이어그램</a><a class="next" href="G31_한_손_리듬_주방.html">G31. 한 손 리듬 주방 (가칭) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

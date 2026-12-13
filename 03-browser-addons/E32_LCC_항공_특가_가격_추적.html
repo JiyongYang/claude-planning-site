@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>E32. LCC 항공 특가·가격 추적 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">브라우저 애드온 50선</a> <span>/</span> <strong>E32</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-기능">3. 기능</a></li><li><a href="#4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</a></li><li><a href="#5-유사-서비스-분석">5. 유사 서비스 분석</a></li><li><a href="#6-차별화-포인트">6. 차별화 포인트</a></li><li><a href="#7-법률-리스크">7. 법률 리스크</a></li><li><a href="#8-사업화-가능성-평가">8. 사업화 가능성 평가</a></li><li><a href="#9-기술-구성">9. 기술 구성</a></li><li><a href="#10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</a></li><li><a href="#11-중단-kill-기준">11. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="e32-lcc-항공-특가-가격-추적">E32. LCC 항공 특가·가격 추적</h1>
+<blockquote>
+<p>제주항공·티웨이·진에어 등 국내 LCC 직판 사이트에서 사용자가 조회한 노선의 운임을 기록하고, 특가 프로모션 페이지 변화와 목표가 도달을 알려 주는 확장.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>쇼핑·가격 추적</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>일본·동남아 단거리 여행을 자주 가는 20~30대, 특가를 노리는 '항공권 덕후'</td>
+</tr>
+<tr>
+<td>지원 브라우저</td>
+<td>Chrome·Edge·Whale</td>
+</tr>
+<tr>
+<td>대상 사이트</td>
+<td>jejuair.net, twayair.com, jinair.com (나중: 에어부산·에어서울·이스타)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 노선 3개 추적 / 유료: 월 2,900원(노선 무제한·텔레그램 알림·운임 이력 차트)</td>
+</tr>
+<tr>
+<td>경쟁 강도</td>
+<td>포화</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>상</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>C</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 중 · 서버 경량(알림) ~ 상시 수집(서버 폴링 시)</td>
+</tr>
+<tr>
+<td>락인</td>
+<td>약</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>E34(숙박 최저가), E04(통합 위시리스트)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<ul>
+<li>LCC는 직판 사이트·앱에서 회원 대상 특가(제주항공 JJ멤버스 위크, 진에어 하늘타임 특가, 티웨이 T-Day 등)를 연다. 블로그는 &quot;항공사 앱 알림을 각각 켜 두라&quot;고 권한다 → 항공사마다 앱·알림이 따로라 번거롭다.</li>
+<li>메타서치(구글 항공편·스카이스캐너·카약)는 가격 알림을 주지만 항공사 회원 전용 특가나 프로모션 코드 운임은 잡지 못하는 경우가 있다(구글 항공편이 일부 항공사 운임을 못 가져오는 사례는 확인됨, 한국 LCC 회원 특가 반영 여부는 확인 필요).</li>
+<li>기회 가설: &quot;LCC 직판 사이트 운임 이력 + 특가 페이지 변화 감지&quot;를 한 곳에 묶기.</li>
+</ul>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>페르소나 A — 29세 '민지': 연 4~5회 오사카·후쿠오카. 특가 오픈 때마다 항공사 3곳 사이트를 번갈아 새로고침.</li>
+<li>페르소나 B — 37세 '태호': 가족 4인 여름휴가. 4인 운임 합계가 언제 내려가는지 알고 싶다.</li>
+</ul>
+<h2 id="3-기능">3. 기능</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>조회 기록: 사용자가 LCC 직판 사이트에서 검색한 노선·날짜의 운임 결과를 사용자 브라우저에서 읽어 로컬 이력으로 저장.</li>
+<li>운임 이력 차트: 같은 노선·날짜를 다시 조회할 때마다 점이 쌓이는 차트(사용자 조회 기반).</li>
+<li>특가 페이지 변화 감지: 항공사 공개 프로모션 페이지를 사용자가 열었을 때 이전 방문 대비 새 이벤트 표시.</li>
+<li>목표가 메모: &quot;왕복 15만 원 이하&quot; 등을 저장하고 다음 조회 시 도달 여부 강조.</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>여러 항공사 같은 노선 비교표(사용자가 각 사이트에서 조회한 결과만).</li>
+<li>유류할증료·수하물 포함 총액 계산(사용자가 선택한 옵션 기준).</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>자동 주기 조회(사용자 브라우저에서 백그라운드 조회) — 약관·봇 차단 문제로 법률 검토 전에는 넣지 않는다.</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>제주항공 사이트에서 ICN–KIX 조회 → 확장이 결과 저장</li>
+<li>목표가 입력 → 다음에 조회할 때 도달 여부 표시</li>
+<li>프로모션 페이지 방문 시 새 이벤트 배지</li>
+</ol>
+<h2 id="4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>과금 방식: 월 2,900원 구독. 항공권 제휴(OTA)는 크롬 웹스토어 제휴 정책상 사용자 조치·실제 혜택·사전 공개가 전제라 보조 수익으로만.</li>
+<li>비용 구조: 사용자 조회 기반이면 서버 없음, 텔레그램·푸시 알림용 경량 서버 월 1만 원 내외(추정). 서버가 직접 운임을 수집하면 프록시·IP 비용과 차단 대응이 커진다(지속 비용 불확실).</li>
+<li>손익분기: 월 1만 원 → 유료 4명.</li>
+<li>1차 목표 월 50만 원: 2,900원 × <strong>173명</strong>. 가정: 누적 설치 8,700명, 유료 전환 2%.</li>
+<li>확장 목표 월 300만 원: 2,900원 × <strong>1,035명</strong>. 가정: 누적 설치 5.2만 명, 유료 전환 2%.</li>
+<li>현실성: 같은 일을 무료로 해 주는 앱·메타서치가 많아 전환율 2%도 낙관적이다.</li>
+</ul>
+<h2 id="5-유사-서비스-분석">5. 유사 서비스 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>형태</th>
+<th>가격</th>
+<th>강점</th>
+<th>약점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>구글 항공편</td>
+<td>웹</td>
+<td>무료</td>
+<td>노선·날짜 추적, 가격 이력 그래프, 구글 계정 알림</td>
+<td>일부 항공사 운임 미수집 사례, LCC 회원 특가 반영 여부 확인 필요</td>
+</tr>
+<tr>
+<td>스카이스캐너</td>
+<td>웹·앱</td>
+<td>무료</td>
+<td>가격 알림(이메일·푸시), 직항 필터, 한국어</td>
+<td>계정 필요, '어디든지' 검색은 알림 불가</td>
+</tr>
+<tr>
+<td>카약</td>
+<td>웹·앱</td>
+<td>무료</td>
+<td>가격 추세 예측</td>
+<td>세부 근거 공개 적음</td>
+</tr>
+<tr>
+<td>Hopper(해외)</td>
+<td>앱</td>
+<td>무료(예약 수수료형)</td>
+<td>지금 살지 기다릴지 예측</td>
+<td>한국 LCC 직판 특가와 무관</td>
+</tr>
+<tr>
+<td>아맥스</td>
+<td>iOS 앱</td>
+<td>무료(앱스토어 표기)</td>
+<td>국내외 항공사 특가 프로모션 실시간 푸시, 제주항공·진에어·티웨이 등 지원</td>
+<td>iOS 전용, 노선별 운임 이력 없음(확인 필요)</td>
+</tr>
+<tr>
+<td>고고씽</td>
+<td>앱</td>
+<td>무료, 로그인 불필요</td>
+<td>국내 LCC 프로모션 알림</td>
+<td>운임 추적 아님(확인 필요)</td>
+</tr>
+<tr>
+<td>항공사 공식 앱</td>
+<td>앱</td>
+<td>무료</td>
+<td>회원 특가 알림 원천</td>
+<td>항공사마다 따로</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>특가 알림 앱이 무료로 여럿 있고(아맥스·고고씽), 메타서치 알림도 무료 → 무료 대체재가 포화.</li>
+<li>스카이스캐너 한국어 콘텐츠는 땡처리 항공권이 보통 운임보다 싸지 않다고 답한다 → '특가 사냥' 효용에 대한 회의도 존재(근거 약함).</li>
+</ul>
+<h3 id="크롬-웹스토어-직접-검색-보완-2026-12-01">크롬 웹스토어 직접 검색 보완 (2026-12-01)</h3>
+<p>검색어: 항공권 특가. 사용자 수는 스토어 표시값이고, &quot;미조회&quot;는 상세 페이지를 열지 않은 항목, &quot;표시 없음&quot;은 스토어에 수치가 없는 항목이다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>확장·서비스</th>
+<th>사용자 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>네이버 여행(가격 변동 알림), 트립닷컴</td>
+<td>미조회</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>판정 영향</strong>: C 유지.</li>
+</ul>
+<h2 id="6-차별화-포인트">6. 차별화 포인트</h2>
+<ol>
+<li>직판 사이트 운임 이력: 메타서치가 못 잡는 회원가·프로모션 운임을 사용자가 조회한 결과로 쌓는다.</li>
+<li>PC 브라우저 중심: 아맥스는 iOS 앱, 우리는 PC에서 실제 예약하는 흐름 위에 붙는다.</li>
+<li>4인 가족 총액·수하물 포함 비교.</li>
+</ol>
+<ul>
+<li>솔직한 평가: 위 차별점은 '사용자가 직접 조회한 것만' 기록하므로 알림의 즉시성이 약하다. 즉시성을 얻으려면 서버 폴링이 필요하고 그 순간 법적 리스크가 '상'이 된다.</li>
+</ul>
+<h2 id="7-법률-리스크">7. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거(법령·판례·약관·스토어 정책)</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>서버의 항공사 사이트 주기 수집</td>
+<td>야놀자–여기어때 민사(성과도용 10억 원), 형사는 무죄(대법원 2021도1533)였지만 민사 리스크 큼. 항공사 웹 약관의 자동화 수집 금지 조항은 원문 확인 못함(확인 필요)</td>
+<td>상</td>
+<td>서버 수집을 하지 않는다. 필요하면 항공사 제휴·공식 API 확인</td>
+</tr>
+<tr>
+<td>봇 차단 우회</td>
+<td>접근 차단을 IP 변경으로 우회한 점이 여기어때 사건에서 불리하게 작용</td>
+<td>상</td>
+<td>우회·헤드리스 조회 금지</td>
+</tr>
+<tr>
+<td>사용자 브라우저 백그라운드 조회</td>
+<td>사용자 계정·IP로 자동 접속 → 계정 제재 가능성, 약관 위반 소지</td>
+<td>중~상</td>
+<td>기본 기능에서 제외</td>
+</tr>
+<tr>
+<td>제휴 링크</td>
+<td>크롬 웹스토어 제휴 정책(2025.6.10 시행): 사전 공개·사용자 조치·실제 혜택일 때만</td>
+<td>중</td>
+<td>제휴 링크 자동 삽입 금지, 표시 의무(공정위 추천·보증 심사지침)</td>
+</tr>
+<tr>
+<td>브라우징 데이터</td>
+<td>크롬 웹스토어 Limited Use, UI 내 공개·동의</td>
+<td>중</td>
+<td>로컬 저장, 대상 사이트 host permission만</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-사업화-가능성-평가">8. 사업화 가능성 평가</h2>
+<ul>
+<li>수요: 특가 정보 수요는 크다.</li>
+<li>지불 의사: 무료 앱·메타서치가 같은 가치를 준다 → 낮음.</li>
+<li>유통 채널: 여행 커뮤니티. 다만 무료 대체재와 비교당함.</li>
+<li>경쟁: 포화(무료 강자 다수).</li>
+<li>플랫폼 의존: 항공사 사이트는 봇 방지·구조 변경이 잦은 편(확인 필요), 파서 유지 부담.</li>
+<li><strong>종합: C</strong> — 법적으로 안전한 구조(사용자 조회 기록)는 무료 대체재보다 약하고, 경쟁력 있는 구조(서버 상시 수집)는 법적 리스크가 상이다.</li>
+</ul>
+<h2 id="9-기술-구성">9. 기술 구성</h2>
+<ul>
+<li>Manifest V3, content script(LCC 3사 예약 결과 페이지), side panel 차트.</li>
+<li>데이터: DOM 또는 페이지가 받는 응답을 사용자 탭 안에서 읽어 chrome.storage.local 저장. 서버 전송 없음.</li>
+<li>알림: chrome.notifications(로컬). 텔레그램 알림은 서버 필요 → 유료 기능.</li>
+<li>결제: Paddle·Lemon Squeezy 또는 토스페이먼츠 정기결제.</li>
+</ul>
+<h2 id="10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</h2>
+<ul>
+<li>장애 영향: 예약 페이지 구조가 바뀌면 기록이 끊김. 특가 오픈 순간에 깨지면 불만 집중.</li>
+<li>비동기 대응: 사이트별 파서 분리, 깨지면 기록 중단 안내만 띄우고 다음 업데이트로 수정 가능.</li>
+<li>CS: &quot;알림이 안 왔다&quot; 문의가 구조적으로 발생(사용자 조회 기반이라). 기대치 관리가 어렵다.</li>
+<li>락인: 약함. 운임 이력은 노선이 바뀌면 의미가 줄어든다.</li>
+</ul>
+<h2 id="11-중단-kill-기준">11. 중단(Kill) 기준</h2>
+<ul>
+<li>무료 사용자 중 노선을 2회 이상 재조회한 비율이 20% 미만이면 중단(이력 가치 가설 기각).</li>
+<li>누적 설치 2,000명 기준 유료 전환 1% 미만이면 중단.</li>
+<li>항공사 약관이 확장 이용·자동 기록을 명시 금지하는 것으로 확인되면 중단.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://v.daum.net/v/9gPdEpd8nj" target="_blank" rel="noopener noreferrer">국내 LCC 특가 이벤트 안내 블로그</a></li>
+<li><a href="https://apps.apple.com/us/app/%EC%95%84%EB%A7%A5%EC%8A%A4-%EC%B4%88%ED%8A%B9%EA%B0%80-%ED%95%AD%EA%B3%B5%EA%B6%8C-%EC%8B%A4%EC%8B%9C%EA%B0%84-%EC%95%8C%EB%A6%BC-%EC%B5%9C%EC%A0%80%EA%B0%80-%EB%95%A1%EC%B2%98%EB%A6%AC/id6738055426?l=ko" target="_blank" rel="noopener noreferrer">아맥스 앱(앱스토어)</a></li>
+<li><a href="https://apps.apple.com/us/app/%EA%B3%A0%EA%B3%A0%EC%94%BD-%ED%8A%B9%EA%B0%80-%ED%95%AD%EA%B3%B5%EA%B6%8C-%EC%95%8C%EB%A6%BC-%EC%96%BC%EB%A6%AC%EB%B2%84%EB%93%9C-%ED%95%AD%EA%B3%B5%EA%B6%8C/id1194428339?l=ko&amp;ls=1" target="_blank" rel="noopener noreferrer">고고씽 앱(앱스토어)</a></li>
+<li><a href="https://support.google.com/travel/answer/6235879?hl=en" target="_blank" rel="noopener noreferrer">Google 항공편 가격 추적 도움말</a></li>
+<li><a href="https://www.skyscanner.ca/flights/advice/skyscanner-price-alerts" target="_blank" rel="noopener noreferrer">스카이스캐너 가격 알림</a></li>
+<li><a href="https://www.afar.com/magazine/how-to-set-price-alerts-for-the-best-flight-deals" target="_blank" rel="noopener noreferrer">가격 알림 활용 가이드(Afar, 구글 항공편 미수집 사례·Hopper)</a></li>
+<li><a href="https://www.kayak.co.kr/price-trend-explanation" target="_blank" rel="noopener noreferrer">카약 가격 트렌드 설명</a></li>
+<li><a href="https://www.skyscanner.co.kr/flights/advice/science-behind-flight-pricing" target="_blank" rel="noopener noreferrer">스카이스캐너: 항공권 가격이 변하는 이유</a></li>
+<li><a href="https://developer.chrome.com/blog/cws-policy-update-affiliate-ads-2025?hl=ko" target="_blank" rel="noopener noreferrer">크롬 웹스토어 제휴 광고 정책 업데이트</a></li>
+<li><a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use?hl=ko" target="_blank" rel="noopener noreferrer">크롬 웹스토어 Limited Use 정책</a></li>
+<li><a href="https://v.daum.net/v/Fi3RbZBWW5" target="_blank" rel="noopener noreferrer">여기어때 사건으로 본 크롤링 적법성</a></li>
+<li><a href="https://v.daum.net/v/20220826110606958" target="_blank" rel="noopener noreferrer">야놀자–여기어때 2심 크롤링 불법 판정</a></li>
+<li><a href="https://www.innoforest.co.kr/report/NS00000366/" target="_blank" rel="noopener noreferrer">AI시대 데이터 크롤링 법률 쟁점(약관 위반 책임)</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="E31_중고차_매물_시세_이력_오버레이.html">← E31. 중고차 매물 시세·이력 오버레이</a><a class="next" href="E33_주식_공시_요약.html">E33. 주식 공시 요약 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

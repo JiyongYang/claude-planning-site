@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>M45. 가칭 &#x27;주사위 상회&#x27; · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">모바일 게임 50선</a> <span>/</span> <strong>M45</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-기준-성공작-분석">1. 기준 성공작 분석</a></li><li><a href="#2-변형-공식">2. 변형 공식</a></li><li><a href="#3-핵심-루프">3. 핵심 루프</a></li><li><a href="#4-플레이-예시">4. 플레이 예시</a></li><li><a href="#5-기능-범위">5. 기능 범위</a></li><li><a href="#6-콘텐츠-아트-볼륨">6. 콘텐츠·아트 볼륨</a></li><li><a href="#7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</a></li><li><a href="#8-유사-게임-클론-분석">8. 유사 게임·클론 분석</a></li><li><a href="#9-차별화-포인트">9. 차별화 포인트</a></li><li><a href="#10-유저-획득">10. 유저 획득</a></li><li><a href="#11-법률-리스크">11. 법률 리스크</a></li><li><a href="#12-사업화-가능성-평가">12. 사업화 가능성 평가</a></li><li><a href="#13-기술-구성">13. 기술 구성</a></li><li><a href="#14-운영-부담-cs-비동기-대응">14. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#15-중단-kill-기준">15. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="m45-가칭-주사위-상회">M45. 가칭 '주사위 상회'</h1>
+<blockquote>
+<p>요트 다이스 족보를 완성해 점수를 만들고, 판마다 얻는 배수 유물로 목표 점수를 넘기는 확정형 로그라이크. 유료 확률·현금 없음.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>주사위 족보 + 배수 덱빌딩 로그라이크</td>
+</tr>
+<tr>
+<td>기준 성공작</td>
+<td>Balatro 모바일(Google Play 100만+, 평점 4.2, 리뷰 2.93만; 모바일 매출 약 $4.4M(AppMagic, 2024 말), 전 플랫폼 500만 판매 발표 2025.1)</td>
+</tr>
+<tr>
+<td>변형 공식</td>
+<td>족보 점수 x 배수 성장 루프(Balatro) + 포커 카드 대신 요트 다이스 5개 주사위</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android·iOS</td>
+</tr>
+<tr>
+<td>수익 모델</td>
+<td>무료 + 리워드 광고 + 광고 제거/전체 해금 1회 결제(확률형 없음)</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (코드 3 · 아트 2 · 콘텐츠 3)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>경쟁 (주사위 로그라이크는 다수, 요트+배수 유물 조합은 소형만 확인)</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>중</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>M22</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-기준-성공작-분석">1. 기준 성공작 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>근거(다운로드·매출·순위)</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Balatro(Playstack/LocalThunk)</td>
+<td>모바일 Google Play 100만+, 평점 4.2, 리뷰 2.93만(유료 앱). 모바일 출시 첫 7일 약 $1M, 2024 말 $4.4M(AppMagic via PocketGamer.biz). 전 플랫폼 5백만 판매(2025.1 발표). 모바일 매출 $9M+(Statista, 2025.1)</td>
+<td>play.py detail / <a href="https://www.pocketgamer.biz/balatro-exceeds-5-million-in-sales-on-all-platforms" target="_blank" rel="noopener noreferrer">PocketGamer.biz 5백만</a> / <a href="https://gamingbolt.com/balatro-has-reportedly-earned-4-4-million-on-mobile-devices" target="_blank" rel="noopener noreferrer">Gamingbolt $4.4M</a></td>
+</tr>
+<tr>
+<td>칼마의 주사위(주사위 로그라이크)</td>
+<td>Google Play 50만+</td>
+<td>play.py detail</td>
+</tr>
+<tr>
+<td>Slice &amp; Dice</td>
+<td>Google Play 100만+, 평점 4.8, 리뷰 2.36만</td>
+<td>play.py detail</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="왜-성공했나">왜 성공했나</h3>
+<ul>
+<li>아는 규칙(포커 족보)에 곱연산 배수 폭주라는 중독 장치를 결합.</li>
+<li>'한 번 더' 판 길이(10~15분)와 빌드 다양성으로 리플레이.</li>
+<li>수익은 유료 판매로, 뽑기·확률 결제 없음.</li>
+<li>확산: 스트리머 영상·입소문(개별 수치는 확인 필요).</li>
+</ul>
+<h3 id="1인이-재현할-수-있는-것-없는-것">1인이 재현할 수 있는 것 / 없는 것</h3>
+<ul>
+<li>재현 가능: 규칙 엔진, 유물 데이터, 소규모 UI.</li>
+<li>재현 불가: 콘솔·PC 동시 출시, 대규모 홍보 파트너십.</li>
+</ul>
+<h2 id="2-변형-공식">2. 변형 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>기준 성공작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>족보 x 배수 성장</td>
+<td>카드 핸드 점수 x 조커 배수</td>
+<td>5개 주사위 굴림·고정, 요트 족보 12개, 유물이 족보별 배수·재굴림 수를 바꿈</td>
+<td>Balatro의 조커 명칭·효과 수치, 블라인드 구조, CRT 연출</td>
+</tr>
+<tr>
+<td>로그라이크 런</td>
+<td>앤티·블라인드</td>
+<td>상회 장부 5장, 판마다 매입 목표</td>
+<td>특정 UI·음악·밸런스 수치</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-핵심-루프">3. 핵심 루프</h2>
+<ul>
+<li>한 판(1라운드 2~3분): 주사위 5개, 재굴림 2회, 족보 선택 -&gt; 점수 합산.</li>
+<li>런(10~15분): 라운드 클리어 -&gt; 유물 3개 중 선택 구매 -&gt; 다음 목표.</li>
+<li>메타: 시작 주사위 세트·유물 풀 해금(고정 조건), 도감.</li>
+</ul>
+<h2 id="4-플레이-예시">4. 플레이 예시</h2>
+<p>라운드 3: 목표 800점. 5개 중 4개가 '5'로 나와 요트를 노려 재굴림, 마지막에 '풀하우스'로 확정. 유물 '큰 눈금'(풀하우스 배수 x3)이 있어 점수 960으로 클리어, 상점에서 재굴림 +1 유물을 선택.</p>
+<h2 id="5-기능-범위">5. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>주사위·재굴림·족보 점수 엔진</li>
+<li>유물 30개 이상과 상점</li>
+<li>런 구조(8라운드), 로컬 저장</li>
+<li>도감</li>
+<li>리워드 광고 재굴림 1회</li>
+<li>비공개 테스트 12명 확보</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>고정 시드 일일 런</li>
+<li>난이도 단계</li>
+<li>광고 제거/전체 해금 결제</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>유물 확장 팩</li>
+<li>통계</li>
+</ul>
+<h2 id="6-콘텐츠-아트-볼륨">6. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li>유물 아이콘 40~60개</li>
+<li>주사위 면 디자인 3~4종</li>
+<li>효과음 소수, BGM 1~2곡</li>
+</ul>
+<h2 id="7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>구조: 무료 + 리워드 광고 + 전체 해금 1회 결제(가정 4,400원). 결제 비중을 높게 가정.</li>
+<li>스토어 수수료: Google Play 서비스 수수료는 연 첫 100만 달러까지 15%로 공식 문서에 안내되어 있다(최근 요율 체계 개편 안내가 있어 Play Console 수수료 페이지 재확인 필요). Apple 소규모 사업자 프로그램 15%는 (확인 필요 - 가입 조건 공식 문서 확인 후 인용). 인앱 결제 금액은 부가세 10% 포함가이므로 순수익 환산 시 <code>결제액 x 0.85 / 1.1</code>로 계산한다. 광고 수익은 광고 네트워크 정산액 기준이며 종합소득세는 별도.</li>
+<li>가정(모두 가정치이며 실측 아님): 환율 1,400원/달러, DAU당 일 광고 노출 3회, 월 결제 전환 3.0%(DAU 대비 월 결제자 비율), 결제자 월 객단가 4,400원.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>시나리오</th>
+<th>광고 eCPM</th>
+<th>DAU당 월 광고 수익</th>
+<th>DAU당 월 결제 순수익</th>
+<th>DAU당 월 합계</th>
+<th>월 50만 원에 필요한 DAU</th>
+<th>월 300만 원에 필요한 DAU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>낙관</td>
+<td>$8</td>
+<td>1,008원</td>
+<td>102원</td>
+<td>1,110원</td>
+<td>451</td>
+<td>2,703</td>
+</tr>
+<tr>
+<td>보수</td>
+<td>$3</td>
+<td>378원</td>
+<td>102원</td>
+<td>480원</td>
+<td>1,042</td>
+<td>6,251</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>해석: Balatro가 유료 앱이라는 점에서 광고보다 결제 비중이 큰 모델이 맞다. 그러나 Balatro 수준 유입은 변형만으로 재현 불가.</li>
+</ul>
+<h2 id="8-유사-게임-클론-분석">8. 유사 게임·클론 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>다운로드</th>
+<th>겹치는 점</th>
+<th>다른 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>칼마의 주사위</td>
+<td>50만+</td>
+<td>주사위 로그라이크</td>
+<td>배수 유물 구조는 (확인 필요)</td>
+</tr>
+<tr>
+<td>Slice &amp; Dice</td>
+<td>100만+</td>
+<td>주사위 로그라이크</td>
+<td>전투 중심</td>
+</tr>
+<tr>
+<td>Yatzy Quest: 주사위 로그라이크</td>
+<td>5천+</td>
+<td>요트 계열 + 로그라이크</td>
+<td>가장 가까움, 규모 작음</td>
+</tr>
+<tr>
+<td>Yachtwar</td>
+<td>500+</td>
+<td>요트 + 로그라이크 RPG</td>
+<td>규모 작음</td>
+</tr>
+<tr>
+<td>Hantro: 포커 로그라이크</td>
+<td>1천+</td>
+<td>Balatro식</td>
+<td>포커 기반</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li><code>play.py search &quot;dice roguelike multiplier&quot;</code>, <code>&quot;주사위 로그라이크&quot;</code>: 칼마의 주사위 50만+, 주사위 원소 마스터 100만+ 등 다수.</li>
+<li><code>play.py search &quot;yacht dice roguelike&quot;</code>: Yatzy Quest, Yachtwar 등 소형 요트 + 로그라이크 존재(각 5천 이하).</li>
+<li><code>play.py search &quot;Balatro mobile roguelike poker&quot;</code>: Hantro 1천+ 등 소형 포커 클론만.</li>
+<li>한계: 검색 결과 상위 약 7~8개만 확인했다. 목록 밖 소형 클론은 놓쳤을 수 있다.</li>
+</ul>
+<h2 id="9-차별화-포인트">9. 차별화 포인트</h2>
+<ul>
+<li>요트 족보 + 배수 유물이라는 조합은 소형 선행작이 있어 완전한 공백은 아님. 한국어 UI와 하나의 완성도 높은 유료 해금이 차별.</li>
+<li>현금·확률형 결제 배제.</li>
+</ul>
+<h2 id="10-유저-획득">10. 유저 획득</h2>
+<ul>
+<li>숏폼: 점수가 폭주하는 장면은 영상 소재로 적합.</li>
+<li>커뮤니티(로그라이크·보드게임).</li>
+<li>한계: 무료 설치 규모 예측 불가.</li>
+</ul>
+<h2 id="11-법률-리스크">11. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>확률형 아이템 정보 공개(게임산업법, 2024.3.22 시행)</td>
+<td>유물·주사위를 확률 결제로 팔지 않음</td>
+<td>하</td>
+<td>결제 항목은 광고 제거·전체 해금 확정형만</td>
+</tr>
+<tr>
+<td>게임물 등급분류</td>
+<td>구글·애플 자체등급분류 사용 가능(정확한 대상 범위는 확인 필요)</td>
+<td>하</td>
+<td>스토어 설문에 광고·결제 항목을 정확히 기재, 등급 표시 유지</td>
+</tr>
+<tr>
+<td>광고 SDK와 아동·개인정보</td>
+<td>앱 추적 투명성(iOS ATT), 구글 가족 정책, 개인정보 처리방침</td>
+<td>중</td>
+<td>대상 연령을 13세 이상 일반 이용자로 두고 아동 대상 광고 설정을 피함, 처리방침 URL 게시, 동의 UI(UMP) 적용</td>
+</tr>
+<tr>
+<td>구글 플레이 신규 개인 계정 테스트 요건</td>
+<td>신규 개인 계정은 비공개 테스트 12명·14일 후 프로덕션 가능(공식 문서 직접 확인은 못 함, 제3자 안내문 기준 - 확인 필요)</td>
+<td>중</td>
+<td>출시 전 지인·커뮤니티로 테스터 12명 확보 방안을 필수 범위에 포함</td>
+</tr>
+<tr>
+<td>원작 모방·부정경쟁</td>
+<td>대법원 2019.6.27. 선고 2017다212095: 규칙의 선택·배열·조합이 창작적이면 보호, 실질적 유사성이 있으면 침해</td>
+<td>중</td>
+<td>Balatro의 조커 이름·효과·블라인드 단계 구성과 시각 연출을 쓰지 않고 요트 족보와 주사위 규칙으로 자체 구성</td>
+</tr>
+<tr>
+<td>도박 연상</td>
+<td>주사위·점수 표현이 사행성 오해를 낳을 수 있음</td>
+<td>하</td>
+<td>현금·환전·확률 결제 없음을 스토어 설명에 명시</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="공식-문서로-확인한-공통-정책-2026-12-13-보완">공식 문서로 확인한 공통 정책 (2026-12-13 보완)</h3>
+<p>아래는 Google Play 고객센터와 Apple 개발자 페이지를 직접 열어 확인한 내용이다. 이 문서 위쪽에 같은 항목이 <code>(확인 필요)</code>로 남아 있으면 이 표를 따른다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>공식 문서 내용</th>
+<th>이 기획에 주는 영향</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google Play 수수료(한국 등 나머지 시장)</td>
+<td><strong>15% 수수료 등급에 등록한 개발자는 연 수익 첫 100만 달러까지 15%</strong>, 초과분 30%. 자동 갱신 구독은 15%</td>
+<td>수익 계산의 15% 가정은 한국 사용자에 대해 맞다. 단 15% 등급 <strong>등록이 필요</strong></td>
+</tr>
+<tr>
+<td>Google Play 수수료(미국·EEA·영국·일본·호주)</td>
+<td>지역별 시행일(미국·EEA·영국 2026.6.30, 호주·일본 2026.9.30) 이후 새 구조: <strong>연 수익 첫 100만 달러는 10% + 결제 수수료 5%</strong>. 그 이상은 신규 설치 기준 20% + 5% 등. Play Games Level Up 참여 시 더 낮은 구간</td>
+<td>해외 매출은 사실상 약 15%로 비슷하지만 계산식이 다르다</td>
+</tr>
+<tr>
+<td>한국 대체 결제</td>
+<td>한국·인도에서 Google Play 결제 외 대체 결제 시스템을 함께 제공하면 그 거래 수수료는 4%p 낮음</td>
+<td>선택 사항. 구현·정산 부담과 비교</td>
+</tr>
+<tr>
+<td>Apple 수수료</td>
+<td><strong>App Store Small Business Program: 전년도 수익 100만 달러 이하 개발자는 유료 앱·인앱 결제 수수료 15%</strong> (가입 필요). 100만 달러를 넘으면 그해 남은 기간 표준 요율</td>
+<td>15% 가정 맞음, 가입 필요</td>
+</tr>
+<tr>
+<td>Google Play 신규 개인 계정 테스트 요건</td>
+<td><strong>2023.11.13 이후 만든 개인 계정은 최소 12명이 14일 이상 연속 참여한 비공개 테스트</strong>를 거쳐야 프로덕션 출시를 신청할 수 있다</td>
+<td>출시 전에 테스터 12명을 모으는 방법이 필요</td>
+</tr>
+<tr>
+<td>아동 대상 앱</td>
+<td>아동을 대상에 포함하면 Google Play 가족 정책(광고 SDK·데이터 수집 제한)이 적용</td>
+<td>광고 수익 모델이면 대상 연령 설정을 신중히</td>
+</tr>
+<tr>
+<td>확률형 아이템</td>
+<td>게임산업법상 유료 확률형 아이템은 종류·확률 공개 의무(2024.3.22 시행)</td>
+<td>이 사이클은 유료 확률형 아이템을 넣지 않는 것을 기본으로 한다</td>
+</tr>
+</tbody>
+</table></div>
+<p>출처: <a href="https://support.google.com/googleplay/android-developer/answer/112622?hl=en" target="_blank" rel="noopener noreferrer">Google Play 서비스 수수료</a>, <a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=en" target="_blank" rel="noopener noreferrer">신규 개인 계정 테스트 요건</a>, <a href="https://support.google.com/googleplay/android-developer/answer/9893335?hl=en" target="_blank" rel="noopener noreferrer">Google Play 가족 정책</a>, <a href="https://developer.apple.com/app-store/small-business-program/" target="_blank" rel="noopener noreferrer">Apple App Store Small Business Program</a></p>
+<h2 id="12-사업화-가능성-평가">12. 사업화 가능성 평가</h2>
+<ul>
+<li>성공작 근거 확실(Play 100만+ 유료, 모바일 수백만 달러). 1인 제작 가능 범위. 선행작이 소형으로 존재하나 완성도·한국어로 차별 여지. 등급 B.</li>
+</ul>
+<h2 id="13-기술-구성">13. 기술 구성</h2>
+<ul>
+<li>Unity/Godot, 데이터 기반 유물 효과(JSON + 효과 훅)</li>
+<li>AdMob, 서버 없음</li>
+</ul>
+<h2 id="14-운영-부담-cs-비동기-대응">14. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>CS 하. 밸런스 패치는 JSON으로 비동기.</li>
+</ul>
+<h2 id="15-중단-kill-기준">15. 중단(Kill) 기준</h2>
+<ul>
+<li>테스트에서 런 평균 길이 5분 미만 또는 D1 20% 미만(가정치)</li>
+<li>유물 30개로 빌드 다양성이 부족하다는 피드백이 다수일 때</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li>Google Play 다운로드·평점·리뷰 수: 직접 조회(play.py detail), 2026-12-13 조회</li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/112622" target="_blank" rel="noopener noreferrer">Google Play 서비스 수수료 안내</a></li>
+<li>대법원 2019.6.27. 선고 2017다212095 판결(팜히어로사가 vs 포레스트매니아)</li>
+<li><a href="https://www.pocketgamer.biz/balatro-exceeds-5-million-in-sales-on-all-platforms" target="_blank" rel="noopener noreferrer">PocketGamer.biz: Balatro 5백만 판매</a></li>
+<li><a href="https://gamingbolt.com/balatro-has-reportedly-earned-4-4-million-on-mobile-devices" target="_blank" rel="noopener noreferrer">Gamingbolt: 모바일 $4.4M</a></li>
+<li><a href="https://shacknews.com/article/142371/balatro-mobile-4-million?amphtml=1" target="_blank" rel="noopener noreferrer">Shacknews: 모바일 $4M+</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="M44_솔리테어_농장.html">← M44. 가칭 &#x27;텃밭 솔리테어&#x27;</a><a class="next" href="M46_마작_정원.html">M46. 가칭 &#x27;타일 정원사&#x27; →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

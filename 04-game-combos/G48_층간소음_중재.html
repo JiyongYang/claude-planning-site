@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G48. 층간소음 중재 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G48</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g48-층간소음-중재">G48. 층간소음 중재</h1>
+<blockquote>
+<p>가상의 아파트 단지 관리사무소 '층간소음 상담 담당'이 되어, 매일 들어오는 민원의 소음 일지·측정 기록·세대 정보를 대조해 진짜 소음원을 찾아내고(위층이 아닐 수도 있다), 안내문·방문·대면 중재 중 하나를 골라 이웃 관계를 지켜내는 판정 + 관계 시뮬.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>판정 시뮬 / 관계 시뮬 / 추리 퍼즐</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>서류를 대조해 승인·거부를 판정하고 규정이 매일 바뀌는 구조(Papers, Please) + 아파트 주민 관계 시뮬 + 제약: 소리는 구조를 타고 전달돼 여러 세대의 기록을 겹쳐야 진짜 소음원을 찾을 수 있다(삼각측량 퍼즐)</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>둘 다 — Steam 우선(서류·도면 비교), 같은 빌드로 모바일(가로 태블릿·세로 폰 UI)</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>판정·서류 대조 게임 팬, 아파트에 사는 20~40대(층간소음은 국내에서 매우 보편적인 경험), 짧은 일과 단위 플레이어</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>프리미엄 Steam $9.99 / 모바일 $4.99 전체 해금(첫 3일 무료 체험)</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●○○○ 2/5 (코드 2 · 아트 2 · 콘텐츠 3)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>틈새 (판정 게임과 아파트 배경 게임은 많지만, 층간소음 출처 추리 + 중재 조합은 상위 검색에서 확인 안 됨)</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>A (재미 가설이 분명하고, 조합이 드물고, 1인 제작 가능. 국내 공감대가 강한 소재)</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G42(30초 엘리베이터, 같은 아파트 배경), G43(팩트체크 편집국, 같은 판정 구조), G21·G23(같은 판정 원리를 쓰는 다른 기획)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>서류 여러 장을 대조해 모순을 찾아 판정하고, 규정이 매일 추가돼 판정 기준이 바뀐다</td>
+<td>Papers, Please</td>
+<td>여권·입국 서류 대신 소음 일지·측정 기록·세대 정보·관리규약. 판정은 '승인/거부'가 아니라 '소음원 지목 + 중재 방법 선택'</td>
+<td>이름, 국경 검문소 설정, 도장 UI, 디스토피아 서사, 픽셀 아트 스타일, 고유 규칙·수치</td>
+</tr>
+<tr>
+<td>이웃이 반복 등장하며 관계가 누적되고 사건이 생기는 관계 시뮬</td>
+<td>관계 시뮬 장르 전반(특정 작품 아님)</td>
+<td>주민 12~16세대가 날마다 민원인·피민원인으로 엇갈려 등장. 지난 판정이 다음 민원의 태도를 바꾼다</td>
+<td>특정 작품의 캐릭터·호감도 UI</td>
+</tr>
+<tr>
+<td>제약: 소리 전파 삼각측량</td>
+<td>신규</td>
+<td>충격음은 주로 아래층으로, 배관음은 같은 라인 위아래로, 진동은 대각선으로 전달되는 '게임 규칙'(실제 건축음향을 단순화). 두 세대 이상의 일지 시각을 겹쳐야 소음원이 특정된다</td>
+<td>실제 법정 측정 기준·수치를 정답처럼 쓰지 않음</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>판정 게임의 재미는 '서류 속 모순 찾기'인데, 같은 서류 유형이 반복되면 지루해진다. 소리 전파 퍼즐이 매 사건을 공간 추리로 바꿔 반복을 줄인다.</li>
+<li>관계 시뮬은 갈등의 원인이 막연해지기 쉬운데, 층간소음은 원인(누가 언제 무엇을)과 결과(누가 화났는지)가 분명해 관계 변화에 설득력이 생긴다.</li>
+<li>&quot;위층이 범인인 줄 알았는데 대각선 세대의 운동 기구였다&quot;는 반전이 이 게임만의 '아하' 순간이다.</li>
+<li>판정의 정답(소음원)과 중재의 선택(어떻게 화해시킬지)이 분리돼, 정답을 맞혀도 관계는 망칠 수 있다.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간(초 단위)</strong>: 민원 접수 → 소음 일지(시각·소리 종류)를 도면 위에 표시 → 다른 세대 일지와 겹쳐 후보 세대 좁히기 → 세대 정보(근무 시간, 반려동물, 운동 기구)로 확정.</li>
+<li><strong>한 판(근무일 하루, 10~15분)</strong>: 민원 3~5건 처리. 각 건마다 소음원 지목 + 중재 방법(안내문, 방문 상담, 매트 지원 예산 사용, 양측 대면, 외부 분쟁조정 이관) 선택. 하루 끝에 단지 분위기 지표와 주민 반응 확인.</li>
+<li><strong>판과 판 사이(메타)</strong>: 관리규약 개정(새 규칙 추가), 새 입주민, 주민 사연 진행(수험생 가족의 시험, 신혼부부의 출산, 야간 근무자의 이직). 단지 분위기가 일정 수준 이하로 떨어지면 주민 대표 회의에서 해고 위기. 30근무일 캠페인 후 엔딩은 단지 공동체 상태에 따라 갈린다.</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>첫 출근. 1203호 민원: &quot;밤 11시마다 쿵쿵 소리, 위층 1303호 때문.&quot; 소음 일지에 23:05, 23:20, 23:40 기록.</li>
+<li>플레이어는 1303호를 바로 지목하려다, 같은 밤 1202호도 &quot;벽에서 웅웅 소리&quot;라는 민원을 넣은 것을 발견.</li>
+<li>도면에 두 일지를 겹친다. 쿵쿵(충격음) + 웅웅(진동)이 같은 시각 → 규칙상 대각선 위 1302호가 후보로 떠오른다.</li>
+<li>1302호 세대 정보: '야간 근무 후 귀가, 실내 자전거 등록'. 1303호 정보: '노부부, 22시 취침'.</li>
+<li>소음원을 1302호로 지목. 중재 방법으로 '방문 상담'을 고른다. 1302호 주민이 &quot;몰랐다, 매트 깔겠다&quot;며 협조.</li>
+<li>1203호에는 결과 안내문을 보낸다. 다음날 1203호 주민이 관리사무소에 귤 한 봉지를 두고 간다(관계 +).</li>
+<li>사흘째 관리규약이 개정된다: '22시 이후 세탁기 사용 자제'. 이제 배관음 민원에서 '규약 위반 여부'를 함께 판단해야 한다.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>민원 서류 4종(소음 일지, 측정 기록, 세대 정보, 관리규약)과 대조 UI</li>
+<li>단면 도면 위 소리 전파 규칙(충격·배관·진동 3종)과 일지 겹치기 도구</li>
+<li>소음원 지목 + 중재 방법 5종 선택, 예산(매트 지원 등) 자원</li>
+<li>주민 12~16세대의 관계 수치와 사연 진행</li>
+<li>근무일 30일 캠페인(일자별 민원·규약 개정 데이터), 엔딩 3종 이상</li>
+<li>저장, 한국어·영어</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>무한 모드(절차적 생성 민원: 세대 배치·생활 패턴을 무작위 조합)</li>
+<li>주민 게시판(단지 분위기를 보여주는 쪽지·공고)</li>
+<li>접근성: 소리 종류를 아이콘·색으로도 구분</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>
+<p>다른 건물 유형(오피스텔, 다세대 주택) 확장</p>
+</li>
+<li>
+<p>사용자 제작 민원 데이터</p>
+</li>
+<li>
+<p>의존 관계: 소리 전파 규칙 → 일지 겹치기 도구 → 민원 데이터 형식 → 중재·관계 → 캠페인. 소리 전파 규칙이 핵심 재미이므로 가장 먼저 종이·화면 프로토타입으로 검증한다.</p>
+</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li>아트: 관리사무소 책상 한 장면, 아파트 단면 도면(아이콘형), 주민 초상 12~16명(표정 3종). 서류는 UI 디자인으로 해결. 1인 제작 가능.</li>
+<li>콘텐츠: 캠페인 민원 90~120건. 민원 = (세대 배치, 소음 종류, 시각, 함정 정보) 조합이라 절차적 생성기로 초안을 만들고, 사연이 걸린 민원 30~40건만 직접 쓴다.</li>
+<li>사운드: 층간소음 종류별 효과음(쿵쿵, 배관, 진동) — 직접 녹음 가능.</li>
+<li>외주: 주민 초상(선택), 영어 번역.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li><strong>가격</strong>: Steam $9.99. 근거 — 판정 게임 Steam 한국 가격 That's not my Neighbor ₩3,400, Papers, Please ₩11,000, Not Tonight ₩20,500. 30일 캠페인 + 무한 모드 분량으로 $9.99. 모바일은 $4.99.</li>
+<li><strong>1장당 순수입(가정)</strong>: 환율 1,400원/$, 부가세·환불·지역 가격 보정 10% 차감 가정.
+<ul>
+<li>Steam $9.99 × 0.7 × 0.9 ≈ $6.29 ≈ <strong>8,810원</strong></li>
+<li>모바일 $4.99 × 0.85 × 0.9 ≈ $3.82 ≈ <strong>5,340원</strong>(15% 수수료 구간 가정)</li>
+</ul>
+</li>
+<li><strong>1차 목표 누적 600만 원</strong>: Steam만이면 약 <strong>681장</strong>, 모바일만이면 약 <strong>1,123건</strong>.</li>
+<li><strong>확장 목표 누적 3,600만 원</strong>: Steam만이면 약 <strong>4,086장</strong>, 모바일만이면 약 <strong>6,737건</strong>.</li>
+<li><strong>판매 가정(가정)</strong>: Steam 누적 판매 ≈ 위시리스트 수 × 0.3~0.5 가정 시 1차 목표에 위시리스트 약 1,400~2,300개. 모바일은 무료 체험 → 해금 전환 3% 가정 시 설치 약 3.7만 건. 국내 커뮤니티(아파트·생활 커뮤니티)에서 소재 자체가 화제가 될 가능성은 가정이며 검증 필요.</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>That's not my Neighbor</td>
+<td>Steam / Google Play</td>
+<td>매우 긍정적, 87%·4,845 (Steam, ₩3,400)</td>
+<td>아파트 경비가 방문자 서류를 대조해 들여보낼지 판정 — 아파트 + 판정 조합의 흥행작</td>
+<td>공포(가짜 이웃 찾기). 소음·중재·관계 시뮬 없음</td>
+</tr>
+<tr>
+<td>Papers, Please</td>
+<td>Steam</td>
+<td>압도적으로 긍정적, 95%·1,632 (한국어 리뷰 기준 집계, ₩11,000)</td>
+<td>서류 대조 판정 + 규정 변화의 원형</td>
+<td>국경 검문소. 공간 추리 없음</td>
+</tr>
+<tr>
+<td>Beholder / Beholder 2 / Beholder: Conductor</td>
+<td>Steam</td>
+<td>82%·504(한국어 리뷰) / 87%·6,961 / 91%·4,926</td>
+<td>아파트 관리인이 주민을 관찰하고 보고</td>
+<td>감시 국가 서사·잠입. 중재·소음 추리 없음</td>
+</tr>
+<tr>
+<td>Not Tonight</td>
+<td>Steam</td>
+<td>매우 긍정적, 84%·2,253</td>
+<td>판정(입장 심사) 장르</td>
+<td>클럽 문지기. 소재 다름</td>
+</tr>
+<tr>
+<td>Grandma Left Me A Building</td>
+<td>Steam</td>
+<td>복합적, 68%·165</td>
+<td>건물 관리·주민</td>
+<td>건물 경영 계열. 판정 없음</td>
+</tr>
+<tr>
+<td>Hush Hour</td>
+<td>itch.io</td>
+<td>집계 없음</td>
+<td>싱가포르 공공주택 층간소음을 다루고 이웃 간 협상·중재를 가르치는 교육용 게임 — 소재가 가장 가까움</td>
+<td>교육용(시리어스 게임). 상업 판정 게임 아님</td>
+</tr>
+<tr>
+<td>층소기·소음일기·층간소음 기록기</td>
+<td>Google Play</td>
+<td>—</td>
+<td>'층간소음' 검색어 점유</td>
+<td>실사용 측정·기록 앱. 모바일 검색 노출 경쟁</td>
+</tr>
+<tr>
+<td>갓물주 키우기 / 임차인 시뮬레이터</td>
+<td>Google Play</td>
+<td>—</td>
+<td>건물·세입자 소재</td>
+<td>방치형 경영. 판정·중재 없음</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li>Steam <code>noisy neighbors</code>: Breathedge, Party Hard 2(77%·2,463), Motel 51(출시 예정) 등. 층간소음 게임 없음.</li>
+<li>Steam <code>apartment manager</code>: Grandma Left Me A Building(68%·165), 나만의 민박 타이쿤, Reshine 등 경영 계열.</li>
+<li>Steam <code>neighbor complaints</code>: Grandma Left Me A Building, The Forgotten Apartment(56%·44) 등. 민원 중재형 없음.</li>
+<li>Steam <code>That's Not My Neighbor</code>: 본편(87%·4,845)과 파생 'That's Not My ~' 류 다수(That's Not My Cat!, That's Not My Kind 등) — 판정 소품 장르가 이미 붐.</li>
+<li>Steam <code>Papers Please</code>: 본편 + 유사 판정작(Monitor State, Dystopicon, Spud Customs, 영수증 보여 주세요 등 출시 예정작 다수).</li>
+<li>Steam <code>Beholder</code>, <code>landlord</code>, <code>apartment</code>, <code>Not Tonight</code>: Beholder 시리즈, 마지막 집주인, 아파트 공포 게임 다수. <code>landlord</code> 상위의 '집주인이 너무해'는 제목과 달리 슬롯 심볼 시너지 게임(Luck be a Landlord 한국어판)으로 주거 소재가 아님(앱 설명으로 확인).</li>
+<li>Google Play <code>층간소음 게임</code>: 층간소음 측정·기록 앱(층소기, 소음일기, 층간소음 기록기)만. 게임 없음.</li>
+<li>Google Play <code>apartment manager game</code>: 갓물주 키우기, 건물주 시뮬레이터, 임차인 시뮬레이터 등 방치형 경영.</li>
+<li>Google Play <code>이웃 민원 게임</code>: 무관(당신의 상담소, 정부24 등). 민원 중재 게임 없음.</li>
+<li>웹 검색 1회(mediate noise complaints apartment neighbors): Hush Hour(itch.io), JudgeSim·Judge SIM(법정 판정 일반) 확인.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>'아파트 + 판정' 조합은 That's not my Neighbor가 리뷰 약 4,800개로 흥행했고, 그 뒤로 'That's Not My ~' 파생작과 판정 소품이 쏟아지고 있다. 판정 장르 수요는 크지만 그만큼 비슷한 작품도 많다.</li>
+<li>층간소음은 Google Play에서 실사용 앱이 여럿 있을 만큼 국내 생활 문제로 크다. 게임으로 다룬 사례는 상위 검색에서 없고, 교육용 소품(Hush Hour)만 확인.</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ul>
+<li><strong>소리 전파 삼각측량</strong>: 서류 대조에 공간 추리를 더한 판정 게임. 정답이 '위층'이 아닐 수 있다는 반전.</li>
+<li><strong>정답과 중재의 분리</strong>: 소음원을 맞혀도 중재 방법을 잘못 고르면 관계가 무너진다.</li>
+<li><strong>같은 주민이 반복 등장</strong>: 민원인이 다음날 피민원인이 되는 엇갈림. 판정이 쌓여 단지 공동체가 바뀐다.</li>
+<li><strong>공포가 아닌 생활 판정</strong>: 같은 계열 흥행작이 공포 쪽이라 생활·따뜻한 톤이 구분된다.</li>
+<li><strong>국내 공감 소재 + 보편성</strong>: '시끄러운 이웃'은 해외에도 통하는 경험.</li>
+</ul>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임 구조 모방</td>
+<td>대법원 2019.6.27. 2017다212095 — 규칙 자체는 아이디어지만 선택·배열·조합의 창작적 개성은 보호</td>
+<td>하</td>
+<td>서류 대조 판정이라는 원리만 가져오고, 서류 종류·화면 배치·도장 연출·규정 문구·서사는 새로 만든다. 소리 전파 퍼즐로 구조 자체가 다르다</td>
+</tr>
+<tr>
+<td>이름·트레이드드레스</td>
+<td>원작 명칭·아트 연상 금지</td>
+<td>하</td>
+<td>스토어 설명에 'Papers, Please 같은' 표현 금지, 픽셀 아트 스타일 피함</td>
+</tr>
+<tr>
+<td>실제 제도 오인</td>
+<td>층간소음 측정 기준·분쟁조정 절차는 실제 법령이 있음</td>
+<td>하</td>
+<td>게임 내 수치·절차는 가상으로 단순화했다고 고지. 실제 기관명(층간소음 상담 기관 등)을 쓰지 않음</td>
+</tr>
+<tr>
+<td>실존 아파트 브랜드</td>
+<td>상표</td>
+<td>하</td>
+<td>가상 단지명</td>
+</tr>
+<tr>
+<td>등급분류</td>
+<td>국내 유통 게임물 등급분류, 스토어 자체등급분류(세부 확인 필요)</td>
+<td>하</td>
+<td>각 스토어 설문 정확히 작성</td>
+</tr>
+<tr>
+<td>개인정보</td>
+<td>온라인 기능 없음</td>
+<td>하</td>
+<td>해당 없음</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li><strong>재미 가설의 강도</strong>: 강. &quot;위층인 줄 알았는데 대각선 세대&quot;라는 반전은 종이 프로토타입으로 즉시 검증 가능하고, 판정 장르의 검증된 재미 위에 있다.</li>
+<li><strong>유사작 밀도</strong>: 틈새. 판정 게임은 많지만 이 소재·이 퍼즐 조합은 확인되지 않음(상위 결과만 본 한계).</li>
+<li><strong>제작량</strong>: 낮음. 도면·서류 UI 중심, 민원 절차적 생성.</li>
+<li><strong>유통</strong>: 국내 커뮤니티 화제성(층간소음 경험담), 짧은 영상에서 '진짜 범인' 반전이 잘 보임. 판정 게임은 스트리머 선호 장르.</li>
+<li><strong>1인 적합성</strong>: 매우 높음.</li>
+<li><strong>종합: A</strong> — 재미 가설이 분명하고, 조합이 드물고, 1인 제작·비동기 운영에 맞다. 판정 장르 신작 홍수 속에서 '소리 퍼즐'을 첫 화면에서 보여줘야 한다는 조건이 있다.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li>엔진: Godot 4(2D UI, 모바일·PC 동시 빌드).</li>
+<li>핵심 시스템: 건물 격자 모델(층×호), 소리 전파 규칙 엔진(소리 종류별 전달 패턴), 일지 겹치기(시간축 + 도면 하이라이트), 판정·중재 결과 계산, 주민 관계 상태.</li>
+<li>데이터 주도: 세대 정보·민원·규약 개정·사연 이벤트를 CSV/JSON으로. 민원 생성기(세대 배치 + 생활 패턴 → 일지 생성 → 유일한 정답 보장 검사).</li>
+<li>저장: 로컬 JSON(근무일, 관계, 예산, 판정 기록).</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>싱글 플레이, 서버 없음. 주요 CS는 '정답이 두 개로 보인다'는 퍼즐 모호성 제보 → 생성기에 유일해 검사를 넣어 사전 차단, 발견 시 데이터 패치.</li>
+<li>실제 층간소음 분쟁 상담 문의가 들어올 가능성 → 게임 내·스토어에 '실제 상담은 공공 상담 창구 이용' 안내 문구.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>종이 프로토타입(민원 5건) 테스트에서 소리 전파 반전을 &quot;재미있다&quot;고 답한 비율 60% 미만 → 퍼즐 규칙 재설계, 재테스트도 미달이면 중단.</li>
+<li>디지털 프로토타입(근무 3일) &quot;한 판 더(다음 날 근무)&quot; 비율 60% 미만 → 중단 검토.</li>
+<li>데모 공개 후 Steam 넥스트 페스트 1회 참가에서 위시리스트 2,000개 미만 → 모바일 우선 소규모 출시로 전환 검토.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/3431040/Thats_not_my_Neighbor/" target="_blank" rel="noopener noreferrer">That's not my Neighbor (Steam)</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.soulvenworks.thatsnotmyneighbor" target="_blank" rel="noopener noreferrer">That's Not My Neighbor (Google Play)</a></li>
+<li><a href="https://store.steampowered.com/app/239030/Papers_Please/" target="_blank" rel="noopener noreferrer">Papers, Please (Steam)</a></li>
+<li><a href="https://store.steampowered.com/app/475550/Beholder/" target="_blank" rel="noopener noreferrer">Beholder (Steam)</a></li>
+<li><a href="https://store.steampowered.com/app/761620/Beholder_2/" target="_blank" rel="noopener noreferrer">Beholder 2 (Steam)</a></li>
+<li><a href="https://store.steampowered.com/app/2825530/Beholder_Conductor/" target="_blank" rel="noopener noreferrer">Beholder: Conductor (Steam)</a></li>
+<li><a href="https://store.steampowered.com/app/733790/Not_Tonight/" target="_blank" rel="noopener noreferrer">Not Tonight (Steam)</a></li>
+<li><a href="https://store.steampowered.com/app/4599880/Grandma_Left_Me_A_Building/" target="_blank" rel="noopener noreferrer">Grandma Left Me A Building (Steam)</a></li>
+<li><a href="https://acaffeinatedtim.itch.io/hush-hour" target="_blank" rel="noopener noreferrer">Hush Hour (itch.io)</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.noise.jjumpnono" target="_blank" rel="noopener noreferrer">층소기 (Google Play)</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.gomorigoose.SoeumIlgi" target="_blank" rel="noopener noreferrer">소음일기 (Google Play)</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.shimmergames.tenants.gp" target="_blank" rel="noopener noreferrer">갓물주 키우기 (Google Play)</a></li>
+<li>대법원 2019.6.27. 선고 2017다212095 판결(팜히어로사가 사건)</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G47_하루_한_장_사진관.html">← G47. 하루 한 장 사진관</a><a class="next" href="G49_유령_하숙집.html">G49. 유령 하숙집 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

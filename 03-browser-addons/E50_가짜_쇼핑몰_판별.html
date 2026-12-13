@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>E50. 가짜 쇼핑몰 판별 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">브라우저 애드온 50선</a> <span>/</span> <strong>E50</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-기능">3. 기능</a></li><li><a href="#4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</a></li><li><a href="#5-유사-서비스-분석">5. 유사 서비스 분석</a></li><li><a href="#6-차별화-포인트">6. 차별화 포인트</a></li><li><a href="#7-법률-리스크">7. 법률 리스크</a></li><li><a href="#8-사업화-가능성-평가">8. 사업화 가능성 평가</a></li><li><a href="#9-기술-구성">9. 기술 구성</a></li><li><a href="#10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</a></li><li><a href="#11-중단-kill-기준">11. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="e50-가짜-쇼핑몰-판별">E50. 가짜 쇼핑몰 판별</h1>
+<blockquote>
+<p>SNS 광고로 들어간 처음 보는 쇼핑몰에서 하단의 사업자등록번호·통신판매업 신고번호를 읽어 공정위 통신판매사업자 정보와 대조하고, 도메인 일치·영업 상태·서울시 전자상거래센터 피해다발·사기의심 공지 여부·도메인 생성 시기 같은 '확인 가능한 사실'을 결제 전에 한 장의 체크리스트로 보여 주는 확장.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>보안</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>인스타그램·페이스북·유튜브 광고로 처음 보는 쇼핑몰에서 사는 20~50대, 명품·가전 '특가'에 끌리는 사용자</td>
+</tr>
+<tr>
+<td>지원 브라우저</td>
+<td>Chrome·Edge·Whale</td>
+</tr>
+<tr>
+<td>대상 사이트</td>
+<td>국내 쇼핑몰(카페24·고도몰·아임웹 등 독립몰 포함), 해외 도메인의 한국어 쇼핑몰</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 사업자정보 대조 체크리스트(사이트당 자동) / 프로 월 2,900원(계좌번호 사기 이력 조회 연계, 구매 전 체크 기록, 가족 경고 공유) — 핵심 안전 기능은 유료로 잠그지 않는다</td>
+</tr>
+<tr>
+<td>경쟁 강도</td>
+<td>틈새</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>상</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 중 · 서버 경량(공공 정보 조회 캐시)</td>
+</tr>
+<tr>
+<td>락인</td>
+<td>약</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>E48(피싱·사칭 경고), E49(개인정보 입력 경고), E16(다크패턴 경고)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>보완 조사(2026-12-01)</strong>: 한국 통신판매업 등록 대조 확장은 나오지 않았다. 공식 API도 확인됐다. B 유지(법적 상). 아래 본문과 다르면 5장의 보완 내용을 따른다.</p>
+</blockquote>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<ul>
+<li>SNS 광고 사기 쇼핑몰은 유명 쇼핑몰 로고·제조사 인증 판매점 마크를 도용하고, '재고 부족'·'추가 할인'을 핑계로 다른 곳 결제(현금 입금)를 유도한 뒤 잠적하는 수법이 보고됐다. 서울시는 결제 전에 서울시전자상거래센터와 공정위 홈페이지에서 확인하라고 권고한다.</li>
+<li>공식 확인 수단은 있지만 <strong>사용자가 직접 번호를 복사해 각 사이트에서 조회해야 한다</strong>: 공정위 통신판매사업자 정보공개(사업자등록번호·상호·대표자 검색 → 지역·상호·대표자·도메인·운영상태·신고일자), 서울시 전자상거래센터(사기의심 사이트·피해다발 쇼핑몰 공지, 쇼핑몰 조회), 더치트(사기 계좌·전화번호 조회, API 사용 신청 메뉴 있음), 국세청 홈택스(휴·폐업 조회).</li>
+<li>해외 도구(ScamAdviser 무료 웹 점검, Netcraft 확장의 가짜 쇼핑몰 차단, ScamDetector·ScamZam)는 한국 통신판매업 신고 체계를 대조하지 않는다(확인 필요).</li>
+<li><strong>한국 쇼핑몰 화면에서 이 확인을 자동으로 묶어 주는 확장은 이번 조사에서 확인되지 않았다.</strong></li>
+</ul>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>페르소나 A — 31세 '다은': 인스타 광고 '정품 다이슨 62% 할인' 몰에서 결제 직전. 하단 사업자번호가 진짜인지 확인하는 방법을 모른다.</li>
+<li>페르소나 B — 55세 '정민': 유튜브 광고 캠핑용품 몰에서 &quot;카드 결제 오류, 계좌이체 시 추가 할인&quot; 안내를 받았다.</li>
+<li>핵심 타겟: 처음 보는 독립몰에서 고가 제품을 사려는 사람.</li>
+</ul>
+<h2 id="3-기능">3. 기능</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>사업자정보 자동 추출: 쇼핑몰 하단(푸터)에서 상호·대표자·사업자등록번호·통신판매업 신고번호·주소·연락처를 정규식으로 추출. 없으면 &quot;사업자정보 표시 없음&quot;(전자상거래법상 표시 의무 항목) 표시.</li>
+<li>공정위 대조: 추출한 사업자등록번호로 공정위 통신판매사업자 정보를 조회해 ① 등록 여부 ② 운영상태(정상/휴업/폐업 등) ③ 등록 도메인과 현재 도메인 일치 여부 ④ 상호·대표자 일치 여부를 체크리스트로.</li>
+<li>공공 경고 목록 대조: 서울시 전자상거래센터의 사기의심·피해다발 공지에 같은 도메인·상호가 있는지(이용 조건 확인 후).</li>
+<li>사실 기반 체크리스트: &quot;공정위 등록 도메인과 다름&quot;, &quot;신고번호 조회 결과 없음&quot;, &quot;도메인 생성 최근(WHOIS 확인 가능 시)&quot; 같은 사실만. 종합 점수·'사기' 판정 문구는 쓰지 않는다.</li>
+<li>결제 수단 경고: 페이지에 '무통장 입금만', '카드 결제 오류 시 계좌이체' 같은 문구가 있으면 일반 주의 안내.</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>계좌번호 이력 조회 연계(프로): 사용자가 입력한 계좌번호를 더치트 등 조회 서비스로 바로 넘기는 링크(제휴·API는 약관 확인 후).</li>
+<li>구매 전 체크 기록(프로): 확인한 쇼핑몰·결과를 저장, 분쟁 시 증빙용 화면 저장.</li>
+<li>가족 공유(프로): 체크리스트를 카카오톡으로 공유해 &quot;이 몰 괜찮아?&quot; 물어보기.</li>
+<li>신고 안내: 경찰청 사이버범죄 신고, 한국소비자원·서울시 전자상거래센터 상담 연결.</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>이미지 도용 탐지(유명 몰 로고·인증 마크 해시 비교).</li>
+<li>사용자 제보 데이터베이스 — 허위 제보·임시조치 대응 부담 때문에 기본 미제공.</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>인스타 광고로 쇼핑몰 접속 → 확장 아이콘에 노란 배지.</li>
+<li>클릭 → 체크리스트: &quot;공정위 등록 도메인: abc-shop.co.kr / 현재: abc-sale.shop — 다름&quot;, &quot;운영상태: 폐업&quot;.</li>
+<li>사용자가 결제 중단, 서울시 전자상거래센터 상담 링크 확인.</li>
+</ol>
+<h2 id="4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>과금 방식: 월 2,900원 구독(편의 기능). 사업자정보 대조는 무료 유지(안전 기능을 유료로 잠그면 신뢰·평판 손상). 보조로 B2B 라이선스(카드사·간편결제·커뮤니티에 판별 모듈 제공) 검토. 쇼핑 제휴 수익은 넣지 않는다(판별 중립성, 웹스토어 제휴 정책).</li>
+<li>비용 구조: 공정위 조회는 사용자 요청 시 1건씩, 결과를 짧게 캐시하는 경량 서버(월 1~3만 원). WHOIS 조회 API 비용(확인 필요). 결제 수수료 약 5%.</li>
+<li>손익분기: 고정비 월 3만 원 → 유료 11명.</li>
+<li>1차 목표 월 매출 50만 원: 1인 순 약 2,750원 → <strong>유료 약 182명</strong>. 활성 설치 대비 전환 1% 가정 시 활성 설치 약 18,200명.</li>
+<li>확장 목표 월 매출 300만 원: <strong>유료 약 1,091명</strong> → 활성 설치 약 109,000명. B2C만으로는 어렵고, B2B 1~2건(예: 커뮤니티·간편결제사 판별 모듈 월 100만 원대, 확인 필요)이 있어야 현실적이다.</li>
+</ul>
+<h2 id="5-유사-서비스-분석">5. 유사 서비스 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>형태</th>
+<th>가격</th>
+<th>강점</th>
+<th>약점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>공정위 통신판매사업자 정보공개</td>
+<td>정부 웹</td>
+<td>무료</td>
+<td>공식(전자상거래법 제12조 제4항 근거), 도메인·운영상태 제공, 다른 사이트용 조회 주소(bizCommPop) 안내, 데이터 개방 메뉴</td>
+<td>사용자가 번호를 복사해 직접 검색, 폐업 여부는 홈택스 별도 확인, 지자체 변경 반영 지연</td>
+</tr>
+<tr>
+<td>서울시 전자상거래센터</td>
+<td>지자체 웹</td>
+<td>무료</td>
+<td>사기의심 사이트·피해다발 쇼핑몰 공개, 쇼핑몰 조회, 상담</td>
+<td>사이트 방문 시 자동 경고 없음, 목록 재이용 조건 확인 필요</td>
+</tr>
+<tr>
+<td>더치트</td>
+<td>웹·앱</td>
+<td>조회 무료(유료 상품 여부 확인 필요)</td>
+<td>사기 계좌·전화번호 피해 사례 조회, API 사용 신청</td>
+<td>쇼핑몰 URL 직접 조회 기능 확인 안 됨, 피해 발생 후 데이터</td>
+</tr>
+<tr>
+<td>ScamAdviser</td>
+<td>웹(해외)</td>
+<td>웹 점검 무료, Scam Protection 앱 연 44.99달러</td>
+<td>URL 신뢰 점수, 전문가 리뷰</td>
+<td>확장 언급 없음, 한국 통신판매업 체계 미반영(확인 필요)</td>
+</tr>
+<tr>
+<td>Netcraft Extension</td>
+<td>크롬 확장(해외)</td>
+<td>무료</td>
+<td>가짜 쇼핑몰·피싱 차단(신고 기반)</td>
+<td>한국 독립몰 커버리지 미확인</td>
+</tr>
+<tr>
+<td>ScamDetector, ScamZam</td>
+<td>크롬·파이어폭스 확장</td>
+<td>(확인 필요)</td>
+<td>사기 신호 점검</td>
+<td>한국 연동 미확인, 평점·개발자 정보 부족</td>
+</tr>
+<tr>
+<td>토스페이먼츠 등 PG 안내 글</td>
+<td>블로그</td>
+<td>무료</td>
+<td>통신판매업 신고번호 조회 방법 안내</td>
+<td>도구 아님</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>언론·서울시가 &quot;결제 전 공정위·전자상거래센터 확인&quot;을 반복 권고 → 확인 절차는 알려져 있으나 귀찮아서 안 한다. 자동화 가치가 분명하다.</li>
+<li>공정위가 다른 사이트에서 쓰도록 조회 주소를 안내하고 데이터 개방 메뉴를 둔다 → 공식 데이터 활용 경로가 있다(API 세부 조건은 확인 필요).</li>
+<li>한국 체계에 맞춘 경쟁 확장 없음 → 틈새. 단, 해외 무료 강자와 브라우저 기본 보호가 일부 겹친다.</li>
+</ul>
+<h3 id="크롬-웹스토어-직접-검색-보완-2026-12-01">크롬 웹스토어 직접 검색 보완 (2026-12-01)</h3>
+<p>검색어: 사기 쇼핑몰 / 쇼핑몰 사업자 조회. 사용자 수는 스토어 표시값이고, &quot;미조회&quot;는 상세 페이지를 열지 않은 항목, &quot;표시 없음&quot;은 스토어에 수치가 없는 항목이다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>확장·서비스</th>
+<th>사용자 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ingam(결제 직전 신생 판매자·사칭 검사)</td>
+<td>4</td>
+</tr>
+<tr>
+<td>SafeToOpen, Scam Checker</td>
+<td>미조회</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>판정 영향</strong>: 한국 통신판매업 등록 대조 확장은 나오지 않았다. 공식 API도 확인됐다. B 유지(법적 상).</li>
+<li><strong>새로 확인한 사실</strong>:
+<ul>
+<li>공정위 &quot;통신판매사업자 등록상세 제공 서비스&quot; API <strong>이용허락범위 제한 없음</strong> 확인(<a href="https://www.data.go.kr/data/15126315/openapi.do" target="_blank" rel="noopener noreferrer">데이터셋</a>). 조회의 공식 경로가 확인됐다.</li>
+</ul>
+</li>
+</ul>
+<h2 id="6-차별화-포인트">6. 차별화 포인트</h2>
+<ol>
+<li>한국 통신판매업 체계 대조: 해외 도구가 못 하는 '공정위 등록 도메인 ≠ 현재 도메인' 같은 결정적 사실을 자동으로 보여 준다(도용된 사업자번호를 쓰는 사기몰을 잡는 핵심 신호).</li>
+<li>판정이 아닌 사실 체크리스트: 점수·'사기' 단어를 쓰지 않아 명예훼손 리스크를 줄이고, 사용자는 근거를 직접 본다.</li>
+<li>결제 전 한 번의 클릭: 공정위·서울시·홈택스·더치트를 오가던 확인을 한 화면에.</li>
+<li>서버 대량 수집 없음: 사용자가 연 쇼핑몰에 대해서만 1건씩 조회(DB 성과도용 쟁점 회피).</li>
+</ol>
+<h2 id="7-법률-리스크">7. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거(법령·판례·약관·스토어 정책)</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>정상 쇼핑몰을 사기로 오인하게 표시</td>
+<td>정보통신망법 제70조(명예훼손), 형법 제313조(신용훼손), 제314조(업무방해). 도메인 변경·지자체 반영 지연으로 정상몰이 '불일치'로 나올 수 있음(공정위도 반영 지연 고지)</td>
+<td>상</td>
+<td>'사기'·점수 표현 금지, 불일치의 가능한 정상 사유(도메인 변경·반영 지연) 함께 안내, 사업자 이의 신청·즉시 반영 경로, 결과 공개 목록 미제공</td>
+</tr>
+<tr>
+<td>공정위 정보 이용 방식</td>
+<td>공정위 정보공개는 전자상거래법 제12조 제4항 근거, 다른 사이트용 조회 주소 안내. 자동 조회 허용 범위·API 이용 조건은 확인 필요</td>
+<td>중</td>
+<td>공식 API·데이터 개방 경로 우선, 사용자 요청 1건 단위 조회, 대량 수집 금지, 출처 표시</td>
+</tr>
+<tr>
+<td>서울시·민간 사기 목록 재이용</td>
+<td>공공누리 유형·게시물 이용 조건 확인 필요. 더치트 데이터는 약관·API 계약 필요</td>
+<td>중</td>
+<td>공식 허락 전에는 '링크 이동'만, 데이터 복제 금지</td>
+</tr>
+<tr>
+<td>사용자 제보 기능(도입 시)</td>
+<td>허위 제보로 인한 명예훼손 공동 책임, 정보통신망법 제44조의2(권리침해 정보 임시조치 요청 대응)</td>
+<td>상</td>
+<td>기본 미제공. 도입 시 사업자 소명·임시조치 절차 마련 후</td>
+</tr>
+<tr>
+<td>개인정보</td>
+<td>쇼핑몰 대표자명·사업자 정보는 공개 정보지만 개인 사업자의 경우 개인정보 성격. 계좌번호 조회 시 제3자 개인정보</td>
+<td>중</td>
+<td>공개 목적 범위에서 표시만, 저장 최소화, 계좌번호는 확장이 보관·전송하지 않고 조회 서비스로 링크</td>
+</tr>
+<tr>
+<td>사용자 데이터</td>
+<td>크롬 웹스토어 Limited Use. 방문 쇼핑몰 도메인은 브라우징 정보</td>
+<td>중</td>
+<td>사용자가 체크를 누를 때만 도메인·사업자번호 전송, 방문 기록 비저장</td>
+</tr>
+<tr>
+<td>제휴·광고</td>
+<td>크롬 웹스토어 제휴 정책(2025.6.10 시행): 사전 공개·사용자 조치·실제 혜택 조건</td>
+<td>하</td>
+<td>제휴 수익 없음</td>
+</tr>
+<tr>
+<td>유료 판매</td>
+<td>전자상거래법·정기결제 고지</td>
+<td>하</td>
+<td>토스페이먼츠·MoR</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-사업화-가능성-평가">8. 사업화 가능성 평가</h2>
+<ul>
+<li>수요: 높음. SNS 광고 사기몰 피해 보도·지자체 경고가 반복된다.</li>
+<li>지불 의사: 낮음~중간. 결제 직전 불안은 크지만 '구독'으로 이어질지는 미검증. 대신 무료 유입 → B2B(커뮤니티·결제사·카드사) 판별 모듈로 수익화하는 경로가 있다.</li>
+<li>유통 채널: 사기 피해 보도·커뮤니티 경고 글에 '확인 도구'로 노출되기 좋다. 공공기관 홍보 협력 가능성(확인 필요).</li>
+<li>경쟁: 틈새(한국 체계 대조 확장 없음).</li>
+<li>플랫폼 의존: 공정위 조회 페이지·데이터 형식 변경, 공공 목록 이용 조건에 의존. 쇼핑몰 푸터 형식은 다양하지만 사업자번호 정규식은 안정적.</li>
+<li><strong>종합 B</strong>: 수요와 차별화는 분명하나 명예훼손 리스크(상)와 B2C 지불 의사가 조건이다. '사실 체크리스트' 설계와 공식 데이터 이용 조건 확인이 통과되면 E48·E49와 묶은 안전 브라우징 번들의 대표 기능으로 검증할 만하다.</li>
+</ul>
+<h2 id="9-기술-구성">9. 기술 구성</h2>
+<ul>
+<li>Manifest V3. content script: 사용자가 확장 아이콘을 누르거나 '처음 보는 쇼핑몰' 휴리스틱(장바구니·결제 요소 존재)이 맞을 때만 푸터 텍스트 추출.</li>
+<li>추출: 사업자등록번호(10자리 + 검증식), 통신판매업 신고번호 패턴, 상호·대표자 라벨 근처 텍스트.</li>
+<li>조회: 경량 서버(서버리스)가 공정위 공식 조회 경로·공공데이터 API로 1건 조회, 짧은 캐시(공식 데이터 이용 조건 확인 후). 홈택스 휴·폐업 조회는 공식 API 이용 가능 여부 확인 필요.</li>
+<li>WHOIS: KISA WHOIS(.kr)·RDAP(일반 도메인)로 생성일 조회(이용 조건 확인 필요).</li>
+<li>UI: 팝업 체크리스트, 근거 링크(공식 조회 화면으로 이동).</li>
+<li>결제: 토스페이먼츠 정기결제.</li>
+</ul>
+<h2 id="10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</h2>
+<ul>
+<li>장애 시 사용자 영향: 조회 실패 시 &quot;조회 불가 — 직접 확인&quot; 안내로 대체되어 피해 확대는 없다. 다만 '안전'으로 오인될 표시는 절대 하지 않는다(통과 표시 대신 '불일치 항목 없음').</li>
+<li>비동기 대응: 추출 규칙·조회 어댑터 수정은 비동기 가능.</li>
+<li>CS: 중. 사업자 측 &quot;우리는 정상인데 불일치로 나온다&quot; 문의가 주 리스크 → 이의 신청 폼과 자동 예외 처리.</li>
+<li>락인: 약. 구매 전 체크 기록 정도.</li>
+</ul>
+<h2 id="11-중단-kill-기준">11. 중단(Kill) 기준</h2>
+<ul>
+<li>공정위 정보의 자동 조회(사용자 요청 1건 단위 포함)가 이용 조건상 허용되지 않고 공식 API도 없으면 '조회 화면으로 번호 자동 입력 후 이동' 방식으로 축소, 그것도 불가하면 중단.</li>
+<li>정상 쇼핑몰의 법적 문제 제기가 발생하면 해당 표시 방식을 즉시 끄고 법률 검토.</li>
+<li>정상 쇼핑몰 표본 200곳에서 '불일치' 오표시율이 5%를 넘으면 배포하지 않는다.</li>
+<li>활성 설치 5,000명에서 유료 전환 0.5% 미만이고 B2B 문의가 없으면 무료 공익 도구로 전환.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.ftc.go.kr/www/selectBizCommList.do?key=255" target="_blank" rel="noopener noreferrer">공정위 통신판매사업자 정보공개</a></li>
+<li><a href="https://ecc.seoul.go.kr/" target="_blank" rel="noopener noreferrer">서울시 전자상거래센터</a></li>
+<li><a href="https://thecheat.co.kr/" target="_blank" rel="noopener noreferrer">더치트</a></li>
+<li><a href="https://www.scamadviser.com/" target="_blank" rel="noopener noreferrer">ScamAdviser</a></li>
+<li><a href="https://www.netcraft.com/apps/browser/" target="_blank" rel="noopener noreferrer">Netcraft 브라우저 확장</a></li>
+<li><a href="https://chromewebstore.google.com/detail/biogckikjlggncmoeeeoadkpfhgllcmj?hl=ko" target="_blank" rel="noopener noreferrer">ScamDetector (Chrome 웹스토어)</a>, <a href="https://addons.mozilla.org/ko/firefox/addon/scamzam/" target="_blank" rel="noopener noreferrer">ScamZam (Firefox)</a></li>
+<li><a href="https://www.khan.co.kr/article/202302061115001" target="_blank" rel="noopener noreferrer">경향신문 — SNS 사기 쇼핑몰 수법 보도</a>, <a href="https://www.khan.co.kr/article/202302062330025" target="_blank" rel="noopener noreferrer">경향신문 후속 보도</a></li>
+<li><a href="https://www.tosspayments.com/blog/articles/34863?from=category" target="_blank" rel="noopener noreferrer">토스페이먼츠 — 통신판매업신고번호 조회 방법</a></li>
+<li><a href="https://ecrm.police.go.kr/minwon/main" target="_blank" rel="noopener noreferrer">경찰청 사이버범죄 신고시스템</a></li>
+<li><a href="https://www.data.go.kr/ugs/selectPortalPolicyView.do" target="_blank" rel="noopener noreferrer">공공데이터포털 이용정책(공공누리 유형)</a></li>
+<li><a href="https://developer.chrome.com/blog/cws-policy-update-affiliate-ads-2025?hl=ko" target="_blank" rel="noopener noreferrer">Chrome 웹스토어 제휴 광고 정책 업데이트(2025)</a>, <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use" target="_blank" rel="noopener noreferrer">Limited Use 정책</a></li>
+<li>크롤링 판례 정리: <a href="https://v.daum.net/v/Fi3RbZBWW5" target="_blank" rel="noopener noreferrer">야놀자–여기어때 대법원 보도</a>, <a href="https://www.hankyung.com/article/202601040488i" target="_blank" rel="noopener noreferrer">네이버–다윈프로퍼티 항소심 보도</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="E49_개인정보_입력_경고_처리방침_요약.html">← E49. 개인정보 입력 경고·처리방침 요약</a><a class="next" href="README.html">브라우저 애드온 기획 50개 — 종합 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

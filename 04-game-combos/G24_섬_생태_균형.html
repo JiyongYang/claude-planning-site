@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G24. 섬 생태 균형 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G24</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g24-섬-생태-균형">G24. 섬 생태 균형</h1>
+<blockquote>
+<p>육각 서식지 타일을 이어 섬을 넓히고, 종 카드 하나를 놓을 때마다 먹이사슬이 연쇄로 출렁이는 것을 보며 생물 다양성을 지키는 배치 퍼즐.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>퍼즐 / 타일 배치 + 생태계 시뮬레이션</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>생태계 시뮬(먹이사슬 연쇄) + 타일 잇기 배치(Dorfromantik) + 제약: 종은 한 번 놓으면 뺄 수 없고, 배치 전 '연쇄 예측 화살표'만 보고 결정</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Steam(PC) 우선, 모바일은 나중(턴 기반이라 터치 전환 쉬움)</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>타일 배치 힐링 퍼즐 선호층 + 자연·생태 소재를 좋아하는 플레이어</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>프리미엄 $9.99</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (코드 4 · 아트 3 · 콘텐츠 2)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>경쟁</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G05, G16</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>한정된 타일 더미에서 하나씩 놓아 땅을 넓히고, 맞는 변끼리 이어 점수·타일 보너스</td>
+<td>Dorfromantik</td>
+<td>타일은 서식지(숲·초원·갯벌·민물·암석 해안). 점수 대신 '개체군이 버틸 수 있는 땅'이 된다</td>
+<td>마을·철도·강 타일 체계, 퀘스트 깃발 숫자, 아트 스타일·음악·UI</td>
+</tr>
+<tr>
+<td>종 사이 포식·경쟁 관계가 개체 수를 연쇄로 바꿈</td>
+<td>생태계 시뮬 일반(로트카-볼테라식 단순화)</td>
+<td>이산 턴 계산, 인접 타일 그래프 위에서만 상호작용. 결과는 결정적이라 예측·계획 가능</td>
+<td>특정 게임의 진화·유전 시스템</td>
+</tr>
+<tr>
+<td>종이 서로 이웃해야 효과가 나는 배치 시너지</td>
+<td>배치 갓 게임 일반</td>
+<td>배치 전 예측 화살표(↑↓)를 보여 주고, 실제 연쇄는 몇 턴에 걸쳐 드러남</td>
+<td>특정 작품의 거인·자원 체계</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>타일 배치 게임은 편안하지만 결정의 결과가 즉시 점수로 끝나 긴장감이 약하다. 먹이사슬 연쇄가 '놓은 뒤 몇 턴 후'의 결과를 만들어 계획의 깊이를 더한다.</li>
+<li>생태 시뮬은 복잡하고 관찰형이 되기 쉬운데, 타일 하나·종 하나라는 작은 결정 단위가 복잡도를 퍼즐 크기로 줄인다.</li>
+<li>&quot;여우를 넣었더니 토끼가 줄고 풀이 살아나 나비가 늘었다&quot; 같은 연쇄가 스스로 이야기를 만든다.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간(초 단위)</strong>: 손에 든 서식지 타일을 회전·배치 → 종 카드 3장 중 하나를 골라 타일 위에 놓으려 하면 이웃 종들 위에 예측 화살표 표시 → 확정.</li>
+<li><strong>한 판(섬 하나, 20~30분)</strong>: 타일 더미 40~60장. 매 턴 타일 1장 + 종 선택. 턴 끝에 개체 수 갱신. 다양성 지수(멸종 없이 버티는 종의 수·균형)가 기준 아래로 떨어지면 종료. 외래종 유입·가뭄 같은 사건 카드.</li>
+<li><strong>판과 판 사이(메타)</strong>: 섬 도감(발견한 종 관계 기록), 새 서식지·종 해금, 섬 시나리오(화산섬·산호섬 등)별 목표.</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>시작 섬: 초원 타일 3장, 풀(생산자) 종이 이미 있다. 타일 더미 40장.</li>
+<li>숲 타일을 초원 옆에 놓는다. 종 카드 3장: 토끼·딱정벌레·여우. 토끼를 고르자 풀 위에 ↓, 토끼 칸 ↑ 예측이 뜬다.</li>
+<li>다음 턴, 갯벌 타일을 바다 쪽에 붙이고 게를 놓는다. 게는 갯벌에서만 산다.</li>
+<li>세 턴 뒤 토끼가 늘며 풀이 줄어든다. 다양성 지수가 노란색.</li>
+<li>여우 카드를 숲에 놓을지 고민한다. 예측: 토끼 ↓↓, 풀 ↑, 숲 둥지의 새 ↓. 새가 이미 적어 멸종 위험 표시가 뜬다.</li>
+<li>여우 대신 맹금류를 초원 끝에 놓는다(새와 인접하지 않음). 토끼만 조금 줄어든다.</li>
+<li>사건 카드 '쥐 유입'. 쥐가 새 둥지를 공격하자 맹금류가 쥐를 잡아 균형이 맞춰진다. 타일 더미가 다하자 섬 평가: 종 9개 생존.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>육각 타일 배치·회전, 변 맞춤 보너스(맞게 이으면 타일 추가)</li>
+<li>종 데이터(먹이·포식자·서식지·번식률), 인접 그래프 기반 개체군 갱신</li>
+<li>배치 전 예측 화살표</li>
+<li>다양성 지수와 종료 조건</li>
+<li>섬 시나리오 3개, 저장</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>사건 카드(외래종·가뭄·폭풍)</li>
+<li>섬 도감과 종 관계도 화면</li>
+<li>자유 모드(종료 없이 섬 가꾸기)</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>데일리가 아닌 '공유 시드' 섬(코드로 친구와 같은 섬 비교)</li>
+<li>모바일 포트</li>
+<li>다국어</li>
+<li>의존 관계: 타일 배치 → 인접 그래프 → 개체군 갱신 → 예측 화살표 → 다양성 지수 → 사건 카드 → 도감·자유 모드</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li><strong>1인 제작 가능성</strong>: 가능. 단, 시뮬레이션 밸런스(멸종이 너무 쉽거나 너무 어렵지 않게)가 코드 부담의 핵심.</li>
+<li><strong>절차 생성·데이터 주도</strong>: 종은 수치 데이터(먹이 목록·번식률·서식지)로 정의 → 종 30~40개면 관계 조합이 충분. 타일 더미는 시나리오별 분포표로 생성.</li>
+<li><strong>수작업</strong>: 종 일러스트 30~40개(작은 아이콘 + 도감 그림), 서식지 타일 5~7종.</li>
+<li><strong>외주 후보</strong>: 종 도감 일러스트. 타일·아이콘은 로우폴리 또는 단순 2D로 1인 제작.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li><strong>가격</strong>: $9.99. 근거: Planetiles ₩2,200, Ecosystem ₩21,500, Terra Nil ₩27,000, Dorfromantik ₩14,500, Equilibria ₩4,480. 타일 퍼즐 소품 구간 $7~15.</li>
+<li><strong>1장당 순수입(가정)</strong>: $9.99 × 0.75 = $7.49 → 부가세 10% 제외 $6.81 → 수수료 30% 제외 $4.77 → 약 <strong>6,700원</strong>.</li>
+<li><strong>1차 목표(누적 600만 원)</strong>: 약 <strong>900장</strong>.</li>
+<li><strong>확장 목표(누적 3,600만 원)</strong>: 약 <strong>5,400장</strong>.</li>
+<li><strong>판매량 가정(가정)</strong>: 위시리스트 × 0.3~0.5 → 1차 위시리스트 약 2,000~3,000, 확장 약 11,000~18,000. 생태·힐링 태그는 축제(자연 테마 행사) 노출과 궁합이 좋다고 가정.</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terra Nil</td>
+<td>Steam</td>
+<td>매우 긍정적 86% · 8,341</td>
+<td>황무지를 생태계로 복원, 배치형 환경 전략</td>
+<td>건물(정화기 등) 배치 중심, 먹이사슬 연쇄 퍼즐은 아님</td>
+</tr>
+<tr>
+<td>Reus</td>
+<td>Steam</td>
+<td>대체로 긍정적 77% · 4,904</td>
+<td>땅에 동식물을 놓아 인접 시너지, 갓 게임</td>
+<td>오래된 작품, 인간 마을 성장 축. 타일 더미 없음</td>
+</tr>
+<tr>
+<td>Dorfromantik</td>
+<td>Steam</td>
+<td>영어 리뷰 96% · 15,880 (한국어 91% · 311)</td>
+<td>타일 잇기 배치 원리</td>
+<td>마을 풍경, 생태 시뮬 없음</td>
+</tr>
+<tr>
+<td>Equilibria</td>
+<td>Steam(앞서 해보기)</td>
+<td>복합적 53% · 28</td>
+<td>행성에 종을 풀어 균형을 흔들고 진화를 관찰</td>
+<td>샌드박스 갓 게임, 퍼즐 목표 약함</td>
+</tr>
+<tr>
+<td>Planetiles</td>
+<td>Steam</td>
+<td>대체로 긍정적 78% · 73</td>
+<td>타일로 자연 서식지 건설</td>
+<td>도시 건설형, 먹이사슬 없음</td>
+</tr>
+<tr>
+<td>Ecosystem</td>
+<td>Steam</td>
+<td>대체로 긍정적 76% · 612</td>
+<td>생태 시뮬</td>
+<td>진화 시뮬레이션(생물 형태 진화)</td>
+</tr>
+<tr>
+<td>Rewild: Ecosystems Tycoon</td>
+<td>Google Play</td>
+<td>다운로드 1만+</td>
+<td>생태 복원</td>
+<td>타이쿤</td>
+</tr>
+<tr>
+<td>EcoBuilder</td>
+<td>Google Play</td>
+<td>다운로드 1천+</td>
+<td>먹이그물 구성</td>
+<td>교육·연구용 성격(확인 필요)</td>
+</tr>
+<tr>
+<td>Biome - Ecosystem Sandbox</td>
+<td>Google Play</td>
+<td>(확인 필요)</td>
+<td>생태 샌드박스</td>
+<td>샌드박스</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li><strong>Steam &quot;ecosystem&quot;</strong>: Ecosystem(76%·612), 플래닛 주 2(69%·7,821), Terra Nil(86%·8,341), Rain World, Everything is Crab(70%·261).</li>
+<li><strong>Steam &quot;food chain&quot; / &quot;food web&quot;</strong>: Food Chain(59%·69, 멀티 물리 게임), Equilibria(53%·28), Mesozoic Dawn(75%·224). 먹이사슬 배치 퍼즐은 상위에 없음.</li>
+<li><strong>Steam &quot;ecosystem island builder&quot; / &quot;nature tile placement&quot;</strong>: Terra Nil, Aloft, Planetiles(78%·73), Dorfromantik, Dice Tiny Town.</li>
+<li><strong>Steam &quot;Reus&quot;</strong>: Reus(77%·4,904).</li>
+<li><strong>Steam &quot;Equilinox&quot; / &quot;Cascadia&quot;</strong>: 결과가 비어 있음(검색 한계 또는 지역 노출 차이, 확인 필요).</li>
+<li><strong>Google Play &quot;생태계 시뮬레이션&quot;</strong>: 세포 진화, 생태계: 정체된 진화, Biome - Ecosystem Sandbox, 아쿠아 플랜츠(방치형).</li>
+<li><strong>Google Play &quot;ecosystem builder&quot;</strong>: EcoBuilder(1천+), Rewild: Ecosystems Tycoon(1만+), Builderment.</li>
+<li><strong>Google Play &quot;food web ecosystem game&quot; / &quot;Dorfromantik&quot;</strong>: 요리 게임만 노출 / 타일 빌더(Land Builder) 등. 직접 경쟁작 없음.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>생태 복원(Terra Nil)과 타일 배치(Dorfromantik)는 각각 흥행 신호가 확실하다.</li>
+<li>둘을 '먹이사슬 연쇄' 규칙으로 묶은 작품은 상위 검색에서 확인되지 않음. 다만 Reus가 인접 시너지 갓 게임으로 가장 가깝다.</li>
+<li>진화·샌드박스형 생태 게임은 리뷰 반응이 갈리는 편(Equilibria 53%, Ecosystem 76%) → 목표가 분명한 퍼즐형이 유리하다는 신호로 해석(해석).</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ul>
+<li><strong>배치 전 예측 화살표 + 몇 턴 뒤 드러나는 실제 연쇄</strong>: 관찰형이 아닌 계획형 생태 퍼즐.</li>
+<li>타일(서식지)과 종 카드의 <strong>두 층 결정</strong>.</li>
+<li>결정적 계산이라 실패 원인을 도감·관계도로 되짚을 수 있음.</li>
+<li>섬마다 다른 생태 목표(산호섬은 해양 종 균형 등).</li>
+</ul>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>타일 배치 규칙 유사성</td>
+<td>대법원 2017다212095</td>
+<td>하</td>
+<td>육각 타일 잇기 원리만 사용, 타일 종류·퀘스트 체계·화풍은 독자 설계</td>
+</tr>
+<tr>
+<td>트레이드드레스</td>
+<td>UI 배치·아트 연상 금지</td>
+<td>하</td>
+<td>따뜻한 수채 마을 화풍과 구분되는 도감·박물화 스타일</td>
+</tr>
+<tr>
+<td>실존 생물 정보</td>
+<td>사실 정보는 저작권 대상 아님</td>
+<td>하</td>
+<td>생태 수치는 게임용 단순화임을 명시</td>
+</tr>
+<tr>
+<td>등급분류</td>
+<td>자체등급분류 설문(세부 확인 필요)</td>
+<td>하</td>
+<td>정확히 작성</td>
+</tr>
+<tr>
+<td>폰트·음원</td>
+<td>라이선스</td>
+<td>하</td>
+<td>출처 기록</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li><strong>재미 가설의 강도</strong>: 중상. 연쇄의 '아하' 순간은 분명하지만 시뮬레이션이 읽히지 않으면 무작위처럼 느껴질 위험.</li>
+<li><strong>유사작 밀도</strong>: 경쟁. 생태 복원·타일 배치 흥행작이 있고 조합은 다르다.</li>
+<li><strong>제작량</strong>: 중간. 종 아트 30~40개 + 밸런스 작업.</li>
+<li><strong>유통</strong>: 힐링·자연 태그, 연쇄 장면이 영상에 잘 담김.</li>
+<li><strong>1인 적합성</strong>: 중상. 서버 없음, 수치 패치로 대응 가능.</li>
+<li><strong>종합: B</strong> — 조합은 신선하지만 시뮬레이션 가독성이 성패를 가른다. 프로토타입에서 예측 화살표만으로 플레이어가 계획을 세울 수 있으면 A.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li><strong>엔진</strong>: Godot 4 (2D 또는 2.5D 육각 격자).</li>
+<li><strong>핵심 시스템</strong>: 육각 격자·변 매칭, 종 인접 그래프, 이산 개체군 갱신(결정적), 예측(한 턴 시뮬레이션을 복사본에서 실행), 다양성 지수.</li>
+<li><strong>데이터 주도</strong>: 종·서식지·사건·시나리오를 CSV/JSON으로. 밸런스는 스프레드시트에서 조정해 내보내기.</li>
+<li><strong>저장</strong>: 판 진행 스냅샷과 도감 로컬 저장, Steam 클라우드.</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>서버 없음. 예상 CS: &quot;멸종이 납득 안 됨&quot; → 관계도·로그 화면으로 원인을 보여 주는 기능이 곧 CS 감소책.</li>
+<li>밸런스 불만은 종 수치 데이터 패치로 비동기 대응.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>프로토타입(섬 1개) 테스트에서 테스터가 멸종 원인을 스스로 설명할 수 있는 비율 50% 미만이면 시뮬레이션 단순화, 재테스트에서도 미달이면 중단.</li>
+<li>'한 판 더' 비율 40% 미만이면 중단.</li>
+<li>데모 공개 후 스토어 방문 대비 위시리스트 전환율 8% 미만이면 범위 축소(시나리오 수 감축) 후 재평가.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/1593030/" target="_blank" rel="noopener noreferrer">Terra Nil — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/222730/" target="_blank" rel="noopener noreferrer">Reus — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1455840/" target="_blank" rel="noopener noreferrer">Dorfromantik — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/5548590/" target="_blank" rel="noopener noreferrer">Equilibria — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2447030/" target="_blank" rel="noopener noreferrer">Planetiles — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1133120/" target="_blank" rel="noopener noreferrer">Ecosystem — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1247370/" target="_blank" rel="noopener noreferrer">Food Chain — Steam</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.hotsiberians.rewild.tycoon.restore.ecosystems" target="_blank" rel="noopener noreferrer">Rewild: Ecosystems Tycoon — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.JZ.EcoBuilder" target="_blank" rel="noopener noreferrer">EcoBuilder — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.bistudios.biome" target="_blank" rel="noopener noreferrer">Biome - Ecosystem Sandbox — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.Romandy.Ecosystem" target="_blank" rel="noopener noreferrer">생태계: 정체된 진화 — Google Play</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G23_택배_허브.html">← G23. 택배 허브</a><a class="next" href="G25_동네_목욕탕.html">G25. 동네 목욕탕 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

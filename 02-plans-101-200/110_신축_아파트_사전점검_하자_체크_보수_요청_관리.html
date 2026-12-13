@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>110. 신축 아파트 사전점검 하자 체크·보수 요청 관리 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">2차 기획 100선 (101~200)</a> <span>/</span> <strong>110</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="110-신축-아파트-사전점검-하자-체크-보수-요청-관리">110. 신축 아파트 사전점검 하자 체크·보수 요청 관리</h1>
+<blockquote>
+<p>신축 아파트 입주 예정자가 공간별 체크리스트와 사진으로 사전점검 하자를 기록하고, 시공사 접수용 보고서와 보수 처리 진행을 관리하는 앱.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>생활 / 입주</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>신축 아파트 입주 예정자(사전점검 대행을 쓰지 않고 셀프 점검하려는 사람)</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android 앱 + 웹(PWA)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 3 · 운영 1)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 체크리스트 + 하자 20건 / 단지 1회 이용권 9,900원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 기획 (2026-11-24) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>111(입퇴실 사진), 109(임대 장부), 105(이사)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>신축 입주 전 사전점검은 하루 이틀뿐이고, 입주 예정자는 하자 확인 방법을 몰라 대행 업체를 쓰거나 인터넷 체크리스트를 인쇄해 간다. 점검 후에는 접수한 하자의 보수 여부를 추적하기 어렵다. 대행 이용률이 높아진 것은 개인이 점검 부담을 크게 느끼기 때문이고, 대행비가 20만~30만 원대여서 셀프 점검 수요가 생겼다.</p>
+<p><strong>왜 지금인가</strong>: 대행 이용률이 2022년 46.8%에서 2025년 8월 70.8%로 올랐고 대행비는 전용 84㎡ 기준 20만~30만 원대다. 반면 접수된 하자심사의 68.3%가 실제 하자로 판정되어 기록이 있을수록 유리하다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 입주 예정 단지가 있는 30~40대 가구(입주 2~3개월 전부터 사전점검일까지)</li>
+<li>페르소나 A — 36세 신혼 입주 예정자 '지훈': 사전점검 일정은 하루인데 점검 방법을 몰라 걱정</li>
+<li>페르소나 B — 41세 맞벌이 입주 예정자 '미경': 대행비를 아끼려고 셀프 점검, 접수 후 보수 확인이 번거로움</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>공간별(거실·침실·욕실·주방·현관·베란다) 체크리스트와 공종 가이드</li>
+<li>하자 사진 + 위치 표시 + 심각도, 오프라인 사용(점검 현장 통신 불안정)</li>
+<li>시공사·입주지원센터 접수용 PDF 보고서</li>
+<li>보수 요청·처리 상태 추적(처리 완료 사진)</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>입주 후 2차 점검과 하자보수 기간 알림</li>
+<li>같은 단지 입주민 공유(익명 통계)</li>
+<li>점검 장비 대여 체크리스트(수평계·콘센트 테스터)</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>단지·동호수 등록, 체크리스트 선택</li>
+<li>사전점검일에 항목별 확인·사진 기록</li>
+<li>보고서 생성 → 시공사 접수</li>
+<li>보수 처리 상태 갱신</li>
+<li>입주 후 재확인</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료: 체크리스트 + 하자 20건 기록</li>
+<li>단지 1회 이용권 9,900원: 무제한 기록, PDF 보고서, 처리 추적</li>
+<li>대행 대비 가격 우위(대행비 20만~30만 원대)로 구매 장벽 낮음</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>체크하우스 — 아파트 셀프 사전점검 체크리스트(iOS 앱)</td>
+<td>셀프 점검 체크리스트 앱이 이미 존재. 앱스토어 페이지에서 기능 세부는 확인하지 못함</td>
+</tr>
+<tr>
+<td>AI 사전점검 서비스(24시간 이용권 약 4만 원)</td>
+<td>사진을 하자 유형으로 자동 분류해 PDF 생성. 누수·단열·구조는 AI 한계가 지적됨(뉴데일리)</td>
+</tr>
+<tr>
+<td>사전점검 대행 업체</td>
+<td>전용 84㎡ 기준 20만~30만 원대. 전문 인력이 보지만 비용 부담</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>사전점검 대행 이용률 46.8%(2022) → 70.8%(2025.8), 인지율 67.4% → 81.4%(뉴데일리 2026.4)</li>
+<li>셀프점검 앱 사용 증가, 표면 마감 하자는 AI가 돕지만 누수·단열·구조는 한계(뉴데일리)</li>
+<li>하자심사 1만911건 중 68.3%가 실제 하자 판정(2021.1~2026.2) — 입주민 입증 부담이 큼</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>이미 앱이 있으므로 '체크리스트 + 보수 요청 추적'까지 이어지는 흐름으로 차별화(점검 한 번에 끝나지 않게)</li>
+<li>오프라인 우선·현장 한 손 조작 UX</li>
+<li>시즌성이 있어 단지별 1회 이용권으로 결제 장벽 낮추기</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>Android(Kotlin/Compose) + Room 오프라인 우선</li>
+<li>PDF: 앱 내 생성</li>
+<li>결제: Google Play Billing 소모성 상품(단지 이용권)</li>
+<li>보안: 사진은 기기 내 저장, 선택 백업</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>입주 예정 단지 커뮤니티 2곳에서 체크리스트 PDF 무료 배포</td>
+<td>다운로드 300회, 앱 관심 100명</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~5주</td>
+<td>체크리스트·사진·보고서</td>
+<td>입주 단지 3곳 사용</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>6~8주</td>
+<td>단지 이용권 유료화</td>
+<td>유료 전환 10%</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>9주~</td>
+<td>보수 처리 추적·2차 점검</td>
+<td>단지당 유료 30명</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>시즌성(입주 시즌에만 사용)</td>
+<td>단지별 1회 이용권 구조로 시즌 매출을 받고 입주 후 알림으로 재사용</td>
+</tr>
+<tr>
+<td>AI 판별 과신</td>
+<td>수동 확인 기본, 누수·구조는 전문가 확인 안내(범위 밝힘)</td>
+</tr>
+<tr>
+<td>경쟁 앱 선점</td>
+<td>보수 추적·오프라인 UX·가격으로 차별화</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>사전점검일 직전 단지 2곳에서 앱 관심 100명 미만이거나 유료 전환 3% 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://biz.newdaily.co.kr/site/data/html/2026/04/09/2026040900140.html" target="_blank" rel="noopener noreferrer">뉴데일리 — 사전점검 대행 이용률 71%, 셀프점검 수요↑(2026.4)</a></li>
+<li><a href="https://apps.apple.com/kr/app/id6746972974" target="_blank" rel="noopener noreferrer">체크하우스 — 아파트 셀프 사전점검 체크리스트(앱스토어)</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="109_소규모_임대인_월세_수금_만기_알림_장부.html">← 109. 소규모 임대인 월세 수금·만기 알림 장부</a><a class="next" href="111_입_퇴실_집_상태_사진_기록__보증금_분쟁_대비_.html">111. 입·퇴실 집 상태 사진 기록 (보증금 분쟁 대비) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

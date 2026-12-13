@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>E18. 1688·타오바오 소싱 마진 계산기 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">브라우저 애드온 50선</a> <span>/</span> <strong>E18</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-기능">3. 기능</a></li><li><a href="#4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</a></li><li><a href="#5-유사-서비스-분석">5. 유사 서비스 분석</a></li><li><a href="#6-차별화-포인트">6. 차별화 포인트</a></li><li><a href="#7-법률-리스크">7. 법률 리스크</a></li><li><a href="#8-사업화-가능성-평가">8. 사업화 가능성 평가</a></li><li><a href="#9-기술-구성">9. 기술 구성</a></li><li><a href="#10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</a></li><li><a href="#11-중단-kill-기준">11. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="e18-1688-타오바오-소싱-마진-계산기">E18. 1688·타오바오 소싱 마진 계산기</h1>
+<blockquote>
+<p>1688·타오바오 상품 페이지에서 위안화 원가에 중국 내 배송비·국제 배송(부피무게)·관부가세·쿠팡/스마트스토어 수수료·광고비를 더해, 판매가별 마진과 손익분기 판매가를 바로 보여 주는 셀러용 확장 프로그램.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>셀러·B2B</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>1688·타오바오에서 소싱해 쿠팡·스마트스토어에 파는 초보~중급 셀러, 구매대행 셀러</td>
+</tr>
+<tr>
+<td>지원 브라우저</td>
+<td>Chrome·Edge·Whale</td>
+</tr>
+<tr>
+<td>대상 사이트</td>
+<td>1688.com, taobao.com, tmall.com (추가: 알리바바닷컴 — 확인 필요)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 기본 마진(환율·수수료 기본값) / 프로 월 4,900원 또는 1회 29,000원: 부피무게·배대지 요금표, HS코드별 관세율 프리셋, 로켓그로스 입출고비, 광고비·반품률 반영, 후보 비교표 내보내기</td>
+</tr>
+<tr>
+<td>경쟁 강도</td>
+<td>경쟁</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>C</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 중 · 서버 없음(환율만 공개 API)</td>
+</tr>
+<tr>
+<td>락인</td>
+<td>중</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>E03, E19, E21</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<ul>
+<li>소싱 셀러는 &quot;이 상품을 쿠팡에 얼마에 올려야 남는가&quot;를 엑셀로 계산한다. 원가(위안화)·환율·중국 내 배송·국제 배송(실중량 vs 부피무게)·관세·부가세·플랫폼 수수료·광고비·반품이 얽혀 있어 실수가 잦다.</li>
+<li>이미 여러 도구가 일부를 해결한다:
+<ul>
+<li><strong>아이템스카우트 확장</strong>(약 30만 명): 1688·타오바오·티몰·알리바바 상품 마진 계산기와 1688 이미지 검색 포함. 무료회원은 확장 월 30회, 유료 플랜 무제한.</li>
+<li><strong>1688 직접구매 솔루션 어시스턴트</strong>: 위안화·환율 반영 원화 가격, 희망 판매가·수량·개당 무게 입력 시 예상 마진.</li>
+<li><strong>Chibiz 소싱·마진 어시스턴트</strong>: 원가·물류비·수수료 기반 마진(사용자 약 353명, 평가 1건).</li>
+<li><strong>쿠플러스</strong>(약 2만 명): 제트수수료 계산기·로켓그로스 계산기.</li>
+</ul>
+</li>
+<li>빈틈은 &quot;정확도&quot;다: 부피무게·배대지 요금 구간·HS코드별 관세율·로켓그로스 입출고비·광고비까지 반영한 손익분기 판매가를 한 번에 주는 도구는 확인되지 않았다. 다만 이 차이로 무료·묶음 도구를 이길 수 있는지가 의문이다.</li>
+</ul>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 쿠팡 로켓그로스·스마트스토어에 중국 소싱 상품을 올리는 1~3인 셀러</li>
+<li>페르소나 A — 부업 셀러 '동현': 퇴근 후 1688에서 후보 20개를 보는데 상품마다 엑셀에 옮겨 계산한다.</li>
+<li>페르소나 B — 구매대행 셀러 '지아': 타오바오 상품을 위탁으로 올리며 관부가세 면세 한도를 자주 헷갈린다.</li>
+</ul>
+<h2 id="3-기능">3. 기능</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>1688·타오바오 상품 페이지에서 가격(수량 구간별)·옵션·무게(표기 시) 추출</li>
+<li>마진 패널: 환율(공개 환율 API), 중국 내 배송비, 국제 배송비, 관세·부가세, 판매 채널 수수료(쿠팡·스마트스토어 프리셋 — 사용자 수정 가능) → 판매가 입력 시 마진·마진율, 목표 마진율 입력 시 손익분기 판매가</li>
+<li>계산 근거 펼쳐 보기(각 항목 금액)</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>부피무게 계산(가로·세로·높이 입력) + 사용자가 등록한 배대지 요금표 적용</li>
+<li>관세율 프리셋(사용자가 HS코드·관세율을 등록, 자주 쓰는 품목 저장)</li>
+<li>로켓그로스 입출고·보관 비용 입력 프리셋, 광고비(ACoS 가정)·반품률 반영</li>
+<li>후보 비교표: 상품 여러 개를 저장해 마진 순 정렬, XLSX 내보내기</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>E19 경쟁상품 모니터와 연결(경쟁 판매가 자동 입력)</li>
+<li>E21 상세페이지 이미지 저장·번역과 묶음</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>1688 상품 페이지 열기 → 마진 패널 자동 표시(기본값)</li>
+<li>수량·무게·채널 선택 → 판매가 슬라이더로 마진 확인</li>
+<li>&quot;후보 저장&quot; → 여러 상품 비교 → XLSX 내보내기</li>
+</ol>
+<p><strong>의존 관계</strong>: 후보 비교표는 필수의 계산 결과 저장에 의존. 로켓그로스 비용은 사용자 입력 프리셋에 의존(공식 요율표 자동 반영은 확인 필요).</p>
+<h2 id="4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>과금: 월 4,900원 또는 1회 29,000원(서버가 없어 1회 구매 가능).</li>
+<li>비용 구조(월 추정): 환율 API 무료 범위, 라이선스 검증 0~1만 원, 결제대행 수수료 약 3~5%</li>
+<li>손익분기: 고정비 약 1만 원 ÷ 4,900원 ≈ <strong>유료 3명</strong></li>
+<li>1차 목표 월 50만 원: 500,000 ÷ 4,900 ≈ <strong>유료 103명</strong>. 가정: 설치 5,200명 × 전환 2%</li>
+<li>확장 목표 월 300만 원: 3,000,000 ÷ 4,900 ≈ <strong>유료 613명</strong>. 가정: 설치 31,000명 × 전환 2% — 아이템스카우트(30만 명)·쿠플러스(2만 명)와 같은 시장에서 무료 대체재와 경쟁하며 도달해야 함</li>
+</ul>
+<h2 id="5-유사-서비스-분석">5. 유사 서비스 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>형태</th>
+<th>가격</th>
+<th>강점</th>
+<th>약점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>아이템스카우트 확장</td>
+<td>크롬 확장 + 웹</td>
+<td>무료(확장 월 30회) / 베이직·스탠다드·프리미엄(금액 확인 필요, 부가세 별도)</td>
+<td>약 30만 명, 1688·타오바오·티몰·알리바바 마진 계산기, 1688 이미지 검색, 키워드·판매량 분석 묶음</td>
+<td>평점 약 3.0(72건), 권한 범위 넓음, 계산 세부(부피무게·관세율) 확인 필요</td>
+</tr>
+<tr>
+<td>1688 직접구매 솔루션 어시스턴트</td>
+<td>크롬 확장</td>
+<td>확인 필요</td>
+<td>원화 가격, 희망 판매가·수량·무게 → 예상 마진, 쿠팡·네이버 이미지 검색</td>
+<td>수수료·관세 세부 반영 범위 확인 필요</td>
+</tr>
+<tr>
+<td>Chibiz 소싱·마진 어시스턴트</td>
+<td>크롬 확장</td>
+<td>확인 필요</td>
+<td>원가·물류비·수수료 기반 마진</td>
+<td>사용자 약 353명, 평가 1건</td>
+</tr>
+<tr>
+<td>쿠플러스(루비데이터랩)</td>
+<td>크롬 확장</td>
+<td>회원가입 필요(가격 확인 필요)</td>
+<td>약 2만 명, 1688 상품 수집, 제트수수료·로켓그로스 계산기, 경쟁사 수집</td>
+<td>평점 3.7(7건), 소싱 마진 통합 계산 여부 확인 필요</td>
+</tr>
+<tr>
+<td>Berrium</td>
+<td>크롬 확장(해외)</td>
+<td>확인 필요</td>
+<td>1688 전용 마진 계산</td>
+<td>한국 채널 수수료 미대응</td>
+</tr>
+<tr>
+<td>1688 Price Converter / AliPrice for 1688</td>
+<td>크롬 확장</td>
+<td>무료(확인 필요)</td>
+<td>통화 변환, 가격 이력</td>
+<td>마진 계산 없음</td>
+</tr>
+<tr>
+<td>크몽 마진 계산기 서비스</td>
+<td>유료 엑셀·프로그램</td>
+<td>유료(확인 필요)</td>
+<td>수수료·부가세·종합소득세 포함</td>
+<td>확장 아님, 수동 입력</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>셀러 도구 시장은 지불 의사가 확인된 시장이다(아이템스카우트 유료 플랜, 쿠플러스 회원제).</li>
+<li>그러나 마진 계산은 이미 큰 묶음 도구의 &quot;부가 기능&quot;으로 들어가 있다. 단독 계산기로 돈을 받기 어려운 구조.</li>
+</ul>
+<h3 id="크롬-웹스토어-직접-검색-보완-2026-12-01">크롬 웹스토어 직접 검색 보완 (2026-12-01)</h3>
+<p>검색어: 소싱 마진 / 1688 쿠팡 마진. 사용자 수는 스토어 표시값이고, &quot;미조회&quot;는 상세 페이지를 열지 않은 항목, &quot;표시 없음&quot;은 스토어에 수치가 없는 항목이다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>확장·서비스</th>
+<th>사용자 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>셀러마진 프로</td>
+<td>표시 없음</td>
+</tr>
+<tr>
+<td>Chibiz, Sellgent, 셀러싹, A88</td>
+<td>미조회</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>판정 영향</strong>: 동일 도구 다수. C 유지.</li>
+</ul>
+<h2 id="6-차별화-포인트">6. 차별화 포인트</h2>
+<ol>
+<li><strong>손익분기 판매가 역산</strong>: 목표 마진율 → 최소 판매가.</li>
+<li><strong>부피무게 + 배대지 요금표 + HS코드 관세율 프리셋</strong>: 계산 정확도로 승부.</li>
+<li><strong>서버 없음·가벼운 권한</strong>: 1688·타오바오 도메인만, 데이터 외부 전송 없음(대형 도구의 넓은 권한과 대비).</li>
+<li>1회 구매 옵션 — 구독 피로가 있는 부업 셀러 대상.</li>
+</ol>
+<ul>
+<li>한계: 1~3은 아이템스카우트가 기능을 추가하면 바로 따라잡힌다.</li>
+</ul>
+<h2 id="7-법률-리스크">7. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거(법령·판례·약관·스토어 정책)</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1688·타오바오 페이지 읽기</td>
+<td>사용자가 연 페이지를 사용자 본인 용도로 읽음. 서버 DB화 없음</td>
+<td>하</td>
+<td>서버 수집·저장 금지</td>
+</tr>
+<tr>
+<td>관세율·통관 정보 오류</td>
+<td>관세법상 품목분류는 세관 판단. 잘못된 관세율로 손해 주장</td>
+<td>중</td>
+<td>관세율은 사용자 입력 프리셋, &quot;관세사·세관 확인&quot; 표시. 자동 HS 분류 제공하지 않음</td>
+</tr>
+<tr>
+<td>플랫폼 수수료 오표시</td>
+<td>쿠팡·네이버 수수료 변경</td>
+<td>하</td>
+<td>기본값은 참고용, 사용자 수정 가능, 변경일 표시</td>
+</tr>
+<tr>
+<td>지식재산권</td>
+<td>소싱 상품의 상표·디자인 침해는 셀러 책임이지만 도구가 조장한다는 인식</td>
+<td>하</td>
+<td>브랜드 상품 경고 문구(상표 키워드)</td>
+</tr>
+<tr>
+<td>Limited Use</td>
+<td>크롬 웹스토어 사용자 데이터 정책</td>
+<td>하</td>
+<td>데이터 외부 전송 없음 명시</td>
+</tr>
+<tr>
+<td>유료 판매</td>
+<td>통신판매업 신고, 청약철회 고지</td>
+<td>하</td>
+<td>결제 화면 고지</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-사업화-가능성-평가">8. 사업화 가능성 평가</h2>
+<ul>
+<li>수요: 확인(여러 마진 계산 확장, 크몽 유료 서비스).</li>
+<li>지불 의사: 셀러 시장 전체는 있음. 단독 마진 계산기에는 낮음.</li>
+<li>유통 채널: 셀러 카페·유튜브 강의. 그러나 이 채널을 아이템스카우트·셀록홈즈가 이미 장악.</li>
+<li>경쟁: 유료 묶음 도구 + 무료 단일 도구가 모두 존재(경쟁).</li>
+<li>플랫폼 의존: 1688·타오바오 화면 구조(로그인 벽 강화 시 영향).</li>
+<li><strong>종합: C</strong> — 수요는 있지만 핵심 기능이 대형 묶음 도구의 부가 기능으로 이미 제공된다. 단독 사업보다 E03·E21과 묶은 &quot;중국 소싱 키트&quot;의 한 모듈이 현실적.</li>
+</ul>
+<h2 id="9-기술-구성">9. 기술 구성</h2>
+<ul>
+<li>Manifest V3. content script: 1688·타오바오 가격 구간·옵션·무게 파싱, 패널 삽입.</li>
+<li>계산: 순수 클라이언트 JS. 환율은 공개 환율 API(이용 조건 확인 필요)를 service worker에서 조회·캐시.</li>
+<li>저장: 프리셋·후보 목록 <code>chrome.storage.local</code>, XLSX는 SheetJS.</li>
+<li>서버: 없음(라이선스는 Lemon Squeezy 라이선스 API).</li>
+</ul>
+<h2 id="10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</h2>
+<ul>
+<li>장애 시 영향: 파싱 실패 시 사용자가 원가를 직접 입력하면 계산은 계속 가능(피해 작음).</li>
+<li>비동기 대응: 셀렉터 원격 설정, 수수료 기본값 원격 갱신.</li>
+<li>CS 원인: &quot;수수료가 실제와 다르다&quot;는 문의 — 모든 값이 사용자 수정 가능하도록 해 CS를 줄인다.</li>
+<li>락인: 배대지 요금표·관세율·수수료 프리셋, 후보 목록(중).</li>
+</ul>
+<h2 id="11-중단-kill-기준">11. 중단(Kill) 기준</h2>
+<ul>
+<li>설치 2,000명 이상에서 프로 전환 1% 미만</li>
+<li>무료 사용자 중 추가 기능(부피무게·프리셋) 사용 비율 20% 미만(정확도 차별화가 안 먹힘)</li>
+<li>아이템스카우트 무료 범위에서 동일 수준 계산 제공</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://extscope.org/extension/ecmeogcbcoalojmkfkmancobmiahaigg" target="_blank" rel="noopener noreferrer">아이템스카우트 확장(extscope)</a></li>
+<li><a href="https://itemscout.io/pricing" target="_blank" rel="noopener noreferrer">아이템스카우트 요금 안내</a></li>
+<li><a href="https://docs.channel.io/1688-solution/ko/articles/1688-%EC%A7%81%EC%A0%91%EA%B5%AC%EB%A7%A4-%EC%86%94%EB%A3%A8%EC%85%98-%EC%96%B4%EC%8B%9C%EC%8A%A4%ED%84%B4%ED%8A%B8-dc819c3c" target="_blank" rel="noopener noreferrer">1688 직접구매 솔루션 어시스턴트 안내</a></li>
+<li><a href="https://chromeboard.com/extension/chibiz-%EC%86%8C%EC%8B%B1%C2%B7%EB%A7%88%EC%A7%84-%EC%96%B4%EC%8B%9C%EC%8A%A4%ED%84%B4%ED%8A%B8-fbinjoppmfjmpgnpidopejjhgdnmbaka" target="_blank" rel="noopener noreferrer">Chibiz 소싱·마진 어시스턴트(chromeboard)</a></li>
+<li><a href="https://chromewebstore.google.com/detail/couplus/fdfjeigdbhekohnmjbggdcjomicdcjbp" target="_blank" rel="noopener noreferrer">COUPLUS (Chrome 웹스토어)</a></li>
+<li><a href="https://chromewebstore.google.com/detail/berrium/agnnpbicoilhecnlebahafpfmkneadhf" target="_blank" rel="noopener noreferrer">Berrium</a></li>
+<li><a href="https://chromewebstore.google.com/detail/1688-price-converter/adgdmlamgoopbejepfgeanmbpiiiphlk?hl=en-US" target="_blank" rel="noopener noreferrer">1688 Price Converter</a></li>
+<li><a href="https://chrome.google.com/webstore/detail/lenipkahddombkldhfmcnnjakmcepdlk" target="_blank" rel="noopener noreferrer">AliPrice Shopping Assistant for 1688</a></li>
+<li><a href="https://kmong.com/gig/446052" target="_blank" rel="noopener noreferrer">크몽 마진 계산기 서비스</a></li>
+<li><a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use" target="_blank" rel="noopener noreferrer">크롬 웹스토어 Limited Use 정책</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="E17_해외_쇼핑몰_배대지_자동_입력_한국_배송_가능_여부.html">← E17. 해외 쇼핑몰 배대지 자동 입력·한국 배송 가능 여부</a><a class="next" href="E19_쿠팡_경쟁상품_모니터_셀러용.html">E19. 쿠팡 경쟁상품 모니터(셀러용) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>153. 생활체육 리그·대진표 운영 (배드민턴·탁구) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">2차 기획 100선 (101~200)</a> <span>/</span> <strong>153</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="153-생활체육-리그-대진표-운영-배드민턴-탁구">153. 생활체육 리그·대진표 운영 (배드민턴·탁구)</h1>
+<blockquote>
+<p>배드민턴·탁구·테니스·풋살 동호회 총무가 참가자 등록, 급수별 조 편성, 리그·토너먼트 대진표, 코트 배정, 점수 입력과 순위표를 한 번에 운영하는 대회 운영 도구.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>생활체육 B2B+B2C</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>동호회 자체 대회·월례회를 여는 배드민턴·탁구·테니스·풋살 총무와 소규모 대회 운영자</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>웹(PWA) + 현장 모바일</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●○○ <strong>3/5</strong> (개발 3 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 참가 16명 / 대회당 4,900원 또는 동호회 월 9,900원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 기획 (2026-11-24) — A · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>079(시참 대회), 147(보드게임 전적), 160(소모임 호스트)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>동호회 월례회와 소규모 대회는 총무가 엑셀·종이로 조 편성하고 대진표를 그린다. 급수·성별·복식 파트너 조건이 있고, 코트 수·시간 제한 때문에 경기 순서를 계속 바꾼다. 경기 결과를 받아 순위를 즉석에서 계산하는 일이 번거롭고 오류가 나기 쉽다. 전문 대회 시스템은 크고 비싸다.</p>
+<p><strong>왜 지금인가</strong>: 생활체육 동호인이 많고(문체부 조사에서 걷기·보디빌딩·등산 다음 종목군 참여) 동호회가 자체 대회를 여는 문화가 있다. 대회 1회 단위 결제가 가능해 지불 장벽이 낮다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 동호회 자체 대회·월례회를 운영하는 총무와 소규모 대회 주최자</li>
+<li>페르소나 A — 45세 배드민턴 동호회 총무 '병철': 월례회 대진표를 엑셀로 짜고 코트 배정을 현장에서 수정</li>
+<li>페르소나 B — 38세 탁구 클럽 운영자 '은영': 급수별 리그 순위를 경기 후 수기로 계산</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>참가자 등록(이름·급수·성별·파트너)과 조 편성(급수 균형·성별 혼합 옵션)</li>
+<li>리그전·토너먼트·혼합 방식 대진표 자동 생성과 코트·시간 배정</li>
+<li>점수 입력(현장 모바일)과 실시간 순위표 링크</li>
+<li>대회 결과 PDF·이미지(우승·입상) 내보내기</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>랭킹 포인트(시즌 누적)</li>
+<li>참가비 입금 확인</li>
+<li>대회 일정 공지·참석 투표</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>대회 만들기·참가자 등록</li>
+<li>조 편성·대진표 생성</li>
+<li>경기 중 점수 입력</li>
+<li>순위표 링크 공유</li>
+<li>결과 이미지 공유</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료: 참가 16명</li>
+<li>대회당 4,900원 또는 동호회 월 9,900원: 인원 무제한, 순위표 링크, 내보내기</li>
+<li>손익분기 추정: 서버비 월 3만 원 기준 유료 4곳</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>대회 운영 전문 시스템(체육회·협회 시스템)</td>
+<td>공식 대회용. 소규모 동호회에는 과하고 접근이 어려움(지식 기반)</td>
+</tr>
+<tr>
+<td>범용 토너먼트 생성기(웹 도구)</td>
+<td>대진표 생성 중심, 코트 배정·급수 조 편성·점수 현장 입력 흐름은 약함(지식 기반)</td>
+</tr>
+<tr>
+<td>엑셀·종이 대진표</td>
+<td>현재 방식</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>생활체육 참여 종목은 걷기·보디빌딩·등산 순으로 많고 구기 동호회 수요가 별도로 있음(문체부 국민 9,000명 조사 보도)</li>
+<li>동호회 자체 대회는 총무가 수작업으로 운영하는 경우가 많다는 점은 인터뷰 검증 필요</li>
+<li>배드민턴·탁구 동호인 수와 시장 규모는 이번 조사에서 확인하지 못함</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>대진표 생성 + 코트 배정 + 현장 점수 입력 + 순위 링크를 한 흐름으로</li>
+<li>급수·성별 조건 조 편성을 규칙 기반으로 자동화</li>
+<li>대회 1회 결제로 총무의 구매 장벽 낮춤</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>웹 PWA: Next.js + Supabase(Realtime 순위표)</li>
+<li>대진표 알고리즘: 라운드로빈·싱글/더블 엘리미네이션·스위스 방식</li>
+<li>결제: 토스페이먼츠</li>
+<li>보안: 참가자 이름·급수만 수집</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>동호회 6곳 월례회에 대진표 대행 제공</td>
+<td>실제 사용 후 재요청 4곳</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~6주</td>
+<td>등록·조 편성·대진표·점수·순위표</td>
+<td>대회 20회</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>7~9주</td>
+<td>대회당·동호회 구독</td>
+<td>유료 전환 15%</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>10주~</td>
+<td>시즌 랭킹·참가비</td>
+<td>유료 동호회 60곳</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>종목별 규칙 차이</td>
+<td>배드민턴·탁구 우선, 규칙은 주최자가 설정</td>
+</tr>
+<tr>
+<td>현장 입력 오류·분쟁</td>
+<td>점수 수정 이력 기록</td>
+</tr>
+<tr>
+<td>79번과 중복</td>
+<td>79번(스트리머 시참 대회)과 대진표 엔진 공유</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>동호회 6곳 중 4곳 미만이 재요청하거나 유료 전환 5% 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.mt.co.kr/sports/2026/01/19/2026011912100485038" target="_blank" rel="noopener noreferrer">머니투데이 — 문체부 국민 9,000명 생활체육 조사(걷기·보디빌딩·등산 순)</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="152_핸드메이드_작품_원가_판매가_계산.html">← 152. 핸드메이드 작품 원가·판매가 계산</a><a class="next" href="154_만성질환_반려동물_투약_수액_식이_기록.html">154. 만성질환 반려동물 투약·수액·식이 기록 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

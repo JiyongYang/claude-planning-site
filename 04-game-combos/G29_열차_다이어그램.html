@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G29. 열차 다이어그램 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G29</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g29-열차-다이어그램">G29. 열차 다이어그램</h1>
+<blockquote>
+<p>가로축은 시간, 세로축은 역인 열차 운행 다이어그램 위의 선을 끌어 옮겨, 단선 구간에서 열차가 부딪히지 않게 엇갈림을 짜고 승객들의 환승 사연까지 이어 주는 그래프 편집 퍼즐.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>퍼즐 / 그래프 편집 + 짧은 서사</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>열차 운행 다이어그램(시간-거리 그래프) 편집 퍼즐 + 승객 이야기 + 제약: 단선 구간에서는 역(교행 가능 역)에서만 선이 교차할 수 있음</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>둘 다 — 선을 끌어 옮기는 조작은 마우스·터치 모두 자연스럽다. Steam 우선, 태블릿·모바일 포트</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>논리 퍼즐(그래프·배치형) 선호층, 철도·시간표를 좋아하는 마니아, 잔잔한 이야기 퍼즐 선호층</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>Steam 프리미엄 $6.99 / 모바일 무료 체험(첫 노선) 후 전체 해금 5,900원</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●○○○ 2/5 (코드 3 · 아트 1 · 콘텐츠 3)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>틈새 (다이어그램은 관제 시뮬 안에 있으나 편집 퍼즐로는 상위 검색에서 확인 안 됨 — 상위 결과만 본 한계)</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>A (우선 검증)</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G02, G22, G28</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>열차 운행 다이어그램(시간-거리 그래프): 열차 = 선, 기울기 = 속도, 수평 구간 = 정차</td>
+<td>실제 철도 운행 계획 기법(공공 기법)</td>
+<td>플레이어가 선을 좌우로 끌어 출발 시각을 바꾸고, 정차를 늘리거나 줄여 선의 모양을 바꾼다. 단선 구간 교차는 교행역에서만 허용</td>
+<td>특정 노선·실제 시간표, 기존 다이어그램 편집 소프트웨어 UI</td>
+</tr>
+<tr>
+<td>손으로 설계한 논리 퍼즐 판(제약 + 유일해 지향)</td>
+<td>논리 퍼즐 일반</td>
+<td>판마다 제약(열차 수, 단선 구간, 차량 수, 승객 요청)이 주어지고 해법은 여러 개 가능, 효율 점수로 비교</td>
+<td>특정 퍼즐 게임의 규칙·판 구성</td>
+</tr>
+<tr>
+<td>승객 요청이 서사가 되는 구조</td>
+<td>짧은 서사 퍼즐 일반</td>
+<td>승객의 요청(예: &quot;10시 전에 장터역 도착&quot;, &quot;막차와 버스 환승&quot;)이 제약이자 이야기. 풀면 그 승객의 짧은 장면이 열림</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>다이어그램은 한 장의 그래프에 '하루 전체 운행'이 담겨 있어, 선 하나를 옮기면 다른 선과의 충돌이 즉시 보이는 시각적 퍼즐이 된다.</li>
+<li>철도 관제 시뮬은 실시간 조작이 중심이라 진입 장벽이 높은데, 정지된 그래프 편집 퍼즐은 누구나 천천히 생각할 수 있다.</li>
+<li>승객 요청이 추상적인 선에 사람의 얼굴을 붙이고, &quot;할머니를 장날에 맞춰 보내 드리자&quot; 같은 목표가 생긴다.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간(초 단위)</strong>: 열차 선을 끌어 출발을 5분 늦춤 → 단선 구간에서 다른 선과 교차하는 지점이 빨갛게 표시 → 교행역에서 정차를 2분 늘려 교차점을 역으로 옮김 → 초록.</li>
+<li><strong>한 판(노선 하루, 5~15분)</strong>: 주어진 열차 4~10편의 선을 배치. 모든 제약(충돌 없음·차량 회차 시간·승객 요청)을 만족하면 '운행 확인' 재생(지도 위로 열차가 다이어그램 커서와 동기화되어 달림). 효율 점수(차량 수·총 대기 시간).</li>
+<li><strong>판과 판 사이(메타)</strong>: 노선마다 퍼즐 8~12판. 같은 승객이 여러 판에 걸쳐 등장하는 연작 이야기. 새 규칙 해금(복선 구간, 급행 추월, 차량 회차, 화물열차).</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>첫 노선: 산골 단선 5개 역. 다이어그램에 완행 2편의 선이 겹쳐 있다.</li>
+<li>아래에서 올라오는 선과 위에서 내려오는 선이 3번째와 4번째 역 사이(단선)에서 교차 → 빨간 표시.</li>
+<li>위쪽 열차를 끌어 출발을 10분 늦추자 교차점이 3번째 역(교행 가능 역) 위로 옮겨져 초록이 된다.</li>
+<li>승객 요청 카드: &quot;장터역에 9시 전 도착(할머니, 장날)&quot;. 아래쪽 열차의 장터역 도착이 9시 5분.</li>
+<li>아래쪽 열차의 1번째 역 정차를 1분 줄이고 출발을 4분 당긴다. 그러자 차량 회차 시간(종점 도착 후 10분)이 부족해진다는 경고.</li>
+<li>차량을 1대 더 쓰는 대신, 위쪽 열차 출발을 다시 조정해 회차를 맞춘다.</li>
+<li>운행 확인 재생: 지도 위로 두 열차가 3번째 역에서 비켜 가고, 할머니가 장터역에 내리는 짧은 장면이 열린다. 효율 별 3개.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>다이어그램 편집 화면(시간 축·역 축, 선 끌기, 정차 늘이기·줄이기)</li>
+<li>제약 검사기(단선 교차, 교행역, 회차 시간, 승객 요청)</li>
+<li>운행 확인 재생(단순 노선 지도 + 커서 동기화)</li>
+<li>퍼즐 판 데이터, 효율 점수, 노선 2개(퍼즐 20판 내외), 저장</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>복선·급행 추월·화물열차 규칙</li>
+<li>승객 연작 이야기와 장면</li>
+<li>실행 취소·되돌리기 이력, 힌트</li>
+<li>같은 판 다른 해법 비교(로컬 기록 히스토그램)</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>퍼즐 에디터와 창작마당 공유</li>
+<li>온라인 해법 히스토그램(서버 필요)</li>
+<li>다국어</li>
+<li>의존 관계: 선 편집 → 제약 검사 → 운행 재생 → 퍼즐 데이터 → 효율 점수 → 새 규칙 → 승객 서사 → 에디터·히스토그램</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li><strong>1인 제작 가능성</strong>: 매우 높음. 핵심 화면이 선 그래프라 아트가 거의 필요 없다.</li>
+<li><strong>절차 생성·데이터 주도</strong>: 판 = 역 목록·구간 종류·열차 목록·요청 목록 데이터. 판 생성 보조 도구(해가 존재하는지 자동 검사하는 솔버)를 만들어 퍼즐 제작 속도를 높인다.</li>
+<li><strong>수작업</strong>: 퍼즐 60~80판 설계(가장 큰 작업), 승객 장면(짧은 일러스트 또는 텍스트 + 실루엣).</li>
+<li><strong>외주 후보</strong>: 노선별 대표 일러스트 몇 장, 스토어 캡슐.</li>
+<li><strong>이전 기획과의 구분</strong>: '마을버스 노선'(공간 노선 설계)과 달리 시간 축 위의 일정 편집 퍼즐이다.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li><strong>가격</strong>: Steam $6.99 / 모바일 5,900원. 근거: 논리 퍼즐 소품 가격대, 레일바운드(모바일 유료 퍼즐), 철도관제 시뮬레이터 ₩27,000·鉄道運行管理シミュレーション ₩14,000(본격 시뮬은 더 비쌈).</li>
+<li><strong>1장당 순수입(가정)</strong>:
+<ul>
+<li>Steam: $6.99 × 0.75 = $5.24 → 부가세 10% 제외 $4.77 → 수수료 30% 제외 $3.34 → 약 <strong>4,670원</strong>.</li>
+<li>Google Play: 5,900원 ÷ 1.1 = 5,364원 → 수수료 15% 제외 → 약 <strong>4,560원</strong>.</li>
+</ul>
+</li>
+<li><strong>1차 목표(누적 600만 원)</strong>: Steam만 약 <strong>1,290장</strong> / 모바일만 약 <strong>1,320건</strong>.</li>
+<li><strong>확장 목표(누적 3,600만 원)</strong>: Steam만 약 <strong>7,710장</strong> / 모바일만 약 <strong>7,900건</strong>.</li>
+<li><strong>판매량 가정(가정)</strong>: Steam 위시리스트 × 0.3~0.5 → 1차 약 2,600~4,300, 확장 약 15,400~25,700. 철도 마니아 커뮤니티(국내·일본)의 입소문을 가정하되, 일반 퍼즐층 확장이 확장 목표의 조건.</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>鉄道運行管理シミュレーターPro (Railway Dispatcher Pro)</td>
+<td>Steam</td>
+<td>긍정적 94% · 17</td>
+<td>CTC 관제석에서 다이어그램을 읽고 보류·지연 출발·회차로 운전정리</td>
+<td>실시간 관제 시뮬, 다이어그램은 '읽는' 도구. 퍼즐·서사 아님. 가격 ₩33,500</td>
+</tr>
+<tr>
+<td>鉄道運行管理シミュレーション</td>
+<td>Steam</td>
+<td>긍정적 92% · 13</td>
+<td>신호기 조작으로 시간표 준수</td>
+<td>역 구내 본격 시뮬</td>
+</tr>
+<tr>
+<td>철도관제 시뮬레이터 (Rail Route)</td>
+<td>Steam</td>
+<td>매우 긍정적 88% · 2,457</td>
+<td>철도 네트워크 설계·관제</td>
+<td>실시간 관제·자동화, 그래프 편집 퍼즐 아님</td>
+</tr>
+<tr>
+<td>Train Valley 2</td>
+<td>Steam</td>
+<td>매우 긍정적 90% · 2,405</td>
+<td>열차 일정·선로 퍼즐</td>
+<td>선로 건설 + 실시간 출발 관리</td>
+</tr>
+<tr>
+<td>Hmmsim Metro</td>
+<td>Steam</td>
+<td>매우 긍정적 91% · 1,831</td>
+<td>철도 소재</td>
+<td>운전 시뮬</td>
+</tr>
+<tr>
+<td>레일바운드</td>
+<td>Google Play</td>
+<td>(확인 필요)</td>
+<td>철도 퍼즐</td>
+<td>선로 잇기 공간 퍼즐</td>
+</tr>
+<tr>
+<td>Rail Dispatch: 기차 시뮬레이터</td>
+<td>Google Play</td>
+<td>다운로드 1만+</td>
+<td>관제</td>
+<td>실시간 관제</td>
+</tr>
+<tr>
+<td>기차 선로 퍼즐 류(Train Tracks Puzzle 등)</td>
+<td>Google Play</td>
+<td>(확인 필요)</td>
+<td>철도 퍼즐</td>
+<td>선로 연결 퍼즐</td>
+</tr>
+<tr>
+<td>Stellwerk</td>
+<td>itch.io</td>
+<td>(확인 필요)</td>
+<td>신호·시간표 퍼즐(데모)</td>
+<td>신호 설비 배치형, 다이어그램 편집 아님</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li><strong>Steam &quot;train timetable&quot;</strong>: 鉄道運行管理シミュレーターPro(94%·17), PrimeRailControl, 鉄道運行管理シミュレーション(92%·13), 철도관제 시뮬레이터(88%·2,457), Train Station Staff Simulator(62%·16), OshiYa: 혼돈의 역.</li>
+<li><strong>Steam &quot;train diagram&quot;</strong>: Hmmsim Metro(91%·1,831), 鉄道運行管理シミュレーターPro, Card Train(카드 게임).</li>
+<li><strong>Steam &quot;railway dispatcher&quot;</strong>: 위 관제 시뮬 2종, 철도관제 시뮬레이터, Train Valley World(69%·254), 철도를 다시 위대하게(51%·85).</li>
+<li><strong>Steam &quot;train scheduling puzzle&quot; / &quot;timetable puzzle&quot;</strong>: Train Valley 2(90%·2,405), 철도관제 시뮬레이터. 다이어그램 편집 퍼즐은 상위에서 확인 안 됨.</li>
+<li><strong>Google Play &quot;열차 시간표&quot;</strong>: 실제 시간표 조회 앱만(코레일, SRT 등).</li>
+<li><strong>Google Play &quot;train timetable puzzle&quot;</strong>: 기차 선로 퍼즐, Train Tracks Puzzle, 레일바운드, Railjoin, Logic Train 등 — 모두 공간 선로 퍼즐.</li>
+<li><strong>Google Play &quot;railway dispatcher&quot; / &quot;train schedule game&quot;</strong>: Rail Dispatch(1만+), Train Dispatcher, 페이퍼 트레인, Train Station 3 등 관제·경영.</li>
+<li><strong>웹 검색(보조 1회)</strong>: 다이어그램 편집 '게임'은 찾지 못함. 실무용 다이어그램 편집기(Sujitaro, Paiagram)와 itch.io 신호 퍼즐 Stellwerk(데모)만 확인.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>일본 개발자의 관제 시뮬이 다이어그램을 핵심 도구로 쓰고 있어 '다이어그램 = 게임 재료'라는 근거가 있으나, 리뷰 수가 적어 본격 시뮬 수요는 작다.</li>
+<li>철도 퍼즐(선로 잇기)은 모바일에 다수 → 철도 + 퍼즐 수요는 넓다.</li>
+<li>다이어그램 편집을 '퍼즐'로 다듬은 작품은 상위 검색에서 확인되지 않음.</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ul>
+<li><strong>시간 축 위에서 푸는 퍼즐</strong>: 공간 선로 퍼즐과 달리 선의 '기울기·평평함·교차'가 규칙.</li>
+<li>본격 관제 시뮬의 실시간 압박 없이 <strong>천천히 생각하는 정지 퍼즐</strong>.</li>
+<li><strong>승객 요청 = 제약 = 이야기</strong>: 선 하나를 맞추면 한 사람의 하루가 열림.</li>
+<li>운행 확인 재생에서 그래프와 지도가 동기화되는 시각적 보상.</li>
+</ul>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>다이어그램 기법</td>
+<td>공공 기법·사실 정보는 저작권 대상 아님</td>
+<td>하</td>
+<td>실제 노선 시간표를 그대로 옮기지 않고 가상 노선만 사용</td>
+</tr>
+<tr>
+<td>규칙 유사성</td>
+<td>대법원 2017다212095</td>
+<td>하</td>
+<td>기존 관제 시뮬의 UI·시나리오를 참고하지 않음</td>
+</tr>
+<tr>
+<td>실존 철도 회사·노선명·차량 디자인</td>
+<td>상표·디자인</td>
+<td>하</td>
+<td>가상 회사·가상 역명·가상 차량</td>
+</tr>
+<tr>
+<td>등급분류</td>
+<td>자체등급분류 설문(세부 확인 필요)</td>
+<td>하</td>
+<td>정확히 작성</td>
+</tr>
+<tr>
+<td>폰트·음원</td>
+<td>라이선스</td>
+<td>하</td>
+<td>출처 기록</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li><strong>재미 가설의 강도</strong>: 중상~강. 선을 옮기면 충돌이 즉시 보이는 구조는 직관적이다. 다만 '시간-거리 그래프'를 처음 보는 사람이 바로 이해하는지가 핵심 위험.</li>
+<li><strong>유사작 밀도</strong>: 틈새. 관제 시뮬과 철도 퍼즐은 있으나 다이어그램 편집 퍼즐은 확인되지 않음.</li>
+<li><strong>제작량</strong>: 적음(아트 최소). 퍼즐 설계 시간이 주 비용이며 솔버로 줄일 수 있다.</li>
+<li><strong>유통</strong>: 철도 마니아 커뮤니티에 강하게 꽂힐 수 있음. 일반 퍼즐층에는 튜토리얼 품질이 관건.</li>
+<li><strong>1인 적합성</strong>: 매우 높음. 서버 없음, 퍼즐 데이터 패치로 비동기 대응.</li>
+<li><strong>종합: A</strong> — 1인 직장인 개발자에게 가장 잘 맞는 범위. 첫 검증은 &quot;그래프를 처음 보는 사람이 튜토리얼 3판 안에 규칙을 이해하는가&quot;.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li><strong>엔진</strong>: Godot 4 (2D 벡터 선 렌더링, PC·모바일 동시 빌드).</li>
+<li><strong>핵심 시스템</strong>: 다이어그램 모델(열차 = 역별 도착·출발 시각 목록), 선 편집(전체 평행 이동·구간 정차 조정), 제약 검사기(구간 점유 겹침 검사), 솔버(퍼즐 제작용, 해 존재 확인), 운행 재생.</li>
+<li><strong>데이터 주도</strong>: 노선(역·구간 종류·교행 가능 여부), 열차, 요청, 점수 기준을 JSON. 퍼즐 에디터 겸 개발 도구를 처음부터 만든다.</li>
+<li><strong>저장</strong>: 판별 최고 해법·진행 로컬 저장, Steam 클라우드 / Google Play 백업.</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>서버 없음. 예상 CS: &quot;해가 없는 판&quot; 신고 → 솔버로 사전 검증해 예방, 발생 시 데이터 패치.</li>
+<li>규칙 이해 문의 → 인게임 규칙 카드·튜토리얼 개선으로 대응.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>튜토리얼 3판 후 규칙(교차 금지·교행역)을 스스로 설명할 수 있는 테스터 비율 60% 미만이면 표현 재설계, 재테스트 미달 시 중단.</li>
+<li>프로토타입(퍼즐 10판) '한 판 더' 비율 50% 미만이면 중단.</li>
+<li>데모 공개 후 스토어 방문 대비 위시리스트 전환율 10% 미만이면 모바일 전용 소품으로 범위 축소.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/4932180/" target="_blank" rel="noopener noreferrer">鉄道運行管理シミュレーターPro - Railway Dispatcher Pro — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4282480/" target="_blank" rel="noopener noreferrer">鉄道運行管理シミュレーション — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1124180/" target="_blank" rel="noopener noreferrer">철도관제 시뮬레이터 — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/602320/" target="_blank" rel="noopener noreferrer">Train Valley 2 — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1591420/" target="_blank" rel="noopener noreferrer">Hmmsim Metro — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2244470/" target="_blank" rel="noopener noreferrer">Train Valley World — Steam</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.Afterburn.Railbound" target="_blank" rel="noopener noreferrer">레일바운드 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.raildispatch.bohumin" target="_blank" rel="noopener noreferrer">Rail Dispatch: 기차 시뮬레이터 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.alexuvarov.traintracks" target="_blank" rel="noopener noreferrer">Train Tracks Puzzle — Google Play</a></li>
+<li><a href="https://tilcob.itch.io/stellwerk" target="_blank" rel="noopener noreferrer">Stellwerk — itch.io</a></li>
+<li><a href="https://www5b.biglobe.ne.jp/~t_sawa/SujitaroManual/MultiLanguage/En/Manual/index.html" target="_blank" rel="noopener noreferrer">Sujitaro Manual (다이어그램 편집기)</a></li>
+<li><a href="https://wensimehrp.github.io/Paiagram/nightly/docs" target="_blank" rel="noopener noreferrer">Paiagram docs (다이어그램 편집 도구)</a></li>
+<li><a href="https://www.kth.se/social/upload/513747a2f276547678c10f2f/Railway%20timetables%202012.pdf" target="_blank" rel="noopener noreferrer">Railway timetables 강의 자료 — KTH</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G28_야시장_동선.html">← G28. 야시장 동선</a><a class="next" href="G30_단_한_시즌_감독.html">G30. 단 한 시즌 감독 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

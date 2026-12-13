@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G38. 한 버튼 등반 (가칭) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G38</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g38-한-버튼-등반-가칭">G38. 한 버튼 등반 (가칭)</h1>
+<blockquote>
+<p>등반가의 빈 팔이 메트로놈처럼 저절로 흔들린다. 버튼 하나를 떼는 순간 그 방향의 홀드를 잡는다. 매 판 바뀌는 바람과 비가 흔들림을 비틀어 놓는 원버튼 물리 등반.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>원버튼 물리 액션 / 등반 (가벼운 로그라이트)</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>원버튼 타이밍 조작(원버튼 게임 일반) + 손잡이를 잡고 오르는 물리 등반(등반 물리 게임 계열) + 제약: 매 판 날씨(바람 방향·세기, 비 = 미끄러움, 추위 = 악력 감소)가 바뀌고, 앵커(체크포인트)는 개수 제한</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>둘 다 — 원버튼이라 모바일 터치와 PC 키 하나가 같은 경험. Steam 프리미엄 우선, 모바일 유료 이식</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>짧은 도전형 게임 유저, 스트리머·시청자, &quot;어려운 등반&quot; 장르 팬 중 덜 가혹한 버전을 원하는 층</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>Steam $4.99 / 모바일 ₩3,300 프리미엄</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●○○○ 2/5 (코드 2 · 아트 2 · 콘텐츠 2)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음(데일리 산은 날짜 시드로 오프라인)</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>포화</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>C</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G31(엄지 하나 조작), G40(물리 궤도 + 매 판 변수)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>버튼 하나, 누르기/떼기 타이밍만</td>
+<td>원버튼 게임 일반</td>
+<td>누르는 동안 팔이 길어지고(손 뻗기), 떼는 순간 그 각도에서 홀드를 잡는다</td>
+<td>특정 작품의 캐릭터·레벨·연출</td>
+</tr>
+<tr>
+<td>손으로 붙잡고 몸을 끌어올리는 물리 등반</td>
+<td>등반 물리 게임 계열(A Difficult Game About Climbing 등)</td>
+<td>양손 조작 대신 &quot;자동 진자 팔 + 버튼 하나&quot;. 놓치면 마지막 앵커까지 미끄러진다(처음으로 돌아가지 않음)</td>
+<td>특정 작품의 산 지형·캐릭터·도구·처벌 구조</td>
+</tr>
+<tr>
+<td>차지 점프와 낙하의 긴장</td>
+<td>수직 점프 등반 게임 계열(Jump King 등)</td>
+<td>낙하 대신 &quot;미끄러짐&quot; — 앵커 덕분에 손실이 한정됨</td>
+<td>레벨·캐릭터·고유 낙하 구조</td>
+</tr>
+<tr>
+<td>매 판 바뀌는 환경 변수</td>
+<td>로그라이트 일반</td>
+<td>산은 날짜 시드로 생성, 날씨 예보 카드 3장 중 하나를 골라 출발</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>어려운 등반 장르는 조작 학습이 가혹해 소수만 즐긴다. 원버튼으로 입력을 단순화하고 앵커로 손실을 제한하면 같은 긴장을 더 넓은 층이 즐긴다.</li>
+<li>원버튼 게임은 금방 패턴이 외워진다. 바람·비가 진자 리듬을 매 판 다르게 비틀어서 외운 타이밍을 다시 읽게 만든다.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간(1~2초)</strong>: 팔이 좌우로 흔들린다 → 바람에 오른쪽 흔들림이 빨라졌다 → 위쪽 홀드를 향하는 순간 버튼을 뗀다 → 잡음, 몸이 끌어올려진다.</li>
+<li><strong>한 판(산 하나, 5~10분)</strong>: 예보 카드 선택(강풍·이슬비·맑음 중) → 등반 → 앵커 3개를 어디에 박을지 결정 → 정상 또는 체력(악력) 소진.</li>
+<li><strong>판과 판 사이(메타)</strong>: 오늘의 산(날짜 시드)과 자유 산. 메타 성장은 장비 외형과 &quot;예보 카드 종류&quot; 해금 정도로 얇게. 기록 = 높이·시간.</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>산 아래. 화면 하단에 큰 버튼 하나. &quot;누르면 팔을 뻗고, 떼면 잡습니다.&quot;</li>
+<li>첫 홀드: 팔이 메트로놈처럼 흔들린다. 위를 향할 때 떼니 잡혔다. 몸이 올라간다.</li>
+<li>두 번째 홀드는 멀다. 길게 눌러 팔을 뻗은 채 흔들림을 기다렸다가 뗀다 — 아슬아슬하게 잡는다.</li>
+<li>중턱, 첫 앵커를 박을지 고민. 3개뿐이라 아끼고 계속 오른다.</li>
+<li>바람 표시가 오른쪽으로 바뀌며 흔들림이 비대칭이 된다. 타이밍을 놓쳐 미끄러졌지만 앵커가 없어서 출발점 근처까지 내려간다.</li>
+<li>다시 올라 같은 지점에서 이번엔 앵커를 박는다. 이슬비가 시작되어 홀드를 잡은 뒤 미끄러지기 전에 다음 홀드를 잡아야 한다.</li>
+<li>정상 도착. &quot;오늘의 산: 1,240m, 7분 12초, 앵커 2개 사용.&quot; 내일은 다른 산·다른 예보.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>진자 팔 물리(흔들림 주기·진폭), 누르기 = 팔 길이, 떼기 = 잡기 판정</li>
+<li>홀드 종류 3종(일반, 작은 홀드, 부서지는 홀드)</li>
+<li>바람(진자 비대칭) 1종, 앵커 3개, 미끄러짐</li>
+<li>절차 생성 산(시드), 로컬 기록</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>날씨 3종 추가(비 = 미끄러짐 타이머, 추위 = 악력 감소, 안개 = 시야)</li>
+<li>예보 카드 선택, 오프라인 데일리 산(날짜 시드)</li>
+<li>고스트 재생(내 지난 기록, 로컬)</li>
+<li>접근성: 흔들림 속도 조절, 판정 범위 확대</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>친구 시드 공유(시드 문자열 복사 — 서버 없이)</li>
+<li>모바일 이식</li>
+<li>온라인 순위표(개인정보 처리 필요)</li>
+<li>의존 관계: 진자·잡기 판정 → 홀드·미끄러짐·앵커 → 절차 생성 산 → 날씨·예보 → 데일리·고스트.</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li><strong>아트</strong>: 등반가 1명(팔 관절 리그), 바위 벽 타일·홀드 몇 종, 날씨 파티클. 1인 제작 가능, 가장 가벼운 축.</li>
+<li><strong>절차 생성</strong>: 홀드 간격·종류를 난이도 곡선에 맞춰 생성하고, 도달 가능성 검사(진자 도달 범위 시뮬레이션)로 막힌 산을 거른다.</li>
+<li><strong>외주</strong>: 불필요. 바람·비 앰비언스는 효과음 라이브러리.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li><strong>가격 근거</strong>: A Difficult Game About Climbing ₩11,000, Jump King ₩3,190(할인가로 보임), JUMP KING QUEST ₩9,070, 원버튼런 ₩3,400(검색 시점 표시가). 작은 범위라 $4.99.</li>
+<li><strong>순수입 계산(가정: 환율 1,400원/$, 부가세 10% 제외, Steam 30%·Google Play 15%)</strong>
+<ul>
+<li>Steam $4.99 → ≈ <strong>4,450원/장</strong>(실효가 70% 가정 ≈ 3,110원).</li>
+<li>모바일 ₩3,300 → 3,300 ÷ 1.1 × 0.85 ≈ <strong>2,550원/장</strong>.</li>
+</ul>
+</li>
+<li><strong>1차 목표 누적 600만 원</strong>: Steam 약 1,350장(실효 약 1,930장) 또는 모바일 약 2,350장.</li>
+<li><strong>확장 목표 누적 3,600만 원</strong>: Steam 약 8,100장(실효 약 11,570장) 또는 모바일 약 14,120장.</li>
+<li><strong>판매량 가정(모두 가정)</strong>: 이 장르는 위시리스트보다 스트리머 노출로 팔린다고 본다(가정). 위시리스트 전환 10~20%면 1차 목표에 약 6,800~13,500 필요.</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<blockquote>
+<p>&quot;(한국어)&quot;는 Steam이 한국어 리뷰만 집계한 값이라 전체 리뷰 수보다 작다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A Difficult Game About Climbing</td>
+<td>Steam</td>
+<td>87%·5,496 (₩11,000)</td>
+<td>손으로 잡고 오르는 물리 등반 흥행작</td>
+<td>마우스 양손 조작, 처음으로 떨어지는 가혹한 구조, 날씨 변화 없음</td>
+</tr>
+<tr>
+<td>Jump King / JUMP KING QUEST</td>
+<td>Steam</td>
+<td>83%·1,380(한국어) / 88%·1,365</td>
+<td>수직 등반 + 낙하 긴장</td>
+<td>차지 점프 + 방향 입력, 고정 레벨</td>
+</tr>
+<tr>
+<td>Get To Work</td>
+<td>Steam</td>
+<td>86%·881(한국어)</td>
+<td>&quot;one button climbing&quot; 검색 상위의 등반 도전형</td>
+<td>조작·구조 (확인 필요)</td>
+</tr>
+<tr>
+<td>One Last Climb</td>
+<td>Steam</td>
+<td>발표 예정</td>
+<td>이름상 등반</td>
+<td>원버튼 여부 (확인 필요)</td>
+</tr>
+<tr>
+<td>Climbing Simplified</td>
+<td>Steam</td>
+<td>(확인 필요)</td>
+<td>물리 등반 + 번개·바람·비</td>
+<td>원버튼·로그라이트 아님(웹 설명 기준)</td>
+</tr>
+<tr>
+<td>Climbing Is Hard</td>
+<td>Steam</td>
+<td>(확인 필요)</td>
+<td>좌·우 클릭 = 양손, 예측 불가 날씨</td>
+<td>두 버튼</td>
+</tr>
+<tr>
+<td>Eldritch Climb</td>
+<td>Steam</td>
+<td>(확인 필요)</td>
+<td>물리 등반 로그라이트</td>
+<td>양손 조작</td>
+</tr>
+<tr>
+<td>One More Button / 원버튼런</td>
+<td>Steam</td>
+<td>78%·14 / 100%·13</td>
+<td>원버튼 게임</td>
+<td>등반 아님</td>
+</tr>
+<tr>
+<td>Fallen Star: One Tap Sky Climb / RISE: One Tap Ball Climb / UPSWING: One-Tap Robot Climb</td>
+<td>Google Play</td>
+<td>(확인 필요)</td>
+<td><strong>원탭 등반</strong> — 모바일에 이미 여럿</td>
+<td>하이퍼캐주얼, 날씨·앵커 구조 (확인 필요)</td>
+</tr>
+<tr>
+<td>Getting Over It (모바일판) / Super Rock Climber Game / Climb Higher</td>
+<td>Google Play</td>
+<td>(확인 필요)</td>
+<td>어려운 등반 물리</td>
+<td>원버튼 아님</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li><strong>Steam &quot;one button climbing&quot;</strong>: One Button Sports, One More Button(78%·14), 원버튼런(100%·13), <strong>Get To Work(86%·881 한국어)</strong>, Judofuri, Paint the Town 등.</li>
+<li><strong>Steam &quot;climbing physics&quot;</strong>: Hello Neighbor, Pogo Together, Ride Up Together 등 무관·협동 물리.</li>
+<li><strong>Steam &quot;one button climb&quot;</strong>: <strong>One Last Climb(발표 예정)</strong>, 원버튼 게임 일반.</li>
+<li><strong>Steam 이름 확인</strong>: &quot;A Difficult Game About Climbing&quot; → 87%·5,496. &quot;Jump King&quot; → 83%·1,380(한국어), JUMP KING QUEST 88%·1,365.</li>
+<li><strong>Google Play &quot;원버튼 등반&quot;</strong>: 게임 아닌 앱만(버튼 매핑, 운동 앱 등).</li>
+<li><strong>Google Play &quot;one tap climbing&quot;</strong>: <strong>Fallen Star: One Tap Sky Climb, RISE: One Tap Ball Climb, UPSWING: One-Tap Robot Climb</strong>, One Tap Jump 2종.</li>
+<li><strong>Google Play &quot;climbing game physics&quot;</strong>: Super Rock Climber Game, Climb Higher, Getting Over It, Peak Climbing, 어려운 등산 이동하는 게임 등.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>&quot;어려운 등반&quot; 물리 게임은 스트리머 바이럴로 크게 팔리는 장르(A Difficult Game About Climbing 리뷰 5,000개 이상). 아류작도 많다.</li>
+<li>모바일에는 원탭 등반 하이퍼캐주얼이 이미 여럿 있다.</li>
+<li>원버튼 + 날씨 변화 + 앵커 조합은 상위에서 확인되지 않았지만(상위 결과만 본 한계), 구성 요소가 모두 흔해 신선함으로 팔기는 어렵다.</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ol>
+<li><strong>자동 진자 팔 + 버튼 하나</strong>: &quot;언제 놓을지&quot;만 판단. 누구나 1초 만에 이해.</li>
+<li><strong>날씨가 리듬을 비튼다</strong>: 바람이 진자 비대칭을, 비가 잡은 뒤 시간을, 추위가 악력을 바꿔 외운 타이밍이 매 판 무너진다.</li>
+<li><strong>덜 가혹한 처벌</strong>: 앵커 3개로 손실 한정 — 분노 게임이 아니라 &quot;한 판 더&quot; 게임.</li>
+<li><strong>오늘의 산</strong>: 날짜 시드로 모두 같은 산을 오르고 시드 문자열로 비교(서버 없음).</li>
+</ol>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임 규칙·구성 유사성</td>
+<td>대법원 2017다212095</td>
+<td>하</td>
+<td>등반·원버튼은 장르 일반. 특정 작품의 산 지형·캐릭터·도구·처벌 구조를 옮기지 않는다</td>
+</tr>
+<tr>
+<td>이름·트레이드드레스</td>
+<td>공통 기준 2</td>
+<td>하</td>
+<td>&quot;A Difficult Game About ~&quot; 같은 제목 패턴, 원작 연상 캐릭터(항아리·왕 등) 사용 금지</td>
+</tr>
+<tr>
+<td>등급분류</td>
+<td>공통 기준 3</td>
+<td>하</td>
+<td>폭력 없음 (세부 확인 필요)</td>
+</tr>
+<tr>
+<td>개인정보</td>
+<td>공통 기준 7</td>
+<td>하</td>
+<td>순위표는 나중 범위. 기본은 오프라인 시드 비교</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li><strong>재미 가설의 강도: 중</strong> — 원버튼 진자 잡기는 즉시 이해되지만, 깊이가 날씨 변수에만 의존해 금방 질릴 수 있다.</li>
+<li><strong>유사작 밀도: 포화</strong> — 어려운 등반 장르 흥행작 + 모바일 원탭 등반 다수.</li>
+<li><strong>제작량: 하</strong> — 가장 가볍다.</li>
+<li><strong>유통: 중</strong> — 스트리머 바이럴 가능성은 있지만 &quot;가혹함&quot;이 바이럴의 핵심인 장르에서 덜 가혹한 버전은 화제성이 약하다.</li>
+<li><strong>1인 적합성: 상</strong>.</li>
+<li><strong>종합: C</strong> — 제작비는 매우 낮지만 유사작이 많고 차별 요소가 얇다. 주말 프로토타입으로 실험하고, 반응이 강할 때만 확장.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li><strong>엔진</strong>: Godot 4(2D 물리 관절) — 진자 팔은 물리 엔진 대신 직접 적분하면 결정론적이라 시드 공유와 고스트 재생이 쉽다.</li>
+<li><strong>핵심 시스템</strong>: 진자 운동(주기·진폭·바람 외력), 잡기 판정(손 위치와 홀드 반경), 미끄러짐·앵커, 산 생성기 + 도달 가능성 검사.</li>
+<li><strong>데이터 주도</strong>: 홀드 종류 표, 날씨 효과 표, 난이도 곡선.</li>
+<li><strong>저장</strong>: 로컬(기록·고스트 입력 로그), Steam Cloud.</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>예상 문의: 특정 시드에서 도달 불가 홀드, 입력 지연(모바일).</li>
+<li>대응: 생성기 도달 검사 + 시드 번호 신고 → 패치. 입력은 &quot;떼는 순간&quot; 기준이라 지연 영향이 작지만 보정 옵션 제공. 서버 없음.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>주말 프로토타입(산 1개, 바람 1종)에서 &quot;한 판 더&quot; 비율 50% 미만이면 중단.</li>
+<li>날씨를 바꿔도 &quot;다른 산 같지 않다&quot;는 응답이 과반이면 중단.</li>
+<li>짧은 플레이 영상 반응(조회 대비 위시리스트 클릭)이 낮고 데모 위시리스트가 1차 목표 필요치(약 6,800)의 절반에 못 미치면 무료 웹 공개로 전환.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/2497920/" target="_blank" rel="noopener noreferrer">A Difficult Game About Climbing — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1061090/" target="_blank" rel="noopener noreferrer">Jump King — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2317640/" target="_blank" rel="noopener noreferrer">JUMP KING QUEST — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2706170/" target="_blank" rel="noopener noreferrer">Get To Work — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/5288260/" target="_blank" rel="noopener noreferrer">One Last Climb — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3623490/" target="_blank" rel="noopener noreferrer">One More Button — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2607200/" target="_blank" rel="noopener noreferrer">원버튼런 — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2673440/Rogue_Climber" target="_blank" rel="noopener noreferrer">Rogue Climber — Steam</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.twopensmedia.fallenstarclimb" target="_blank" rel="noopener noreferrer">Fallen Star: One Tap Sky Climb — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.miavstudios.rise" target="_blank" rel="noopener noreferrer">RISE: One Tap Ball Climb — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.swing.upswing" target="_blank" rel="noopener noreferrer">UPSWING: One-Tap Robot Climb — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.noodlecake.gettingoverit" target="_blank" rel="noopener noreferrer">Getting Over It — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.orbital.climbhigher" target="_blank" rel="noopener noreferrer">Climb Higher — Google Play</a></li>
+<li>원작 명칭·캐릭터·아트·음악·레벨·고유 수치·고유 효과는 사용하지 않는다. 참고작은 원리(메커닉) 설명에만 언급한다.</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G37_정전_배달.html">← G37. 정전 배달 (가칭)</a><a class="next" href="G39_고요한_도서관.html">G39. 고요한 도서관 (가칭) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

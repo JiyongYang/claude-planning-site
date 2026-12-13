@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>076. 노쇼 방지 예약 확인·예약금 링크 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>076</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="076-노쇼-방지-예약-확인-예약금-링크">076. 노쇼 방지 예약 확인·예약금 링크</h1>
+<blockquote>
+<p>예약을 받으면 손님에게 확인 링크를 보내 '방문 확정/취소'를 받고, 정부 노쇼 위약금 기준에 맞춘 예약금·취소 규정 안내와 노쇼 이력을 관리하는 소형 매장용 노쇼 방지 도구.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>자영업자</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>노쇼 피해가 잦은 소형 식당·오마카세·살롱·공방</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>웹(PWA) — 사장님 관리 + 손님 확인 링크</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 2 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>월 6,900원 (예약금은 매장 계좌·기존 결제 링크로 직접 수령)</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 대체 기획 (2026-11-05) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>71, 10, 51(사장님 번들)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>소형 식당·오마카세·살롱은 전화·DM 예약 손님의 노쇼로 하루 매출이 크게 줄지만, 예약금을 받으면 손님이 줄까 봐 망설이고, 받더라도 취소 규정을 제대로 안내하지 않아 분쟁이 생긴다. 대형 예약 플랫폼(캐치테이블)은 수수료·노출 계약이 필요하다. 2025년 노쇼 위약금 기준 개정으로 '규정을 명확히 안내하고 기록을 남기는' 수요가 생겼다.</p>
+<p><strong>왜 지금인가</strong>: 2025년 말 정부가 음식점 노쇼 위약금 기준을 강화하고 예약부도 피해 예방·지원책을 내놓으면서(토스플레이스·KB 안내), 사장님들이 예약금·취소 규정을 명확히 해야 할 필요가 커짐. 공정위까지 간 '10만 원 예약금' 분쟁 보도도 이어짐.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 전화·DM 예약 비중이 높은 좌석 20석 이하 매장</li>
+<li>페르소나 — 오마카세 셰프 '진우'(39): 8석 중 2석 노쇼가 월 4회, 예약금 분쟁 경험</li>
+<li>페르소나 — 미용실 원장 '수진': 외국인 손님 예약 후 연락 두절(10번과 연동)</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>예약 등록(이름·인원·시간) → 손님 확인 링크 문자/카톡 공유</li>
+<li>손님 화면: 예약 정보·취소 규정·예약금 안내(매장 계좌 또는 기존 결제 링크)·'방문 확정/취소' 버튼</li>
+<li>방문 24시간·3시간 전 재확인 링크</li>
+<li>노쇼·취소 이력 기록(매장 내부)</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>정부 기준 반영 취소 규정 템플릿(업종별)</li>
+<li>대기 손님에게 취소석 자동 안내</li>
+<li>다국어 확인 링크(10번 연동)</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>전화 예약 받은 뒤 앱에 입력(10초)</li>
+<li>손님에게 확인 링크 전송</li>
+<li>손님 규정 확인·예약금 입금·확정</li>
+<li>전날·당일 재확인 링크 자동 발송</li>
+<li>노쇼 시 이력 기록</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>월 6,900원</li>
+<li>재확인 문자는 건당 실비(문자 API)</li>
+<li>결제 대행·수수료 없음</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>캐치테이블·테이블링</td>
+<td>예약금·노쇼 관리 포함 — 플랫폼 계약·수수료 필요</td>
+</tr>
+<tr>
+<td>토스플레이스 노쇼 정책 안내</td>
+<td>POS 사업자의 정보 제공 — 별도 도구 아님</td>
+</tr>
+<tr>
+<td>네이버 예약 예약금</td>
+<td>네이버 예약 사용 매장만 해당(지식 기반)</td>
+</tr>
+<tr>
+<td>전화 + 문자</td>
+<td>소형 매장의 실제 방법</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>토스플레이스 '식당 노쇼, 이제 예약부도 피해 예방과 지원이 강화돼요'(2025.12 전후)</li>
+<li>뉴스토마토 '10만 원 예약금은 누구 것?… 공정위까지 올라간 노쇼 위약금 분쟁'</li>
+<li>YTN·이코노미스트 등 2025년 12월 노쇼 위약금 기준 관련 보도</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>플랫폼 계약 없이 전화·DM 예약 손님에게 바로 쓰는 확인 링크</li>
+<li>개정 기준에 맞춘 취소 규정 템플릿으로 분쟁 예방</li>
+<li>결제 중개를 하지 않아 수수료 0</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>웹: Next.js(App Router) + Supabase(Postgres·Auth·Storage), Vercel 배포</li>
+<li>문자: 문자 발송 API 연동(솔라피 등, 발송 사업 아님)</li>
+<li>예약금: 매장 계좌 안내 또는 매장 보유 결제 링크 삽입(PG 중개 없음)</li>
+<li>결제: 토스페이먼츠 정기결제(웹) / Google Play Billing(앱)</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>노쇼 피해 매장 10곳 인터뷰 + 확인 링크 수작업 발송</td>
+<td>노쇼 감소 체감 3곳</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~5주</td>
+<td>예약 입력·확인 링크·재확인·이력</td>
+<td>매장 20곳</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>6~8주</td>
+<td>구독</td>
+<td>유료 15곳</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>9주~</td>
+<td>취소석 대기·다국어</td>
+<td>유료 60곳</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>예약금 안내가 손님 이탈을 부름</td>
+<td>업종별 '예약 확인만'·'예약금' 모드 선택</td>
+</tr>
+<tr>
+<td>위약금 기준 해석 오류</td>
+<td>공식 기준 링크·템플릿은 참고용 고지</td>
+</tr>
+<tr>
+<td>문자 비용</td>
+<td>카톡 공유 우선, 문자는 선택</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>수작업 파일럿 10곳 중 효과 체감 3곳 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://tossplace.com/story/noshow_policy" target="_blank" rel="noopener noreferrer">식당 노쇼 예방·지원 강화(토스플레이스)</a></li>
+<li><a href="https://newstomato.com/ReadNews.aspx?no=1285619" target="_blank" rel="noopener noreferrer">노쇼 위약금 분쟁 공정위(뉴스토마토)</a></li>
+<li><a href="https://kbthink.com/business/tips/no-show-penalty.html" target="_blank" rel="noopener noreferrer">음식점 노쇼 위약금 기준(KB Think)</a></li>
+<li><a href="https://www.ytn.co.kr/_ln/0102_202512181037255321" target="_blank" rel="noopener noreferrer">YTN 노쇼 관련 보도(2025.12)</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="075_K-좀비_텍스트_생존_로그라이크.html">← 075. K-좀비 텍스트 생존 로그라이크</a><a class="next" href="077_소매점_유통기한_임박_관리.html">077. 소매점 유통기한 임박 관리 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

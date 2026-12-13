@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G03. 증언 노노그램 (가칭: 그날 밤의 칸) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G03</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g03-증언-노노그램-가칭-그날-밤의-칸">G03. 증언 노노그램 (가칭: 그날 밤의 칸)</h1>
+<blockquote>
+<p>가로줄은 사람, 세로줄은 시간대, 칸 하나는 &quot;그 시각 그 사람이 있던 장소&quot;. 숫자 대신 증언 문장(&quot;나는 9시부터 두 시간 연속 서재에 있었다&quot;)을 읽고 칸을 채워 사건 당일의 동선 전체를 복원하고, 거짓말한 사람을 찾는다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>퍼즐 / 서사·추리 (논리 격자)</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>줄 단서로 격자를 채우는 노노그램의 연속 구간 논리(피크로스 장르) + 단서를 교차 검증해 각 인물의 운명을 확정하는 연역(Return of the Obra Dinn) + 신규: 숫자 단서 대신 증언 문장, 격자 축이 '사람 × 시간', 증언 중 하나는 거짓</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>둘 다 — Steam(PC) 우선(큰 격자·메모), 격자가 작은 사건은 모바일 이식</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>논리 퍼즐(노노그램·스도쿠) 플레이어 중 이야기를 원하는 사람, 추리 게임 팬</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>Steam 프리미엄 $6.99 / 모바일 ₩5,900 (첫 사건 3개 무료 후 전체 해금)</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (코드 3 · 아트 2 · 콘텐츠 4) — 사건 시나리오 작성과 유일해 검증이 핵심</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>경쟁 (노노그램+추리 결합작 이미 존재, 격자 축·증언 문장 방식은 다름)</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G10(규칙 추론), G41·G46(단서 조합 서사)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>줄마다 주어진 단서로 칸을 확정해 가는 연속 구간 논리, '확실한 칸'부터 채우는 쾌감</td>
+<td>노노그램(피크로스 장르 일반)</td>
+<td>칸 값이 흑/백이 아니라 '장소 색'(서재·부엌·정원 등 3~5개). 단서는 숫자가 아니라 증언 문장을 규칙으로 번역한 것</td>
+<td>특정 앱의 그림 퍼즐, 상표명 '피크로스'</td>
+</tr>
+<tr>
+<td>여러 단서의 교차 검증으로 사람별 사실을 확정, 일정 개수 맞히면 정답 확인(오답 남발 방지)</td>
+<td>Return of the Obra Dinn</td>
+<td>사건 하나 = 격자 하나. 동선이 다 맞아야 '진실 확인' 버튼이 켜진다. 거짓말한 1명은 그 사람의 증언을 빼야만 격자가 유일해로 풀린다</td>
+<td>배·선원·회중시계 장치, 1비트 디더링 아트, 사건 내용, 고유 연출</td>
+</tr>
+<tr>
+<td>신규 요소</td>
+<td>—</td>
+<td>증언 중 하나는 거짓 → &quot;어떤 증언을 버려야 퍼즐이 풀리는가&quot;가 최종 추리. 시간 축이 있어 '이동은 인접 장소만 가능' 같은 공간 규칙이 추가 단서가 된다</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>노노그램은 논리는 탄탄하지만 결과(그림)에 이야기가 없고, 추리 게임은 이야기는 있지만 '확실하게 풀었다'는 논리적 쾌감이 약할 때가 많다. 둘을 합치면 칸을 채울 때마다 이야기가 한 조각씩 드러난다.</li>
+<li>증언 문장은 숫자 단서보다 해석이 필요해 '읽는 재미'를 만든다. 그러나 문장을 규칙 몇 종(연속 구간, 순서, 함께 있음, 혼자 있음)으로만 쓰면 논리는 노노그램처럼 엄밀하다.</li>
+<li>거짓 증언 1개 규칙은 막판에 '퍼즐이 모순된다 → 누군가 거짓말을 했다'는 깨달음을 만든다. 이것이 노노그램+추리 기존작과의 핵심 차이.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간(초 단위)</strong>: 증언 문장 클릭 → 해당 인물의 줄이 강조 → 확실한 칸에 장소 색 칠하기 / 불가능한 칸에 X 표시 → 모순 발생 시 해당 칸이 흔들림(정답을 알려 주지 않고 '내 표시끼리 충돌'만 표시).</li>
+<li><strong>한 판(사건 1개, 15~40분)</strong>: 사건 개요 읽기 → 증언 6~12개 → 격자 채우기 → 모순 지점에서 거짓 증언 후보 고르기 → 동선 완성 → 범인 지목 → 엔딩 장면(그날 밤의 재구성 애니메이션).</li>
+<li><strong>판과 판 사이(메타 진행)</strong>: 사건집(챕터)마다 새 증언 유형(소리 증언: &quot;옆방에서 소리가 났다&quot;, 물증: &quot;부엌 칼은 10시 이후 없어졌다&quot;) 도입. 사건 간 인물이 이어지는 연작 서사.</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>첫 사건: 인물 3명 × 시간 4칸, 장소 3개(거실·부엌·정원). 격자 위에 '정답이 하나뿐'이라는 안내.</li>
+<li>증언 A &quot;나는 처음부터 끝까지 거실을 떠나지 않았다&quot; → A 줄 4칸을 거실 색으로 채운다.</li>
+<li>증언 B &quot;부엌에는 늘 한 명만 있었다&quot;, 증언 C &quot;나는 정원에 두 시간 연속 있었다&quot; → C 줄에 연속 2칸 위치 후보 3가지. 노노그램처럼 겹치는 가운데 칸만 먼저 확정.</li>
+<li>규칙 &quot;장소 이동은 한 칸 시간마다 인접 장소로만&quot; → 정원과 거실은 인접하지 않으므로 C의 위치가 확정된다.</li>
+<li>남은 칸을 채우자 B와 C가 같은 시간 부엌에 있어야 하는 모순 발생. 화면에 &quot;증언 하나가 사실이 아니다&quot; 표시.</li>
+<li>플레이어가 B의 증언을 '의심'으로 표시하자 격자가 유일해로 풀린다.</li>
+<li>진실 확인 → 시간대별로 세 사람이 움직이는 짧은 재구성 장면 → &quot;B는 왜 거짓말을 했을까?&quot; 한 줄이 다음 사건으로 이어진다.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>격자 UI(사람 × 시간, 장소 색 칠하기, X 표시, 메모), 되돌리기</li>
+<li>증언 규칙 엔진: 연속 구간, 위치 고정, 인원 제한, 함께/혼자, 순서(전후), 인접 이동</li>
+<li>거짓 증언 1개 처리(의심 표시 → 해당 제약 제외)</li>
+<li>진실 확인(전체 정답 일치 시), 범인 지목</li>
+<li>사건 데이터 파일(JSON), 사건 20개</li>
+<li>오프라인 솔버: 사건이 '거짓 1개 제거 시 유일해'인지 검증(제작 도구)</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>소리·물증 증언 유형, 사건 15개</li>
+<li>힌트: 지금 확정 가능한 칸 하나 표시</li>
+<li>재구성 장면(시간대별 인물 이동 애니메이션)</li>
+<li>모바일 UI(줄 확대·축소)</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>
+<p>사건 에디터(창작 공유), 사건 자동 생성기</p>
+</li>
+<li>
+<p>다국어(증언 문장 템플릿화 후)</p>
+</li>
+<li>
+<p>의존 관계: 규칙 엔진 → 솔버 → 사건 데이터 제작 → 격자 UI 완성 → 재구성 장면. 솔버 없이 사건을 쓰면 유일해 보장이 안 되므로 솔버가 사건 제작보다 먼저다.</p>
+</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li><strong>1인 제작 가능성</strong>: 중. 아트는 인물 초상 몇 장과 장소 아이콘 정도로 작지만, 사건 시나리오(짧은 서사 + 증언 + 유일해 설계)가 주 제작량이다.</li>
+<li><strong>절차적·데이터 주도로 줄일 수 있는 부분</strong>: 증언을 '규칙 + 문장 템플릿'으로 데이터화. 동선 정답을 먼저 정하고 → 생성기가 참 증언 후보를 대량 생성 → 솔버가 '최소 증언 집합 + 거짓 1개'를 골라 → 사람이 문장을 다듬는다. 서사 뼈대만 사람이 쓴다.</li>
+<li><strong>외주가 필요한 부분</strong>: 인물 초상 일러스트(인물 30명 내외 — 실루엣·단순화 스타일이면 직접 가능), 음악.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li><strong>가격</strong>: Steam $6.99 / 모바일 ₩5,900. 근거 — 노노그램 탐정 $2.99(소형), Psycho-Sleuth $19.99, Return of the Obra Dinn $19.99, 논리 퍼즐 소품 Tents and Trees ₩11,000. 사건 20~35개 규모는 그 사이 하단.</li>
+<li><strong>Steam 1장당 순수입(가정)</strong>: $6.99 ÷ 1.1 × 0.7 × 0.75 × ₩1,400 ≈ <strong>₩4,671</strong>
+<ul>
+<li>1차 목표 600만 원: ≈ <strong>1,285장</strong></li>
+<li>확장 목표 3,600만 원: ≈ <strong>7,707장</strong></li>
+</ul>
+</li>
+<li><strong>모바일 1건당 순수입(가정)</strong>: ₩5,900 ÷ 1.1 × 0.85(수수료 15% 가정) ≈ <strong>₩4,559</strong> → 1차 목표 ≈ 1,316건, 확장 ≈ 7,896건</li>
+<li><strong>판매량 가정(모두 가정)</strong>: 누적 판매 ≈ 출시 시점 위시리스트 × 0.5~1 → Steam 1차 목표에 위시리스트 약 1,300~2,600개. 살인 사건 스도쿠·논리 격자 추리 붐(아래 시장 신호)이 유입을 돕는다는 것도 가정.</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nonogram Murder: Logic Puzzles</td>
+<td>Google Play</td>
+<td>1K+ 다운로드, 별점 4.8</td>
+<td><strong>노노그램 + 추리 결합</strong>(&quot;용의자를 자리에 앉히고 범인을 찾는다&quot;)</td>
+<td>좌석 배치형. 시간 축 동선·증언 문장·거짓 증언 여부는 (확인 필요)</td>
+</tr>
+<tr>
+<td>노노그램 탐정</td>
+<td>Steam</td>
+<td>매우 긍정적, 50개 중 80% ($2.99)</td>
+<td>노노그램 + 탐정 사건</td>
+<td>노노그램 그림을 풀면 단서가 나오는 구조(퍼즐과 추리가 분리). 증언이 곧 단서인 구조 아님</td>
+</tr>
+<tr>
+<td>살인 사건 스도쿠</td>
+<td>Steam(출시 예정)</td>
+<td>리뷰 없음</td>
+<td>격자 논리 + 살인 추리(행·열 규칙으로 용의자 배치)</td>
+<td>스도쿠 배치형, 시간 축 없음</td>
+</tr>
+<tr>
+<td>Murder Sudoku GridNoir</td>
+<td>Google Play</td>
+<td>10K+ 다운로드, 별점 4.5</td>
+<td>격자 논리 + 살인 사건 1,500개 이상</td>
+<td>스도쿠형 배치, 대량 사건</td>
+</tr>
+<tr>
+<td>MysteryDoku: Crime Puzzles</td>
+<td>Google Play</td>
+<td>500+ 다운로드, 별점 4.4</td>
+<td>단서 읽고 용의자 배치</td>
+<td>스도쿠형</td>
+</tr>
+<tr>
+<td>사이코 슬루스(Psycho-Sleuth)</td>
+<td>Steam</td>
+<td>매우 긍정적, 3,663개 중 92%</td>
+<td>논리 추리</td>
+<td>대형 서사 추리물, 격자 퍼즐 아님</td>
+</tr>
+<tr>
+<td>The Case of the Golden Idol</td>
+<td>Steam</td>
+<td>압도적으로 긍정적, 한국어 리뷰 543개 중 95%</td>
+<td>단서 조합 연역(Obra Dinn 계열)</td>
+<td>빈칸 문장 채우기 방식</td>
+</tr>
+<tr>
+<td>Return of the Obra Dinn</td>
+<td>Steam</td>
+<td>영어 리뷰 19,054개 중 96%</td>
+<td>교차 검증 연역</td>
+<td>원리 참고작</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li><strong>Steam</strong>
+<ul>
+<li><code>nonogram mystery</code>: 노노그램 탐정(50개 80%), Havenlocked, A Planet of Mine. 결과 3개뿐.</li>
+<li><code>logic grid murder</code>: 사이코 슬루스(3,663개 92%), Mosaic of the Strange(308개 91%), 살인 사건 스도쿠(출시 예정), Grids of Thermometers 등.</li>
+<li><code>picross story</code>: 결과 없음.</li>
+<li><code>picross</code>: Picross Love(62개 53%), InfiniPicross 2.0(23개 82%), Tents and Trees(43개 90%) 등 일반 그림 논리 퍼즐.</li>
+<li><code>deduction murder</code>: The Case of the Golden Idol, 플레밍 저택의 죽음(859개 83%), 은폐된 살인의 진실들(796개 75%) 등 서사 추리물.</li>
+</ul>
+</li>
+<li><strong>Google Play</strong>
+<ul>
+<li><code>노노그램 추리</code>: <strong>Nonogram Murder</strong>(Burny Games) 1위, 이후 일반 노노그램 앱(Easybrain 등).</li>
+<li><code>logic grid puzzle mystery</code>: Logic Grid Puzzles: Mysteries, Mystery Grid, Cross Logic, MysteryDoku, GridNoir 살인 스도쿠, 실마리 퍼즐 마스터 등 10개.</li>
+</ul>
+</li>
+<li><strong>웹 검색(1회)</strong>: 'Murdoku'(살인 사건 스도쿠) 퍼즐 책·웹 연재가 출간·유행 중. 행·열 배치 후 피해자와 단둘이 있는 사람이 범인인 구조. 증언으로 동선을 복원하는 형식은 Murdle(보드게임·책) 쪽이 더 가깝다.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>'논리 격자 + 살인 사건'은 책·웹·모바일·Steam에서 동시에 늘고 있는 흐름이다(검색 상위에 동류 5개 이상). 수요 신호이자 경쟁 신호.</li>
+<li>노노그램 + 추리를 직접 결합한 작품이 이미 두 개(Play의 Nonogram Murder, Steam의 노노그램 탐정) 있다. 둘 다 소형(다운로드 1K+, 리뷰 50개)이라 흥행작은 아직 없다.</li>
+<li>추리 장르 상위작(Obra Dinn, Golden Idol, Psycho-Sleuth)은 리뷰 수천~수만 — 이 층의 플레이어에게 '엄밀한 격자 논리'를 파는 위치가 비어 있다.</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ul>
+<li>격자 축이 <strong>사람 × 시간</strong> — 결과물이 그림이 아니라 '그날 밤의 동선표'이고, 재구성 장면으로 보상한다(좌석 배치형 Murdoku·Nonogram Murder와 구분).</li>
+<li>단서가 숫자가 아니라 <strong>증언 문장</strong>이고, 그중 <strong>하나는 거짓</strong> — 모순을 발견하는 순간이 곧 추리의 결론.</li>
+<li><strong>인접 이동 규칙</strong>(시간당 인접 장소만 이동)으로 공간 지도가 단서가 된다.</li>
+<li>연작 서사(사건 간 인물 연결)로 단발 퍼즐집과 구분.</li>
+</ul>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임 규칙의 저작물성</td>
+<td>대법원 2017다212095</td>
+<td>하</td>
+<td>노노그램은 공공 장르 규칙. Obra Dinn은 '교차 검증·일괄 정답 확인' 원리만 차용. 배·선원·회중시계·디더링 아트·사건 내용은 쓰지 않는다</td>
+</tr>
+<tr>
+<td>상표</td>
+<td>'피크로스(Picross)'는 상표로 쓰이는 명칭 (확인 필요), 'Murdoku'·'Murdle'은 상품명</td>
+<td>하</td>
+<td>제목·스토어 문구에 이 명칭들을 쓰지 않는다. '노노그램'도 제목에는 넣지 않고 설명에서 일반명으로만</td>
+</tr>
+<tr>
+<td>근접 경쟁작과의 실질적 유사성</td>
+<td>Nonogram Murder·노노그램 탐정</td>
+<td>하</td>
+<td>그들의 사건·화면 구성을 참고하지 않고, 시간 축·증언 문장 구조로 설계</td>
+</tr>
+<tr>
+<td>게임물 등급분류</td>
+<td>살인 사건 소재 → 등급 설문의 폭력 묘사 항목 (세부 확인 필요)</td>
+<td>하</td>
+<td>직접적 폭력 묘사 없이 텍스트·정지 장면으로 처리</td>
+</tr>
+<tr>
+<td>음원·폰트</td>
+<td>상업 이용 라이선스</td>
+<td>하</td>
+<td>증빙 보관</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>이 기획은 노노그램과 Return of the Obra Dinn의 <strong>원리만</strong> 가져오며, 이름·캐릭터·아트·음악·사건·고유 연출은 가져오지 않는다. 제목은 가칭이다.</li>
+</ul>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li><strong>재미 가설의 강도</strong>: 중상. '거짓 증언을 찾아야 풀리는 격자'는 분명한 아하 순간이 있다. 다만 증언 문장이 단서로서 공정한지(애매함 없는지)가 관건.</li>
+<li><strong>유사작 밀도</strong>: 경쟁. 노노그램+추리 결합작이 이미 있고, 살인 격자 퍼즐이 유행 중. 흥행작은 없음.</li>
+<li><strong>제작량</strong>: 중. 솔버 + 생성기로 증언 설계를 자동화해야 1인으로 사건 20~35개가 가능.</li>
+<li><strong>유통</strong>: 논리 퍼즐 커뮤니티·추리 게임 스트리머. 유행 키워드 덕에 노출은 쉬우나 차별점이 한눈에 보여야 한다.</li>
+<li><strong>1인 적합성</strong>: 중상(서버 없음, 아트 적음).</li>
+<li><strong>종합: B</strong> — 수요는 확인되고 차별화 축(시간 × 사람, 거짓 증언)도 분명하지만, 근접작이 이미 있고 사건 제작이 무겁다. 생성기 후보 중 사람이 문장만 다듬어 채택할 수 있는 사건 비율이 충분히 높은지(제작 효율)가 확인되면 A.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li><strong>엔진</strong>: Godot 4 또는 Unity(2D UI 위주). 텍스트·격자 UI라 Godot으로 충분.</li>
+<li><strong>핵심 시스템</strong>: 제약 충족 문제(CSP) — 변수 = 칸(사람, 시간), 값 = 장소. 증언 = 제약 객체. 솔버는 제약 전파 + 백트래킹으로 해 개수 계산(0개 / 1개 / 다수).</li>
+<li><strong>데이터 주도 설계</strong>: 사건 JSON(인물, 장소, 인접 그래프, 시간 칸 수, 증언 목록 {규칙 유형, 인자, 문장 템플릿, 참/거짓}). 문장은 템플릿 + 인자로 생성해 다국어 대응.</li>
+<li><strong>제작 도구</strong>: 사건 검증기(거짓 1개 제거 시 유일해, 거짓 포함 시 해 0개) — 빌드 전 자동 실행.</li>
+<li><strong>저장</strong>: 로컬 JSON(진행 칸 상태, 클리어), Steam 클라우드.</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>서버 없음. 예상 CS는 &quot;증언 해석이 애매하다&quot;는 문의. 대응: 증언 문장에 규칙 아이콘 병기(해석 고정), 솔버 검증으로 유일해 보장, 문제 발견 시 사건 데이터 패치(비동기).</li>
+<li>결제·온라인 요소 없음.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>프로토타입 사건 5개 테스트에서 테스터의 절반 이상이 '증언이 애매해서 막혔다'고 답하면 증언 체계 재설계, 재설계 후에도 같으면 중단.</li>
+<li>사건 완료 후 '다음 사건 바로 시작' 비율이 50% 미만이면 중단.</li>
+<li>생성기가 만든 사건 후보 중 솔버 검증과 문장 다듬기를 거쳐 채택되는 비율이 20% 미만이면 범위를 사건 10개 소품으로 축소.</li>
+<li>데모 공개 후 위시리스트가 1차 목표 필요치(약 1,300개)의 절반 미만이면 모바일 이식 등 추가 범위를 접는다.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/4815880/" target="_blank" rel="noopener noreferrer">노노그램 탐정 — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/5076490/" target="_blank" rel="noopener noreferrer">살인 사건 스도쿠 — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3432860/" target="_blank" rel="noopener noreferrer">사이코 슬루스 — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1677770/The_Case_of_the_Golden_Idol/" target="_blank" rel="noopener noreferrer">The Case of the Golden Idol — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3758950/" target="_blank" rel="noopener noreferrer">플레밍 저택의 죽음 — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/653530/Return_of_the_Obra_Dinn/" target="_blank" rel="noopener noreferrer">Return of the Obra Dinn — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3444650/Mosaic_of_the_Strange/" target="_blank" rel="noopener noreferrer">Mosaic of the Strange — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2310810/Tents_and_Trees/" target="_blank" rel="noopener noreferrer">Tents and Trees — Steam</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=games.burny.nonogram.murder.logic.puzzle" target="_blank" rel="noopener noreferrer">Nonogram Murder — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.racorway.murdersudoku" target="_blank" rel="noopener noreferrer">Murder Sudoku GridNoir — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.gt.whodoku.puzzle" target="_blank" rel="noopener noreferrer">MysteryDoku — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.logicgridpuzzles.mysteries" target="_blank" rel="noopener noreferrer">Logic Grid Puzzles: Mysteries — Google Play</a></li>
+<li><a href="https://allthings.how/murdoku-explained-how-the-murder-mystery-sudoku-puzzle-works/" target="_blank" rel="noopener noreferrer">Murdoku 설명 — allthings.how</a></li>
+<li><a href="https://www.destructoid.com/this-murder-mystery-sudoku-might-be-my-new-puzzle-game-obsession/" target="_blank" rel="noopener noreferrer">Murdoku 리뷰 — Destructoid</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G02_잉크_한_병.html">← G02. 잉크 한 병 (가칭: 먹물 한 병의 지도)</a><a class="next" href="G04_되감기_메이트.html">G04. 되감기 메이트 (가칭: 세 수 전의 왕) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>R44. 코스터 설계 경연(가칭 &#x27;레일 콘테스트&#x27;) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">로블록스 게임 50선</a> <span>/</span> <strong>R44</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-기준-성공작-분석">1. 기준 성공작 분석</a></li><li><a href="#2-변형-공식">2. 변형 공식</a></li><li><a href="#3-핵심-루프">3. 핵심 루프</a></li><li><a href="#4-플레이-예시">4. 플레이 예시</a></li><li><a href="#5-기능-범위">5. 기능 범위</a></li><li><a href="#6-제작-볼륨">6. 제작 볼륨</a></li><li><a href="#7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</a></li><li><a href="#8-유사-경험-클론-분석">8. 유사 경험·클론 분석</a></li><li><a href="#9-차별화-포인트">9. 차별화 포인트</a></li><li><a href="#10-유입-전략">10. 유입 전략</a></li><li><a href="#11-정책-법적-리스크">11. 정책·법적 리스크</a></li><li><a href="#12-사업화-가능성-평가">12. 사업화 가능성 평가</a></li><li><a href="#13-기술-구성">13. 기술 구성</a></li><li><a href="#14-운영-부담">14. 운영 부담</a></li><li><a href="#15-중단-kill-기준">15. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="r44-코스터-설계-경연-가칭-레일-콘테스트">R44. 코스터 설계 경연(가칭 '레일 콘테스트')</h1>
+<blockquote>
+<p>정해진 조각으로 롤러코스터를 설계해 제출하고, 다른 플레이어가 타 보고 투표하는 설계 경연.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>시뮬레이션 / 건설 경연</td>
+</tr>
+<tr>
+<td>기준 성공작</td>
+<td>Theme Park Tycoon 2(누적 방문 약 16.3억, 조회 시점 현재 접속 2,269) / Create a Cart Ride!(약 9.5억, 2,974)</td>
+</tr>
+<tr>
+<td>변형 공식</td>
+<td>기준 성공작의 핵심 루프(코스터를 직접 짓고 타 보기) + 정해진 주제·조각 제한으로 짓고 제출, 탑승 투표로 순위</td>
+</tr>
+<tr>
+<td>서버 인원</td>
+<td>6~12명</td>
+</tr>
+<tr>
+<td>수익 모델</td>
+<td>게임패스 + 개발자 상품</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (스크립트 4 · 에셋 2 · 콘텐츠 2)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>업데이트 기대 중간, 익스플로잇 중간(제출물 악용), CS 중(제출물 신고)</td>
+</tr>
+<tr>
+<td>유사 경험 밀도</td>
+<td>경쟁 (코스터 제작은 다수, 경연·투표 형식은 상위 결과에서 확인 못함)</td>
+</tr>
+<tr>
+<td>정책·법적 리스크</td>
+<td>중</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>R41, R43, R46</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-기준-성공작-분석">1. 기준 성공작 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>경험</th>
+<th>누적 방문</th>
+<th>현재 접속(조회 시각)</th>
+<th>생성일</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Theme Park Tycoon 2</td>
+<td>1,632,989,715</td>
+<td>2,269</td>
+<td>2012-01-02</td>
+<td>roblox.py detail 31970568</td>
+</tr>
+<tr>
+<td>[🎄] Create a Cart Ride!</td>
+<td>951,972,156</td>
+<td>2,974</td>
+<td>2022-12-03</td>
+<td>roblox.py detail 4153755477</td>
+</tr>
+<tr>
+<td>Build a Roller Coaster</td>
+<td>144,200,895</td>
+<td>748</td>
+<td>2025-10-06</td>
+<td>roblox.py detail 8883775493</td>
+</tr>
+</tbody>
+</table></div>
+<p>(조회 시각: 2026-12-13 13:07 조회. 성공 규모의 기준은 누적 방문이다.)</p>
+<h3 id="왜-성공했나">왜 성공했나</h3>
+<ul>
+<li>소셜 루프: 지은 것을 친구가 타 보고 평가하는 보여주기 욕구.</li>
+<li>업데이트: TPT2는 2012년 생성, 갱신 2026-11-19. Create a Cart Ride는 2022-12 생성 후 9.5억 방문으로 '짓고 타기'가 지속적으로 먹힌다.</li>
+<li>추천 지표: TPT2 즐겨찾기 약 612만, 좋아요 89%(2,347,834표). Cart Ride 좋아요 85%(646,451표).</li>
+<li>Build a Roller Coaster는 2025-10 생성 후 1.4억대로 코스터 소재가 현재도 성장 중.</li>
+</ul>
+<h3 id="1인이-재현할-수-있는-것-없는-것">1인이 재현할 수 있는 것 / 없는 것</h3>
+<ul>
+<li>재현 가능: 제한된 조각 + 물리 레일 + 탑승 구조의 최소 버전</li>
+<li>재현 불가: TPT2 수준의 자유 건설·놀이기구 종류·경제 시스템, 제출물 검수 인력</li>
+</ul>
+<h2 id="2-변형-공식">2. 변형 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>기준 성공작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>짓고 타기</td>
+<td>자유 건설 + 탑승</td>
+<td>주제·조각 수 제한이 있는 설계 문제</td>
+<td>원작 파츠·UI</td>
+</tr>
+<tr>
+<td>평가</td>
+<td>방문객 평가</td>
+<td>탑승 후 별점 투표</td>
+<td>원작 평가 체계</td>
+</tr>
+<tr>
+<td>장기</td>
+<td>파크 확장</td>
+<td>매 라운드 새 주제, 우승작 전시관</td>
+<td>-</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-핵심-루프">3. 핵심 루프</h2>
+<ul>
+<li>세션: 주제 발표 → 설계 단계 → 제출 → 모두 탑승 → 투표 → 우승작 전시. 한 라운드 10~15분.</li>
+<li>서버 안 상호작용: 서로의 코스터 탑승, 별점, 관람.</li>
+<li>재방문: 전시관에 내 우승작 보관, 새 조각 해금.</li>
+</ul>
+<h2 id="4-플레이-예시">4. 플레이 예시</h2>
+<p>주제 '언덕 위 소풍'. 12개 직선·곡선·루프 조각 중 10개만 사용해 설계. 제출 후 서버 전체가 순서대로 탑승해 별점을 매기고 1위 코스터가 전시관에 걸린다.</p>
+<h2 id="5-기능-범위">5. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>조각 설치와 레일 연결(그리드 스냅)</li>
+<li>탑승 물리(카트 이동·속도 한계)</li>
+<li>투표·순위</li>
+<li>DataStore에 우승작 저장</li>
+<li>게임패스 1~2종</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>조각 추가</li>
+<li>전시관 꾸미기</li>
+<li>시즌 주제</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>자유 건설 모드</li>
+<li>친구 공유</li>
+</ul>
+<h2 id="6-제작-볼륨">6. 제작 볼륨</h2>
+<ul>
+<li>Luau: 조각 연결·카트 물리가 핵심(추정 4/5).</li>
+<li>에셋: 레일 조각 12종, 카트 1, 전시관 1.</li>
+<li>콘텐츠: 주제 카드 15종.</li>
+<li>Creator Store 무료 모델은 악성 스크립트(백도어·원격 실행 코드)와 라이선스를 열어 확인한 뒤에만 쓰고, 가능하면 직접 만든다.</li>
+</ul>
+<h2 id="7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>이 기획의 판매 항목: 게임패스(카트 외형, 전시관 장식), 개발자 상품(고정가 외형). 투표 영향 판매 금지.</li>
+</ul>
+<h3 id="구조와-공식-근거">구조와 공식 근거</h3>
+<ul>
+<li>Robux는 게임패스·개발자 상품 등 판매로 쌓이고, DevEx로 현금화한다. 공식 문서 기준(조회 확인): 참가자는 만 13세 이상이어야 하고, 계정에 <strong>번 Robux 30,000 이상</strong>과 인증된 이메일이 필요하며, 직접 구매하거나 구독으로 지급된 Robux는 번 Robux에 포함되지 않는다. 승인은 제출 때마다 심사하며 보장되지 않는다. 신청은 달력 기준 월 1회.</li>
+<li>환율: 표준 환율 <strong>번 Robux 1당 0.0038달러</strong>(30,000 Robux = 114달러), 2025-09-05 이전 적립분은 0.0035. 미국 18세 이상 구매자 한정의 0.0054 환율은 별도 조건이라 여기서는 쓰지 않는다. (수치는 Roblox 공식 문서를 검색으로 확인한 값이며, 변동 가능하므로 실행 전 재확인)</li>
+<li>판매 Robux 중 개발자 몫 비율(Roblox 수수료 30%)은 이번 조사에서 공식 문서로 직접 확인하지 못했다 <strong>(확인 필요)</strong>. 아래 계산은 개발자 몫 70% 가정이다.</li>
+<li>프리미엄 페이아웃은 수치를 확인하지 못해 계산에서 뺐다 (확인 필요).</li>
+</ul>
+<h3 id="월-순수익-목표에-필요한-dau-가정-명시">월 순수익 목표에 필요한 DAU (가정 명시)</h3>
+<p>가정: 1달러 = 1,400원(가정), 세금·환전 비용 제외, 결제 전환율은 DAU 중 하루에 한 번이라도 구매하는 비율, 평균 결제액 100 Robux(가정).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>목표</th>
+<th>필요한 번 Robux/월</th>
+<th>판매 총액 Robux/월</th>
+<th>전환 3%일 때 DAU</th>
+<th>전환 1%일 때 DAU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>월 50만 원(약 357달러)</td>
+<td>약 94,000</td>
+<td>약 134,000</td>
+<td>약 1,500</td>
+<td>약 4,500</td>
+</tr>
+<tr>
+<td>월 300만 원(약 2,143달러)</td>
+<td>약 564,000</td>
+<td>약 806,000</td>
+<td>약 9,000</td>
+<td>약 27,000</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>계산: 번 Robux/일 ÷ (전환율 × 100 × 0.7). 30일 기준. 가정이 바뀌면 결과가 선형으로 바뀐다.</li>
+<li>한국 소득세·사업자 등록 여부는 별도 확인 필요.</li>
+</ul>
+<h2 id="8-유사-경험-클론-분석">8. 유사 경험·클론 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>경험</th>
+<th>누적 방문</th>
+<th>겹치는 점</th>
+<th>다른 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Theme Park Tycoon 2</td>
+<td>1,632,989,715</td>
+<td>코스터 건설</td>
+<td>경연·투표 구조 아님</td>
+</tr>
+<tr>
+<td>Create a Cart Ride!</td>
+<td>951,972,156</td>
+<td>카트 코스 건설 후 탑승</td>
+<td>경연 구조 아님(확인 필요)</td>
+</tr>
+<tr>
+<td>Build a Roller Coaster</td>
+<td>144,200,895</td>
+<td>코스터 설계</td>
+<td>경연·투표 여부 확인 못함</td>
+</tr>
+<tr>
+<td>Rollercoaster Land</td>
+<td>3,477,896</td>
+<td>코스터 소재</td>
+<td>소규모</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="roblox-py-검색-기록">roblox.py 검색 기록</h3>
+<ul>
+<li><code>roblox.py search &quot;Theme Park Tycoon 2&quot;</code> → TPT2, 소규모 테마파크 다수.</li>
+<li><code>roblox.py search &quot;roller coaster design contest&quot;</code> → Build a Roller Coaster, Create a Cart Ride!. 경연 형식 상위 결과 없음.</li>
+<li><code>roblox.py search &quot;coaster builder vote&quot;</code> → 건설 계열만. 상위 10개만 본 한계.</li>
+</ul>
+<h2 id="9-차별화-포인트">9. 차별화 포인트</h2>
+<ul>
+<li>자유 건설 대신 '제약이 있는 설계 문제'로 진입 장벽을 낮추고 결과가 비교 가능.</li>
+<li>우승작이 전시관에 남아 재방문 이유가 된다.</li>
+</ul>
+<h2 id="10-유입-전략">10. 유입 전략</h2>
+<ul>
+<li>썸네일에 코스터가 루프를 도는 장면.</li>
+<li>로블록스 광고 소액 테스트.</li>
+<li>숏폼: 내 코스터가 우승하는 클립.</li>
+</ul>
+<h2 id="11-정책-법적-리스크">11. 정책·법적 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>제출물 악용</td>
+<td>사용자 생성 설계가 부적절 형태가 될 위험</td>
+<td>중</td>
+<td>레일 조각만 허용, 텍스트 입력 금지</td>
+</tr>
+<tr>
+<td>유료 랜덤 아이템</td>
+<td>공식 문서: 캡슐·강화·결합 아이템·행운 부스트 등 모든 결과와 수치 확률을 공개해야 하고 합계는 100%, 간접 구매(Robux로 산 게임 내 화폐)도 대상, 제한 대상 사용자는 <code>ArePaidRandomItemsRestricted</code>로 처리</td>
+<td>하</td>
+<td>유료 랜덤 요소를 아예 두지 않는다. 획득은 플레이로 결정되는 확률 또는 고정 가격</td>
+</tr>
+<tr>
+<td>DevEx 자격</td>
+<td>공식 문서: 만 13세 이상, 번 Robux 30,000 이상, 이메일 인증, 월 1회, 심사 승인 필요</td>
+<td>중</td>
+<td>승인 보장이 없으므로 수익을 확정 값으로 쓰지 않는다</td>
+</tr>
+<tr>
+<td>아동 대상 결제 유도</td>
+<td>로블록스 이용자 다수가 어린 층. 구체 문구 기준은 커뮤니티 기준 문서 직접 확인 필요(이번 조사 범위 밖, 확인 필요)</td>
+<td>중</td>
+<td>결제 안 하면 손해라는 압박 문구, 타이머 압박 구매, 가짜 희소성 금지</td>
+</tr>
+<tr>
+<td>경험 성숙도·준수 설문</td>
+<td>콘텐츠 등급 설문 응답과 실제 콘텐츠를 일치시켜야 함. 세부 기준은 이번 조사에서 확인하지 못함(확인 필요)</td>
+<td>하</td>
+<td>출시 전 설문을 실제 콘텐츠 기준으로 작성, 변경 시 재응답</td>
+</tr>
+<tr>
+<td>에셋·코드 복제</td>
+<td>다른 경험의 에셋·코드를 복제하면 DMCA 신고 대상이 될 수 있음(일반 원칙, 로블록스 정책 세부는 확인 필요)</td>
+<td>중</td>
+<td>직접 만들거나 라이선스가 확인된 에셋만 사용, 구조 통째 복제 금지</td>
+</tr>
+<tr>
+<td>게임 규칙 모방</td>
+<td>대법원 2019.6.27. 선고 2017다212095: 규칙의 선택·배열·조합이 창작적이면 보호, 실질적 유사성이 있으면 침해</td>
+<td>중</td>
+<td>기준 성공작의 맵·수치·진행 구조를 옮기지 않고 변형 규칙을 별도 설계</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="공식-문서로-확인한-공통-정책-2026-12-13-보완">공식 문서로 확인한 공통 정책 (2026-12-13 보완)</h3>
+<p>아래는 로블록스 크리에이터 공식 문서(2026-12-11 갱신본)를 직접 열어 확인한 내용이다. 이 문서의 위쪽에 같은 항목이 <code>(확인 필요)</code>로 남아 있으면 이 표를 따른다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>공식 문서 내용</th>
+<th>이 기획에 주는 영향</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임 안 판매 수익</td>
+<td>게임패스·개발자 상품은 사용된 Robux의 <strong>70%를 개발자가 받고 30%는 로블록스 마켓 수수료</strong></td>
+<td>수익 계산의 70% 가정이 맞다</td>
+</tr>
+<tr>
+<td>DevEx 환율</td>
+<td>표준 <strong>0.0038달러/Earned Robux</strong>(30,000 Robux = 114달러). 미국에서 18세 이상으로 연령 확인된 사용자의 개발자 상품·패스·구독·비공개 서버 구매분은 0.0054달러</td>
+<td>한국 기준 수익 계산은 0.0038 사용</td>
+</tr>
+<tr>
+<td>DevEx 자격</td>
+<td>만 13세 이상, Earned Robux 30,000 이상, 인증된 이메일, DevEx 포털 계정, 미국 W-9 또는 비미국 W-8(세금 양식)</td>
+<td>30,000 Robux를 모으기 전에는 현금화 불가</td>
+</tr>
+<tr>
+<td><strong>16세 미만에게 공개하는 조건</strong></td>
+<td>계정 타입은 Roblox Kids(5~8세), Roblox Select(9~15세), Roblox(연령 확인된 16세 이상). 16세 미만에게 공개하려면 ① 정상 계정 ② 18세 이상은 <strong>정부 신분증 인증</strong> ③ <strong>2단계 인증</strong> ④ <strong>콘텐츠 등급 설문 완료</strong>(Kids는 Minimal·Mild, Select는 Moderate까지) ⑤ <strong>환불 가능한 1회 게시 수수료 또는 Roblox Plus·Premium 2개월 연속 구독</strong> ⑥ <strong>평가</strong>: 처음에는 연령 확인된 16세 이상에게만 공개 → 최근 60일 안에 <strong>몰입도 높은 실제 사용자 100명의 고유 플레이</strong> → 안전 검토 통과</td>
+<td><strong>가장 큰 영향.</strong> 이 기획의 기준 성공작은 대부분 아동·청소년이 주 이용층이다. 새 게임은 출시 직후 16세 이상에게만 보이므로, 첫 100명의 몰입 사용자를 16세 이상에서 확보하는 전략이 필요하다</td>
+</tr>
+<tr>
+<td>설문 일부만 답한 경우</td>
+<td>연령 제한 콘텐츠 질문에 '없음'만 답하고 게시하면 등급이 <strong>Content May Vary</strong>가 되고 <strong>연령 확인된 16세 이상에게만</strong> 공개. 설문 전체를 작성해야 Kids·Select와 일부 지역에 노출</td>
+<td>설문 전체 작성이 필수 작업</td>
+</tr>
+<tr>
+<td>콘텐츠 등급 정확성</td>
+<td>등급 정보가 부정확하면 게임과 계정이 조치 대상</td>
+<td>공포·전투 요소는 실제 수위대로 답한다</td>
+</tr>
+<tr>
+<td>유료 랜덤 아이템</td>
+<td>Robux 또는 Robux로 산 재화로 구매하는 랜덤 아이템은 <strong>모든 결과와 실제 확률(%)을 구매 전에 표시</strong>, 합계 100%. 확률 보정 상품(행운 부스트·천장 등)도 포함</td>
+<td>이 사이클은 유료 랜덤 상품을 넣지 않는 것을 기본으로 한다</td>
+</tr>
+<tr>
+<td>오디언스 확장 보상</td>
+<td>직접 링크·검색으로 들어와 10분 이상 플레이한 신규·복귀 사용자의 구매 중 첫 100달러분에 35% 수익 배분</td>
+<td>외부 유입(유튜브·커뮤니티 링크)이 추가 수익이 된다</td>
+</tr>
+</tbody>
+</table></div>
+<p>확인하지 못한 것: 게시 수수료 금액, 한국 거주자의 DevEx 세금 처리, DMCA 신고 절차의 세부.</p>
+<p>출처: <a href="https://create.roblox.com/docs/production/monetization/developer-exchange" target="_blank" rel="noopener noreferrer">Developer Exchange</a>, <a href="https://create.roblox.com/docs/production/monetization/18-plus-devex-rate" target="_blank" rel="noopener noreferrer">U.S. 18+ exchange rate</a>, <a href="https://create.roblox.com/docs/production/publishing/kids-and-select" target="_blank" rel="noopener noreferrer">Roblox Kids and Select</a>, <a href="https://create.roblox.com/docs/get-started/monetization" target="_blank" rel="noopener noreferrer">How do I make money?</a>, <a href="https://create.roblox.com/docs/production/publishing/publish-games-and-places" target="_blank" rel="noopener noreferrer">Publish games and places</a>, <a href="https://create.roblox.com/docs/production/promotion/content-maturity" target="_blank" rel="noopener noreferrer">Content maturity</a>, <a href="https://create.roblox.com/docs/production/monetization/paid-random-items" target="_blank" rel="noopener noreferrer">Paid random items</a></p>
+<h2 id="12-사업화-가능성-평가">12. 사업화 가능성 평가</h2>
+<p>기준 성공작은 매우 강하다(16.3억, 9.5억). 코스터 변형은 경쟁 구간이지만 조각 제한형 경연은 확인되지 않았다. 스크립트 부담이 크지만 3 범위로 줄일 수 있어 B.</p>
+<h2 id="13-기술-구성">13. 기술 구성</h2>
+<ul>
+<li>서버 권한: 조각 배치 검증, 카트 이동은 서버 구동.</li>
+<li>DataStore: 우승작 직렬화(조각 배열).</li>
+<li>치트 방지: 조각 수·범위 제한.</li>
+<li>물리 안정성 검증을 위해 속도 상한.</li>
+</ul>
+<h2 id="14-운영-부담">14. 운영 부담</h2>
+<ul>
+<li>업데이트 기대: 주제 카드·조각 추가.</li>
+<li>익스플로잇: 조각 중첩·물리 이탈.</li>
+<li>CS: 신고.</li>
+<li>1인 현실: 물리 버그 대응이 부담.</li>
+</ul>
+<h2 id="15-중단-kill-기준">15. 중단(Kill) 기준</h2>
+<ul>
+<li>카트 물리 이탈 버그가 두 번 수정 후에도 자주 보고될 때</li>
+<li>한 라운드 완주율이 낮게 유지될 때</li>
+<li>좋아요 70% 미만 지속</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li>Roblox Creator Docs, Developer Exchange: https://create.roblox.com/docs/production/monetization/developer-exchange</li>
+<li>Roblox Creator Docs, 미국 18세 이상 환율: https://create.roblox.com/docs/production/monetization/18-plus-devex-rate</li>
+<li>Roblox Creator Docs, Paid random items: https://create.roblox.com/docs/production/monetization/paid-random-items</li>
+<li>Roblox Help, Developer Exchange 자격: https://en.help.roblox.com/hc/articles/203314100</li>
+<li>Roblox 공개 API(roblox.py search/detail)로 직접 조회, 조회 시각 2026-12-13 13:07 전후. 현재 접속은 조회 순간의 값.</li>
+<li>대법원 2019.6.27. 선고 2017다212095 판결</li>
+<li>Theme Park Tycoon 2: https://www.roblox.com/games/69184822</li>
+<li>Create a Cart Ride!: https://www.roblox.com/games/11727501024</li>
+<li>Build a Roller Coaster: https://www.roblox.com/games/129768092435314</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="R43_협동_탑_쌓기.html">← R43. 바람 부는 협동 탑(가칭 &#x27;바람막이 탑&#x27;)</a><a class="next" href="R45_고양이_카페_롤플레이.html">R45. 고양이 카페 롤플레이(가칭 &#x27;야옹 한 잔&#x27;) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

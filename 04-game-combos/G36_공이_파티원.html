@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G36. 공이 파티원 (가칭) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G36</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g36-공이-파티원-가칭">G36. 공이 파티원 (가칭)</h1>
+<blockquote>
+<p>공 하나하나가 이름과 직업을 가진 파티원이다. 패들로 받아 쳐서 던전 벽돌(적)을 부수고, 공을 놓치면 그 파티원은 영영 떠난다. 남은 동료는 그 상실로 성격이 변한다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>벽돌깨기 액션 + 파티 RPG 로그라이트</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>패들로 공 튕기기(벽돌깨기) + 직업·스킬·편성을 가진 파티와 영구 손실(파티 RPG·원정 관리 계열) + 제약: 공을 놓치면 그 파티원 영구 사망, 회복·부활 없음</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Steam(PC) — 마우스 패들 조작. 모바일은 나중</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>벽돌깨기 로그라이트 유저, 로스터 관리·영구 손실 서사를 좋아하는 RPG 유저</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>프리미엄 $7.99</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (코드 3 · 아트 3 · 콘텐츠 3)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>포화</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>C</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G15(짐꾼 원정대 — 다른 담당, 원정 관리), G34(액션 + 빌드)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>패들로 공을 튕겨 벽돌을 부순다</td>
+<td>벽돌깨기 장르 일반</td>
+<td>벽돌 = 던전 몬스터 대열. 공마다 직업 효과(기사 공 = 관통, 사제 공 = 맞은 줄의 동료 공 속도 회복, 도적 공 = 뒷줄 우선)</td>
+<td>특정 작품의 공 종류·진화표·캐릭터·도시 건설 구조·아트</td>
+</tr>
+<tr>
+<td>직업·편성·영구 손실 파티 관리</td>
+<td>파티 RPG·원정 관리 계열(Darkest Dungeon 등)</td>
+<td>원정 사이에 마을에서 파티원 고용·편성. 놓친 공 = 영구 사망, 남은 동료에게 &quot;애도/분노/두려움&quot; 특성 부여</td>
+<td>스트레스 체계, 캐릭터·세계관·아트·고유 수치</td>
+</tr>
+<tr>
+<td>동시에 여러 공을 다루는 멀티볼</td>
+<td>벽돌깨기 장르 일반</td>
+<td>파티원 수 = 동시 공 수. 많이 데려가면 화력이 크지만 잃을 위험도 커진다</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>벽돌깨기의 &quot;공을 놓치면 목숨 하나&quot;는 추상적이라 긴장이 약하다. 공에 이름과 관계를 붙이면 같은 실수가 서사적 손실이 된다.</li>
+<li>파티 RPG의 편성 고민이 &quot;몇 명을 데려갈까(= 공 몇 개를 동시에 다룰까)&quot;라는 조작 난이도 선택과 연결된다.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간(1~3초)</strong>: 공 셋이 동시에 내려온다 → 가장 아끼는 사제 공부터 받고, 기사 공은 놓칠 위기 — 패들을 끝까지 뻗어 겨우 받아 낸다.</li>
+<li><strong>한 판(원정 하나, 10~15분)</strong>: 던전 3~5층(층 = 벽돌 대열 한 판). 층 사이 야영에서 장비·대형 선택. 보스층 클리어 시 귀환.</li>
+<li><strong>판과 판 사이(메타)</strong>: 마을에서 신규 파티원 고용(무작위 이름·성격), 생존자는 경험치로 직업 승급. 잃은 동료는 &quot;추모 벽&quot;에 기록되고 남은 동료의 특성으로 남는다.</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>마을: 기사 &quot;도윤&quot;, 사제 &quot;하람&quot;, 도적 &quot;은재&quot;를 고용. 원정에 셋 다 데려간다 = 공 3개.</li>
+<li>1층: 슬라임 벽돌 대열. 도윤 공이 관통으로 줄을 뚫고, 하람 공이 맞힌 줄 뒤의 동료 공 속도를 회복시킨다.</li>
+<li>2층: 박쥐 벽돌이 패들 쪽으로 내려온다. 공 셋을 동시에 받다가 은재 공을 놓친다 — &quot;은재가 쓰러졌습니다.&quot; 화면이 잠깐 멈추고 은재의 초상화가 회색이 된다.</li>
+<li>도윤에게 &quot;분노&quot;(공 속도 증가, 받기 어려워짐), 하람에게 &quot;애도&quot;(회복 효과 감소) 특성이 붙는다.</li>
+<li>야영: 남은 둘로 보스층에 갈지 귀환할지 선택. 보스층으로 간다.</li>
+<li>보스 클리어. 귀환 후 은재는 추모 벽에 기록. 새 도적을 고용하니 하람이 &quot;은재의 자리를 대신할 수 없다&quot;며 첫 원정에서 협동 보너스가 없다.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>벽돌깨기 물리(패들 각도 반사, 멀티볼), 벽돌 = 몬스터(체력·행동)</li>
+<li>공 = 파티원(직업 3종, 직업별 효과), 놓치면 영구 사망</li>
+<li>원정 3층 + 보스, 마을 고용·편성, 로컬 저장</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>직업 6종, 승급, 손실 특성(애도·분노·두려움) 체계</li>
+<li>동료 관계(함께 생존한 원정 수에 따른 협동 보너스)</li>
+<li>층 사이 야영 선택지, 던전 3종</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>오프라인 데일리 원정</li>
+<li>모바일 이식</li>
+<li>의존 관계: 벽돌깨기 물리 → 공 = 파티원 효과 → 영구 사망·로스터 → 손실 특성·관계 → 데일리.</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li><strong>아트</strong>: 공(초상 아이콘이 들어간 원), 몬스터 벽돌, 마을 화면, 파티원 초상화(조합식 얼굴 파츠로 절차 생성). 1인 제작 가능하나 초상화 품질이 서사 몰입을 좌우.</li>
+<li><strong>데이터 주도</strong>: 직업 표, 몬스터 표, 층 구성 표, 이름·성격 생성 표, 손실 특성 규칙.</li>
+<li><strong>외주</strong>: 초상화 파츠 세트 외주 고려.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li><strong>가격 근거</strong>: BALL x PIT ₩16,500, Shatter 리마스터 ₩1,050(할인가로 보임), Jardinains! ₩15,500(검색 시점 표시가). $7.99.</li>
+<li><strong>순수입 계산(가정: 환율 1,400원/$, 부가세 10% 제외, Steam 30%)</strong>: 7.99 ÷ 1.1 × 0.7 × 1,400 ≈ <strong>7,120원/장</strong>(실효가 70% 가정 ≈ 4,980원).</li>
+<li><strong>1차 목표 누적 600만 원</strong>: 약 <strong>850장</strong>(실효 약 1,210장).</li>
+<li><strong>확장 목표 누적 3,600만 원</strong>: 약 <strong>5,060장</strong>(실효 약 7,230장).</li>
+<li><strong>판매량 가정(모두 가정)</strong>: 위시리스트 전환 10~20%면 1차 목표에 위시리스트 약 4,300~8,500. 하지만 흥행작과 비교당하는 장르라 위시리스트 확보 자체가 어렵다고 본다.</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<blockquote>
+<p>&quot;(한국어)&quot;는 Steam이 한국어 리뷰만 집계한 값이라 전체 리뷰 수보다 작다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BALL x PIT</td>
+<td>Steam(+콘솔)</td>
+<td>92%·614(한국어). 웹 보도 기준 전체 3,000개 이상·95%, 출시 5일 만에 30만 장</td>
+<td><strong>벽돌깨기 + 로그라이트 + 캐릭터별 공 + 공 진화·조합</strong> — 흥행작</td>
+<td>캐릭터별 플레이스타일·공 조합 중심. 공 = 파티원 영구 사망 구조는 확인 안 됨</td>
+</tr>
+<tr>
+<td>Orbsmith: 벽돌깨기 RPG</td>
+<td>Google Play</td>
+<td>(확인 필요)</td>
+<td>벽돌깨기 + RPG</td>
+<td>모바일 F2P</td>
+</tr>
+<tr>
+<td>드래곤 스매시: 벽돌 깨기 로그라이크 RPG</td>
+<td>Google Play (HO SYSTEM)</td>
+<td>(확인 필요)</td>
+<td>벽돌깨기 + 로그라이크 RPG</td>
+<td>모바일</td>
+</tr>
+<tr>
+<td>Brick Breaker Dungeon / Bricks Breaker RPG / 벽돌깨기 퀘스트</td>
+<td>Google Play</td>
+<td>(확인 필요)</td>
+<td>벽돌깨기 + 던전·RPG</td>
+<td>모바일 다수</td>
+</tr>
+<tr>
+<td>로그라이크 브릭스</td>
+<td>Steam</td>
+<td>리뷰 요약 없음</td>
+<td>벽돌깨기 로그라이크</td>
+<td>파티 요소 (확인 필요)</td>
+</tr>
+<tr>
+<td>Brick Breaker Maker</td>
+<td>Steam</td>
+<td>97%·141</td>
+<td>벽돌깨기</td>
+<td>제작 도구형</td>
+</tr>
+<tr>
+<td>브릭 브레이커 키우기</td>
+<td>Steam</td>
+<td>65%·26</td>
+<td>벽돌깨기 + 성장</td>
+<td>방치형</td>
+</tr>
+<tr>
+<td>《Shatter》 리마스터</td>
+<td>Steam</td>
+<td>72%·47</td>
+<td>벽돌깨기 고전</td>
+<td>RPG 없음</td>
+</tr>
+<tr>
+<td>Jardinains!</td>
+<td>Steam</td>
+<td>90%·21</td>
+<td>벽돌깨기</td>
+<td>RPG 없음</td>
+</tr>
+<tr>
+<td>Darkest Dungeon</td>
+<td>Steam</td>
+<td>86%·8,595(한국어)</td>
+<td>영구 손실 파티 관리 원리 참고작</td>
+<td>벽돌깨기 아님</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li><strong>Steam &quot;breakout rpg&quot;</strong>: 무관 결과 다수(DARK SOULS II, 가치아쿠타: BREAKOUT 등). 벽돌깨기 RPG는 상위에 거의 없음 — 영어 &quot;breakout&quot;이 다른 뜻으로 섞임.</li>
+<li><strong>Steam &quot;brick breaker roguelike&quot;</strong>: Deck Breaker, 로그라이크 브릭스, Brick Breaker Maker(97%·141), 브릭 브레이커 키우기, One More Brick, Shatter 리마스터, Catkanoid 등.</li>
+<li><strong>Steam &quot;arkanoid party&quot;</strong>: 결과 없음.</li>
+<li><strong>Steam 이름 확인</strong>: &quot;Ball x Pit&quot; → BALL x PIT 92%·614(한국어), ₩16,500. &quot;Wizorb&quot; → 결과 없음.</li>
+<li><strong>Google Play &quot;벽돌깨기 RPG&quot;</strong>: Brick Breaker Dungeon, Orbsmith: 벽돌깨기 RPG, <strong>드래곤 스매시: 벽돌 깨기 로그라이크 RPG</strong>, Bricks Breaker RPG, 벽돌깨기 팡팡 등.</li>
+<li><strong>Google Play &quot;brick breaker rpg&quot;</strong>: Orbsmith, Brick Breaker: Legend Balls, 벽돌깨기 퀘스트 등(검색 결과의 이름-패키지 순서가 어긋나 보여 개별 확인 필요).</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>BALL x PIT의 흥행(웹 보도: 출시 5일 30만 장)으로 &quot;벽돌깨기 + 로그라이트 + 캐릭터 공&quot;은 이미 대표작이 있는 하위 장르가 됐다. 후속 아류작이 몰릴 가능성이 높다.</li>
+<li>모바일에도 벽돌깨기 RPG가 여럿 있다.</li>
+<li>남은 빈틈은 &quot;영구 사망 로스터 서사&quot;뿐이지만, 대표작과 스크린샷이 비슷해 보이는 순간 비교 평가를 피하기 어렵다.</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ol>
+<li><strong>공 = 이름 있는 동료, 놓치면 영구 사망</strong>: 벽돌깨기의 &quot;목숨&quot;을 서사적 손실로 바꾼다.</li>
+<li><strong>편성 = 조작 난이도 선택</strong>: 많이 데려갈수록 강하지만 동시에 받아야 할 공이 늘어난다.</li>
+<li><strong>상실이 남는 특성</strong>: 동료를 잃으면 남은 동료의 성격·능력이 변한다.</li>
+</ol>
+<ul>
+<li>이 차별점은 &quot;흥행작에 영구 사망 모드를 붙인 것&quot;으로 보일 위험이 크다.</li>
+</ul>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임 규칙·구성 유사성</td>
+<td>대법원 2017다212095 — 선택·배열·조합의 창작성은 보호</td>
+<td>하~중</td>
+<td>벽돌깨기·로그라이트는 장르 일반. 다만 흥행작의 캐릭터별 공 체계·진화 조합·화면 구성과 같은 배열이 되지 않게 &quot;파티 편성·영구 사망&quot;을 축으로 설계</td>
+</tr>
+<tr>
+<td>이름·트레이드드레스</td>
+<td>공통 기준 2</td>
+<td>하</td>
+<td>스토어 설명·태그 문구에 흥행작 이름을 쓰지 않는다</td>
+</tr>
+<tr>
+<td>등급분류</td>
+<td>공통 기준 3</td>
+<td>하</td>
+<td>만화풍 몬스터, 사망은 초상화 회색 처리 연출 (세부 확인 필요)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li><strong>재미 가설의 강도: 중</strong> — 영구 사망 공은 긴장을 주지만, 손실 회피가 강해 &quot;적게 데려가는&quot; 소극적 플레이로 수렴할 위험.</li>
+<li><strong>유사작 밀도: 포화</strong> — 같은 조합의 흥행작(BALL x PIT) + 모바일 다수.</li>
+<li><strong>제작량: 중</strong> — 초상화·서사 텍스트가 추가 부담.</li>
+<li><strong>유통: 하</strong> — 흥행작의 그늘. 비교 리뷰가 불리하게 작용할 가능성.</li>
+<li><strong>1인 적합성: 중상</strong> — 서버 없음.</li>
+<li><strong>종합: C</strong> — 같은 조합으로 이미 크게 성공한 게임이 있어 1인 신작의 자리가 좁다. 영구 사망 로스터 아이디어는 다른 장르 기획(예: 원정 관리류)으로 옮기는 편이 낫다.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li><strong>엔진</strong>: Godot 4 또는 Unity. 벽돌깨기 물리는 직접 구현(반사각 제어가 물리 엔진보다 예측 가능).</li>
+<li><strong>핵심 시스템</strong>: 패들 반사각 규칙, 멀티볼, 직업 효과 훅(충돌 시·튕김 시), 몬스터 벽돌 행동, 로스터·특성 저장.</li>
+<li><strong>데이터 주도</strong>: 직업·몬스터·층·특성·이름 생성 표.</li>
+<li><strong>저장</strong>: 로컬(로스터·추모 벽), Steam Cloud. 영구 사망이므로 저장 조작 방지보다 &quot;자동 저장 1슬롯&quot; 구조로 단순화.</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>예상 문의: 공이 패들을 뚫고 지나갔다(충돌 버그) — 영구 사망과 엮이면 불만이 크다.</li>
+<li>대응: 연속 충돌 판정(CCD)과 리플레이 로그로 버그 재현. 버그로 인한 사망이 확인되면 패치로 수정. 서버 없음.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>프로토타입에서 &quot;한 판 더&quot; 비율 50% 미만이면 중단.</li>
+<li>테스터 과반이 &quot;흥행작과 뭐가 다른가&quot;를 첫 인상으로 말하면 중단.</li>
+<li>테스터 과반이 파티원을 1~2명만 데려가는 소극적 플레이로 수렴하면 규칙 재설계, 재설계 후에도 같으면 중단.</li>
+<li>데모 위시리스트가 1차 목표 필요치(약 4,300)의 절반에 못 미치면 중단.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/2062430/" target="_blank" rel="noopener noreferrer">BALL x PIT — Steam</a></li>
+<li><a href="https://www.gamesradar.com/games/roguelike/clever-roguelike-ball-x-pit-sold-300-000-copies-on-steam-and-consoles-in-5-days-forever-proving-mankind-yearns-for-1976-atari-icon-breakout" target="_blank" rel="noopener noreferrer">BALL x PIT 판매 30만 장 보도 — GamesRadar</a></li>
+<li><a href="https://www.pcgamer.com/games/roguelike/ball-x-pit-review" target="_blank" rel="noopener noreferrer">BALL x PIT 리뷰 — PC Gamer</a></li>
+<li><a href="https://legacy.prod.metacritic.com/game/pc/ball-x-pit/critic-reviews" target="_blank" rel="noopener noreferrer">BALL x PIT 평론 — Metacritic</a></li>
+<li><a href="https://store.steampowered.com/app/5000470/" target="_blank" rel="noopener noreferrer">로그라이크 브릭스 — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3607790/" target="_blank" rel="noopener noreferrer">Brick Breaker Maker — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4346980/" target="_blank" rel="noopener noreferrer">브릭 브레이커 키우기 — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1937230/" target="_blank" rel="noopener noreferrer">《Shatter》 리마스터 디럭스 — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1422290/" target="_blank" rel="noopener noreferrer">Jardinains! — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/262060/" target="_blank" rel="noopener noreferrer">Darkest Dungeon — Steam</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.augustsoftwares.orbsmith" target="_blank" rel="noopener noreferrer">Orbsmith: 벽돌깨기 RPG — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=game01.hosistem.ne" target="_blank" rel="noopener noreferrer">드래곤 스매시: 벽돌 깨기 로그라이크 RPG — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.The717pixels.BrickDungeon" target="_blank" rel="noopener noreferrer">Brick Breaker Dungeon — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.WhimBearStudios.BricksBreakerRPG" target="_blank" rel="noopener noreferrer">Bricks Breaker RPG — Google Play</a></li>
+<li>원작 명칭·캐릭터·아트·음악·레벨·고유 수치·고유 효과는 사용하지 않는다. 참고작은 원리(메커닉) 설명에만 언급한다.</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G35_양치기_군중.html">← G35. 양치기 군중 (가칭)</a><a class="next" href="G37_정전_배달.html">G37. 정전 배달 (가칭) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

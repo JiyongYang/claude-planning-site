@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>178. 제주 섬 마을 배치 퍼즐 (돌담·귤밭) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">2차 기획 100선 (101~200)</a> <span>/</span> <strong>178</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="178-제주-섬-마을-배치-퍼즐-돌담-귤밭">178. 제주 섬 마을 배치 퍼즐 (돌담·귤밭)</h1>
+<blockquote>
+<p>제주 마을의 돌담·귤밭·초가·해녀 어촌을 조건에 맞게 배치하는 마을 배치 퍼즐. 스테이지 목표를 만족하는 배치를 찾으면 풍경이 완성된다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>게임 (인앱결제, Android/iOS)</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>배치·퍼즐 힐링 게임을 좋아하는 20~45세 유저</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android/iOS (Unity)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●○○ <strong>3/5</strong> (개발 3 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료 + 광고 제거 3,300원 / 섬 팩 2,200원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 기획 (2026-11-24) — C · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>176(숨은그림), 194(별자리), 198(분리배출)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>타일 배치형 힐링 퍼즐은 해외 인디에서 성공했지만 소재가 중세·판타지 중심이다. 한국 섬 소재의 배치 퍼즐은 거의 없다.</p>
+<p><strong>왜 지금인가</strong>: 미니멀 배치 퍼즐 장르가 모바일에서 검증됐고 제주 소재는 국내외 관광 이미지가 강하다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 배치·미니멀 퍼즐 유저, 제주 관심층</li>
+<li>페르소나 A — 31세 직장인 '하윤': 짧게 하는 힐링 퍼즐 선호</li>
+<li>페르소나 B — 26세 대학생 '지후': 제주 소재 콘텐츠를 좋아함</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>스테이지 60개(조건: 돌담 연결, 귤밭 인접, 해안 배치 등)</li>
+<li>풍경 완성 연출과 도감</li>
+<li>별 3개 평가</li>
+<li>일일 퍼즐</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>섬 팩(울릉도·거제 등)</li>
+<li>사진 모드</li>
+<li>다국어</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>스테이지 확인</li>
+<li>타일 배치</li>
+<li>조건 충족</li>
+<li>풍경 완성</li>
+<li>다음 섬</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료 + 광고 제거 3,300원</li>
+<li>섬 팩 2,200원</li>
+<li>보상형 광고(힌트)</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>미니멀 타일 배치 퍼즐(Dorfromantik 모바일 계열 등)</td>
+<td>배치형 힐링 퍼즐 장르. 소재는 서양 중심(지식 기반)</td>
+</tr>
+<tr>
+<td>직접 대체재</td>
+<td>제주·한국 섬 소재 배치 퍼즐은 확인하지 못함</td>
+</tr>
+<tr>
+<td>지도·타일 퍼즐 앱</td>
+<td>다수 존재(앱스토어 확인 필요)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>미니멀 배치 퍼즐은 모바일에서 검증된 장르(지식 기반)</li>
+<li>제주 소재 수요는 확인하지 못함 — 등급 C</li>
+<li>스테이지 설계 난이도가 개발 비용의 핵심</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>제주 풍경 소재와 완성 연출</li>
+<li>스테이지 자동 검증 툴</li>
+<li>섬 팩 단위 확장</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>Unity 2D/3D(C#)</li>
+<li>스테이지 툴: 해답 검증기</li>
+<li>결제: Unity IAP</li>
+<li>분석: Firebase</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>종이/프로토 스테이지 10개 테스트</td>
+<td>해결 가능성 80%</td>
+</tr>
+<tr>
+<td>프로토</td>
+<td>3~8주</td>
+<td>20스테이지</td>
+<td>D1 35%</td>
+</tr>
+<tr>
+<td>출시</td>
+<td>9~16주</td>
+<td>60스테이지·IAP</td>
+<td>D7 12%</td>
+</tr>
+<tr>
+<td>운영</td>
+<td>17주~</td>
+<td>섬 팩</td>
+<td>ARPDAU 0.04달러</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>스테이지 설계 오류</td>
+<td>해답 검증기</td>
+</tr>
+<tr>
+<td>유사작 경쟁</td>
+<td>소재 차별</td>
+</tr>
+<tr>
+<td>제작 시간</td>
+<td>타일 에셋 통일</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>프로토 D1이 20% 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li>검색으로 확인된 출처 없음 — 지식 기반으로 작성했으며 착수 전 재확인 필요</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="177_서예_붓글씨_힐링__획순_따라쓰기_.html">← 177. 서예 붓글씨 힐링 (획순 따라쓰기)</a><a class="next" href="179_숫자야구_로그라이크.html">179. 숫자야구 로그라이크 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

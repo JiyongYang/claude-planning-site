@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>012. 가게 온라인 정보 일괄 관리 (네이버·카카오·구글 + 외국어) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>012</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="012-가게-온라인-정보-일괄-관리-네이버-카카오-구글-외국어">012. 가게 온라인 정보 일괄 관리 (네이버·카카오·구글 + 외국어)</h1>
+<blockquote>
+<p>휴무·영업시간·메뉴·가격이 바뀔 때 네이버 플레이스·카카오맵·구글 비즈니스 프로필·배달앱에 각각 무엇을 고쳐야 하는지 체크리스트로 안내하고, 구글 프로필용 영·중·일 소개문까지 만들어 주는 가게 정보 관리 도구.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>자영업자 / 방한 관광객 B2B</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>관광 상권·동네 상권의 1인 매장 사장님(식당·카페·소매)</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>웹(PWA) — 사장님용 관리 화면</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●○○ <strong>3/5</strong> (개발 3 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>월 4,900원 / 관광 상권 패키지(외국어 번역 포함) 월 9,900원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 대체 기획 (2026-11-05) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>88, 35(매장 TV), 10</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>사장님은 임시 휴무 하나에도 네이버 스마트플레이스, 카카오맵, 구글 비즈니스 프로필, 배민·쿠팡이츠, 인스타 프로필을 따로 수정해야 하고 하나라도 빠지면 헛걸음한 손님의 악성 리뷰로 이어진다. 외국인 손님이 많은 상권에서는 구글 프로필에 영어 정보가 없거나 틀린 경우가 많다. 구글맵 노출 대행사가 수백 곳의 지도를 관리해 줄 만큼 수요는 있지만, 대행은 월 수십만 원이라 1인 매장에는 부담이다.</p>
+<p><strong>왜 지금인가</strong>: AI 검색 시대에 '구글 속 우리 가게 정보의 열쇠는 누구에게 있나'(헤럴드, 2026.10)처럼 가게 정보 정확도가 매출에 직결된다는 논의가 커졌고, 외국인 관광객은 네이버보다 구글맵을 많이 쓴다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 플랫폼 3개 이상에 가게가 등록된 1인 매장</li>
+<li>페르소나 — 연남동 카페 사장 '은지': 명절 휴무 공지를 구글에 안 올려 외국인 손님 헛걸음 리뷰</li>
+<li>시장 신호: 'i-boss'에 구글맵 검색 노출 대행 광고가 반복 게재(전국 약 350개 고객사 관리 등) → 유료 수요 존재, 셀프 도구는 공백</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>가게 정보 원장(영업시간·휴무·메뉴·가격·사진) 한 곳에 입력</li>
+<li>변경 시 플랫폼별 수정 체크리스트 + 각 관리자 페이지 바로가기</li>
+<li>구글 비즈니스 프로필용 영·중·일 소개문·메뉴 설명 생성</li>
+<li>정기 점검 알림(월 1회 '각 플랫폼 정보가 원장과 같은지' 확인)</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>구글 Business Profile API 연동(승인 범위 내 자동 반영)</li>
+<li>와이파이·리뷰·외국어 메뉴 QR 매장 안내판 PDF(구 25번 기능 흡수)</li>
+<li>외국어 리뷰 답글 초안</li>
+<li>35번 매장 TV·88번 점원 카드와 정보 공유</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>가게 정보 원장 입력(10분)</li>
+<li>등록된 플랫폼 체크</li>
+<li>휴무 등 변경 입력 → 플랫폼별 체크리스트 생성</li>
+<li>하나씩 수정 후 체크 완료</li>
+<li>월 1회 점검 알림</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>월 4,900원: 원장·체크리스트·점검 알림</li>
+<li>관광 상권 패키지 월 9,900원: 3개 언어 소개문·메뉴 번역·리뷰 답글 초안</li>
+<li>대행사 대비 1/10 가격을 핵심 메시지로</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>구글맵 노출 대행사(i-boss 광고 등)</td>
+<td>대행 관리 — 월 수십만 원, 1인 매장 부담</td>
+</tr>
+<tr>
+<td>네이버 스마트플레이스센터 앱</td>
+<td>네이버만 관리</td>
+</tr>
+<tr>
+<td>구글 비즈니스 프로필 앱</td>
+<td>구글만 관리, 한국 플랫폼 미포함</td>
+</tr>
+<tr>
+<td>해외 리스팅 관리 SaaS(Yext 등, 지식 기반)</td>
+<td>다국가 리스팅 일괄 관리 — 한국 플랫폼 미지원·고가</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>헤럴드경제(2026.10) '구글 속 우리 가게, 열쇠는 누구에게 있나' — AI 검색·지도에서 가게 정보 관리 중요성 부각</li>
+<li>구글맵 검색 노출 대행 서비스 광고가 반복 노출 → 사장님이 돈을 내는 문제</li>
+<li>방한 외국인 2026년 약 2,036만 명 전망, 외국인은 구글맵 사용 비중 높음(지식 기반)</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>자동 반영이 어려운 한국 플랫폼은 '체크리스트 + 바로가기'로 현실적으로 해결(약관 위반 자동화 없음)</li>
+<li>관광 상권 매장에 필요한 외국어 프로필을 한 번에 생성</li>
+<li>대행사 가격의 1/10 셀프 서비스</li>
+<li>88·35·10번과 연결한 '관광 상권 매장 번들'</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>웹: Next.js(App Router) + Supabase(Postgres·Auth·Storage), Vercel 배포</li>
+<li>번역: 번역 API + 음식·업종 용어 사전</li>
+<li>확장: Google Business Profile API(검증 후 OAuth 연동)</li>
+<li>결제: 토스페이먼츠 정기결제(웹) / Google Play Billing(앱)</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>관광 상권 매장 10곳 구글 프로필 무료 점검 리포트 제공</td>
+<td>유료 의사 3곳</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~6주</td>
+<td>원장·체크리스트·외국어 소개문</td>
+<td>사용 매장 20곳</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>7~9주</td>
+<td>구독 전환</td>
+<td>유료 15곳</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>10주~</td>
+<td>구글 API 연동</td>
+<td>유료 60곳</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>플랫폼별 수동 수정이 귀찮아 이탈</td>
+<td>가장 자주 바뀌는 휴무·영업시간만 1분 내 처리되게 UX 최적화</td>
+</tr>
+<tr>
+<td>구글 API 승인 지연</td>
+<td>MVP는 API 없이 체크리스트 방식</td>
+</tr>
+<tr>
+<td>대행사의 저가 상품 출시</td>
+<td>셀프·저가·다플랫폼 원장으로 차별</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>무료 점검 리포트 10곳 중 유료 의사 2곳 미만, 또는 MVP 출시 후 2개월 유료 10곳 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.heraldk.com/article/2026101314120355819" target="_blank" rel="noopener noreferrer">구글 속 우리 가게, 열쇠는 누구에게 있나(헤럴드경제, 2026.10)</a></li>
+<li><a href="https://www.i-boss.co.kr/ab-2987-522488" target="_blank" rel="noopener noreferrer">구글맵 검색노출 대행 광고 예(i-boss)</a></li>
+<li><a href="https://apps.apple.com/us/app/id1521817390?l=en-us" target="_blank" rel="noopener noreferrer">네이버 스마트플레이스센터 앱</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="011_K-뷰티_매장_쇼핑_도우미__외국인용_.html">← 011. K-뷰티 매장 쇼핑 도우미 (외국인용)</a><a class="next" href="013_명절_단체_선물_배송지_접수_정리.html">013. 명절 단체 선물 배송지 접수·정리 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

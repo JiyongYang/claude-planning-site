@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>039. 오리지널 리듬 게임 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>039</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="039-오리지널-리듬-게임">039. 오리지널 리듬 게임</h1>
+<blockquote>
+<p>인디 작곡가와 곡 팩 매출을 나누는 계약으로 오리지널 곡을 확보하고, 리듬 + 전투(박자에 맞춰 공격) 결합으로 대형 리듬 게임과 직접 비교를 피하는 곡 팩 판매형 리듬 게임.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>게임 (인앱결제, Android/iOS)</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>리듬 게임 팬</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android/iOS (Unity)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●●○ <strong>4/5</strong> (개발 5 · 운영 3)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료 3곡, 곡 팩(5곡) 2,200원 / 전체 시즌 패스 6,600원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>강화 후 유지(장르 결합 필수) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>33</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>인디 리듬 게임은 곡 DLC 모델로 장기 수익을 내는 사례(Spin Rhythm XD 등)가 있고 '인디 덕분에 리듬 게임이 다시 주목받는다'는 보도도 있다. 그러나 음원 라이선스가 가장 큰 비용·리스크이고, 모바일 입력 지연 보정이 기술 난관이다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 리듬 게임 + 액션을 즐기는 10~30대</li>
+<li>페르소나 — '하은'(19): 유료 곡 팩을 사는 리듬 게임 팬</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>4키 리듬 + 박자 전투(적 패턴이 곡에 맞춰 공격)</li>
+<li>오리지널 곡 10곡(인디 작곡가 3명)</li>
+<li>입력 지연 보정 마법사</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>곡 팩 DLC(작곡가 수익 배분)</li>
+<li>사용자 노트 에디터</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>무료 3곡</li>
+<li>곡 팩 구매</li>
+<li>랭킹·도전</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료 3곡, 곡 팩(5곡) 2,200원</li>
+<li>전체 시즌 패스 6,600원</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>인디 리듬 게임 성장 보도</td>
+<td>독립 개발자 덕분에 리듬 게임이 다시 주목받는다는 보도</td>
+</tr>
+<tr>
+<td>Spin Rhythm XD</td>
+<td>인디 리듬 게임이 곡 DLC를 지속 출시</td>
+</tr>
+<tr>
+<td>리듬 게임 음악 라이선스 통계 2026 (voxbooster)</td>
+<td>음원 라이선스 비용·구조가 장르의 핵심 이슈</td>
+</tr>
+<tr>
+<td>기타 대체재</td>
+<td>대형 리듬 게임 강함. 인디 작곡가 협업 필요.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>리듬 게임은 대형이 강하고 입력 지연/음원 권리 이슈.</li>
+<li>인디 리듬 게임은 곡 DLC 모델로 장기 수익을 내는 사례가 있음.</li>
+<li>음원 라이선스가 가장 큰 비용/리스크 → 오리지널 곡 확보가 필수.</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>AI 생성 음악이 아니라 인디 작곡가와 수익 배분(곡 팩 매출의 일정 %) 계약으로 음원을 확보한다.</li>
+<li>리듬 + 다른 장르(예: 리듬 전투, 리듬 퍼즐) 결합으로 대형 리듬 게임과 직접 비교를 피한다.</li>
+<li>볼륨 4 → 입력 지연 보정과 노트 에디터를 먼저 만들어 콘텐츠 생산 비용을 낮춘다.</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>게임 엔진: Unity 2D/URP(C#), 결제: Unity IAP(Google Play Billing·StoreKit), 분석: Firebase Analytics</li>
+<li>오디오: 저지연 오디오 플러그인 + 기기별 오프셋 저장</li>
+<li>노트 에디터: 1인 콘텐츠 생산용 내부 툴</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~4주</td>
+<td>작곡가 3명 계약 + 2곡 데모</td>
+<td>데모 플레이 1,000회</td>
+</tr>
+<tr>
+<td>프로토</td>
+<td>5~12주</td>
+<td>10곡·전투</td>
+<td>D1 40%</td>
+</tr>
+<tr>
+<td>출시</td>
+<td>13~20주</td>
+<td>곡 팩 IAP</td>
+<td>곡 팩 구매 5%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>음원 비용</td>
+<td>선금 대신 수익 배분 계약</td>
+</tr>
+<tr>
+<td>입력 지연</td>
+<td>오프셋 보정 + 판정 범위 여유</td>
+</tr>
+<tr>
+<td>대형 리듬 게임과 비교</td>
+<td>전투 결합으로 장르 차별</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>작곡가 계약 실패 또는 프로토 D1 30% 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.pocketgamer.biz/mobile-gaming-iap-dipped-2-as-ad-spend-climbed-in-h1-2026/" target="_blank" rel="noopener noreferrer">2026 H1 모바일 게임 IAP -2%, 광고비 증가</a></li>
+<li><a href="https://www.invenglobal.com/articles/27606/japan-mobile-game-revenue-surpasses-10-billion-in-2026-more-than-double-south-koreas" target="_blank" rel="noopener noreferrer">일본 모바일 게임 매출, 한국의 2배 이상</a></li>
+<li><a href="https://www.pulse.bot/gaming/news/rhythm-games-hit-a-new-high-note-thanks-to-independent-developers-99439038-79e9-4205-ac0a-cce726ddaa0b" target="_blank" rel="noopener noreferrer">인디 리듬 게임 성장</a></li>
+<li><a href="https://voxbooster.com/ko/blog/rhythm-games-music-licensing-statistics-2026/" target="_blank" rel="noopener noreferrer">리듬 게임 음악 라이선스 통계 2026</a></li>
+<li><a href="https://gonintendo.com/contents/53851-spin-rhythm-xd-getting-new-dlc-nov-11th-2025" target="_blank" rel="noopener noreferrer">Spin Rhythm XD DLC</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="038_한국_야생동물_사진_탐험__코지_어드벤처_.html">← 038. 한국 야생동물 사진 탐험 (코지 어드벤처)</a><a class="next" href="040_마을버스_노선_퍼즐__Mini_Metro식_.html">040. 마을버스 노선 퍼즐 (Mini Metro식) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

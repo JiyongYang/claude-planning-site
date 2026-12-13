@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G33. 2048 레인 방어 (가칭) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G33</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g33-2048-레인-방어-가칭">G33. 2048 레인 방어 (가칭)</h1>
+<blockquote>
+<p>5×5 들판 전체가 2048 판이다. 한 번 밀 때마다 모든 수비대가 그 방향으로 미끄러져 같은 숫자끼리 합쳐지고, 적은 오른쪽에서 한 칸씩 다가온다. 턴제 레인 방어 퍼즐.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>퍼즐 / 턴제 레인 방어</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>줄(레인)별 방어와 적 진행(Plants vs. Zombies) + 판 전체 밀기·같은 수 합치기(2048) + 제약: 스와이프 1회 = 1턴, 적은 턴마다 한 칸 전진, 수비대는 직접 배치하지 못하고 &quot;밀기&quot;로만 움직인다</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>둘 다 — 스와이프 조작은 모바일에 맞고, Steam은 방향키 퍼즐로 프리미엄 판매</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>2048·Threes류 숫자 퍼즐 유저, 실시간 압박 없는 전략 퍼즐 선호층</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>Steam $4.99 / 모바일 무료 체험(1구역) 후 전체 해금 ₩4,400</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●○○○ 2/5 (코드 2 · 아트 2 · 콘텐츠 2)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>포화</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>중 (2048 원작 구조·트레이드드레스 주의)</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>C</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G32(성장·방어), G09(낙하 단어 — 다른 담당, 퍼즐 연쇄)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>레인별 적 진행과 줄 단위 방어</td>
+<td>Plants vs. Zombies</td>
+<td>적은 5줄 중 하나로 들어와 턴마다 한 칸 왼쪽으로 온다. 왼쪽 끝 도달 = 생명 감소</td>
+<td>식물·좀비 캐릭터, 유닛 목록, 태양 자원, 아트, 음악, 레벨</td>
+</tr>
+<tr>
+<td>판 전체 밀기와 같은 수 합치기</td>
+<td>2048</td>
+<td>수비대가 숫자 타일. 오른쪽으로 밀면 전진해 적과 부딪혀 싸우고, 왼쪽으로 밀면 후퇴, 위·아래로 밀면 줄을 바꾼다</td>
+<td>숫자 타일 색 배치·디자인, 11번째 목표 수 같은 고유 구성, 원작 명칭</td>
+</tr>
+<tr>
+<td>턴제 = 1입력 1틱</td>
+<td>로그라이크 턴 원리 일반</td>
+<td>적도 같은 밀기에 휩쓸리지 않고 따로 전진 — &quot;밀기 방향이 아군에게는 이동, 적에게는 시간&quot;</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>2048은 &quot;판 전체가 같이 움직인다&quot;는 강한 제약이 재미인데, 목표가 숫자 키우기뿐이라 금방 단조로워진다. 레인 방어가 &quot;지금 어느 줄을 막아야 하는가&quot;라는 목표를 준다.</li>
+<li>레인 방어는 배치 자유도가 커서 정답 배치가 굳기 쉽다. 직접 배치를 금지하고 &quot;밀기&quot;로만 움직이게 하면 매 턴 판 전체가 흔들려 정답이 굳지 않는다.</li>
+<li>위로 밀면 모든 줄이 같이 움직여서, 한 줄을 막으려다 다른 줄이 뚫리는 딜레마가 매 턴 생긴다.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간(1턴)</strong>: 적 위치를 보고 방향 하나를 고른다 → 수비대가 미끄러지며 합쳐짐 → 적과 맞닿은 수비대가 싸움(숫자 비교) → 적이 한 칸 전진 → 빈칸에 새 수비대(2) 등장.</li>
+<li><strong>한 판(한 구역, 5~10분)</strong>: 정해진 적 웨이브(20~40턴)를 버틴다. 보스 적은 숫자가 크고 줄을 바꾼다.</li>
+<li><strong>판과 판 사이(메타)</strong>: 구역(퍼즐 세트)을 열어 간다. 새 수비대 특성(합쳐지면 옆 줄에 피해, 밀려도 안 움직이는 벽 등)이 퍼즐 요소로 추가된다. 구역마다 별 3개 조건(턴 수·생명).</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>5×5 들판, 왼쪽 두 칸에 수비대 &quot;2&quot;가 두 개. 오른쪽 끝 3번 줄에 적 &quot;4&quot;가 나타난다.</li>
+<li>위로 밀기 → 두 &quot;2&quot;가 같은 열에서 합쳐져 &quot;4&quot;. 적은 한 칸 전진.</li>
+<li>아래로 두 번 밀어 &quot;4&quot;를 3번 줄로 옮긴다(아래로 밀면 다른 칸의 새 &quot;2&quot;들도 같이 내려간다).</li>
+<li>오른쪽으로 밀기 → &quot;4&quot;가 적 &quot;4&quot;에 부딪혀 둘 다 소멸. 새 &quot;2&quot;가 1번 줄에 생긴다.</li>
+<li>1번 줄과 5번 줄에 동시에 적이 나타난다. 위로 밀면 1번 줄은 막지만 5번 줄이 비게 된다 — 어느 쪽을 버릴지 결정.</li>
+<li>5번 줄 적이 왼쪽 끝에 닿아 생명 1 감소. 대신 1번 줄에서 &quot;8&quot;을 만들어 다음 보스를 대비한다.</li>
+<li>구역 결과: 32턴, 생명 2/3, 별 2개. 새 수비대 특성 &quot;벽(밀려도 제자리)&quot; 해금.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>5×5 밀기·합치기 엔진(2048 규칙 기반, 독자 표현), 턴 처리 순서(밀기 → 전투 → 적 전진 → 생성)</li>
+<li>적 진행·충돌 전투(숫자 비교), 생명</li>
+<li>고정 웨이브 퍼즐 구역 20개, 되돌리기(한 턴)</li>
+<li>로컬 저장, 별 3개 조건</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>수비대 특성 4~6종(벽, 관통, 옆 줄 피해, 합쳐지면 회복)</li>
+<li>적 특성(줄 바꾸기, 합쳐지는 적)</li>
+<li>구역 60개, 무한 모드</li>
+<li>생성 위치 예고(다음 새 수비대 위치 미리 보기 — 운 요소 완화)</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>오프라인 데일리 퍼즐(날짜 시드)</li>
+<li>퍼즐 에디터</li>
+<li>의존 관계: 밀기 엔진 → 턴 순서·전투 → 고정 퍼즐 → 특성 → 무한·데일리.</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li><strong>아트</strong>: 타일 위 수비대·적 아이콘 수준. 숫자 단계별 외형 변화(병사 → 기사)만 그리면 된다. 1인 제작 가능.</li>
+<li><strong>데이터 주도</strong>: 웨이브 표(턴·줄·적 숫자), 구역 정의, 특성 규칙. 퍼즐 검증용 자동 풀이기(탐색)로 클리어 가능 여부·최소 턴을 계산.</li>
+<li><strong>외주</strong>: 불필요.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li><strong>가격 근거</strong>: Steam의 2048 결합작 용사 2048 ₩2,300, Zombo Buster Advance ₩5,500(검색 시점 표시가). 모바일 동종은 대부분 무료+광고. 프리미엄 퍼즐로 $4.99가 상한.</li>
+<li><strong>순수입 계산(가정: 환율 1,400원/$, 부가세 10% 제외, Steam 30%·Google Play 15%)</strong>
+<ul>
+<li>Steam $4.99 → ≈ <strong>4,450원/장</strong>(실효가 70% 가정 ≈ 3,110원).</li>
+<li>모바일 ₩4,400 → 4,400 ÷ 1.1 × 0.85 ≈ <strong>3,400원/건</strong>.</li>
+</ul>
+</li>
+<li><strong>1차 목표 누적 600만 원</strong>: Steam 약 1,350장(실효 약 1,930장) 또는 모바일 해금 약 1,770건.</li>
+<li><strong>확장 목표 누적 3,600만 원</strong>: Steam 약 8,100장(실효 약 11,570장) 또는 모바일 약 10,590건.</li>
+<li><strong>판매량 가정(모두 가정)</strong>: 위시리스트 전환 10~20%면 1차 목표에 위시리스트 약 6,800~13,500. 모바일 무료 체험 → 해금 전환 2~5%면 설치 3.5만~9만. 무료 머지 디펜스가 넘치는 모바일에서 이 설치 수를 유료 광고 없이 얻기는 어렵다.</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2048 Tower Defense: Merge TD</td>
+<td>Google Play (Qureal Studio)</td>
+<td>(확인 필요)</td>
+<td><strong>2048 + 타워 디펜스를 이름에 그대로 내건 게임</strong></td>
+<td>판 전체 밀기·턴제 레인 구조인지 (확인 필요)</td>
+</tr>
+<tr>
+<td>Merge 2048: Tower Defense TD</td>
+<td>Google Play (Gaming Habit)</td>
+<td>(확인 필요)</td>
+<td>2048 머지 + 디펜스</td>
+<td>헥스형 TD로 보임 (확인 필요)</td>
+</tr>
+<tr>
+<td>2048 Auto Battler - TiniesMerge</td>
+<td>Google Play</td>
+<td>(확인 필요)</td>
+<td>2048 합치기 + 전투</td>
+<td>오토배틀러</td>
+</tr>
+<tr>
+<td>데드 2048</td>
+<td>Google Play (Cogoo)</td>
+<td>(확인 필요)</td>
+<td>2048 + 좀비 소재</td>
+<td>구조 (확인 필요)</td>
+</tr>
+<tr>
+<td>Lane Defense: Summon &amp; Merge / 머지레인 / Fortline Merge / 머지 택틱스 등</td>
+<td>Google Play</td>
+<td>(확인 필요, 다수)</td>
+<td>레인 + 머지 디펜스</td>
+<td>소환·드래그 머지, 실시간 F2P</td>
+</tr>
+<tr>
+<td>용사 2048 (Hero 2048)</td>
+<td>Steam</td>
+<td>81%·11 (₩2,300)</td>
+<td>2048식 합치기 + 방어 배치</td>
+<td>3개 병종 합치기·배치, 판 전체 밀기 턴제인지 (확인 필요)</td>
+</tr>
+<tr>
+<td>Cyber Tower 2048</td>
+<td>Steam</td>
+<td>87%·90</td>
+<td>2048 이름 결합</td>
+<td>장르 (확인 필요)</td>
+</tr>
+<tr>
+<td>Zombo Buster Advance</td>
+<td>Steam</td>
+<td>82%·185 (₩5,500)</td>
+<td>레인 배치 방어</td>
+<td>합치기 없음</td>
+</tr>
+<tr>
+<td>Fortress Merge</td>
+<td>Steam</td>
+<td>50%·40</td>
+<td>머지 + 방어</td>
+<td>건물 머지, 레인 아님</td>
+</tr>
+<tr>
+<td>Pixel Survivors: Defense</td>
+<td>Steam</td>
+<td>92%·196</td>
+<td>&quot;merge lane defense&quot; 상위</td>
+<td>서바이버 디펜스</td>
+</tr>
+<tr>
+<td>Kingdom Rush 시리즈</td>
+<td>Steam</td>
+<td>95%·7,898(Origins) 등</td>
+<td>TD 장르 기준점</td>
+<td>합치기 없음</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li><strong>Steam &quot;2048 tower defense&quot;</strong>: Kingdom Rush 시리즈, Legion TD 2, Element TD 2, Infinitode 2 등 일반 TD만. 2048 결합작은 상위 12개에 없음.</li>
+<li><strong>Steam &quot;merge lane defense&quot;</strong>: Pixel Survivors: Defense(92%·196), Fortress Merge(50%·40), ChanceLot TD: Merge Wars 등.</li>
+<li><strong>Steam &quot;merge defense&quot;</strong>: 셀레포지, Fortress Merge, 룰렛을 지켜라, Slime Trader(51%·155) 등.</li>
+<li><strong>Steam 이름 확인</strong>: &quot;Hero 2048&quot; → 용사 2048(81%·11), Cyber Tower 2048(87%·90). &quot;Zombo Buster&quot; → Zombo Buster Advance(82%·185).</li>
+<li><strong>Google Play &quot;2048 디펜스&quot;</strong>: <strong>2048 Tower Defense: Merge TD</strong>, <strong>Merge 2048: Tower Defense TD</strong>, 2048 Auto Battler, 데드 2048 등 — 이름부터 같은 조합이 여럿.</li>
+<li><strong>Google Play &quot;merge lane defense&quot;</strong>: Lane Defense: Element Odyssey, 머지레인, Lane Legends, Lane Defense: Summon &amp; Merge, Fortline Merge, 머지 택틱스: 킹덤 디펜스, Random Evol Defense, Merge Defense — 상위 10개가 모두 머지 레인 디펜스.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>모바일은 &quot;머지 + 레인 디펜스&quot;가 하나의 하위 장르로 굳었고, &quot;2048 + 디펜스&quot;를 이름에 단 게임도 이미 있다. 대부분 무료+광고.</li>
+<li>Steam에도 2048 결합 방어작이 소수 있으나 리뷰가 적다(수요 신호 약함).</li>
+<li>남은 빈틈은 &quot;실시간이 아닌 턴제 퍼즐 + 판 전체 밀기&quot;뿐인데, 기존 2048 TD의 정확한 규칙은 확인하지 못했다.</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ol>
+<li><strong>직접 배치 없음, 밀기만</strong>: 한 번 밀면 판 전체가 흔들려 정답 배치가 굳지 않는다.</li>
+<li><strong>턴제 퍼즐</strong>: 실시간 F2P 머지 디펜스와 달리 생각하는 퍼즐. 자동 풀이기로 검증된 고정 퍼즐 구역.</li>
+<li><strong>위·아래 밀기 = 줄 바꾸기 딜레마</strong>: 한 줄을 막으면 다른 줄이 비는 선택이 매 턴 생긴다.</li>
+</ol>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임 규칙·구성 유사성</td>
+<td>대법원 2019.6.27. 선고 2017다212095 — 규칙 자체는 아이디어지만 선택·배열·조합의 창작성이 있으면 보호, 실질적 유사성이 있으면 침해</td>
+<td>중</td>
+<td>2048의 &quot;숫자 타일 판 + 밀기&quot; 구조를 통째로 쓰지 않고 레인·적·턴 순서를 결합해 다른 배열로 만든다. 숫자 타일 색상 단계·화면 배치를 원작과 다르게</td>
+</tr>
+<tr>
+<td>이름·상표·트레이드드레스</td>
+<td>공통 기준 2</td>
+<td>중</td>
+<td>제목·스토어 설명에 &quot;2048&quot; 숫자와 원작 연상 표현을 쓰지 않는다(가칭은 내부용). 2048 및 Threes 계열 상표·관련 분쟁 이력은 (확인 필요)</td>
+</tr>
+<tr>
+<td>등급분류</td>
+<td>공통 기준 3</td>
+<td>하</td>
+<td>만화풍 전투. 스토어 설문 정확히 작성 (세부 확인 필요)</td>
+</tr>
+<tr>
+<td>확률 요소</td>
+<td>공통 기준 4·5</td>
+<td>하</td>
+<td>새 수비대 생성 위치의 무작위는 게임 규칙일 뿐 유료 요소 없음</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li><strong>재미 가설의 강도: 중</strong> — 판 전체 밀기 딜레마는 흥미롭지만, 2048 자체가 이미 널리 소비된 규칙이라 신선도가 낮다.</li>
+<li><strong>유사작 밀도: 포화</strong> — 모바일 머지 레인 디펜스 다수, 이름에 2048 + 디펜스를 단 게임도 존재.</li>
+<li><strong>제작량: 하</strong> — 가장 가벼운 축.</li>
+<li><strong>유통: 하</strong> — 스크린샷이 기존 무료 게임과 구분되기 어렵다.</li>
+<li><strong>1인 적합성: 상</strong> — 서버 없음, 작은 범위.</li>
+<li><strong>종합: C</strong> — 만들기는 쉽지만 같은 이름·같은 조합의 무료 게임이 많아 유료 판매 근거가 약하다. 제작비가 작으니 주말 프로토타입으로 &quot;밀기 딜레마&quot;가 확실히 재미있는지만 확인하고, 아니면 접는다.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li><strong>엔진</strong>: Godot 4(2D, 모바일·PC 동시 빌드). 웹 빌드로 데모 배포도 쉬움.</li>
+<li><strong>핵심 시스템</strong>: 결정론적 밀기·합치기(순수 함수로 구현해 테스트 쉬움), 턴 처리 파이프라인, 적 이동·충돌, 되돌리기 스택.</li>
+<li><strong>데이터 주도</strong>: 구역 JSON(판 초기 상태, 웨이브, 생성 시드), 특성 정의. 자동 풀이기(BFS/빔 탐색)로 퍼즐 검증.</li>
+<li><strong>저장</strong>: 로컬 JSON, Steam Cloud.</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>예상 문의: 특정 구역이 못 깬다(퍼즐 오류), 무작위 생성이 불공평하다.</li>
+<li>대응: 출시 전 자동 풀이기로 전 구역 검증, 생성 위치 예고 옵션. 패치로 비동기 대응. 서버 없음.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>주말 프로토타입(구역 5개) 플레이테스트에서 &quot;한 판 더&quot; 비율 50% 미만이면 중단.</li>
+<li>&quot;그냥 2048 같다&quot;는 응답이 과반이면 중단(레인 딜레마가 체감되지 않음).</li>
+<li>자동 풀이기 기준 구역의 최적 해가 대부분 &quot;한 방향 반복&quot;으로 풀리면 규칙 재설계, 재설계 후에도 같으면 중단.</li>
+<li>데모 위시리스트가 1차 목표 필요치(약 6,800)의 절반에 못 미치면 Steam 출시 대신 무료 웹 공개로 전환.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://play.google.com/store/apps/details?id=com.qureal.towerdefence2048" target="_blank" rel="noopener noreferrer">2048 Tower Defense: Merge TD — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.gaminghabit.mergehextd" target="_blank" rel="noopener noreferrer">Merge 2048: Tower Defense TD — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.ttydev.tiniesmerge" target="_blank" rel="noopener noreferrer">2048 Auto Battler - TiniesMerge — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.cogooland.dead2048" target="_blank" rel="noopener noreferrer">데드 2048 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.meowverse.tastyroad" target="_blank" rel="noopener noreferrer">머지레인 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=games.playbrain.lanedefense" target="_blank" rel="noopener noreferrer">Lane Defense: Summon &amp; Merge — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.loadcomplete.mergedefense" target="_blank" rel="noopener noreferrer">머지 택틱스: 킹덤 디펜스 — Google Play</a></li>
+<li><a href="https://store.steampowered.com/app/3947360/" target="_blank" rel="noopener noreferrer">용사 2048 (Hero 2048) — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3505820/" target="_blank" rel="noopener noreferrer">Cyber Tower 2048 — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1302780/" target="_blank" rel="noopener noreferrer">Zombo Buster Advance — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4636030/" target="_blank" rel="noopener noreferrer">Fortress Merge — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3878090/" target="_blank" rel="noopener noreferrer">Pixel Survivors: Defense — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/816340/" target="_blank" rel="noopener noreferrer">Kingdom Rush Origins — Steam</a></li>
+<li><a href="https://playgama.com/game/merge-plants-and-zombies" target="_blank" rel="noopener noreferrer">Merge Plants and Zombies — Playgama(웹)</a></li>
+<li>원작 명칭·캐릭터·아트·음악·레벨·고유 수치·고유 효과는 사용하지 않는다. 참고작은 원리(메커닉) 설명에만 언급한다.</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G32_밭_서바이버.html">← G32. 밭 서바이버 (가칭)</a><a class="next" href="G34_탄막_매치.html">G34. 탄막 매치 (가칭) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

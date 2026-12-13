@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G21. 분실물 센터 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G21</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g21-분실물-센터">G21. 분실물 센터</h1>
+<blockquote>
+<p>역 지하 분실물 센터 창구에서 물건을 직접 열어 보고, 찾으러 온 사람의 진술과 맞춰 진짜 주인에게만 돌려주는 책상 판정 추리 게임.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>서사·추리 / 책상 판정 시뮬레이션</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>규정 대조 판정(Papers, Please) + 물건으로 삶을 읽는 서사(Unpacking) + 신규: 물건 속 증거를 꺼내 진술 문장과 직접 연결, 날마다 바뀌는 반환 규정</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Steam(PC) 우선 — 마우스로 물건을 돌려 보고 끌어다 연결하는 조작이 핵심. 모바일은 나중(태블릿 화면 크기에서만 쾌적)</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>'Papers, Please'류 판정 게임과 단서 연결형 추리 게임(골든 아이돌류)을 즐기는 PC 싱글 플레이어, 짧은 하루 단위 세션 선호층</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>프리미엄 $9.99 (국내 11,000원대), 무료 데모(첫 3일 근무)</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (코드 2 · 아트 3 · 콘텐츠 4)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>경쟁 (같은 소재의 출시 예정작이 위시리스트를 빠르게 모음)</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B (조건부)</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G23, G27, G43, G48</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>규정이 매일 추가되는 창구 판정, 실수 누적 압박</td>
+<td>Papers, Please</td>
+<td>서류가 아니라 '물건 + 진술'을 대조. 규정은 반환 조건(고가품은 증거 2개, 신분증 사진 대조 등)으로 바뀐다</td>
+<td>국경·여권·입국 서류 양식, 도장 찍는 UI 배치, 디스토피아 국가 설정, 가족 부양 화면, 픽셀 아트·음악</td>
+</tr>
+<tr>
+<td>물건만으로 한 사람의 삶을 추론하게 하는 서사</td>
+<td>Unpacking</td>
+<td>가방·지갑을 열어 내용물(영수증, 사진, 메모, 각인)을 꺼내면 주인의 생활이 드러난다</td>
+<td>이삿짐 상자 풀기·방 배치 구조, 생애 시기별 챕터 구성, 아트 스타일·음악</td>
+</tr>
+<tr>
+<td>증거 문장 연결로 모순 지적</td>
+<td>단서 연결형 추리 일반</td>
+<td>진술 문장의 단어를 물건 증거에 끌어다 놓아 '일치/모순' 판정</td>
+<td>특정 작품의 빈칸 채우기 UI·고유 사건</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>판정 게임은 규칙이 반복되면 기계적 작업이 되는데, 물건 서사가 매 손님을 '한 사람의 이야기'로 바꿔 반복감을 줄인다.</li>
+<li>반대로 물건 서사만 있으면 수동적 감상이 되는데, 판정(돌려줄까 말까)이 긴장과 책임을 만든다.</li>
+<li>사칭자는 진술의 일부만 맞히므로 &quot;어디가 어긋나는지&quot;를 찾는 짧은 추리가 매 손님마다 생긴다.</li>
+<li>진짜 주인이 숨기고 싶은 물건(예: 다른 사람의 반지)이 나오면 판정과 연민이 충돌해 서사가 생긴다.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간(초 단위)</strong>: 물건을 꺼내 돌려 보고 특징(각인 이니셜, 영수증 날짜, 사진 속 인물)을 확인 → 진술 문장의 단어를 끌어다 증거에 놓음 → 일치(초록)/모순(빨강) 표시.</li>
+<li><strong>한 판(하루 근무, 10~15분)</strong>: 손님 6~10명. 각 손님은 청구서(물건 묘사)와 질문 3회 기회. 반환 / 보류 / 거부 중 하나를 선택. 하루 끝에 오반환·오거부 집계와 이야기 결과.</li>
+<li><strong>판과 판 사이(메타)</strong>: 보관 선반 칸이 한정되어 미반환 물건이 쌓이면 압박. 날마다 새 반환 규정 추가. 단골 손님의 연작 이야기가 이어지고, 센터 평판(신뢰도)에 따라 다음 손님 구성이 바뀜. 엔딩은 몇 갈래.</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>첫날 아침, 선반에 검은 우산·갈색 지갑·아이 그림책 3개가 들어온다. 규정은 &quot;청구인이 물건 특징 2개를 말하면 반환&quot;.</li>
+<li>첫 손님이 &quot;갈색 반지갑, 안에 카드 두 장&quot;이라고 말한다. 지갑을 열자 카드 두 장과 세탁소 영수증이 나온다.</li>
+<li>진술의 '카드 두 장'을 카드에 끌어다 놓으면 초록. 질문 1회를 써 &quot;영수증 가게 이름&quot;을 묻자 정확히 답한다 → 반환.</li>
+<li>두 번째 손님은 그림책 주인이라며 &quot;아들 이름이 적혀 있다&quot;고 말한다. 책 뒤표지 이름은 '서연'인데 손님은 '민준'이라 답한다 → 모순 빨강.</li>
+<li>손님이 &quot;조카 책&quot;이라고 말을 바꾼다. 규정상 본인 물건이 아니면 보류 처리, 연락처를 남기게 한다.</li>
+<li>둘째 날 새 규정 &quot;고가품(시계·전자기기)은 사진 신분증과 증거 2개&quot;. 아침에 받은 손목시계 뒷면 각인 'J.H. 1998'이 단서가 된다.</li>
+<li>하루 결과 화면: 오반환 0, 보류 1. 그림책 이야기는 사흘째에 진짜 주인 아이가 직접 찾아오며 이어진다.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>창구 화면(손님 초상 실루엣, 청구서, 물건 조사대)</li>
+<li>물건 조사: 회전·열기·내용물 꺼내기, 증거 슬롯</li>
+<li>진술-증거 연결 판정(일치/모순), 질문 3회</li>
+<li>반환/보류/거부와 하루 결과 집계</li>
+<li>날마다 추가되는 반환 규정 시스템</li>
+<li>물건·손님·진술 데이터(JSON/CSV)와 저장</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>단골 연작 서사와 엔딩 분기</li>
+<li>보관 선반 공간 관리(쌓이면 페널티)</li>
+<li>진짜 주인의 숨김(거짓말하는 진짜 주인) 사건</li>
+<li>무한 모드: 절차 생성 손님만으로 이어지는 근무</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>사건 에디터(사용자 제작 사건 공유 — Steam 창작마당)</li>
+<li>태블릿 대응 모바일 포트</li>
+<li>다국어(영어 우선, 텍스트 데이터 분리 전제)</li>
+<li>의존 관계: 물건 데이터 스키마 → 진술 템플릿 생성 → 연결 판정 → 규정 시스템 → 연작 서사·엔딩 → 무한 모드·에디터</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li><strong>1인 제작 가능성</strong>: 가능. 화면은 고정된 창구 1개, 손님은 실루엣·상반신 초상으로 처리하고 핵심 아트는 물건.</li>
+<li><strong>절차 생성·데이터 주도</strong>: 물건은 '본체 + 속성(색·각인·내용물)' 조합으로 만든다. 본체 40~60종 × 속성으로 수백 개 변형. 사칭자 진술은 진짜 속성 중 일부를 틀리게 바꾸는 템플릿으로 생성.</li>
+<li><strong>수작업이 필요한 부분</strong>: 연작 서사(단골 5~8명)와 엔딩 대사, 물건 본체 일러스트.</li>
+<li><strong>외주 후보</strong>: 물건 본체 일러스트 일부, 손님 초상 세트. 음악은 상업 이용 가능한 라이브러리.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li><strong>가격</strong>: $9.99. 근거: 분실물센터 시뮬레이터 ₩3,120(할인가로 보임, 확인 필요), The Mailroom ₩8,700, Passed by Censor ₩6,700, Lost and Found Co. ₩19,500. 판정·서사 소품 게임은 $7~15 구간.</li>
+<li><strong>1장당 순수입(가정)</strong>: 정가 $9.99 × 지역가·할인 평균 보정 0.75 = $7.49 → 부가세 평균 10% 제외 $6.81 → Steam 수수료 30% 제외 $4.77 → 환율 1,400원 가정 시 <strong>약 6,700원</strong>.</li>
+<li><strong>1차 목표(월 50만 원 상당, 누적 600만 원)</strong>: 600만 ÷ 6,700 ≈ <strong>약 900장</strong>.</li>
+<li><strong>확장 목표(누적 3,600만 원)</strong>: 3,600만 ÷ 6,700 ≈ <strong>약 5,400장</strong>.</li>
+<li><strong>판매량 가정(모두 가정)</strong>: 누적 판매 ≈ 출시 시점 위시리스트 × 0.3~0.5. 1차 목표에는 위시리스트 약 2,000~3,000, 확장 목표에는 약 11,000~18,000이 필요. 리뷰 1개당 판매 20~60장(업계 통용 추정법)으로 보면 확장 목표는 리뷰 약 90~270개 수준.</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lost &amp; Found (ShaggyBearGames)</td>
+<td>Steam(출시 예정)</td>
+<td>리뷰 없음 / 공개 직후 위시리스트 1.2만(보도)</td>
+<td>마을 사람에게 분실물을 돌려주고, 거짓말하는 사람을 단서로 가려냄 — 소재와 핵심이 거의 같음</td>
+<td>마을을 돌아다니는 어드벤처. 창구 고정·규정 판정 구조는 아님</td>
+</tr>
+<tr>
+<td>분실물센터 시뮬레이터 (Lost But Found)</td>
+<td>Steam</td>
+<td>대체로 긍정적 71% · 2,346</td>
+<td>분실물 센터 관리자, 주인에게 반환</td>
+<td>추리 판정보다 작업·태도 판단 중심, 물건을 슬쩍 팔기 가능. 서사 깊이 약함</td>
+</tr>
+<tr>
+<td>LOST &amp; FOUND - 분실물 센터 (Sunday's Games)</td>
+<td>Steam(무료)</td>
+<td>매우 긍정적 85% · 359</td>
+<td>양식과 물건 매칭</td>
+<td>정리·매칭 캐주얼 + 멀티. 추리·서사 없음</td>
+</tr>
+<tr>
+<td>After Hours: Lost and Found</td>
+<td>Steam(출시 예정)</td>
+<td>리뷰 없음</td>
+<td>분실물 처리 + 서류 조사 데스크</td>
+<td>심리 공포 장르</td>
+</tr>
+<tr>
+<td>The Lost Counter</td>
+<td>Steam(출시 예정)</td>
+<td>리뷰 없음</td>
+<td>유실물 취급소 무대</td>
+<td>이상현상 찾기(통로 반복) 장르, 판정 아님</td>
+</tr>
+<tr>
+<td>Lost and Found Co.</td>
+<td>Steam</td>
+<td>압도적으로 긍정적 97% · 3,709</td>
+<td>잃어버린 물건 찾기</td>
+<td>숨은 물건 찾기 장르. 제목만 유사</td>
+</tr>
+<tr>
+<td>Lost Item Please / Dungeons n Dropped Things</td>
+<td>itch.io</td>
+<td>(확인 필요)</td>
+<td>'Papers, Please'식으로 분실물 청구인의 거짓 판별</td>
+<td>무료 소품. 같은 아이디어가 이미 시도됨을 보여 줌</td>
+</tr>
+<tr>
+<td>Morbid Mailroom / INTAKE</td>
+<td>Steam(출시 예정)</td>
+<td>리뷰 없음</td>
+<td>물건 검사 판정 데스크</td>
+<td>밀수품·검품 판정. 주인 추리 없음</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li><strong>Steam &quot;lost and found&quot;</strong>: LOST &amp; FOUND - 분실물 센터(85%·359), Lost &amp; Found(출시 예정), Lost and Found Co.(97%·3,709), 분실물센터 시뮬레이터(71%·2,346), After Hours: Lost and Found(출시 예정).</li>
+<li><strong>Steam &quot;lost property office&quot;</strong>: The Lost Counter(출시 예정), Bag Drop(공항 수하물 분류, 출시 예정), 분실물센터 시뮬레이터, Return of the Obra Dinn(93%·한국어 리뷰 1,808).</li>
+<li><strong>Steam &quot;item owner inspection&quot;</strong>: 최후의 주유소(90%·2,219), Food Inspector Simulator(발표 예정), INTAKE(출시 예정), 전당포 시뮬레이터(출시 예정) — 검사·판정 데스크 장르가 활발.</li>
+<li><strong>Steam &quot;lost and found simulator&quot; / &quot;return lost items owner&quot;</strong>: 위 작품 반복 노출 + Quarantine Zone: The Last Check(한국어 리뷰 72%·229).</li>
+<li><strong>Google Play &quot;분실물&quot;</strong>: 대부분 실제 분실물 조회 앱. 게임은 '분실물 보관소 – 방탈출 추리 게임'(다운로드 10+), '밤의 분실물 보관소'(0+).</li>
+<li><strong>Google Play &quot;lost and found game&quot;</strong>: 숨은 물건 찾기 게임 다수(Yellow Bird Games 등), Lost &amp; Found: The Boring Game(1만+).</li>
+<li><strong>Google Play &quot;분실물 센터 게임&quot;</strong>: 분실물센터-7(500+, 시계 위젯 계열로 보임), 숨은그림찾기 위주.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>같은 소재의 출시 예정작(ShaggyBearGames)이 공개 직후 위시리스트 약 1.2만을 모았다는 보도 → 소재 자체의 관심도는 검증됐지만, 출시되면 비교 대상이 된다.</li>
+<li>분실물센터 시뮬레이터 리뷰 2,346개 → 리뷰 배수 추정(20~60배)으로 대략 수만 장 판매 신호(추정).</li>
+<li>검사·판정 데스크 장르(최후의 주유소, Quarantine Zone, 검품 게임)가 계속 나오고 있어 장르 수요는 있으나 진입작도 많다.</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ul>
+<li>마을 탐색형(경쟁 출시 예정작)과 달리 <strong>창구 고정 + 매일 바뀌는 반환 규정</strong>으로 판정 퍼즐 밀도를 높인다.</li>
+<li><strong>물건 내용물을 꺼내 진술 단어와 직접 연결</strong>하는 조작 — 대사 선택이 아닌 손으로 하는 추리.</li>
+<li><strong>진짜 주인도 거짓말을 한다</strong>: 사칭자 판별을 넘어 '돌려주는 것이 옳은가'의 판단(남의 반지, 숨긴 편지).</li>
+<li>보관 선반 공간 압박으로 보류 남발을 막는 자원 관리.</li>
+<li>스토어 문구에는 다른 게임 이름을 쓰지 않는다.</li>
+</ul>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>판정 구조 유사성</td>
+<td>대법원 2019.6.27. 선고 2017다212095 — 규칙 자체는 아이디어로 보호되지 않지만 선택·배열·조합이 창작적이면 보호, 실질적 유사성 시 침해</td>
+<td>하</td>
+<td>서류 양식·도장 UI·하루 정산 화면 구성 등 원작의 표현을 옮기지 않고, 물건 조사·연결 판정이라는 다른 조작 체계로 구성</td>
+</tr>
+<tr>
+<td>이름·트레이드드레스</td>
+<td>원작명·UI 배치·아트 연상 금지</td>
+<td>하</td>
+<td>제목·스토어 설명에 참고작명 사용 금지(&quot;○○ 같은&quot; 포함)</td>
+</tr>
+<tr>
+<td>동일 소재 출시 예정작</td>
+<td>소재는 보호 대상 아님, 표현만 보호</td>
+<td>하</td>
+<td>그 작품의 캐릭터·마을·이야기 요소를 참고하지 않음. 기획 기록 보존</td>
+</tr>
+<tr>
+<td>등급분류</td>
+<td>국내 유통 게임물 등급분류, Steam 자체등급분류 범위(세부 확인 필요)</td>
+<td>하</td>
+<td>스토어 설문 정확히 작성</td>
+</tr>
+<tr>
+<td>폰트·음원</td>
+<td>상업 이용 라이선스</td>
+<td>하</td>
+<td>출처·라이선스 기록</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li><strong>재미 가설의 강도</strong>: 강함. 판정 게임 + 물건 서사는 서로의 약점을 메운다. 다만 '진술 연결'이 지루한 체크리스트가 되지 않게 사건 설계가 관건.</li>
+<li><strong>유사작 밀도</strong>: 경쟁. 소재가 거의 같은 출시 예정작이 이미 주목받고 있고, itch.io에 같은 발상의 소품이 있다.</li>
+<li><strong>제작량</strong>: 중간. 물건 아트와 사건 텍스트가 대부분. 절차 생성으로 줄일 수 있다.</li>
+<li><strong>유통</strong>: 데모 친화적(하루 근무 단위), 스트리머가 판정 순간에 반응하기 좋다.</li>
+<li><strong>1인 적합성</strong>: 높음. 고정 화면, 서버 없음, 텍스트 패치로 비동기 대응.</li>
+<li><strong>종합: B</strong> — 1인 적합성과 재미 가설은 좋지만, 같은 소재 출시 예정작이 기대치를 선점할 수 있다. 창구 판정 구조와 '진짜 주인의 거짓말'이 프로토타입에서 확실히 다르게 느껴질 때만 진행.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li><strong>엔진</strong>: Godot 4 (2D, 고정 화면, 드래그 앤 드롭 UI에 적합).</li>
+<li><strong>핵심 시스템</strong>: 물건 조사 뷰(레이어 스프라이트 회전·열기), 증거-진술 연결 그래프, 규정 평가기(규칙을 조건식 데이터로 정의), 하루 집계.</li>
+<li><strong>데이터 주도 설계</strong>: 물건 본체·속성·내용물, 손님 원형, 진술 템플릿, 규정을 모두 JSON/CSV로. 사건 = 데이터 한 줄 조합.</li>
+<li><strong>저장</strong>: 로컬 JSON 세이브(일차, 선반 상태, 연작 진행), Steam 클라우드.</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>서버·온라인 기능 없음 → 개인정보 처리 부담 없음.</li>
+<li>예상 CS: 판정 오류(정답인데 오답 처리) 신고 → 사건 데이터 수정 패치로 대응. 세이브 손상 → 일차별 자동 백업.</li>
+<li>텍스트 오탈자·번역은 데이터 파일 패치로 해결. 실시간 대응 불필요.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>프로토타입(하루 3일분) 플레이테스트에서 &quot;다음 날도 하겠다&quot; 응답 50% 미만이면 중단 또는 구조 재설계.</li>
+<li>테스터가 연결 판정을 &quot;체크리스트 같다&quot;고 표현한 비율이 절반 이상이면 중단.</li>
+<li>테스터 다수가 경쟁 출시 예정작과 &quot;똑같다&quot;고 인식하면(차별점 설명 없이 구분 못함) 중단.</li>
+<li>데모 공개 후 스토어 페이지 방문 대비 위시리스트 전환율 10% 미만, 또는 데모 플레이 후 위시리스트 추가 비율이 낮으면 범위 축소 후 재검토.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/4466940/Lost_Found/" target="_blank" rel="noopener noreferrer">Lost &amp; Found (ShaggyBearGames) — Steam</a></li>
+<li><a href="https://www.gematsu.com/2026/03/adventure-mystery-game-lost-found-announced-for-pc" target="_blank" rel="noopener noreferrer">Adventure mystery game Lost &amp; Found announced for PC — Gematsu</a></li>
+<li><a href="https://80.lv/articles/become-lost-found-office-worker-in-this-indie-game-with-unique-mixed-media-style" target="_blank" rel="noopener noreferrer">Lost &amp; Found 소개 기사 — 80.lv</a></li>
+<li><a href="https://nichegamer.com/lost-found-game-announced/" target="_blank" rel="noopener noreferrer">Lost &amp; Found 발표 — Niche Gamer</a></li>
+<li><a href="https://store.steampowered.com/app/3204250/" target="_blank" rel="noopener noreferrer">분실물센터 시뮬레이터 — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4190960/" target="_blank" rel="noopener noreferrer">LOST &amp; FOUND - 분실물 센터 — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/5333040/" target="_blank" rel="noopener noreferrer">After Hours: Lost and Found — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/5639400/" target="_blank" rel="noopener noreferrer">The Lost Counter — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2101390/" target="_blank" rel="noopener noreferrer">Lost and Found Co. — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3930970/" target="_blank" rel="noopener noreferrer">Morbid Mailroom — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/5582660/" target="_blank" rel="noopener noreferrer">INTAKE — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3690030/" target="_blank" rel="noopener noreferrer">최후의 주유소 — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3965430/" target="_blank" rel="noopener noreferrer">The Mailroom — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4957320/" target="_blank" rel="noopener noreferrer">Passed by Censor — Steam</a></li>
+<li><a href="https://emattfolk.itch.io/lost-item-please" target="_blank" rel="noopener noreferrer">Lost Item Please — itch.io</a></li>
+<li><a href="https://lizardfactory.itch.io/dungeons-n-dropped-things" target="_blank" rel="noopener noreferrer">Dungeons n Dropped Things — itch.io</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.potatolab.lostandfound" target="_blank" rel="noopener noreferrer">분실물 보관소 – 방탈출 추리 게임 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.bravebits.lostfoundtheboringgame" target="_blank" rel="noopener noreferrer">Lost &amp; Found: The Boring Game — Google Play</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G20_시퀀서_전투.html">← G20. 시퀀서 전투</a><a class="next" href="G22_등대지기.html">G22. 등대지기 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

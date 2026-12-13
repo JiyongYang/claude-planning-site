@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>R05. 화석 발굴·복원(가칭: 본 하우스) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">로블록스 게임 50선</a> <span>/</span> <strong>R05</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-기준-성공작-분석">1. 기준 성공작 분석</a></li><li><a href="#2-변형-공식">2. 변형 공식</a></li><li><a href="#3-핵심-루프-세션-서버-안-상호작용-재방문-장치">3. 핵심 루프 (세션, 서버 안 상호작용, 재방문 장치)</a></li><li><a href="#4-플레이-예시">4. 플레이 예시</a></li><li><a href="#5-기능-범위-필수-추가-나중">5. 기능 범위 (필수/추가/나중)</a></li><li><a href="#6-제작-볼륨-luau-에셋">6. 제작 볼륨 (Luau, 에셋)</a></li><li><a href="#7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</a></li><li><a href="#8-유사-경험-클론-분석">8. 유사 경험·클론 분석</a></li><li><a href="#9-차별화-포인트">9. 차별화 포인트</a></li><li><a href="#10-유입-전략-추천-알고리즘-지표-썸네일-아이콘-테스트-로블록스-광고-유튜버">10. 유입 전략 (추천 알고리즘 지표, 썸네일·아이콘 테스트, 로블록스 광고, 유튜버)</a></li><li><a href="#11-정책-법적-리스크">11. 정책·법적 리스크</a></li><li><a href="#12-사업화-가능성-평가">12. 사업화 가능성 평가</a></li><li><a href="#13-기술-구성-datastore-서버-권한-치트-방지">13. 기술 구성 (DataStore, 서버 권한, 치트 방지)</a></li><li><a href="#14-운영-부담-라이브-업데이트-기대치와-1인-직장인의-현실">14. 운영 부담 (라이브 업데이트 기대치와 1인 직장인의 현실)</a></li><li><a href="#15-중단-kill-기준">15. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="r05-화석-발굴-복원-가칭-본-하우스">R05. 화석 발굴·복원(가칭: 본 하우스)</h1>
+<blockquote>
+<p>펫 뽑기 대신 땅을 파 화석 조각을 모아 복원하는 수집 경험, 완성한 복원체가 서버의 전시관에 걸린다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>Simulation / 발굴 수집</td>
+</tr>
+<tr>
+<td>기준 성공작</td>
+<td>Pet Simulator 99(누적 방문 약 27.99억, 조회 시점 현재 접속 약 94,100; universeId 3317771874)</td>
+</tr>
+<tr>
+<td>변형 공식</td>
+<td>Pet Simulator 99의 핵심 루프(구역에서 수집 → 재화로 업그레이드 → 새 구역·수집품)의 &quot;펫&quot;을 &quot;화석 조각&quot;으로, 부화 연출을 발굴·복원으로 바꾼다.</td>
+</tr>
+<tr>
+<td>서버 인원</td>
+<td>1~10명</td>
+</tr>
+<tr>
+<td>수익 모델</td>
+<td>게임패스(삽·가방) / 개발자 상품. 유료 랜덤 알 없음.</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (스크립트 3 · 에셋 3 · 콘텐츠 3)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>신규 화석·지층 추가 기대 중 · 익스플로잇 중 · CS 중</td>
+</tr>
+<tr>
+<td>유사 경험 밀도</td>
+<td>틈새 (화석 발굴 소형작이 있으나 규모 작음)</td>
+</tr>
+<tr>
+<td>정책·법적 리스크</td>
+<td>중 (유료 랜덤 요소를 쓰면 상)</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>R10, R24, R01</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-기준-성공작-분석">1. 기준 성공작 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>경험</th>
+<th>누적 방문</th>
+<th>현재 접속(조회 시각)</th>
+<th>생성일</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pet Simulator 99</td>
+<td>27.99억</td>
+<td>약 94,100 (2026-12-13 13시경(로컬))</td>
+<td>2022-02-05</td>
+<td>roblox.py detail 3317771874</td>
+</tr>
+<tr>
+<td>Dig to Earth's CORE!(발굴 루프 참고)</td>
+<td>3.46억</td>
+<td>약 210 (2026-12-13 13시경(로컬))</td>
+<td>2025-03-31</td>
+<td>roblox.py detail 7468338447</td>
+</tr>
+</tbody>
+</table></div>
+<p>PS99는 최대 10명, 즐겨찾기 약 226만. 제목이 [RNG] 표기를 달고 있어 랜덤 요소가 핵심이므로(구체 구조 (확인 필요)) 본 기획은 랜덤 구입을 제외하는 방향으로 변형한다.</p>
+<h3 id="왜-성공했나">왜 성공했나</h3>
+<ul>
+<li><strong>핵심 루프</strong>: 구역 수집 → 수집품 강화 → 희귀 수집품 → 새 구역. 수집욕과 성장 곡선이 결합.</li>
+<li><strong>리텐션</strong>: 펫 컬렉션·교환·이벤트((확인 필요)).</li>
+<li><strong>수익 구조</strong>: 랜덤 알이 중심으로 보이나 상세는 (확인 필요). 본 기획은 이 부분을 가져오지 않는다.</li>
+</ul>
+<h3 id="1인이-재현할-수-있는-것-없는-것">1인이 재현할 수 있는 것 / 없는 것</h3>
+<ul>
+<li>재현 가능: 구역 수집, 업그레이드, 도감.</li>
+<li>재현 불가: 대규모 펫 수, 교환 경제, 이벤트 운영.</li>
+</ul>
+<h2 id="2-변형-공식">2. 변형 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>기준 성공작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>구역 수집 + 도감</td>
+<td>PS99</td>
+<td>지층(구역)을 파 화석 조각을 모으고 조립</td>
+<td>펫 이름·부화 연출·고유 수치</td>
+</tr>
+<tr>
+<td>희귀도</td>
+<td>PS99</td>
+<td>지층 깊이로 결정되는 정해진 조각 표(랜덤 구입 없음)</td>
+<td>유료 랜덤 알</td>
+</tr>
+<tr>
+<td>서버 소셜</td>
+<td>PS99</td>
+<td>완성 복원체를 서버 전시관에 걸어 다른 사람이 구경</td>
+<td>거래</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-핵심-루프-세션-서버-안-상호작용-재방문-장치">3. 핵심 루프 (세션, 서버 안 상호작용, 재방문 장치)</h2>
+<ul>
+<li><strong>세션</strong>: 지층 선택 → 삽질로 조각 채굴 → 조립대에서 복원 → 전시. 한 번 5~10분.</li>
+<li><strong>서버 안 상호작용</strong>: 전시관 감상·좋아요 표시, 같은 지층에서 협동 채굴 보너스.</li>
+<li><strong>재방문 장치</strong>: 지층 해금, 복원 도감 완성률, 일일 고정 의뢰.</li>
+</ul>
+<h2 id="4-플레이-예시">4. 플레이 예시</h2>
+<ol>
+<li>3층 지층에서 삼엽충 조각 4개 중 3개를 모은다.</li>
+<li>조립대에서 3개로 부분 복원, 마지막 조각은 다음 채굴에서 획득해 완성.</li>
+<li>전시관에 걸자 다른 플레이어가 지나가며 이모트를 보낸다.</li>
+</ol>
+<h2 id="5-기능-범위-필수-추가-나중">5. 기능 범위 (필수/추가/나중)</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>지층 3개, 화석 10종(조각 3~5개씩), 채굴·조립·전시, 저장, 게임패스 2종</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>협동 채굴 보너스, 도감 보상, 일일 의뢰</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>신규 지층·화석, 플레이어 간 교환(사기 방지 설계 선행)</li>
+</ul>
+<h2 id="6-제작-볼륨-luau-에셋">6. 제작 볼륨 (Luau, 에셋)</h2>
+<ul>
+<li>Luau: 채굴·조립·전시·저장(규모 중). 에셋: 화석 모델 10종, 지층 3개, 조립대, 전시관. 콘텐츠: 조각 표.</li>
+<li>Creator Store 무료 모델은 악성 스크립트(require 백도어 등)와 라이선스를 확인한 뒤에만 쓴다. 원칙적으로 모델은 직접 만들거나 내용을 전부 읽고 쓴다.</li>
+</ul>
+<h2 id="7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>게임패스: 삽 등급, 가방. 개발자 상품: 시간 단축.</li>
+<li><strong>Robux → 현금(DevEx)</strong>: 공식 문서 확인 결과 참가 조건은 만 13세 이상, 획득(Earned) Robux 30,000 이상, 인증된 이메일, DevEx 포털 계정, 미국 W-9 또는 비미국 W-8 제출 및 약관 동의이며, 모든 요청은 제출 시 심사되어 자격이 보장되지 않는다. 환율은 영문 원문을 직접 읽지 못하고 번체 중국어 번역본에서 Earned Robux당 0.0038달러(30,000 Robux = 114달러)로 확인했다(영문 페이지에서 재확인 필요). 18세 이상 미국 사용자 대상 별도 환율 문서가 있으나 한국 거주자 적용 여부는 (확인 필요).</li>
+<li><strong>개발자 몫</strong>: 게임패스·개발자 상품 판매 시 Roblox가 떼는 수수료율은 이번 검색에서 공식 문서로 확인하지 못했다. 아래 계산은 &quot;내 계정에 들어오는 Earned Robux&quot; 기준이며, 수수료는 이미 반영된 값으로 가정한다. 수수료율 (확인 필요).</li>
+<li><strong>유료 랜덤 요소</strong>: 조각 획득은 정해진 표에 따른 채굴이며 Robux로 랜덤 구입하지 않는다. &quot;행운 삽&quot; 류 확률 보정 상품도 판매하지 않는다(공식 문서가 확률 보정 아이템을 대상으로 명시).</li>
+<li><strong>목표 계산(가정 명시)</strong>: 환율 1달러=1,400원(가정), DevEx 0.0038달러/Robux(위 번역본 기준). 월 순수익 50만 원 = 약 357달러 = 약 94,000 Earned Robux. 월 300만 원 = 약 2,143달러 = 약 564,000 Earned Robux. (세금·원천징수·DevEx 수수료는 미반영, (확인 필요))</li>
+<li>가정: 일일 결제 전환 3%, 결제자당 하루 평균 Earned Robux 40(둘 다 임의 가정, 근거 없음) → DAU 1명당 하루 1.2 Robux, 월 36 Robux. 월 50만 원에는 DAU 약 2,600명, 월 300만 원에는 DAU 약 15,700명이 필요하다. 전환·지출 가정이 절반이면 필요 DAU는 두 배다.</li>
+<li>월 50만 원은 신작이 추천 알고리즘을 타서 DAU 수천을 유지해야 닿는 수준이며, 참고로 비교 대상 상위 경험의 현재 접속이 수만~수십만인 반면 중소 유사작은 수십~수천이다(8절 표).</li>
+</ul>
+<h2 id="8-유사-경험-클론-분석">8. 유사 경험·클론 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>경험</th>
+<th>누적 방문</th>
+<th>겹치는 점</th>
+<th>다른 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pet Simulator 99</td>
+<td>27.99억</td>
+<td>수집·강화 루프</td>
+<td>화석 복원, 랜덤 구입 없음</td>
+</tr>
+<tr>
+<td>Dig A Fossil(10644449333)</td>
+<td>약 4.7만</td>
+<td>화석 발굴 직접 겹침</td>
+<td>접속 0, 좋아요 66%</td>
+</tr>
+<tr>
+<td>Dig and Steal Dinosaurs(10769606605)</td>
+<td>약 102만</td>
+<td>발굴+공룡</td>
+<td>훔치기 요소(내용 (확인 필요))</td>
+</tr>
+<tr>
+<td>Desert Detectors(7177812860)</td>
+<td>약 7,827만</td>
+<td>발굴 수집(생성 2025-02-01)</td>
+<td>금속탐지 테마</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="roblox-py-검색-기록">roblox.py 검색 기록</h3>
+<ul>
+<li><code>search &quot;fossil dig&quot;</code>: Dig A Fossil, Dig and Steal Dinosaurs, Desert Detectors 등</li>
+<li><code>search &quot;Fossil museum simulator&quot;</code>: 유사작 없음</li>
+<li><code>search &quot;Dinosaur fossil excavation&quot;</code>: 공룡 서바이벌 위주</li>
+<li>결과: 화석 발굴 소형작은 있으나 규모 큰 같은 변형은 상위 결과 기준 확인 못함.
+(조회 시각 2026-12-13 13시경(로컬). 검색은 상위 5건만 확인했으므로 &quot;없음&quot;은 확정이 아니라 상위 결과 기준이다.)</li>
+</ul>
+<h2 id="9-차별화-포인트">9. 차별화 포인트</h2>
+<ul>
+<li>랜덤 구입 없는 정해진 복원 수집이라 정책 위험이 낮고, 전시관 구경이라는 가벼운 소셜.</li>
+<li>교육 분위기로 학부모 인식에 유리(성공 보증은 아님).</li>
+</ul>
+<h2 id="10-유입-전략-추천-알고리즘-지표-썸네일-아이콘-테스트-로블록스-광고-유튜버">10. 유입 전략 (추천 알고리즘 지표, 썸네일·아이콘 테스트, 로블록스 광고, 유튜버)</h2>
+<ul>
+<li>복원 완료 연출 영상이 소재. 아이콘은 큰 공룡 뼈대 실루엣. 공룡 키워드는 경쟁이 있다.</li>
+<li>공통 한계: 신작은 초반 세션 길이·재방문율·좋아요 비율이 추천에 영향을 준다는 점이 일반적으로 알려져 있으나 정확한 알고리즘 공식은 비공개다((확인 필요)). 아이콘·썸네일은 여러 안을 만들어 비교 테스트하고, Roblox 내 광고(Robux로 집행)는 수익이 광고비보다 커질 때만 쓴다. 유튜버·틱톡 협찬은 비용이 들어 1인 직장인 기본안에서 제외한다.</li>
+</ul>
+<h2 id="11-정책-법적-리스크">11. 정책·법적 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>실존 공룡명</td>
+<td>자유 소재</td>
+<td>하</td>
+<td>자체 이름 병행</td>
+</tr>
+<tr>
+<td>유료 랜덤 아이템 확률 공개</td>
+<td>Creator Hub 유료 랜덤 아이템 정책(위 출처): 랜덤 보상의 확률 공개 의무, 간접 구매(Robux로 산 게임 내 화폐)도 포함, 지역 제한 플래그</td>
+<td>하(랜덤 구입 미도입 시)</td>
+<td>랜덤 구입·확률 보정 상품 판매 금지</td>
+</tr>
+<tr>
+<td>커뮤니티 기준·콘텐츠 성숙도 설문·연령 확인/채팅 제한</td>
+<td>공식 문서를 이번에 직접 확인하지 못함</td>
+<td>중</td>
+<td>(확인 필요) 출시 전 Creator Hub의 해당 문서를 읽고 설문을 정직하게 작성</td>
+</tr>
+<tr>
+<td>다른 경험의 에셋·코드 복제</td>
+<td>DMCA 신고 절차 세부는 (확인 필요), 대법원 2019.6.27. 2017다212095(규칙의 선택·배열·조합이 창작적이면 보호)</td>
+<td>중</td>
+<td>이름·캐릭터·아트·음악·수치를 가져오지 않고 구조를 통째로 옮기지 않는다</td>
+</tr>
+<tr>
+<td>아동 대상 결제 유도 표현</td>
+<td>공식 가이드 세부 (확인 필요)</td>
+<td>중</td>
+<td>&quot;지금 안 사면 손해&quot; 류 압박 문구·타이머 금지</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="공식-문서로-확인한-공통-정책-2026-12-13-보완">공식 문서로 확인한 공통 정책 (2026-12-13 보완)</h3>
+<p>아래는 로블록스 크리에이터 공식 문서(2026-12-11 갱신본)를 직접 열어 확인한 내용이다. 이 문서의 위쪽에 같은 항목이 <code>(확인 필요)</code>로 남아 있으면 이 표를 따른다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>공식 문서 내용</th>
+<th>이 기획에 주는 영향</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임 안 판매 수익</td>
+<td>게임패스·개발자 상품은 사용된 Robux의 <strong>70%를 개발자가 받고 30%는 로블록스 마켓 수수료</strong></td>
+<td>수익 계산의 70% 가정이 맞다</td>
+</tr>
+<tr>
+<td>DevEx 환율</td>
+<td>표준 <strong>0.0038달러/Earned Robux</strong>(30,000 Robux = 114달러). 미국에서 18세 이상으로 연령 확인된 사용자의 개발자 상품·패스·구독·비공개 서버 구매분은 0.0054달러</td>
+<td>한국 기준 수익 계산은 0.0038 사용</td>
+</tr>
+<tr>
+<td>DevEx 자격</td>
+<td>만 13세 이상, Earned Robux 30,000 이상, 인증된 이메일, DevEx 포털 계정, 미국 W-9 또는 비미국 W-8(세금 양식)</td>
+<td>30,000 Robux를 모으기 전에는 현금화 불가</td>
+</tr>
+<tr>
+<td><strong>16세 미만에게 공개하는 조건</strong></td>
+<td>계정 타입은 Roblox Kids(5~8세), Roblox Select(9~15세), Roblox(연령 확인된 16세 이상). 16세 미만에게 공개하려면 ① 정상 계정 ② 18세 이상은 <strong>정부 신분증 인증</strong> ③ <strong>2단계 인증</strong> ④ <strong>콘텐츠 등급 설문 완료</strong>(Kids는 Minimal·Mild, Select는 Moderate까지) ⑤ <strong>환불 가능한 1회 게시 수수료 또는 Roblox Plus·Premium 2개월 연속 구독</strong> ⑥ <strong>평가</strong>: 처음에는 연령 확인된 16세 이상에게만 공개 → 최근 60일 안에 <strong>몰입도 높은 실제 사용자 100명의 고유 플레이</strong> → 안전 검토 통과</td>
+<td><strong>가장 큰 영향.</strong> 이 기획의 기준 성공작은 대부분 아동·청소년이 주 이용층이다. 새 게임은 출시 직후 16세 이상에게만 보이므로, 첫 100명의 몰입 사용자를 16세 이상에서 확보하는 전략이 필요하다</td>
+</tr>
+<tr>
+<td>설문 일부만 답한 경우</td>
+<td>연령 제한 콘텐츠 질문에 '없음'만 답하고 게시하면 등급이 <strong>Content May Vary</strong>가 되고 <strong>연령 확인된 16세 이상에게만</strong> 공개. 설문 전체를 작성해야 Kids·Select와 일부 지역에 노출</td>
+<td>설문 전체 작성이 필수 작업</td>
+</tr>
+<tr>
+<td>콘텐츠 등급 정확성</td>
+<td>등급 정보가 부정확하면 게임과 계정이 조치 대상</td>
+<td>공포·전투 요소는 실제 수위대로 답한다</td>
+</tr>
+<tr>
+<td>유료 랜덤 아이템</td>
+<td>Robux 또는 Robux로 산 재화로 구매하는 랜덤 아이템은 <strong>모든 결과와 실제 확률(%)을 구매 전에 표시</strong>, 합계 100%. 확률 보정 상품(행운 부스트·천장 등)도 포함</td>
+<td>이 사이클은 유료 랜덤 상품을 넣지 않는 것을 기본으로 한다</td>
+</tr>
+<tr>
+<td>오디언스 확장 보상</td>
+<td>직접 링크·검색으로 들어와 10분 이상 플레이한 신규·복귀 사용자의 구매 중 첫 100달러분에 35% 수익 배분</td>
+<td>외부 유입(유튜브·커뮤니티 링크)이 추가 수익이 된다</td>
+</tr>
+</tbody>
+</table></div>
+<p>확인하지 못한 것: 게시 수수료 금액, 한국 거주자의 DevEx 세금 처리, DMCA 신고 절차의 세부.</p>
+<p>출처: <a href="https://create.roblox.com/docs/production/monetization/developer-exchange" target="_blank" rel="noopener noreferrer">Developer Exchange</a>, <a href="https://create.roblox.com/docs/production/monetization/18-plus-devex-rate" target="_blank" rel="noopener noreferrer">U.S. 18+ exchange rate</a>, <a href="https://create.roblox.com/docs/production/publishing/kids-and-select" target="_blank" rel="noopener noreferrer">Roblox Kids and Select</a>, <a href="https://create.roblox.com/docs/get-started/monetization" target="_blank" rel="noopener noreferrer">How do I make money?</a>, <a href="https://create.roblox.com/docs/production/publishing/publish-games-and-places" target="_blank" rel="noopener noreferrer">Publish games and places</a>, <a href="https://create.roblox.com/docs/production/promotion/content-maturity" target="_blank" rel="noopener noreferrer">Content maturity</a>, <a href="https://create.roblox.com/docs/production/monetization/paid-random-items" target="_blank" rel="noopener noreferrer">Paid random items</a></p>
+<h2 id="12-사업화-가능성-평가">12. 사업화 가능성 평가</h2>
+<ul>
+<li>기준 성공작 근거 매우 확실. 변형이 틈새이며 범위는 3/5로 1인 가능. 다만 PS99식 랜덤 알 수익이 없어 수익 구조가 약할 수 있다. B.</li>
+</ul>
+<h2 id="13-기술-구성-datastore-서버-권한-치트-방지">13. 기술 구성 (DataStore, 서버 권한, 치트 방지)</h2>
+<ul>
+<li>DataStore: 보유 조각·복원 상태·전시.</li>
+<li>서버 권한: 채굴 결과·조립은 서버.</li>
+<li>치트 방지: 채굴 속도·거리 검증.</li>
+</ul>
+<h2 id="14-운영-부담-라이브-업데이트-기대치와-1인-직장인의-현실">14. 운영 부담 (라이브 업데이트 기대치와 1인 직장인의 현실)</h2>
+<ul>
+<li>신규 지층·화석 추가를 데이터 표로 분리해 대응. CS는 조각 분실·전시 오류 위주.</li>
+</ul>
+<h2 id="15-중단-kill-기준">15. 중단(Kill) 기준</h2>
+<ul>
+<li>랜덤 구입 없이 수익이 DAU 대비 현저히 낮고 도감 완성 후 이탈이 크면 접는다. 수치는 자체 측정 후 설정.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li>roblox.py search/detail 직접 조회, 조회 시각 2026-12-13 13시경(로컬) (Roblox 공개 API 기반)</li>
+<li><a href="https://create.roblox.com/docs/production/monetization/developer-exchange" target="_blank" rel="noopener noreferrer">Roblox Creator Hub - Developer Exchange</a></li>
+<li><a href="https://create.roblox.com/docs/en-us/production/monetization/paid-random-items" target="_blank" rel="noopener noreferrer">Roblox Creator Hub - Paid random items policy</a></li>
+<li><a href="https://create.roblox.com/docs/monetize" target="_blank" rel="noopener noreferrer">Roblox Creator Hub - Monetize</a></li>
+<li>대법원 2019.6.27. 선고 2017다212095 판결(팜히어로사가 vs 포레스트매니아)</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="R04_반딧불_군집.html">← R04. 밤의 반딧불 군집(가칭: 글로우 스웜)</a><a class="next" href="R06_비누방울_공장.html">R06. 비누방울 공장(가칭: 버블 라인) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

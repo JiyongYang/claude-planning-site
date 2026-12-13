@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>097. 소규모 장비·렌터카 대여 예약장부 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>097</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="097-소규모-장비-렌터카-대여-예약장부">097. 소규모 장비·렌터카 대여 예약장부</h1>
+<blockquote>
+<p>캠핑장비·카메라·유아용품·파티용품 소규모 대여업이 품목×날짜 재고 캘린더, 반납 사진 체크, 보증금·파손 기록, 연체 알림을 관리하는 'Booqable 한국판'(월 9,900원대).</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>B2B 소규모</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>캠핑 장비·카메라·소형 모빌리티 대여업</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>웹 + Android</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●○○ <strong>3/5</strong> (개발 3 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>월 9,900원(품목 100개) / 월 19,900원(무제한·자체 예약 페이지)</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>강화 후 유지 — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>76(예약금), 54</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>소규모 대여업은 네이버 예약·스마트스토어로 예약을 받고 품목별 재고·반납 상태는 엑셀과 메신저로 관리해 이중 대여, 반납 지연, 파손 분쟁이 생긴다. 해외에는 Booqable처럼 렌탈업 전용 예약·재고 SaaS가 확립돼 지불 의사가 검증됐지만, 국내 업종 특화·저가 서비스는 확인되지 않는다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 품목 30~300개, 월 대여 50~500건 대여업</li>
+<li>페르소나 — 캠핑장비 대여 '석진'(37): 성수기 이중 대여 사고, 반납 시 파손 분쟁</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>품목(수량 단위) × 날짜 재고 캘린더</li>
+<li>예약 등록(네이버·스마트스토어 주문 수동/엑셀)</li>
+<li>출고·반납 사진 체크(54번 사진 엔진)</li>
+<li>보증금·파손 기록, 연체 알림</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>대여 약관 템플릿·전자 동의(92번 서명 모듈)</li>
+<li>자체 예약 페이지</li>
+<li>세트 상품(텐트+타프)</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>품목 등록</li>
+<li>예약 입력 → 재고 자동 차감</li>
+<li>출고 시 사진·체크</li>
+<li>반납 시 사진 비교 → 보증금 처리</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>월 9,900원(품목 100개)</li>
+<li>월 19,900원(무제한·자체 예약 페이지)</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Booqable</td>
+<td>해외 소규모 렌탈업 전용 예약·재고 SaaS(리뷰 사이트 다수) — 카테고리 검증</td>
+</tr>
+<tr>
+<td>국내 렌탈 관리 프로그램</td>
+<td>캠핑장비·카메라 대여 전용 국내 서비스는 검색에서 뚜렷하지 않음(재확인 필요)</td>
+</tr>
+<tr>
+<td>기타 대체재</td>
+<td>대여 전용 소형 서비스는 드묾.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>대여업 전용 소형 서비스는 드묾.</li>
+<li>해외에서는 '렌탈업 전용 SaaS'(Booqable)가 확립 → 지불 의사 검증.</li>
+<li>국내 소규모 대여업(캠핑장비·카메라·유아용품·파티용품)은 네이버 예약 + 엑셀로 운영하는 경우가 많을 것으로 추정.</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>업종 하나(캠핑장비 또는 카메라)로 시작해 '품목별 재고 × 날짜' 캘린더와 반납 체크(사진)를 핵심으로 둔다.</li>
+<li>보증금·파손 기록, 연체 자동 알림, 계약서(대여 약관) 템플릿을 제공한다.</li>
+<li>53번에서 흡수한 견적 → 입금 확인 흐름을 넣는다.</li>
+<li>Booqable 가격(월 수만 원대)보다 훨씬 낮은 월 9,900원대로 국내 소상공인에 맞춘다.</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>웹: Next.js(App Router) + Supabase(Postgres·Auth·Storage), Vercel 배포</li>
+<li>Android: Kotlin + Jetpack Compose, Room(오프라인), FCM 푸시 (출고·반납 사진 앱)</li>
+<li>엑셀 처리: 브라우저에서 SheetJS로 파싱(원본 파일 서버 미저장), 양식별 매핑 프리셋</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>대여업체 5곳 설문·인터뷰</td>
+<td>유료 의사 2곳</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~6주</td>
+<td>재고 캘린더·사진 체크·보증금</td>
+<td>업체 10곳</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>7주~</td>
+<td>구독</td>
+<td>유료 8곳</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>업종별 차이 큼</td>
+<td>캠핑장비 하나로 시작</td>
+</tr>
+<tr>
+<td>네이버 예약 연동 불가</td>
+<td>엑셀·수동 입력</td>
+</tr>
+<tr>
+<td>분쟁 책임</td>
+<td>기록 도구임을 명시</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>설문 반응 낮으면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.softwareadvice.com/website-builder/booqable-profile" target="_blank" rel="noopener noreferrer">Booqable 리뷰·가격</a></li>
+<li><a href="https://g2.com/products/booqable-rental-software/pricing" target="_blank" rel="noopener noreferrer">Booqable G2 가격</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="096_한글_자모_합성_단어_퍼즐.html">← 096. 한글 자모 합성 단어 퍼즐</a><a class="next" href="098_K-pop_앨범_분철_주최_관리.html">098. K-pop 앨범 분철 주최 관리 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

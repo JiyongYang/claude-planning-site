@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>M21. 먼지 속 유물 (발굴 현장 방치) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">모바일 게임 50선</a> <span>/</span> <strong>M21</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-기준-성공작-분석">1. 기준 성공작 분석</a></li><li><a href="#2-변형-공식">2. 변형 공식</a></li><li><a href="#3-핵심-루프">3. 핵심 루프</a></li><li><a href="#4-플레이-예시">4. 플레이 예시</a></li><li><a href="#5-기능-범위">5. 기능 범위</a></li><li><a href="#6-콘텐츠-아트-볼륨">6. 콘텐츠·아트 볼륨</a></li><li><a href="#7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</a></li><li><a href="#8-유사-게임-클론-분석">8. 유사 게임·클론 분석</a></li><li><a href="#9-차별화-포인트">9. 차별화 포인트</a></li><li><a href="#10-유저-획득">10. 유저 획득</a></li><li><a href="#11-법률-리스크">11. 법률 리스크</a></li><li><a href="#12-사업화-가능성-평가">12. 사업화 가능성 평가</a></li><li><a href="#13-기술-구성">13. 기술 구성</a></li><li><a href="#14-운영-부담-cs-비동기-대응">14. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#15-중단-kill-기준">15. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="m21-먼지-속-유물-발굴-현장-방치">M21. 먼지 속 유물 (발굴 현장 방치)</h1>
+<blockquote>
+<p>발굴 구역을 자동화하고 유물을 복원해 박물관 전시실을 채우는 방치형 타이쿤.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>방치형 타이쿤(고고학 발굴 + 박물관 도감)</td>
+</tr>
+<tr>
+<td>기준 성공작</td>
+<td>Idle Miner Tycoon(Google Play 한국 스토어 다운로드 1억+, 평점 4.6, 리뷰 588만개 / 개발사 발표 전 스토어 합산 1.5억 다운로드)</td>
+</tr>
+<tr>
+<td>변형 공식</td>
+<td>광산 방치 타이쿤의 '층 관리자 자동화 + 업그레이드 + 환생(프레스티지)' 루프 + 광석 대신 '유물 조각 → 복원 → 박물관 전시'로 메타를 바꿈</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android·iOS</td>
+</tr>
+<tr>
+<td>수익 모델</td>
+<td>광고(IAA, 보상형 중심) + 소액 인앱(광고 제거·가속 패키지, 확률형 없음)</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●○○○ 2/5 (코드 2 · 아트 2 · 콘텐츠 2)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음(로컬 저장)</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>경쟁</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>M17, M20, M37</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-기준-성공작-분석">1. 기준 성공작 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>근거(다운로드·매출·순위)</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Idle Miner Tycoon</td>
+<td>Google Play(한국) 다운로드 1억+, 평점 4.6, 리뷰 588만개 (조회 2026-12-13). 개발사 발표: 2022-09 기준 전 스토어 합산 1.5억 다운로드. AppMagic 인용 보도: 누적 매출 약 $93.9M(2022-09 시점, 보도 간 수치 불일치로 참고만)</td>
+<td><a href="https://play.google.com/store/apps/details?id=com.fluffyfairygames.idleminertycoon&amp;hl=ko&amp;gl=KR" target="_blank" rel="noopener noreferrer">Play</a> · <a href="https://www.pocketgamer.biz/idle-miner-tycoon-hits-150-million-downloads" target="_blank" rel="noopener noreferrer">PocketGamer.biz</a> · <a href="https://kolibrigames.com/press/kolibri-games-surpasses-250-million-downloads-milestone/" target="_blank" rel="noopener noreferrer">Kolibri</a></td>
+</tr>
+<tr>
+<td>공룡박물관 타이쿤(같은 변형 인접)</td>
+<td>다운로드 500만+, 평점 4.8, 리뷰 26.3만개</td>
+<td><a href="https://play.google.com/store/apps/details?id=jp.oridio.museum&amp;hl=ko&amp;gl=KR" target="_blank" rel="noopener noreferrer">Play</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>(Google Play 수치는 play.py detail로 한국 스토어 페이지 기준 직접 조회. 해외 합산·매출은 서드파티 추정치이며 출처마다 다르다.)</p>
+<h3 id="왜-성공했나">왜 성공했나</h3>
+<ul>
+<li>핵심 루프가 단순하다: 층(구획)마다 관리자를 고용해 자동화하고, 수익을 재투자해 다음 층을 연다. 화면을 끈 동안에도 수익이 쌓여 복귀 보상이 생긴다.</li>
+<li>리텐션 장치: 오프라인 수익, 환생(프레스티지)으로 처음부터 다시 하되 영구 배수를 얻는 구조, 보상형 광고로 수익 부스트.</li>
+<li>수익 구조: 보상형 광고와 인앱(가속·화폐 패키지)의 혼합. 서버 없는 단일 플레이 구조.</li>
+<li>확산: 장르 자체의 검색·추천 수요(방치형 타이쿤)와 대규모 광고 집행이 병행되었을 것으로 추정(확인 필요).</li>
+</ul>
+<h3 id="1인이-재현할-수-있는-것-없는-것">1인이 재현할 수 있는 것 / 없는 것</h3>
+<ul>
+<li>재현 가능: 단일 플레이 방치 루프, 환생 구조, 보상형 광고 배치, 로컬 저장. 화면이 단순해 코드 부담이 작다.</li>
+<li>재현 불가·제외: 대규모 UA(유료 광고), 상시 이벤트 운영, 수년간 이어지는 콘텐츠 업데이트. 원작의 광부 테마·UI·수치.</li>
+</ul>
+<h2 id="2-변형-공식">2. 변형 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>기준 성공작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>층별 자동화 + 재투자 곡선</td>
+<td>Idle Miner Tycoon</td>
+<td>발굴 구획(모래층·석실·갱도)마다 '발굴단장'을 고용해 자동화</td>
+<td>광산·광부·광석·수치 곡선</td>
+</tr>
+<tr>
+<td>환생(프레스티지)</td>
+<td>Idle Miner Tycoon</td>
+<td>'박물관 평판'으로 환생, 평판이 영구 배수와 전시실 해금</td>
+<td>원작 보너스 이름·상점 구성</td>
+</tr>
+<tr>
+<td>수집 메타(없음 → 추가)</td>
+<td>(원작에는 약함)</td>
+<td>발굴 조각을 맞춰 유물을 복원하고 시대별 전시실 도감을 채움</td>
+<td>원작 보상 구조</td>
+</tr>
+</tbody>
+</table></div>
+<p>변형의 핵심은 '환생 보상이 숫자 배수 하나가 아니라, 복원된 유물이 전시실에 눈에 보이게 남는 것'이다. 박물관 방치 게임이 이미 있어 변형이 완전히 새롭다고 주장하지 않는다.</p>
+<h2 id="3-핵심-루프">3. 핵심 루프</h2>
+<ul>
+<li>한 판(세션 길이): 앱을 열면 오프라인 발굴 수익 정산 → 구획 업그레이드·발굴단장 배치 → 보상형 광고로 부스트 → 1~3분 후 종료. 방치가 기본이므로 '판' 개념은 약함.</li>
+<li>레벨 진행: 구획을 위로 확장(층 개방)하며 발굴 깊이·시대(선사→고대→중세)가 바뀜. 일정 깊이에서 환생 가능.</li>
+<li>메타: 발굴 조각이 모이면 복원 미니 연출(조각 맞추기 탭) → 전시실에 유물 배치 → 도감 완성률·관람객 수익 보너스.</li>
+</ul>
+<h2 id="4-플레이-예시">4. 플레이 예시</h2>
+<ol>
+<li>접속하자 '밤새 발굴 12,300 수익' 정산. 2) 석실 구획 발굴단장을 뽑아 자동화, 모은 돈으로 두 번째 구획 개방. 3) 조각 7/8 모인 토기를 복원 연출로 맞춰 전시실 1에 배치, 관람객 수익 증가. 4) 보상형 광고로 15분 2배 수익을 켜고 종료. (수치는 예시)</li>
+</ol>
+<h2 id="5-기능-범위">5. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>구획 3~5개의 자동 발굴·수익·업그레이드 루프</li>
+<li>오프라인 수익 정산</li>
+<li>환생(평판) 1종</li>
+<li>유물 복원 연출과 전시실 도감(시대 3종, 유물 소수)</li>
+<li>보상형 광고 2~3곳(오프라인 수익 2배, 부스트)</li>
+<li>로컬 저장·설정</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>광고 제거 1회 구매</li>
+<li>일일 접속 보상</li>
+<li>도감 완성 업적</li>
+<li>효과음·배경음 간단 세트</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>시대 확장 팩</li>
+<li>클라우드 저장</li>
+<li>시즌 이벤트(콘텐츠 운영 부담 있음)</li>
+</ul>
+<p>의존 관계: 구획 루프 → 오프라인 정산 → 환생 → 전시실 도감 순으로 쌓인다. 도감은 환생 없이도 동작해야 한다.</p>
+<h2 id="6-콘텐츠-아트-볼륨">6. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li>코드: 방치 경제 시뮬레이션(큰 수 표기 포함), 저장, 광고 연동. 규모 2/5</li>
+<li>아트: 구획 배경 3~5종, 유물 아이콘 30~60개(조각 분할 포함), UI. 2/5</li>
+<li>콘텐츠: 유물 메타데이터(이름·설명)는 실존 유물 일반명을 쓰되 박물관 소장품 이미지·사진은 쓰지 않고 직접 그림. 2/5</li>
+</ul>
+<h2 id="7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>구조: 보상형 광고(오프라인 수익 2배·일시 부스트·유물 복원 즉시 완료), 광고 제거 + 소액 가속 패키지. 확률형 요소 없음.</li>
+<li>스토어 수수료: Google Play·Apple 모두 소규모 사업자 조건에서 인앱 결제 수수료 15%가 적용되는 프로그램이 있다(적용 조건·한도는 가입 시점 공식 문서로 확인 필요). 광고 수익은 광고 네트워크에서 직접 정산되어 스토어 수수료 대상이 아니다. 한국 부가세 10%·종합소득세는 별도(세무 확인 필요). 아래 수치는 모두 세전 기준이다.</li>
+<li>가정(확인 필요, 실측 전 추정): 광고 중심 DAU당 일 매출(ARPDAU) 약 80원. 방치형은 보상형 광고 노출이 잦다는 가정. 실제 eCPM·시청률은 국가별로 크게 달라 클로즈드 테스트 후 보정한다.</li>
+<li>계산: 월 50만 원 = 500,000 ÷ (80원 × 30일) ≈ DAU 208명. 월 300만 원 = 3,000,000 ÷ (80원 × 30일) ≈ DAU 1,250명.</li>
+<li>해석: 월 50만 원은 DAU 수백 명이면 도달 가능한 수준이나, 신규 설치 유입이 없으면 DAU를 유지하기 어렵다. 300만 원은 DAU 1천 명대로, 광고비 없는 유입만으로는 달성 확률이 낮다.</li>
+</ul>
+<h2 id="8-유사-게임-클론-분석">8. 유사 게임·클론 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>다운로드</th>
+<th>겹치는 점</th>
+<th>다른 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>공룡박물관 타이쿤</td>
+<td>500만+</td>
+<td>박물관·발굴 + 방치 경영</td>
+<td>공룡 화석 한정, 발굴 구획 자동화 구조는 별도 확인 필요</td>
+</tr>
+<tr>
+<td>박물관 타이쿤: 예술과 역사의 제국</td>
+<td>500만+</td>
+<td>박물관 방치 경영</td>
+<td>미술·역사 전시 경영 중심</td>
+</tr>
+<tr>
+<td>공룡 발굴 타이쿤</td>
+<td>10만+</td>
+<td>발굴 + 타이쿤</td>
+<td>공룡 발굴 한정</td>
+</tr>
+<tr>
+<td>Archaeology Dig: Tile &amp; Museum</td>
+<td>50+</td>
+<td>고고학 발굴·박물관</td>
+<td>타일 퍼즐 장르</td>
+</tr>
+<tr>
+<td>Idle Zombie Miner(좀비광산타이쿤)</td>
+<td>1,000만+</td>
+<td>광산 방치 구조</td>
+<td>좀비 테마</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<p>(play.py search / detail, 조회일 2026-12-13. 검색 결과의 앱 이름과 패키지 순서가 어긋나는 경우가 있어 다운로드는 모두 detail로 패키지를 확인했다. 상위 12개만 본 한계가 있다.)</p>
+<ul>
+<li>&quot;Idle Miner Tycoon&quot; → 광산 방치 타이쿤 계열이 다수. 기준작 com.fluffyfairygames.idleminertycoon 확인</li>
+<li>&quot;archaeology idle dig museum&quot; → 공룡박물관 타이쿤, 박물관 타이쿤, 공룡 발굴 타이쿤, Archaeology Dig 등</li>
+<li>&quot;발굴 방치 박물관&quot; → 대부분 실제 박물관 앱이며 방치 게임은 Museum Rescue(100+)와 공룡박물관 타이쿤</li>
+<li>결론: 공룡·박물관 방치는 이미 있고 다운로드도 크다. '고고학 발굴 구획 자동화 + 유물 복원 도감'이라는 조합이 정확히 같은 게임은 상위 결과에서 확인하지 못했다(상위 결과만 본 한계). 밀도는 '경쟁'.</li>
+</ul>
+<h2 id="9-차별화-포인트">9. 차별화 포인트</h2>
+<ul>
+<li>유물을 숫자가 아니라 복원 연출로 얻어 환생해도 전시실에 남는다(성과가 눈에 보임).</li>
+<li>시대(선사·고대·중세)별 발굴 구획 분위기 변화.</li>
+<li>확률형 요소 없이 모은 조각으로 확정 복원 — 유료 확률형 불신 이용자 겨냥.</li>
+</ul>
+<h2 id="10-유저-획득">10. 유저 획득</h2>
+<ul>
+<li>광고비 없이: 유물 복원 연출을 숏폼 영상으로 공개, 방치형 게임 커뮤니티 공유, 스토어 ASO(방치·발굴·박물관 키워드).</li>
+<li>한계: 방치형 장르의 CPI는 비싼 편이고 대형 게임이 키워드를 점유한다(정확한 CPI는 확인 필요). 유기적 유입만으로는 DAU 확보에 한계.</li>
+</ul>
+<h2 id="11-법률-리스크">11. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>박물관·유물 이미지</td>
+<td>저작권(소장품 사진), 문화재 명칭</td>
+<td>하</td>
+<td>실존 유물 사진 미사용, 자체 일러스트, 일반 명칭만 사용</td>
+</tr>
+<tr>
+<td>테마 유사</td>
+<td>공룡박물관 타이쿤 등 기존작</td>
+<td>하</td>
+<td>아트·UI·수치 독자 제작</td>
+</tr>
+<tr>
+<td>확률형 아이템</td>
+<td>게임산업법 확률형 아이템 정보 공개 의무(2024.3.22 시행)</td>
+<td>하</td>
+<td>확률형 아이템을 두지 않는다(조각 확정 복원). 도입 시 확률 공개 의무 적용</td>
+</tr>
+<tr>
+<td>등급분류</td>
+<td>구글·애플 자체등급분류</td>
+<td>하</td>
+<td>스토어 설문에 광고·폭력 표현 정확히 응답</td>
+</tr>
+<tr>
+<td>광고 SDK·개인정보</td>
+<td>앱 추적 투명성(ATT), 구글 가족 정책, 개인정보 보호법</td>
+<td>중</td>
+<td>아동 대상 앱으로 설정하지 않음(일반 이용자 대상), 동의 UI·개인정보 처리방침 준비. 아동 대상으로 바꾸면 인증된 광고 SDK만 사용</td>
+</tr>
+<tr>
+<td>구글 신규 개인 계정</td>
+<td>비공개 테스트 12명·14일 요건</td>
+<td>하</td>
+<td>지인·커뮤니티에서 테스터 모집(요건은 공식 문서로 재확인 필요)</td>
+</tr>
+<tr>
+<td>구조 복제</td>
+<td>대법원 2019.6.27. 2017다212095(규칙의 선택·배열·조합이 창작적이면 보호, 실질적 유사성 있으면 침해)</td>
+<td>하</td>
+<td>이름·캐릭터·아트·음악·레벨·고유 수치를 가져오지 않고, 한 게임의 구조를 통째로 옮기지 않는다</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="공식-문서로-확인한-공통-정책-2026-12-13-보완">공식 문서로 확인한 공통 정책 (2026-12-13 보완)</h3>
+<p>아래는 Google Play 고객센터와 Apple 개발자 페이지를 직접 열어 확인한 내용이다. 이 문서 위쪽에 같은 항목이 <code>(확인 필요)</code>로 남아 있으면 이 표를 따른다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>공식 문서 내용</th>
+<th>이 기획에 주는 영향</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google Play 수수료(한국 등 나머지 시장)</td>
+<td><strong>15% 수수료 등급에 등록한 개발자는 연 수익 첫 100만 달러까지 15%</strong>, 초과분 30%. 자동 갱신 구독은 15%</td>
+<td>수익 계산의 15% 가정은 한국 사용자에 대해 맞다. 단 15% 등급 <strong>등록이 필요</strong></td>
+</tr>
+<tr>
+<td>Google Play 수수료(미국·EEA·영국·일본·호주)</td>
+<td>지역별 시행일(미국·EEA·영국 2026.6.30, 호주·일본 2026.9.30) 이후 새 구조: <strong>연 수익 첫 100만 달러는 10% + 결제 수수료 5%</strong>. 그 이상은 신규 설치 기준 20% + 5% 등. Play Games Level Up 참여 시 더 낮은 구간</td>
+<td>해외 매출은 사실상 약 15%로 비슷하지만 계산식이 다르다</td>
+</tr>
+<tr>
+<td>한국 대체 결제</td>
+<td>한국·인도에서 Google Play 결제 외 대체 결제 시스템을 함께 제공하면 그 거래 수수료는 4%p 낮음</td>
+<td>선택 사항. 구현·정산 부담과 비교</td>
+</tr>
+<tr>
+<td>Apple 수수료</td>
+<td><strong>App Store Small Business Program: 전년도 수익 100만 달러 이하 개발자는 유료 앱·인앱 결제 수수료 15%</strong> (가입 필요). 100만 달러를 넘으면 그해 남은 기간 표준 요율</td>
+<td>15% 가정 맞음, 가입 필요</td>
+</tr>
+<tr>
+<td>Google Play 신규 개인 계정 테스트 요건</td>
+<td><strong>2023.11.13 이후 만든 개인 계정은 최소 12명이 14일 이상 연속 참여한 비공개 테스트</strong>를 거쳐야 프로덕션 출시를 신청할 수 있다</td>
+<td>출시 전에 테스터 12명을 모으는 방법이 필요</td>
+</tr>
+<tr>
+<td>아동 대상 앱</td>
+<td>아동을 대상에 포함하면 Google Play 가족 정책(광고 SDK·데이터 수집 제한)이 적용</td>
+<td>광고 수익 모델이면 대상 연령 설정을 신중히</td>
+</tr>
+<tr>
+<td>확률형 아이템</td>
+<td>게임산업법상 유료 확률형 아이템은 종류·확률 공개 의무(2024.3.22 시행)</td>
+<td>이 사이클은 유료 확률형 아이템을 넣지 않는 것을 기본으로 한다</td>
+</tr>
+</tbody>
+</table></div>
+<p>출처: <a href="https://support.google.com/googleplay/android-developer/answer/112622?hl=en" target="_blank" rel="noopener noreferrer">Google Play 서비스 수수료</a>, <a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=en" target="_blank" rel="noopener noreferrer">신규 개인 계정 테스트 요건</a>, <a href="https://support.google.com/googleplay/android-developer/answer/9893335?hl=en" target="_blank" rel="noopener noreferrer">Google Play 가족 정책</a>, <a href="https://developer.apple.com/app-store/small-business-program/" target="_blank" rel="noopener noreferrer">Apple App Store Small Business Program</a></p>
+<h2 id="12-사업화-가능성-평가">12. 사업화 가능성 평가</h2>
+<p>기준 성공작의 근거는 확실하고 1인 제작 범위(2/5)도 맞다. 다만 같은 장르 박물관 방치작이 이미 대형이고, 유입 수단이 약하다. 변형이 틈새이나 규모 있는 수익은 조건부여서 B.</p>
+<p>등급: <strong>B</strong></p>
+<h2 id="13-기술-구성">13. 기술 구성</h2>
+<ul>
+<li>엔진: Unity 또는 Godot(모바일 2D). 큰 수는 지수 표기용 자체 구현.</li>
+<li>저장: 로컬 JSON, 오프라인 수익은 기기 시각 기반(시각 조작은 단일 플레이라 허용하되 보상 상한).</li>
+<li>광고: AdMob 보상형, 동의 UI(UMP).</li>
+<li>서버 없음, 분석은 선택적 경량 이벤트.</li>
+</ul>
+<h2 id="14-운영-부담-cs-비동기-대응">14. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>CS: 환불·결제 복구 문의 정도. 인앱이 소액이라 부담 낮음.</li>
+<li>비동기 대응: 업데이트는 패치로 가능, 상시 라이브 운영 불필요.</li>
+<li>밸런스 패치가 필요하면 원격 설정(Remote Config)으로 수치 조정.</li>
+</ul>
+<h2 id="15-중단-kill-기준">15. 중단(Kill) 기준</h2>
+<ul>
+<li>클로즈드 테스트 12명 중 3일차 재접속 비율이 낮고(기준 20% 미만), 설문에서 '재미없음'이 과반이면 설계를 바꾸거나 중단</li>
+<li>스토어 공개 후 D1 리텐션이 낮고 보상형 광고 시청률이 낮아 ARPDAU 가정의 절반 미만이면 광고 배치 재설계 후 재측정, 개선 없으면 중단</li>
+<li>DAU가 계속 100 아래이고 유입 경로가 없으면 중단</li>
+</ul>
+<p>(일정이 아니라 지표만 기준으로 한다.)</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://play.google.com/store/apps/details?id=com.fluffyfairygames.idleminertycoon&amp;hl=ko&amp;gl=KR" target="_blank" rel="noopener noreferrer">Google Play — Idle Miner Tycoon</a></li>
+<li><a href="https://www.pocketgamer.biz/idle-miner-tycoon-hits-150-million-downloads" target="_blank" rel="noopener noreferrer">PocketGamer.biz — 1.5억 다운로드</a></li>
+<li><a href="https://kolibrigames.com/press/kolibri-games-surpasses-250-million-downloads-milestone/" target="_blank" rel="noopener noreferrer">Kolibri Games — 2.5억 다운로드(포트폴리오)</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=jp.oridio.museum&amp;hl=ko&amp;gl=KR" target="_blank" rel="noopener noreferrer">Google Play — 공룡박물관 타이쿤</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.pixodust.games.idle.museum.tycoon.empire.art.history&amp;hl=ko&amp;gl=KR" target="_blank" rel="noopener noreferrer">Google Play — 박물관 타이쿤</a></li>
+<li>매출 수치는 보도 간 불일치(AppMagic 약 $93.9M 인용 보도 vs 타 집계)로 참고용</li>
+<li>이 게임에서 쓰지 않는 것: 원작의 이름·캐릭터·아트·음악·레벨·고유 수치</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="M20_김밥_공장_방치.html">← M20. 김밥 공장 방치</a><a class="next" href="M22_합성_수비대.html">M22. 3택 합성 수비대 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

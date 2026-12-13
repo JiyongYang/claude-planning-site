@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>150. 어항 수질·물갈이 기록 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">2차 기획 100선 (101~200)</a> <span>/</span> <strong>150</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="150-어항-수질-물갈이-기록">150. 어항 수질·물갈이 기록</h1>
+<blockquote>
+<p>열대어·수초 어항을 키우는 아쿠아리스트가 수질 수치(pH·암모니아·아질산·질산염·온도), 물갈이 주기, 급여·약품 투여를 기록하고 이상 추세 알림을 받는 어항 관리 앱.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>취미·반려 B2C</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>수족관(어항)을 1개 이상 운영하는 열대어·수초·해수어 애호가</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android 앱</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 2 · 운영 1)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 어항 1개 / 프로 월 2,900원 / 연 24,000원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 기획 (2026-11-24) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>151(파충류 기록), 154(반려동물 만성질환), 148(프라모델)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>어항 관리는 수질 수치와 물갈이 주기, 여과기 청소, 약품 사용, 폐사 이력이 생존과 직결된다. 애호가는 키트로 수치를 재고 메모장에 기록하거나 기억에 의존하며, 이상 징후(암모니아 상승, 질산염 누적)를 추세로 보기 어렵다. 반려동물 건강 앱은 많지만 어항 수질에 특화된 한국어 앱은 드물다.</p>
+<p><strong>왜 지금인가</strong>: 열대어·수초 취미가 이어지고 물갈이·여과기 청소 주기 관리가 필요한 취미 특성상 알림 수요가 높다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 어항 1개 이상을 운영하며 수질 측정 키트를 쓰는 애호가</li>
+<li>페르소나 A — 35세 수초 어항 운영자 '현우': 물갈이 주기를 달력에 적고 질산염 수치는 기억에 의존</li>
+<li>페르소나 B — 28세 열대어 입문자 '지수': 어항 사이클링(초기 세팅) 중 암모니아·아질산 변화를 기록하고 싶음</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>어항 등록(용량·여과기·조명·생물 목록)과 수질 수치 입력(pH·NH3·NO2·NO3·온도)</li>
+<li>수치 추세 그래프와 기준 범위 알림</li>
+<li>물갈이·여과기 청소·약품 투여 주기 알림과 기록</li>
+<li>생물 구성(폐사·번식) 기록</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>수질 키트 사진으로 색상 읽기(옵션)</li>
+<li>어항 사이클링 가이드(초기 세팅 단계 안내)</li>
+<li>다수 어항 비교</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>어항 등록</li>
+<li>측정 후 수치 입력</li>
+<li>추세 확인·이상 알림</li>
+<li>물갈이 후 기록</li>
+<li>월간 수질 리포트</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료: 어항 1개</li>
+<li>프로 월 2,900원 / 연 24,000원: 어항 무제한, 추세·알림, 리포트</li>
+<li>손익분기 추정: 서버비 월 3만 원 기준 유료 12명</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>해외 어항 관리 앱(Aquarimate 등)</td>
+<td>영문 중심(지식 기반, 앱 확인 필요). 한국 시판 키트·한국어 지원은 약함</td>
+</tr>
+<tr>
+<td>반려동물 건강 앱(Furiend·집사일기 등)</td>
+<td>강아지·고양이 중심. 어항 수질 구조는 없음(앱스토어 확인)</td>
+</tr>
+<tr>
+<td>엑셀·메모장</td>
+<td>현재 방식</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>국내 반려동물 가구는 591만 가구(전체의 26.7%, KB경영연구소 2025 보고서) — 강아지·고양이 중심 통계로 어류·이색 반려는 별도 통계 확인 필요</li>
+<li>수질 기록 전용 한국어 앱은 이번 검색에서 뚜렷이 확인되지 않음 — 틈 후보(앱 탐색 추가 필요)</li>
+<li>어항 애호가 수·지불 의사는 이번 조사에서 확인하지 못함</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>'수질 수치 추세 + 주기 알림'에 집중한 어항 특화 앱</li>
+<li>151·154번과 반려 기록 모듈 공유</li>
+<li>초기 사이클링 가이드로 입문자 유입</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>Android(Kotlin/Compose) + Room 오프라인</li>
+<li>알림: WorkManager</li>
+<li>결제: Google Play Billing</li>
+<li>보안: 개인 기록 로컬 우선</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>어항 커뮤니티에서 수질 기록 시트 배포</td>
+<td>다운로드 300, 계속 사용 20명</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~4주</td>
+<td>어항·수치·추세·알림</td>
+<td>활성 150명</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>5~7주</td>
+<td>어항 수 한도·리포트 유료화</td>
+<td>유료 전환 4%</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>8주~</td>
+<td>사이클링 가이드·키트 색상 인식</td>
+<td>유료 300명</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>수질 판단 오류로 폐사</td>
+<td>기준 범위는 일반 참고값이며 생물별로 다르다는 고지</td>
+</tr>
+<tr>
+<td>지불 의사 낮음</td>
+<td>저가·개발량 최소</td>
+</tr>
+<tr>
+<td>앱 탐색 부족</td>
+<td>착수 전 한국어 앱·해외 앱 비교 확인</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>시트 다운로드가 300회 미만이거나 유료 전환 2% 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.dailyvet.co.kr/?p=250412" target="_blank" rel="noopener noreferrer">데일리벳 — KB경영연구소 2025 반려동물보고서 요약</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="149_필름_카메라_롤_촬영_현상_기록.html">← 149. 필름 카메라 롤 촬영·현상 기록</a><a class="next" href="151_파충류_소동물_사육_번식_장부.html">151. 파충류·소동물 사육·번식 장부 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

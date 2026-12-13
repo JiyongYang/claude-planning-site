@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G15. 짐꾼 원정대 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G15</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g15-짐꾼-원정대">G15. 짐꾼 원정대</h1>
+<blockquote>
+<p>주인공은 영웅이 아니라 짐꾼이다. 등짐(격자 + 무게)에 보급품을 싸고, 원정 중 이벤트마다 무엇을 버리고 누구에게 건넬지 정해 영웅 파티를 살려서 돌아와야 하는 원정 관리 로그라이크.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>로그라이크 / 원정 관리 (배치 퍼즐 + 이벤트)</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>원정 준비·스트레스·영구 손실 관리(Darkest Dungeon) + 노드 이동·텍스트 이벤트·자원 고갈(FTL) + 신규 요소: 플레이어는 직접 싸우지 않는 짐꾼, 짐 무게·배치가 곧 생존</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Steam(PC) — 정보량 많은 관리 UI. 모바일은 나중</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>Darkest Dungeon·FTL류 관리형 로그라이크 팬, 가방 정리류 퍼즐 팬, '조연 시점' 서사를 좋아하는 사람</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>프리미엄 $9.99 (데모 무료)</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (코드 3 · 아트 3 · 콘텐츠 3)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>틈새</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G11(격자 배치), G19(원정 지도) / 이미 다룬 '보부상 봇짐 배치'와 구분 필요</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>마을에서 원정 준비(보급 구매) → 원정 → 스트레스·부상·영구 사망</td>
+<td>Darkest Dungeon</td>
+<td>준비 단계의 핵심이 '등짐 싸기'. 영웅의 스트레스 대신 '짐꾼에 대한 신뢰'와 영웅별 요구(배고픔·추위·부상)</td>
+<td>고딕 아트·내레이션 톤, 직업·스킬·수치, 저택·햄릿 구조, 고유 용어</td>
+</tr>
+<tr>
+<td>노드 지도 이동, 텍스트 이벤트 선택, 연료·식량 고갈 압박</td>
+<td>FTL</td>
+<td>노드 이동 비용 = 짐 무게(무거우면 이동마다 체력·시간 소모 증가). 이벤트 선택지의 상당수가 &quot;무엇을 꺼내 쓰는가&quot;</td>
+<td>우주선·선원 관리 화면, 이벤트 문장·고유 효과</td>
+</tr>
+<tr>
+<td>(신규) 짐꾼 시점 전투</td>
+<td>—</td>
+<td>전투는 영웅들이 자동으로 함. 짐꾼은 매 턴 '건네기' 1~2회(붕대·화살·횃불·포션)만 가능 → 무엇을 어디에 넣어 뒀는지가 꺼내는 속도를 결정(등짐 바깥쪽 칸은 즉시, 안쪽 칸은 1턴 소요)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>(신규) 무게·균형</td>
+<td>—</td>
+<td>등짐 좌우 무게가 치우치면 '비틀거림'(이동 이벤트에서 낙상 확률)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>관리형 로그라이크는 '전략적 결정'이 많지만 손에 잡히는 조작이 적다. 등짐 배치 퍼즐이 그 결정을 눈에 보이는 형태로 바꾼다.</li>
+<li>가방 정리류는 퍼즐은 있지만 이야기가 약하다. 영웅들과 짐꾼의 관계·이벤트가 &quot;왜 이걸 챙겼는가&quot;에 서사를 준다.</li>
+<li>직접 싸우지 않는 주인공이라 전투 연출 볼륨을 줄이면서도 긴장(제때 건네지 못하면 영웅이 쓰러짐)을 유지한다.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간</strong>: 전투 중 궁수가 &quot;화살!&quot; 요청 → 등짐 바깥쪽 칸의 화살 묶음을 드래그해 건넴 → 즉시 공격. 안쪽에 넣어 뒀다면 1턴 늦음.</li>
+<li><strong>한 판(원정 1회, 약 30~40분)</strong>: 마을 준비(예산 안에서 보급 구매·등짐 배치) → 지도 노드 10~14개(전투·야영·이벤트·갈림길) → 최종 목표(유적 보물 회수) → 귀환 여부 선택(무거운 보물을 지고 돌아오기).</li>
+<li><strong>판과 판 사이</strong>: 원정 보상으로 등짐 업그레이드(칸 확장·바깥 주머니), 영웅 고용 풀 확장, 짐꾼 기술(빠른 꺼내기·균형 감각) 해금. 짐꾼이 죽으면 다음 짐꾼이 이어받음(지난 짐꾼의 등짐 일부 유산).</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>마을: 예산 120. 영웅 3명(검사·궁수·견습 사제). 구매: 식량 6, 붕대 4, 화살 2묶음, 횃불 3, 밧줄 1.</li>
+<li>등짐 6×5 격자에 배치. 화살·붕대는 바깥쪽, 식량은 안쪽, 밧줄은 세로 길쭉해서 왼쪽 끝. 좌우 무게 표시가 오른쪽으로 치우쳐 횃불을 왼쪽으로 옮김.</li>
+<li>노드 1 '좁은 협곡': 밧줄을 쓰면 안전 통과, 아니면 영웅 1명 부상 확률. 밧줄 사용 → 칸이 비어 재배치 기회.</li>
+<li>노드 3 전투: 늑대 4마리. 2턴째 검사가 피를 흘려 &quot;붕대!&quot; 요청 → 건네기. 궁수가 화살 요청 → 두 번째 건네기 사용.</li>
+<li>야영: 식량 2 소모. 사제가 &quot;추워서 잠을 못 잤다&quot; → 횃불 하나를 쓰면 다음 날 사제 회복력 +.</li>
+<li>노드 7 이벤트 '버려진 상인 수레': 고급 포션 2개(무거움). 넣으려면 식량 2개를 버려야 함 → 포션 선택.</li>
+<li>유적에서 보물 상자(3×3, 매우 무거움) 획득. 귀환 노드마다 이동 비용 2배. 식량이 떨어져 마지막 노드에서 검사가 이탈.</li>
+<li>귀환 성공, 보상으로 '바깥 주머니'(즉시 꺼내기 칸 +2) 업그레이드.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>등짐 격자(모양 아이템·회전), 무게·균형, 바깥/안쪽 칸 꺼내기 속도</li>
+<li>마을 준비(상점·예산), 노드 지도 생성, 텍스트 이벤트(선택지 → 아이템 소모·획득)</li>
+<li>자동 전투 + 짐꾼 건네기, 영웅 요구(배고픔·부상·추위), 영웅 이탈·사망</li>
+<li>영웅 3직업, 아이템 40종, 이벤트 60개, 지역 1곳, 저장</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>지역 2~3곳(설산·늪·사막 — 아이템 가치가 지역마다 다름), 영웅 6직업</li>
+<li>짐꾼 세대 계승, 등짐 업그레이드 트리</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>이벤트 편집기(모드), 모바일 이식</li>
+<li>의존: 등짐 격자·무게 → 꺼내기 속도 → 자동 전투·건네기 → 이벤트 엔진 → 지도 → 메타 진행.</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li>아트: 영웅 초상·전투 스프라이트(직업당 1세트), 아이템 아이콘 40개, 지역 배경 1~3장. 직업 수를 3~6으로 제한하면 1인 + 부분 외주로 가능(아트 3점 이유).</li>
+<li>텍스트: 이벤트 60개 이상이 콘텐츠 비용의 핵심. 이벤트를 &quot;상황 템플릿 × 지역 변수 × 필요 아이템 태그&quot;로 조합해 문장 수를 줄임.</li>
+<li>절차적 생성: 지도, 상점 재고, 이벤트 배치.</li>
+<li>외주 후보: 영웅 초상·전투 스프라이트, 배경.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>가격 $9.99. 근거 — Sandwalkers $7.99(₩10,000), Backpack Hero $19.99(₩17,610), Darkest Dungeon $24.99, FTL $9.99 (7절). 1인 소규모 관리 로그라이크로 중간값.</li>
+<li>1장당 순수입(가정): $9.99 ÷ 1.1 × 0.7 × 0.75 × ₩1,400 ≈ <strong>₩6,675</strong></li>
+<li>1차 목표 누적 600만 원 → <strong>약 899장</strong></li>
+<li>확장 목표 누적 3,600만 원 → <strong>약 5,394장</strong></li>
+<li>가정(확인 필요): 위시리스트 → 첫 달 구매 10~20%, 리뷰 1개당 30~60장. 899장 ≈ 리뷰 15~30개, 5,394장 ≈ 리뷰 90~180개. 유사한 규모의 원정 로그라이크 Sandwalkers가 전체 리뷰 509개라는 점에서 확장 목표는 현실적인 범위(가정).</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>짐꾼 - 심연의 배낭</td>
+<td>Google Play</td>
+<td>다운로드 1+</td>
+<td><strong>짐꾼 주인공 + 무거운 배낭</strong> (&quot;배낭 하나로 막고 패링하고 파고드는 짐꾼&quot;)</td>
+<td>배낭으로 직접 싸우는 액션. 파티 보급·원정 관리 아님. 출시 초기</td>
+</tr>
+<tr>
+<td>히로인의 짐꾼: 백팩 오토배틀러</td>
+<td>Google Play</td>
+<td>다운로드 100+, 평점 4.5</td>
+<td><strong>짐꾼 시점 + 가방 정리 → 히로인 자동 전투</strong></td>
+<td>수집형 RPG·오토배틀러, 무게·원정 이벤트 없음</td>
+</tr>
+<tr>
+<td>LOOT MULE</td>
+<td>Steam(출시 예정)</td>
+<td>—</td>
+<td>들 수 있는 만큼 챙겨 살아서 귀환, 깊이 갈수록 위험</td>
+<td>턴제 던전, 짐꾼·파티 보급 구조는 설명에 없음</td>
+</tr>
+<tr>
+<td>Carts &amp; Coins</td>
+<td>Steam(출시 예정)</td>
+<td>—</td>
+<td>수레를 퍼즐처럼 싸는 여정</td>
+<td>교역 중심(보부상 쪽에 가까움)</td>
+</tr>
+<tr>
+<td>Darkest Dungeon</td>
+<td>Steam</td>
+<td>매우 긍정적 86%·8,595(한국어 리뷰만) / 전체 리뷰 143,128개</td>
+<td>원정 준비·영구 손실</td>
+<td>영웅을 직접 지휘, 고딕 대작</td>
+</tr>
+<tr>
+<td>FTL: Faster Than Light</td>
+<td>Steam</td>
+<td>전체 리뷰 63,237개</td>
+<td>노드 이벤트·자원 고갈</td>
+<td>우주선 관리</td>
+</tr>
+<tr>
+<td>샌드워커 (Sandwalkers)</td>
+<td>Steam</td>
+<td>대체로 긍정적 73%·509 · ₩10,000</td>
+<td>팀 원정 탐험 로그라이크</td>
+<td>짐·무게 중심 아님</td>
+</tr>
+<tr>
+<td>Backpack Hero</td>
+<td>Steam</td>
+<td>매우 긍정적 86%·652(한국어 리뷰만) / 전체 리뷰 7,468개</td>
+<td>가방 격자 배치</td>
+<td>영웅 본인이 싸움</td>
+</tr>
+<tr>
+<td>백팩 몬스터 오토체스</td>
+<td>Steam</td>
+<td>대체로 긍정적 73%·482</td>
+<td>가방 배치 → 자동 전투</td>
+<td>PvP 오토배틀</td>
+</tr>
+<tr>
+<td>DEATH STRANDING 2</td>
+<td>Steam</td>
+<td>매우 긍정적 93%·532(한국어 리뷰만)</td>
+<td>짐 무게·균형이 이동을 좌우</td>
+<td>대형 3D 액션 배달 — 원리만 참고</td>
+</tr>
+<tr>
+<td>Sherpa's Caravan</td>
+<td>Steam(출시 예정)</td>
+<td>—</td>
+<td>'셰르파' 소재</td>
+<td>밴으로 화물 배달하는 오픈월드 코지</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li>Steam &quot;porter expedition&quot;: 결과 없음(재시도에도 없음).</li>
+<li>Steam &quot;porter&quot;: Porter in the Castle, PORTERS(2~4인 협동 운반 플랫포머, $1.99), DEATH STRANDING 2 등.</li>
+<li>Steam &quot;sherpa&quot;: Sherpa's Caravan(출시 예정), 에베레스트 시뮬레이터 2종.</li>
+<li>Steam &quot;pack mule&quot;: LOOT MULE, Carts &amp; Coins 등 출시 예정작.</li>
+<li>Steam &quot;caravan roguelike&quot;: BIG LOOT(70%·95), Desert Survival 등 — 짐꾼 시점 없음.</li>
+<li>Steam &quot;Darkest Dungeon&quot; / &quot;FTL&quot; / &quot;Sandwalkers&quot;: 원정형 로그라이크 계열 확인.</li>
+<li>Steam &quot;backpack weight survival&quot;: 익스트랙션 슈터·생존 대작 위주.</li>
+<li>Google Play &quot;expedition roguelike&quot; / &quot;원정 로그라이크&quot;: 픽셀원정대, All Who Wander, 심연 원정대 등 — 짐꾼 시점 없음.</li>
+<li>Google Play &quot;짐꾼 게임&quot;: <strong>짐꾼 - 심연의 배낭</strong>, <strong>히로인의 짐꾼: 백팩 오토배틀러</strong> 발견(아래 시장 신호).</li>
+<li>한계: 상위 12개만 확인.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>'짐꾼'이라는 소재 자체는 국내 소규모 모바일 개발자 두 곳이 이미 썼다(다운로드 1+, 100+로 아직 작음). 소재 선점 효과는 약하지만 &quot;짐꾼 = 신선한 소재&quot;라는 가정은 수정해야 함.</li>
+<li>원정 관리형(Darkest Dungeon 14만, FTL 6만 리뷰)과 가방 배치형(Backpack Hero 7천 리뷰)은 각각 큰 수요가 검증됨. 두 원리를 &quot;보급 담당자 시점&quot;으로 묶은 PC 작품은 상위 결과에서 확인되지 않음.</li>
+<li>Steam 출시 예정작(LOOT MULE, Carts &amp; Coins)이 '짊어지고 귀환' 축을 건드리고 있어 빈틈이 오래 남지는 않을 수 있음.</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ul>
+<li><strong>꺼내기 속도 = 배치 위치</strong>: 바깥 칸은 즉시, 안쪽은 지연 → 가방 정리가 전투 템포와 연결(가방류 경쟁작은 배치가 '능력치'일 뿐).</li>
+<li><strong>무게 = 이동 비용, 균형 = 사고 확률</strong>: 보물을 얼마나 지고 귀환할지의 탐욕 판단.</li>
+<li><strong>직접 싸우지 않는 주인공</strong>: 영웅들의 요구를 들어주는 '조연' 서사, 신뢰 수치로 영웅이 떠나거나 남음.</li>
+<li>이미 다룬 '보부상 봇짐 배치'와의 차이: 보부상은 사고팔아 이윤을 내는 교역 게임, 이 기획은 남을 살리는 보급·생존 게임. 판매 루프가 없다.</li>
+<li>국내 모바일 '짐꾼' 작품과의 차이: 배낭으로 직접 싸우는 액션 / 수집형 오토배틀러가 아니라, PC 프리미엄 원정 관리.</li>
+</ul>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>메커닉 유사성</td>
+<td>대법원 2017다212095</td>
+<td>하</td>
+<td>원정·노드·가방은 일반 원리. Darkest Dungeon의 스트레스 수치 체계·직업·용어, FTL의 이벤트 문장을 옮기지 않음</td>
+</tr>
+<tr>
+<td>아트·톤</td>
+<td>트레이드드레스</td>
+<td>하</td>
+<td>고딕 잉크풍(Darkest Dungeon 연상) 피하고 다른 화풍 선택</td>
+</tr>
+<tr>
+<td>제목·소재</td>
+<td>상표</td>
+<td>하</td>
+<td>'짐꾼'은 일반 명사지만 기존 앱 제목(짐꾼 - 심연의 배낭)과 혼동되지 않게 최종 제목은 다르게</td>
+</tr>
+<tr>
+<td>등급분류</td>
+<td>자체등급분류(Steam)</td>
+<td>하</td>
+<td>폭력 표현 수준 설문 정확히(세부 확인 필요)</td>
+</tr>
+<tr>
+<td>에셋·폰트</td>
+<td>라이선스</td>
+<td>하</td>
+<td>상업 이용 가능 에셋만, 출처 기록</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Darkest Dungeon, FTL, Backpack Hero의 이름·캐릭터·아트·음악·레벨·고유 수치·고유 효과는 가져오지 않는다. 가져오는 것은 &quot;원정 준비·영구 손실&quot;, &quot;노드 이벤트·자원 고갈&quot;, &quot;격자 배치&quot;라는 일반 원리뿐이다.</li>
+</ul>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li>재미 가설의 강도: 중상 — &quot;꺼낼 위치가 곧 템포&quot;, &quot;보물을 얼마나 지고 돌아올까&quot;는 분명한 긴장. 다만 자동 전투에서 짐꾼의 개입이 지루하지 않은지 검증 필요.</li>
+<li>유사작 밀도: 틈새 — 구성 요소는 흔하고 '짐꾼' 소재도 국내 모바일에 있으나, PC 원정 관리 조합은 상위 결과에서 없음.</li>
+<li>제작량: 중 — 영웅 아트와 이벤트 텍스트가 부담.</li>
+<li>유통: &quot;당신은 영웅이 아니라 짐꾼&quot; 한 줄 훅이 강함. 스트리머가 &quot;그걸 왜 버렸어&quot; 반응을 끌어내기 좋음.</li>
+<li>1인 적합성: 중상 — 싱글·서버 없음, 아트 일부 외주 필요.</li>
+<li><strong>종합: B</strong> — 훅과 조합은 좋지만 아트·텍스트 볼륨과 출시 예정 경쟁작(LOOT MULE 등)을 고려한 조건부. 프로토타입에서 '건네기' 전투가 재밌으면 A로 올림.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li>엔진: Godot 4(2D, UI 중심) 또는 Unity.</li>
+<li>핵심 시스템: 격자 인벤토리(모양·회전·무게 중심 계산), 꺼내기 거리 계산(바깥 테두리까지 경로), 자동 전투 AI(영웅 요청 생성), 이벤트 엔진(조건·선택지·결과를 태그로), 노드 지도 생성기.</li>
+<li>데이터 주도: 아이템·영웅·이벤트·지역을 JSON/CSV로. 이벤트는 &quot;필요 태그(밧줄류·불빛류)&quot;로 판정해 아이템 추가 시 기존 이벤트가 자동 호환.</li>
+<li>저장: 노드 단위 자동 저장, 메타 진행 파일, Steam 클라우드.</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>서버 없음. 예상 문의: 이벤트 조건 버그(아이템이 있는데 선택지가 안 뜸) → 이벤트 판정 로그를 저장 파일에 포함해 재현, 데이터 패치.</li>
+<li>밸런스(무게·예산)는 데이터 수정으로 비동기 패치.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>종이 프로토타입(아이템 카드 + 격자 판)에서 '한 판 더' 비율 40% 미만이면 중단.</li>
+<li>디지털 프로토타입에서 &quot;전투 중 건네기가 지루하다/할 게 없다&quot; 응답이 과반이면 전투 구조 재설계, 재테스트에서도 과반이면 중단.</li>
+<li>데모 공개 후 위시리스트 전환율이 업계 통상치(확인 필요)의 절반 이하이면 범위 축소(지역 1곳 유지).</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://play.google.com/store/apps/details?id=net.dingco.porter" target="_blank" rel="noopener noreferrer">짐꾼 - 심연의 배낭 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.villainchango.porter" target="_blank" rel="noopener noreferrer">히로인의 짐꾼: 백팩 오토배틀러 — Google Play</a></li>
+<li><a href="https://store.steampowered.com/app/5577780/LOOT_MULE/" target="_blank" rel="noopener noreferrer">LOOT MULE — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/5363000/Carts_Coins/" target="_blank" rel="noopener noreferrer">Carts &amp; Coins — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/262060/Darkest_Dungeon/" target="_blank" rel="noopener noreferrer">Darkest Dungeon — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/212680/" target="_blank" rel="noopener noreferrer">FTL: Faster Than Light — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1639080/" target="_blank" rel="noopener noreferrer">샌드워커 (Sandwalkers) — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1970580/Backpack_Hero/" target="_blank" rel="noopener noreferrer">Backpack Hero — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3141720/" target="_blank" rel="noopener noreferrer">백팩 몬스터 오토체스 — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3280350/" target="_blank" rel="noopener noreferrer">DEATH STRANDING 2 — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3927750/Sherpas_Caravan/" target="_blank" rel="noopener noreferrer">Sherpa's Caravan — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4062800/PORTERS/" target="_blank" rel="noopener noreferrer">PORTERS — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3116730/BIG_LOOT/" target="_blank" rel="noopener noreferrer">BIG LOOT — Steam</a></li>
+<li><a href="https://rogasus89.itch.io/inventory-quest-heros-hoard" target="_blank" rel="noopener noreferrer">Inventory Quest: Hero's Hoard — itch.io</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G14_빙고_배수_로그라이크.html">← G14. 빙고 배수 로그라이크</a><a class="next" href="G16_화분_오토배틀러.html">G16. 화분 오토배틀러 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

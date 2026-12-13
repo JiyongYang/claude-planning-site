@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G46. 꿈 일기 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G46</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g46-꿈-일기">G46. 꿈 일기</h1>
+<blockquote>
+<p>한 사람이 남긴 낮의 기록(일기·메모·사진·통화 녹음)을 키워드로 검색해, 밤마다 꾼 기묘한 꿈의 상징이 어떤 낮의 기억에서 왔는지 찾아 잇는다. 꿈 지도를 완성하면 그 사람이 낮에는 말하지 못한 것이 드러나는 비선형 추리 게임.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>서사·추리 / 데이터베이스 탐색</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>키워드 검색으로 단편 기록을 찾아 비선형으로 진실을 맞추는 구조(Her Story) + 꿈 기록·꿈 해석 소재 + 제약: 꿈의 상징 하나를 낮의 기억 하나와 '연결'해야 다음 꿈 층이 열리고, 검색어는 이미 본 단어로만 쓸 수 있다</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Steam(PC) 우선 — 키보드 검색·긴 글 읽기에 맞음. 모바일은 나중(태블릿)</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>Her Story·Telling Lies·Return of the Obra Dinn류 연역·탐색 게임 팬, 심리 서사 선호층</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>프리미엄 $9.99</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●○○○ 2/5 (코드 2 · 아트 2 · 콘텐츠 4)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>경쟁 (검색형 추리와 기억 조각 재구성 게임이 이미 있음. '꿈 상징 ↔ 낮 기억 연결'을 핵심으로 한 작품은 상위 검색에서 확인 안 됨)</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B (재미 가설은 장르에서 검증됐지만 글쓰기 품질이 성패를 가르고, 경쟁작의 완성도가 높음)</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G41(전화 교환원, 같은 검색형 추리), G50(기억 경매, 기억을 단서로 쓰는 추리)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>키워드를 입력해 단편 기록을 찾고, 찾은 기록 속 단어가 다음 검색어가 되는 비선형 탐색</td>
+<td>Her Story</td>
+<td>영상 대신 글·사진·녹음 기록. 검색은 '이미 본 단어'로만 가능(단어 수첩에서 고름). 결과 개수 제한 같은 원작 고유 규칙은 쓰지 않는다</td>
+<td>이름, 배우 실사 영상 형식, 경찰 컴퓨터 UI 연출, 결과 표시 개수 같은 고유 수치, 이야기</td>
+</tr>
+<tr>
+<td>꿈 기록과 해석</td>
+<td>꿈 일기라는 일반 소재(특정 작품 아님)</td>
+<td>꿈 장면의 상징(예: 물이 차오르는 교실)을 클릭해 낮의 기억 조각(예: 수영장 사고 기사 스크랩)과 연결하면 상징이 '해독'된다</td>
+<td>특정 꿈 탐험 게임의 세계·캐릭터·효과 아이템</td>
+</tr>
+<tr>
+<td>제약: 연결이 맞아야 다음 꿈 층이 열림</td>
+<td>신규</td>
+<td>틀린 연결은 꿈을 일그러뜨려 거짓 상징을 만든다(오답이 새 단서처럼 보이는 함정)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>검색형 추리는 '무엇을 찾아야 하는지 모르는 상태'가 재미이지만, 목표가 흐릿하면 중간에 길을 잃는다. 꿈 지도의 빈칸(풀리지 않은 상징)이 다음 목표를 분명하게 보여준다.</li>
+<li>반대로 꿈 해석만 있으면 정답이 자의적으로 느껴지는데, 낮의 기록이라는 '증거'와 연결해야 해서 추리가 근거를 갖는다.</li>
+<li>꿈의 비틀린 이미지가 기록 속 평범한 단어와 이어질 때 '아!' 하는 순간이 생긴다. 이 순간이 반복 동기.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간(초 단위)</strong>: 꿈 장면에서 상징 클릭 → 떠오른 단어로 기록 보관함 검색 → 결과 기록을 읽고 → 상징과 연결 시도.</li>
+<li><strong>한 판(꿈 하나, 15~25분)</strong>: 한 밤의 꿈(상징 4~6개)을 모두 해독하면 꿈이 '깨어나는' 연출과 함께 일기 한 페이지가 복원된다.</li>
+<li><strong>판과 판 사이(메타)</strong>: 꿈 지도(밤 × 상징 × 기억의 연결망)가 채워진다. 반복 등장하는 상징을 추적하면 숨은 사건(그 사람이 피해 온 기억)이 드러나고, 마지막 꿈에서 플레이어가 직접 '그 사람이 하지 못한 말'을 고른다(엔딩 분기).</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>화면에 첫 꿈: &quot;교실 바닥에 물이 발목까지 차 있다. 칠판에는 지워지지 않는 숫자 7.&quot; 클릭 가능한 상징 3개(물, 숫자 7, 빈 의자).</li>
+<li>단어 수첩에는 꿈에서 본 단어만 있다. '7'로 검색한다. 결과: 7월 일기 몇 편, 버스 7번 영수증 사진.</li>
+<li>7월 일기 중 하나에 &quot;동생 생일, 수영장 가기로 한 날&quot;이 있다. 새 단어 '수영장', '동생'이 수첩에 추가된다.</li>
+<li>'물' 상징을 '수영장' 일기와 연결 시도 → 맞음. 교실 물이 수영장 레인으로 바뀌는 연출. '숫자 7'은 일단 보류.</li>
+<li>'빈 의자'를 버스 영수증과 연결 → 틀림. 꿈이 일그러지며 의자 위에 낯선 우산(거짓 상징)이 생긴다. 플레이어는 이 우산이 실제 단서인지 함정인지 판단해야 한다.</li>
+<li>'동생'으로 검색하자 통화 녹음 메모 &quot;그날 내가 늦게 갔으면…&quot;이 나온다. 빈 의자 = 동생의 자리. 연결 성공.</li>
+<li>첫 꿈 해독 완료. 일기 한 페이지가 복원되고, 꿈 지도에 '7'이라는 풀리지 않은 상징이 다음 밤으로 이어진다.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>꿈 장면 뷰어(정지 일러스트 + 클릭 상징)</li>
+<li>기록 보관함 검색(본 단어만 검색 가능, 날짜·유형 필터)</li>
+<li>상징 ↔ 기록 연결 판정, 오답 시 거짓 상징 생성</li>
+<li>꿈 지도(연결망 시각화)와 진행 저장</li>
+<li>꿈 8~10개, 기록 150~250개, 엔딩 2~3종</li>
+<li>한국어·영어</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>메모 기능(플레이어가 가설을 적어 두는 칸)</li>
+<li>힌트 단계(풀리지 않은 상징에 관련 날짜 범위만 알려줌)</li>
+<li>두 번째 인물의 꿈(같은 사건을 다른 사람 관점에서)</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>
+<p>사용자 제작 시나리오 도구(꿈·기록 데이터 편집기 공개)</p>
+</li>
+<li>
+<p>모바일·태블릿 판</p>
+</li>
+<li>
+<p>의존 관계: 기록 데이터 형식 → 검색 → 연결 판정 → 꿈 지도 → 엔딩. 검색이 재미없으면 나머지가 의미 없으므로 검색+연결을 가장 먼저 프로토타입한다.</p>
+</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li>아트: 꿈 장면 일러스트 8~10장(상징 레이어 분리), 기록용 사진·스크랩 30~50장. 꿈은 비현실적 이미지라 단순화·콜라주 스타일로 1인 제작 가능. 사진은 직접 촬영 + 가공으로 대체 가능.</li>
+<li>콘텐츠: 가장 큰 부담은 서로 맞물리는 기록 150~250개를 쓰는 일. 스프레드시트에 (기록 ID, 날짜, 유형, 본문, 포함 단어, 연결 상징)을 두고 연결표를 검증하는 스크립트로 '도달 불가 단서'를 자동 검출한다.</li>
+<li>절차적 생성은 쓰지 않는다(정답이 설계돼야 하는 장르). 대신 데이터 검증 도구로 작업량을 줄인다.</li>
+<li>외주: 영어 번역(문체가 중요해 원어민 편집 필요), 음악(앰비언트 소수).</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li><strong>가격</strong>: $9.99. 근거 — 검색형·기억 재구성 추리 게임은 Steam 한국 가격 ₩7,800 전후(미제사건은 끝내야 하니까 ₩7,800, Memory Fragment ₩7,800)이고 Her Story는 ₩11,000. 플레이 2~4시간 분량에 맞춰 $9.99.</li>
+<li><strong>1장당 순수입(가정)</strong>: $9.99 × (1−0.30) × 0.9(부가세·환불·지역 가격 보정 가정) ≈ $6.29 ≈ <strong>8,810원</strong>(환율 1,400원/$ 가정).</li>
+<li><strong>1차 목표 누적 600만 원</strong>: 약 <strong>681장</strong>.</li>
+<li><strong>확장 목표 누적 3,600만 원</strong>: 약 <strong>4,086장</strong>.</li>
+<li><strong>판매 가정(가정)</strong>: 누적 판매 ≈ 위시리스트 수 × 0.3~0.5로 가정하면 1차 목표에 위시리스트 약 1,400~2,300개, 확장 목표에 약 8,200~13,600개 필요. 무료 데모(꿈 1~2개)로 위시리스트를 모은다는 전제.</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Her Story</td>
+<td>Steam</td>
+<td>매우 긍정적, 91%·208 (Steam이 사용자 언어 기준으로 표시한 한국어 리뷰 집계, 전체 언어 수는 확인 필요)</td>
+<td>키워드 검색 비선형 추리의 원형</td>
+<td>실사 영상·경찰 심문. 꿈·상징 연결 구조 없음</td>
+</tr>
+<tr>
+<td>Telling Lies</td>
+<td>Steam</td>
+<td>복합적, 62%·1,269 (₩24,000)</td>
+<td>같은 검색형 구조의 후속 계열</td>
+<td>실사 영상, 대규모 제작</td>
+</tr>
+<tr>
+<td>미제사건은 끝내야 하니까</td>
+<td>Steam</td>
+<td>압도적으로 긍정적, 96%·3,242 (한국어 리뷰 기준 집계)</td>
+<td>흩어진 기억 조각을 맞춰 진실을 재구성하는 한국 인디 추리 — 가장 가까운 정서·구조</td>
+<td>사건 수사 중심(세부 메커닉 확인 필요). 꿈 상징 해독 구조는 확인 안 됨. 이미 국내에서 크게 성공해 '기억 조각 추리' 자체는 비교 대상이 됨</td>
+</tr>
+<tr>
+<td>YUMENIKKI -DREAM DIARY-</td>
+<td>Steam</td>
+<td>복합적, 69%·1,365</td>
+<td>'꿈 일기' 소재</td>
+<td>꿈 세계 탐험 게임. 추리·검색 없음</td>
+</tr>
+<tr>
+<td>Memory Fragment</td>
+<td>Steam</td>
+<td>복합적, 50%·16</td>
+<td>기억 조각 소재</td>
+<td>장르·완성도 차이(세부 확인 필요)</td>
+</tr>
+<tr>
+<td>Awake or Sleep: Anomaly</td>
+<td>Steam</td>
+<td>리뷰 요약 없음</td>
+<td>꿈·수면 소재</td>
+<td>이상현상 찾기 계열로 추정(확인 필요)</td>
+</tr>
+<tr>
+<td>Maya's Dream / METAPHOR: A Dream Journal / Lost Shadow</td>
+<td>itch.io</td>
+<td>집계 없음</td>
+<td>꿈 조각 맞추기·꿈 일기 소품</td>
+<td>무료·소규모. 검색형 추리와 결합된 상업작은 아님</td>
+</tr>
+<tr>
+<td>꿈 일기·해몽 앱(루딘프, 꿈꿈꿈 등)</td>
+<td>Google Play</td>
+<td>—</td>
+<td>'꿈 일기' 검색어 점유</td>
+<td>게임이 아닌 실사용 앱. 모바일 검색 노출에서 경쟁</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li>Steam <code>dream diary</code>: YUMENIKKI(69%·1,365), Nameless(92%·636), Dreamscapes(79%·98) 등. 검색형 추리는 없음.</li>
+<li>Steam <code>dream journal</code>: 대형 게임 위주로 무관(Granblue, Hollow Knight). Hotel Sowls(96%·495), Awake or Sleep: Anomaly(신작) 정도.</li>
+<li>Steam <code>memory fragments</code>: Memory Fragment(50%·16), MIA: Memory Fragments(출시 예정), 미제사건은 끝내야 하니까(96%·3,242 한국어 리뷰).</li>
+<li>Steam <code>dreams</code>, <code>Her Story</code>, <code>Telling Lies</code>(2차 검색): <code>dreams</code>는 Shape of Dreams(액션), HER TREES: PUZZLE DREAM(98%·226 한국어 리뷰), 개꿈(97%·79, 악몽 속 선택형 어드벤처 — 앱 설명 기준), YUMENIKKI 등 — 꿈 소재 추리 게임은 확인 안 됨. <code>Her Story</code>는 본편(91%·208 한국어 리뷰, ₩11,000)과 무관 결과, <code>Telling Lies</code>는 본편(62%·1,269, ₩24,000)과 무관 결과.</li>
+<li>Google Play <code>꿈 일기 게임</code>: 꿈 일기·AI 해몽 앱(루딘프, 꿈꿈꿈, 밤의 아카이브)과 무관한 게임(꿈왕국, 꿈병 정리). 꿈 추리 게임은 확인 안 됨.</li>
+<li>Google Play <code>dream puzzle story</code>: 타일 매치·방탈출·머지 계열(Dream Puzzle, Lucid Dream Adventure, The Last Dream). 검색형 추리 없음.</li>
+<li>웹 검색 1회(dream journal memory fragments narrative puzzle): itch.io 소품(Maya's Dream, Lost Shadow, METAPHOR), Fragments of a Mind(Steam 데모), Rememoried 확인.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>한국 인디 '기억 조각 추리'가 한국어 리뷰만 3천 개 이상으로 크게 성공한 사례가 있어, 국내 수요는 확인된다. 반대로 이 게임과 비교될 수밖에 없어 차별점(꿈 상징 ↔ 기록 연결)이 첫 화면에서 보여야 한다.</li>
+<li>꿈 소재는 Steam에서 탐험·공포 쪽으로 많이 쓰이고, 추리 장르와 결합된 사례는 상위 결과에 없다.</li>
+<li>Google Play에서는 '꿈 일기'가 실사용 앱 검색어라 게임 노출이 어렵다. 모바일은 나중으로 둔다.</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ul>
+<li><strong>상징 ↔ 기록 연결</strong>: 질문에 답하거나 칸을 채우는 대신, 비현실적 이미지와 평범한 기록을 잇는다. 꿈 장면이 바뀌는 연출이 보상.</li>
+<li><strong>본 단어로만 검색</strong>: 아무 단어나 넣는 탐색이 아니라, 꿈과 기록에서 얻은 단어로만 검색해 길을 잃지 않게 한다.</li>
+<li><strong>오답이 거짓 상징을 만든다</strong>: 틀린 연결이 즉시 '틀림' 표시 대신 그럴듯한 가짜 단서를 만든다. 플레이어가 자신의 추리를 의심하게 만드는 장치.</li>
+<li><strong>결말을 플레이어가 말한다</strong>: 마지막에 '하지 못한 말'을 고르는 엔딩. 감정 서사로 마무리.</li>
+</ul>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임 구조 모방</td>
+<td>대법원 2019.6.27. 2017다212095 — 규칙 자체는 아이디어지만 선택·배열·조합의 창작적 개성은 보호</td>
+<td>하</td>
+<td>검색형 탐색이라는 원리만 가져오고, 화면 구성·결과 개수 제한·영상 형식·이야기 전개는 가져오지 않는다. 꿈 연결 규칙을 핵심으로 새로 짠다</td>
+</tr>
+<tr>
+<td>이름·트레이드드레스</td>
+<td>원작 명칭·UI 연상 금지</td>
+<td>하</td>
+<td>'Her Story 같은' 표현을 스토어 설명에 쓰지 않는다. 구식 경찰 컴퓨터 UI를 쓰지 않는다</td>
+</tr>
+<tr>
+<td>민감 소재</td>
+<td>상실·사고 등 정신건강 관련 서사</td>
+<td>하</td>
+<td>스토어 콘텐츠 설명에 주제 경고 표기</td>
+</tr>
+<tr>
+<td>등급분류</td>
+<td>국내 유통 게임물 등급분류, 스토어 자체등급분류(세부 확인 필요)</td>
+<td>하</td>
+<td>Steam 설문 정확히 작성</td>
+</tr>
+<tr>
+<td>사진·폰트·음원</td>
+<td>상업 이용 라이선스</td>
+<td>하</td>
+<td>직접 촬영 사진 사용, 외부 소스는 라이선스 기록</td>
+</tr>
+<tr>
+<td>개인정보</td>
+<td>온라인 기능 없음</td>
+<td>하</td>
+<td>해당 없음</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li><strong>재미 가설의 강도</strong>: 중상. 검색형 추리의 재미는 장르에서 검증됐고, '꿈 상징 해독'은 짧은 프로토타입(꿈 1개, 기록 20개)으로 확인 가능.</li>
+<li><strong>유사작 밀도</strong>: 경쟁. 같은 구조의 명작과 국내 흥행작이 있어 비교된다.</li>
+<li><strong>제작량</strong>: 코드·아트는 적고 글이 많다. 1인 작가형 개발자에게 맞음.</li>
+<li><strong>유통</strong>: 데모 + 추리 게임 스트리머(정답을 맞히는 과정이 방송에 맞음). 스크린샷 한 장으로 '꿈 ↔ 기록' 구조를 보여줄 수 있어야 함.</li>
+<li><strong>1인 적합성</strong>: 높음.</li>
+<li><strong>종합: B</strong> — 1인 제작과 비동기 운영에 잘 맞지만, 경쟁작 완성도가 높아 글 품질과 '오답이 거짓 상징이 되는' 차별 장치가 검증돼야 A로 올릴 수 있다.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li>엔진: Godot 4(텍스트 UI·2D 위주).</li>
+<li>핵심 시스템: 단어 수첩(획득 단어 집합), 검색 색인(기록 → 단어 역색인), 연결 판정(상징 ID ↔ 기록 ID 정답표 + 거짓 상징 규칙), 꿈 지도 그래프 뷰.</li>
+<li>데이터 주도: 기록·꿈·상징·연결을 CSV/JSON으로 관리. 빌드 전 검증 스크립트(Python)로 모든 정답 기록이 도달 가능한지, 단어 순환이 끊기지 않는지 검사.</li>
+<li>저장: 로컬 JSON(획득 단어, 연결 상태, 메모).</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>싱글 플레이, 서버 없음. 주요 CS는 '막혔다'는 문의 → 힌트 기능과 공식 공략 문서로 비동기 대응.</li>
+<li>데이터 오류(도달 불가 단서)는 검증 스크립트로 출시 전 차단, 출시 후 발견 시 데이터 패치.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>프로토타입(꿈 1개, 기록 20개) 테스트에서 상징 연결의 '아하' 순간을 보고한 비율 50% 미만 → 구조 재설계.</li>
+<li>테스트 참가자의 첫 꿈 완주율 70% 미만, 또는 완주자 중 &quot;다음 꿈을 하고 싶다&quot; 비율 60% 미만 → 중단 검토.</li>
+<li>데모 공개 후 Steam 넥스트 페스트 1회 참가에서 위시리스트 1,500개 미만 → 범위 축소(꿈 5개 단편) 또는 중단.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/2676840/" target="_blank" rel="noopener noreferrer">미제사건은 끝내야 하니까 (Steam)</a></li>
+<li><a href="https://store.steampowered.com/app/774811/YUMENIKKI_DREAM_DIARY/" target="_blank" rel="noopener noreferrer">YUMENIKKI -DREAM DIARY- (Steam)</a></li>
+<li><a href="https://store.steampowered.com/app/2546170/Memory_Fragment/" target="_blank" rel="noopener noreferrer">Memory Fragment (Steam)</a></li>
+<li><a href="https://store.steampowered.com/app/5568830/Awake_or_Sleep_Anomaly/" target="_blank" rel="noopener noreferrer">Awake or Sleep: Anomaly (Steam)</a></li>
+<li><a href="https://store.steampowered.com/app/337930/" target="_blank" rel="noopener noreferrer">Nameless ~The one thing you must recall~ (Steam)</a></li>
+<li><a href="https://store.steampowered.com/app/368370/Her_Story/" target="_blank" rel="noopener noreferrer">Her Story (Steam)</a></li>
+<li><a href="https://store.steampowered.com/app/762830/Telling_Lies/" target="_blank" rel="noopener noreferrer">Telling Lies (Steam)</a></li>
+<li><a href="https://store.steampowered.com/app/3300800/HER_TREES_PUZZLE_DREAM/" target="_blank" rel="noopener noreferrer">HER TREES : PUZZLE DREAM (Steam)</a></li>
+<li><a href="https://store.steampowered.com/app/4159350/" target="_blank" rel="noopener noreferrer">개꿈 (Steam)</a></li>
+<li><a href="https://vismaya.itch.io/mayas-dream" target="_blank" rel="noopener noreferrer">Maya's Dream (itch.io)</a></li>
+<li><a href="https://blawnode.itch.io/metaphor-a-dream-journal" target="_blank" rel="noopener noreferrer">METAPHOR: A Dream Journal (itch.io)</a></li>
+<li><a href="https://drmazow.itch.io/lost-shadow" target="_blank" rel="noopener noreferrer">Lost Shadow (itch.io)</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=app.ludinf" target="_blank" rel="noopener noreferrer">루딘프 - 꿈일기 (Google Play)</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=games.dali.adventure.point.click.lucid.dream.witch.planet.riddle" target="_blank" rel="noopener noreferrer">Lucid Dream Adventure (Google Play)</a></li>
+<li>대법원 2019.6.27. 선고 2017다212095 판결(팜히어로사가 사건)</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G45_스파이_무전_해독.html">← G45. 스파이 무전 해독</a><a class="next" href="G47_하루_한_장_사진관.html">G47. 하루 한 장 사진관 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

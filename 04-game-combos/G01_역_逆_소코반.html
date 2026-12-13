@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G01. 역(逆) 소코반 (가칭: 바닥을 미는 창고) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G01</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g01-역-逆-소코반-가칭-바닥을-미는-창고">G01. 역(逆) 소코반 (가칭: 바닥을 미는 창고)</h1>
+<blockquote>
+<p>상자는 바닥에 박혀 움직이지 않는다. 플레이어는 벽과 바닥 타일을 밀어 지형 자체를 옮기고, 지형에 새겨진 규칙 표지를 다시 배열해 상자가 '목표 위에 놓인 상태'를 만든다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>퍼즐 (턴제 격자 퍼즐)</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>격자 밀기와 막힘(소코반) + 규칙을 바꾸는 표지 배치(Baba Is You의 '규칙이 맵 위의 물체'라는 원리) + 제약: 상자는 고정, 플레이어는 벽·바닥 타일만 밀 수 있다</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Steam(PC) 우선 — 퍼즐 마니아층·키보드 조작·되돌리기 단축키. 격자·턴제라 모바일 이식은 '나중'</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>소코반·규칙 변경 퍼즐을 끝까지 깬 PC 퍼즐 플레이어, '생각하는 게임(thinky)' 커뮤니티</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>프리미엄 $7.99 (무료 데모: 첫 구역 15레벨)</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●○○○ 2/5 (코드 2 · 아트 1 · 콘텐츠 4) — 레벨 설계가 제작량의 대부분</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>틈새</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>중 (규칙 표지의 시각 표현이 원작 연상 소지)</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G10(규칙 추론), G04(되돌리기·역발상 퍼즐)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>격자 위 밀기, 막다른 배치(데드락) 회피, 무제한 되돌리기</td>
+<td>소코반(장르 일반)</td>
+<td>미는 대상이 상자가 아니라 벽·바닥 타일. 바닥이 밀리면 그 위의 '빈 공간'이 이동해 상자 주변 지형이 바뀐다</td>
+<td>창고지기 캐릭터, 고전 레벨 세트, 기존 레벨 배치</td>
+</tr>
+<tr>
+<td>규칙이 맵 위의 물체로 존재하고, 물체 배열을 바꾸면 규칙이 바뀜</td>
+<td>Baba Is You</td>
+<td>단어 블록이 아니라 '지형 문양 타일'(예: 물결 무늬 = 미끄러짐, 사슬 무늬 = 함께 끌림)을 줄 세우면 해당 성질이 인접 지형에 붙는다. 문장 문법이 없고 문양 인접 규칙만 있다</td>
+<td>단어 블록·&quot;X IS Y&quot; 문장 문법, 캐릭터, 픽셀 흔들림 아트 스타일, 음악, 레벨, 고유 규칙 단어</td>
+</tr>
+<tr>
+<td>신규 제약</td>
+<td>—</td>
+<td>상자는 절대 움직이지 않는다. 목표는 &quot;상자 아래에 목표 칸을 가져다 놓기&quot; 또는 &quot;상자를 둘러싼 지형을 정해진 모양으로 만들기&quot;</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>소코반의 재미는 &quot;이걸 밀면 되돌릴 수 없다&quot;는 긴장인데, 대상을 지형으로 바꾸면 같은 긴장이 '내가 서 있을 땅이 사라진다'로 확장된다. 플레이어 자신의 이동 경로까지 퍼즐 재료가 된다.</li>
+<li>규칙 변경 원리는 소코반의 고정된 규칙에 변주를 주지만, 단어 문법을 빼고 '문양 인접' 한 가지로 줄여 학습 비용을 낮춘다.</li>
+<li>상자 고정은 시점 전환을 강제한다: 플레이어는 &quot;상자를 어디로&quot;가 아니라 &quot;세상을 어떻게 옮겨 상자에 맞출까&quot;를 생각하게 된다. 이 반전이 스토어 한 줄 소개와 스트리머 반응의 핵심이다.</li>
+<li>두 원리 모두 화면 요소가 적어 아트 부담이 낮고, 레벨 수를 늘리는 데 비용이 집중된다(1인 개발에 맞는 구조).</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간(초 단위)</strong>: 방향키 한 번 → 플레이어가 미는 방향의 벽·바닥 한 줄이 한 칸 이동(밀린 바닥 자리에는 구멍 또는 아래층 바닥이 드러남) → 문양 줄이 맞으면 즉시 성질이 켜지는 연출 → 막히면 Z로 되돌리기.</li>
+<li><strong>한 판(레벨 1개, 2~15분)</strong>: 레벨 관찰 → 상자와 목표 칸의 상대 위치 파악 → 지형을 옮기는 순서 설계 → 데드락 발견 시 되돌리기 → 해결 시 이동 횟수 기록.</li>
+<li><strong>판과 판 사이(메타 진행)</strong>: 구역(월드) 지도에서 레벨 여러 개 중 일부만 풀어도 다음 구역 열림(막힘 완화). 구역마다 새 문양 1개 도입. 선택 과제(최소 이동 수, 숨은 목표)로 완주율이 높은 사람에게 추가 콘텐츠.</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>첫 레벨: 3×5 방. 상자 하나가 왼쪽 위에 박혀 있고, 목표 칸(빛나는 바닥)은 오른쪽 아래에 있다. 안내 문구 없이 &quot;상자를 밀려고 하면 꿈쩍도 하지 않는&quot; 반응으로 규칙을 알려 준다.</li>
+<li>플레이어가 목표 칸이 있는 바닥 줄 옆에 서서 왼쪽으로 민다. 바닥 줄 전체가 한 칸 왼쪽으로 미끄러지고, 오른쪽 끝에 구멍이 생긴다.</li>
+<li>위로 한 번 더 밀려고 하자, 플레이어가 서 있는 줄이라 밀 수 없다는 반응. 다른 줄로 돌아가는 경로를 찾는다.</li>
+<li>목표 칸이 상자 아래로 들어오면 상자가 '딸깍' 하고 내려앉으며 레벨 클리어.</li>
+<li>다섯 번째 레벨: 물결 무늬 타일 3개가 흩어져 있다. 일렬로 붙이자 인접 바닥이 미끄러운 바닥으로 바뀌어, 한 번 밀면 끝까지 미끄러진다.</li>
+<li>미끄러운 바닥을 써서 멀리 있는 목표 칸을 한 번에 끌어오지만, 그 바람에 출구 쪽 바닥이 사라져 데드락. 되돌리기 4번 후 순서를 바꿔 해결.</li>
+<li>구역 지도에서 선택 과제 &quot;12수 이하&quot;가 표시되고, 다음 구역(사슬 무늬)이 열린다.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>격자 엔진: 벽·바닥·구멍·상자(고정)·목표 칸·플레이어, 줄 단위 밀기 판정</li>
+<li>무제한 되돌리기·재시작, 이동 기록</li>
+<li>문양 타일 3종(미끄러짐, 함께 끌림, 고정) 및 인접 규칙 판정</li>
+<li>레벨 데이터 파일(텍스트 격자) 로더, 레벨 40개 이상</li>
+<li>구역 지도(일부만 풀어도 진행), 저장(클리어 상태·최소 수)</li>
+<li>데모 빌드 분리(첫 구역)</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>문양 3종 추가(뒤집기, 복제, 층 이동)와 레벨 40개</li>
+<li>레벨 자동 검증 솔버(BFS) — 의도치 않은 쉬운 풀이·불가능 레벨 탐지</li>
+<li>최소 수 표시와 '최적 해 달성' 표시</li>
+<li>힌트: 첫 수 1개만 보여 주기</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>
+<p>레벨 에디터·Steam 창작마당 공유</p>
+</li>
+<li>
+<p>모바일 이식(스와이프 조작)</p>
+</li>
+<li>
+<p>다국어(텍스트가 거의 없어 비용 적음)</p>
+</li>
+<li>
+<p>의존 관계: 격자 엔진 → 문양 규칙 판정 → 레벨 데이터 로더 → 솔버(추가) → 에디터(나중). 솔버가 있어야 에디터 공유 레벨의 풀이 가능 여부를 검증할 수 있다.</p>
+</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li><strong>1인 제작 가능성</strong>: 높음. 타일 10여 종, 플레이어 1종, UI 몇 장. 단색·기하학 스타일이면 직접 제작 가능.</li>
+<li><strong>절차적·데이터 주도로 줄일 수 있는 부분</strong>: 레벨을 텍스트 격자로 정의하고, 솔버가 최소 수·풀이 존재 여부를 자동 계산. 절차 생성으로 '후보 레벨'을 대량 생성한 뒤 솔버로 난도 측정 → 사람이 고르는 방식으로 설계 부담을 줄인다(완전 자동 생성 레벨은 '아하' 순간이 약해 그대로 쓰지 않는다).</li>
+<li><strong>외주가 필요한 부분</strong>: 음악(상업 이용 가능 라이선스 구매 또는 단건 외주), 스토어 캡슐 이미지.</li>
+<li><strong>병목</strong>: 레벨 설계. 80개 레벨 중 '기억에 남는' 레벨이 20개 이상 나오는지가 성패를 가른다.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li><strong>가격</strong>: $7.99. 근거 — 소규모 소코반류 Magnet Block $13.99, 미니멀리스트 박스·소코반: 고대 유적은 ₩3,300 수준, Baba Is You $14.99. 레벨 80개 규모 신작은 그 중간 하단.</li>
+<li><strong>1장당 순수입(가정)</strong>: $7.99 ÷ 1.1(부가세·판매세 평균 가정) × 0.7(Steam 수수료 30%) × 0.75(할인·지역 가격 평균 가정) × ₩1,400/$(환율 가정) ≈ <strong>₩5,339</strong></li>
+<li><strong>1차 목표 누적 600만 원</strong>: 6,000,000 ÷ 5,339 ≈ <strong>1,124장</strong></li>
+<li><strong>확장 목표 누적 3,600만 원</strong>: 36,000,000 ÷ 5,339 ≈ <strong>6,743장</strong></li>
+<li><strong>판매량을 얻기 위한 가정(모두 가정)</strong>:
+<ul>
+<li>누적 판매가 출시 시점 위시리스트의 0.5~1배라는 경험칙(가정, 편차 큼) → 1차 목표에 위시리스트 약 1,100~2,250개 필요.</li>
+<li>리뷰 1개당 판매 30~60장이라는 경험칙(가정)으로 보면, 1차 목표는 리뷰 약 20~40개 수준. 검색에서 본 소형 소코반류(리뷰 30~41개)가 대략 이 구간.</li>
+<li>유입 경로: 무료 데모 + 퍼즐 전문 큐레이터·스트리머(퍼즐 게임 축제성 할인 행사 참가)는 가정이며 효과는 (확인 필요).</li>
+</ul>
+</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baba Is You</td>
+<td>Steam</td>
+<td>압도적으로 긍정적, 영어 리뷰 12,791개 중 97% (한국어 2,164개 중 97%)</td>
+<td>규칙을 맵 위 물체로 바꾸는 원리</td>
+<td>단어 문법 기반, 상자 고정·지형 밀기 없음. 원리 차용의 기준점</td>
+</tr>
+<tr>
+<td>Me and You</td>
+<td>Steam</td>
+<td>매우 긍정적, 147개 중 94%</td>
+<td>규칙 변경 퍼즐(원작 영감 명시), 협동</td>
+<td>협동 중심, 지형 밀기 없음. 규칙 변경 퍼즐 수요가 계속 있다는 신호</td>
+</tr>
+<tr>
+<td>Box or Void</td>
+<td>Steam(출시 예정)</td>
+<td>리뷰 없음</td>
+<td>벽 ↔ 빈 공간 반전으로 지형을 바꾸는 발상</td>
+<td>지형 '반전'이지 밀기가 아님. 가장 가까운 발상 경쟁작 — 출시 후 재확인 필요</td>
+</tr>
+<tr>
+<td>Order of the Sinking Star</td>
+<td>Steam</td>
+<td>압도적으로 긍정적, 5,755개 중 97%</td>
+<td>대형 수제 격자 퍼즐(1000개 이상)</td>
+<td>대형 스튜디오급 볼륨. 같은 퍼즐 고객층을 흡수하는 대작</td>
+</tr>
+<tr>
+<td>Magnet Block</td>
+<td>Steam</td>
+<td>긍정적, 30개 중 93%</td>
+<td>3D 소코반 변형(자석)</td>
+<td>상자를 미는 기본 구조 유지</td>
+</tr>
+<tr>
+<td>미니멀리스트 박스</td>
+<td>Steam</td>
+<td>긍정적, 41개 중 90%</td>
+<td>미니멀 소코반</td>
+<td>고전 규칙</td>
+</tr>
+<tr>
+<td>Wayerate / Reverse Sokoban / Bokosan</td>
+<td>itch.io(웹 검색)</td>
+<td>스토어 리뷰 없음</td>
+<td>벽·플레이어·상자 역할 교환, 상자로 플레이어 밀기, 당기기 등 '역 소코반' 실험</td>
+<td>잼 게임 규모. 상자 고정 + 지형 밀기 + 규칙 문양 조합은 확인 안 됨</td>
+</tr>
+<tr>
+<td>소코반 클론 다수(창고지기 Touch 등)</td>
+<td>Google Play</td>
+<td>별점·다운로드 일부 (확인 필요)</td>
+<td>고전 소코반</td>
+<td>변형 없음. 모바일은 고전 클론으로 포화</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li><strong>Steam</strong>
+<ul>
+<li><code>sokoban rule</code>: 소코반: 고대 유적, Hop &amp; Push, Magnet Block(30개 93%), 미니멀리스트 박스(41개 90%), Mess 모험 등. 모두 상자를 미는 고전 구조.</li>
+<li><code>push walls puzzle</code>: 관련 없는 인기작 위주(Order of the Sinking Star, Inscryption 등). 벽 밀기 퍼즐은 상위에 없음.</li>
+<li><code>reverse sokoban</code>: Forklift Sokoban(출시 예정), Box or Void(출시 예정, 벽↔빈 공간 반전), Lightfold, Temple of Causality. 출시작 없음.</li>
+<li><code>rule changing puzzle</code>: Baba Is You, LOK Digital(530개 99%), Understand(836개 90%), Me and You, NOWV.</li>
+<li><code>move the level puzzle</code>: 관련작 없음.</li>
+</ul>
+</li>
+<li><strong>Google Play</strong>
+<ul>
+<li><code>소코반 규칙</code>: 소코반 클론 10개(Accessible Apps, Ales Apps, Molfar Digital 등).</li>
+<li><code>sokoban move walls</code>: 소코반 클론 10개(MyDevCorp, 창고지기 Touch 등). 벽·바닥 밀기 변형 없음.</li>
+</ul>
+</li>
+<li><strong>웹 검색(1회)</strong>: itch.io에 Wayerate(역할 교환), Reverse Sokoban(GMTK 2023), Bokosan(당겨서 되돌리기), Rule Reversal 등 잼 규모의 '역 소코반' 실험이 다수. 상업 출시작은 확인 안 됨.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>규칙 변경 퍼즐(Baba Is You)과 대형 격자 퍼즐(Order of the Sinking Star)은 리뷰 수천~만 단위로 수요가 크다. 다만 상위권은 볼륨·완성도가 매우 높은 작품이라 소형작은 '한 줄 발상'의 신선도로만 주목받는다.</li>
+<li>소형 소코반 변형은 리뷰 30~40개 수준이 흔하다(검색 결과 기준). 즉 1차 목표(리뷰 20~40개 상당)는 장르 평균 언저리, 확장 목표는 발상이 입소문을 타야 가능.</li>
+<li>'역 소코반'은 잼에서 반복 등장하는 인기 발상이라 신선도가 약할 수 있다. 상자 고정 + 지형 밀기를 끝까지 파고든 상업작이 없다는 점이 틈새.</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ul>
+<li><strong>상자 고정</strong>이라는 단 하나의 반전을 레벨 80개 동안 일관되게 파고든다(잼 게임과의 차이는 깊이).</li>
+<li>규칙 변경을 단어 문법이 아닌 <strong>문양 인접</strong>으로 단순화 → 텍스트가 거의 없어 다국어 비용이 낮고, 원작과 시각적으로 구분된다.</li>
+<li>플레이어가 서 있는 줄은 밀 수 없다는 제약으로 <strong>자기 위치까지 퍼즐 재료</strong>가 되는 구조.</li>
+<li>솔버 기반 최소 수 표시 → 재도전 동기.</li>
+</ul>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임 규칙의 저작물성</td>
+<td>대법원 2019.6.27. 선고 2017다212095: 게임 규칙 자체는 아이디어지만, 규칙의 선택·배열·조합이 창작적 개성을 가지면 보호되고 실질적 유사성이 있으면 침해</td>
+<td>중</td>
+<td>'규칙이 맵 위 물체'라는 원리만 차용. 단어 블록, &quot;X IS Y&quot; 문법, 규칙 단어 목록, 레벨 구성은 쓰지 않는다. 문양 인접 방식으로 표현을 바꾼다</td>
+</tr>
+<tr>
+<td>트레이드드레스·아트 연상</td>
+<td>원작의 흔들리는 픽셀 아트·검은 배경·단어 타일 외형</td>
+<td>중</td>
+<td>밝은 종이·타일 질감, 기하학 문양. 캐릭터는 신규 디자인</td>
+</tr>
+<tr>
+<td>상표·마케팅 문구</td>
+<td>스토어 설명에 원작명을 &quot;○○ 같은&quot;으로 쓰는 것</td>
+<td>하</td>
+<td>스토어·홍보 문구에 원작명 미사용. '소코반'은 장르 일반명으로 쓰이나 상표 등록 여부는 (확인 필요) — 타이틀에는 넣지 않는다</td>
+</tr>
+<tr>
+<td>게임물 등급분류</td>
+<td>Steam 등 자체등급분류사업자 제도 범위 (세부 확인 필요)</td>
+<td>하</td>
+<td>스토어 설문 정확히 작성. 폭력·사행 요소 없음</td>
+</tr>
+<tr>
+<td>음원·폰트</td>
+<td>상업 이용 라이선스</td>
+<td>하</td>
+<td>라이선스 증빙 보관</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>이 기획은 Baba Is You와 소코반의 <strong>원리(메커닉)만</strong> 가져오며, 이름·캐릭터·아트·음악·레벨·고유 규칙 단어·고유 효과는 가져오지 않는다. 제목 '바닥을 미는 창고'는 가칭이다.</li>
+</ul>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li><strong>재미 가설의 강도</strong>: 중상. &quot;상자가 안 움직인다&quot;는 반전은 첫 5분의 놀라움이 크다. 다만 그 반전이 80레벨 동안 새로운 상황을 계속 만드는지는 미검증.</li>
+<li><strong>유사작 밀도</strong>: 틈새. 구성 요소(소코반·규칙 변경)는 매우 흔하지만, 상자 고정 + 지형 밀기 상업작은 검색에서 확인 안 됨. Box or Void가 가장 가까운 발상.</li>
+<li><strong>제작량</strong>: 코드·아트는 적고 레벨 설계가 핵심. 솔버로 품질 관리 가능.</li>
+<li><strong>유통</strong>: 퍼즐 장르는 데모·퍼즐 전문 큐레이터·축제성 할인 행사에 의존. 대형 퍼즐 신작과 고객층이 겹쳐 노출 경쟁이 크다.</li>
+<li><strong>1인 적합성</strong>: 높음. 서버·라이브 운영 없음.</li>
+<li><strong>종합: B</strong> — 1인 제작 적합성과 틈새는 A급이지만, '역 소코반' 발상이 잼에서 흔해 신선도가 약하고 성패가 레벨 설계 품질에 전적으로 달려 있다. 프로토타입 레벨 20개에서 '아하' 반응이 나오면 A로 올린다.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li><strong>엔진</strong>: Godot 4 (2D 격자, 가볍고 무료, 내보내기 간편).</li>
+<li><strong>핵심 시스템</strong>: 격자 상태 = 2차원 배열의 불변 스냅샷. 한 수마다 새 상태 생성 → 되돌리기는 스택 pop. 줄 밀기 판정(밀리는 줄에 플레이어가 있으면 불가, 끝이 벽이면 불가).</li>
+<li><strong>데이터 주도 설계</strong>: 레벨 = 텍스트 격자 파일 + 메타(JSON: 이름, 문양 도입, 최소 수). 문양 규칙은 표(문양 → 부여 성질)로 정의.</li>
+<li><strong>솔버</strong>: 오프라인 BFS/A*로 레벨 검증, 결과를 메타에 기록(런타임에는 사용하지 않음).</li>
+<li><strong>저장</strong>: 로컬 JSON(클리어, 최소 수), Steam 클라우드 동기화.</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>싱글 플레이·오프라인이라 서버 장애가 없다.</li>
+<li>예상 CS: &quot;이 레벨 못 깨겠다&quot;(힌트 기능으로 흡수), &quot;의도치 않은 풀이 발견&quot;(솔버로 사전 차단, 발견 시 패치로 레벨 수정 — 비동기 대응 가능), 저장 손상(로컬 백업 파일 2개 교대 저장).</li>
+<li>업데이트는 레벨 수정·추가 패치만으로 충분. 라이브 이벤트 없음.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>프로토타입 레벨 20개 플레이테스트에서 &quot;다음 레벨도 하겠다&quot; 응답 비율이 60% 미만이면 중단 또는 문양 체계 재설계.</li>
+<li>플레이테스터 절반 이상이 10레벨 이전에 '같은 패턴 반복'이라고 답하면 중단.</li>
+<li>데모 공개 후 위시리스트가 1차 목표 필요치(약 1,100개)의 절반에 못 미치면 범위를 레벨 40개 이하로 축소하고 추가 기능을 접는다.</li>
+<li>솔버 검증에서 레벨 후보 대비 채택 가능 레벨 비율이 너무 낮아(예: 10% 미만) 레벨 80개 확보가 불가능하면 중단.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/736260/Baba_Is_You/" target="_blank" rel="noopener noreferrer">Baba Is You — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4933500/Me_and_You/" target="_blank" rel="noopener noreferrer">Me and You — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3878040/Box_or_Void/" target="_blank" rel="noopener noreferrer">Box or Void — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/499170/" target="_blank" rel="noopener noreferrer">Order of the Sinking Star — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2092660/Magnet_Block/" target="_blank" rel="noopener noreferrer">Magnet Block — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3480830/" target="_blank" rel="noopener noreferrer">미니멀리스트 박스 — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/5605350/" target="_blank" rel="noopener noreferrer">Forklift Sokoban — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2207440/" target="_blank" rel="noopener noreferrer">LOK Digital — Steam</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=jp.thinkingrabbit.sokobantouch_free" target="_blank" rel="noopener noreferrer">창고지기 Touch — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.enpe5v3.sokoban" target="_blank" rel="noopener noreferrer">Sokoban: 상자 밀기 퍼즐 — Google Play</a></li>
+<li><a href="https://iquick143.itch.io/wayerate" target="_blank" rel="noopener noreferrer">Wayerate — itch.io</a></li>
+<li><a href="https://chriskarag.itch.io/reverse-sokoban" target="_blank" rel="noopener noreferrer">Reverse Sokoban — itch.io</a></li>
+<li><a href="https://gheja.itch.io/bokosan" target="_blank" rel="noopener noreferrer">Bokosan — itch.io</a></li>
+<li><a href="https://juyr.itch.io/rule-reversal" target="_blank" rel="noopener noreferrer">Rule Reversal — itch.io</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Sokoban" target="_blank" rel="noopener noreferrer">Sokoban — Wikipedia</a></li>
+</ul>
+</article></div><nav class="pager"><span></span><a class="next" href="G02_잉크_한_병.html">G02. 잉크 한 병 (가칭: 먹물 한 병의 지도) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

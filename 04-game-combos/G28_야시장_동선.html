@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G28. 야시장 동선 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G28</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g28-야시장-동선">G28. 야시장 동선</h1>
+<blockquote>
+<p>매일 밤 비어 있는 골목에 노점·등불·쉼터를 새로 배치해 인파가 막히지 않고 흐르게 만들고, 몰려드는 손님 흐름을 실시간으로 보며 한정된 손질로 정체를 푸는 동선 설계 경영 퍼즐.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>퍼즐 / 동선 설계 + 노점 경영</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>흐름 설계 실시간 퍼즐(Mini Motorways) + 노점 타이쿤 + 제약: 매일 밤 배치가 리셋되고, 개장 후에는 정해진 횟수만 고칠 수 있음</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>둘 다 — 탑다운 배치와 짧은 한 판은 모바일에도 맞음. Steam 우선 출시, 모바일 포트</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>흐름·교통 설계 퍼즐 팬, 아늑한 야시장·먹거리 분위기를 좋아하는 캐주얼 경영층</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>Steam 프리미엄 $7.99 / 모바일 무료 체험 후 전체 해금 5,900원</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (코드 3 · 아트 2 · 콘텐츠 2)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>틈새</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>A (우선 검증)</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G02, G22, G29</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>수요 발생지와 목적지를 길로 잇고, 흐름이 막히면 실패하는 실시간 설계 퍼즐</td>
+<td>Mini Motorways</td>
+<td>차가 아니라 보행 인파. 길을 그리지 않고 노점·등불·쉼터·통행 방향 표지를 '배치'해 사람이 스스로 흐르게 만든다</td>
+<td>도로 그리기 조작, 집·건물 색 매칭 규칙, 미니멀 파스텔 화풍, 지도 연출, 음악·UI</td>
+</tr>
+<tr>
+<td>노점 수익·메뉴 해금 경영</td>
+<td>노점·먹거리 타이쿤 일반</td>
+<td>메뉴 조리 미니게임 없음. 노점 종류(줄이 길게 서는 집, 빨리 빠지는 집, 사람을 멈추게 하는 구경거리)가 흐름에 주는 영향이 핵심</td>
+<td>특정 작품의 요리 체계</td>
+</tr>
+<tr>
+<td>하루 리셋</td>
+<td>신규</td>
+<td>매일 밤 골목 지도·입구(지하철 출구, 버스정류장)·날씨가 바뀌어 배치를 처음부터 다시</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>흐름 설계 퍼즐은 추상적이라 감정이 약한데, 야시장 노점과 손님이 흐름에 맛과 분위기를 준다.</li>
+<li>노점 타이쿤은 '더 많이 짓기'로 흘러가는데, 동선이라는 공간 제약이 '어디에 지을지'를 퍼즐로 만든다.</li>
+<li>줄이 길게 서는 인기 노점은 수익이지만 동시에 정체의 원인 — 이 긴장이 핵심 결정.</li>
+<li>매일 밤 리셋이 '한 판 = 한 밤'의 짧은 퍼즐 단위를 만들어 반복 플레이와 모바일에 맞는다.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간(초 단위)</strong>: 인파 색(초록 → 빨강) 정체 표시를 보고, 남은 수정 횟수 1회를 써서 쉼터를 옮기거나 일방통행 표지를 세움 → 인파가 다시 흐름.</li>
+<li><strong>한 판(하룻밤, 5~8분)</strong>: 준비 단계(정지, 노점 카드 6~8장 배치) → 개장(실시간, 입구에서 인파 증가) → 정체가 임계치를 넘으면 손님 이탈. 마감 시 매출·만족·이탈 집계.</li>
+<li><strong>판과 판 사이(메타)</strong>: 노점 카드 해금·업그레이드, 상인 친구들의 짧은 이야기, 새 골목 지도(강변, 시장 뒷골목, 공원 광장) 해금. 축제 밤(특별 규칙)은 고난도 판.</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>첫날 밤 지도: 좁은 ㄱ자 골목, 입구는 지하철 출구 하나. 노점 카드 5장: 떡꼬치, 호떡, 풍선 다트, 등불, 평상.</li>
+<li>호떡집(줄이 길다)을 입구 바로 앞에 놓으려다, 줄이 입구를 막는다는 예상 화살표가 떠서 골목 꺾이는 곳 안쪽 벽에 붙인다.</li>
+<li>풍선 다트(사람을 멈추게 함)를 넓은 공터에 놓아 정체를 공터로 흡수한다.</li>
+<li>개장. 인파가 들어오며 떡꼬치 앞 통로가 주황색이 된다.</li>
+<li>수정 횟수 2회 중 1회를 써서 평상을 골목 끝으로 옮겨 사람들이 안쪽까지 들어가게 유도한다.</li>
+<li>밤 10시, 막차 시간이 다가오자 인파가 거꾸로 입구로 몰린다. 출구 쪽 통로가 빨개지며 손님 3명 이탈.</li>
+<li>마감: 매출 별 2개. 다음 밤은 버스정류장 입구가 하나 더 생기고 비 예보(평상 사용 불가).</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>골목 격자 지도와 입구, 보행 인파 시뮬레이션(흐름장 기반)</li>
+<li>노점 카드 배치(점유 칸, 줄 길이, 체류 시간, 끌어당김 반경)</li>
+<li>정체 표시·이탈 판정, 개장 후 수정 횟수 제한</li>
+<li>하룻밤 정산, 지도 3~4개, 저장</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>날씨(비: 천막 필요), 막차 역류 같은 시간대 이벤트</li>
+<li>상인 이야기 연작</li>
+<li>축제 밤(고난도 규칙), 별 평가 수집</li>
+<li>무한 모드(지도 절차 생성)</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>온라인 순위표(개인정보 처리 필요)</li>
+<li>지도 에디터</li>
+<li>다국어</li>
+<li>의존 관계: 인파 시뮬레이션 → 노점 효과 → 정체·이탈 → 수정 제한 → 정산 → 날씨·이벤트 → 이야기·무한 모드</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li><strong>1인 제작 가능성</strong>: 높음. 탑다운 골목 + 노점 아이콘 + 군중 점 표현.</li>
+<li><strong>절차 생성·데이터 주도</strong>: 노점은 수치(점유·줄·체류·반경)로 정의 → 종류 20~30개를 데이터로. 무한 모드 지도는 골목 조각 조합 생성.</li>
+<li><strong>수작업</strong>: 대표 지도 8~10개, 노점 아이콘, 등불 조명 효과.</li>
+<li><strong>외주</strong>: 거의 불필요. 스토어 캡슐 일러스트만.</li>
+<li><strong>이전 기획과의 구분</strong>: '길거리 음식 타이쿤'(조리·판매), '전통시장 좌판 슬롯'(슬롯 시너지)과 달리 이 게임은 보행 흐름 설계가 핵심이다.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li><strong>가격</strong>: Steam $7.99 / 모바일 5,900원. 근거: Mini Motorways ₩7,350, Mini Airways ₩11,000, Overcrowd ₩21,500, 중국 길거리 음식 전설 ₩4,400, Oboro no Ichi ₩14,500.</li>
+<li><strong>1장당 순수입(가정)</strong>:
+<ul>
+<li>Steam: $7.99 × 0.75 = $5.99 → 부가세 10% 제외 $5.45 → 수수료 30% 제외 $3.81 → 약 <strong>5,340원</strong>.</li>
+<li>Google Play: 5,900원 ÷ 1.1 = 5,364원 → 수수료 15% 제외 → 약 <strong>4,560원</strong>.</li>
+</ul>
+</li>
+<li><strong>1차 목표(누적 600만 원)</strong>: Steam만 약 <strong>1,120장</strong> / 모바일만 약 <strong>1,320건</strong>.</li>
+<li><strong>확장 목표(누적 3,600만 원)</strong>: Steam만 약 <strong>6,740장</strong> / 모바일만 약 <strong>7,900건</strong>.</li>
+<li><strong>판매량 가정(가정)</strong>: Steam 위시리스트 × 0.3~0.5 → 1차 약 2,300~3,700, 확장 약 13,500~22,500. 모바일 체험 설치 대비 해금 2~4% 가정.</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mini Motorways</td>
+<td>Steam · (모바일)</td>
+<td>영어 리뷰 96% · 16,272 (한국어 95% · 960)</td>
+<td>흐름 설계 실시간 퍼즐 원리</td>
+<td>차량·도로 그리기, 노점 경영 없음</td>
+</tr>
+<tr>
+<td>Mini Airways</td>
+<td>Steam</td>
+<td>매우 긍정적 92% · 1,419</td>
+<td>흐름 유도 실시간 퍼즐</td>
+<td>항공 관제</td>
+</tr>
+<tr>
+<td>Overcrowd: A Commute 'Em Up</td>
+<td>Steam</td>
+<td>매우 긍정적 81% · 1,705</td>
+<td>군중 흐름 관리 + 시설 배치(지하철역)</td>
+<td>역 운영 경영 심, 야시장 아님</td>
+</tr>
+<tr>
+<td>Oboro no Ichi</td>
+<td>Steam(앞서 해보기)</td>
+<td>매우 긍정적 98% · 360</td>
+<td>영혼 시장 건설·운영, 아늑한 분위기</td>
+<td>자원 생산·판매 경영, 동선 퍼즐 아님(세부 확인 필요)</td>
+</tr>
+<tr>
+<td>Mineko's Night Market</td>
+<td>Steam</td>
+<td>대체로 긍정적 76% · 319</td>
+<td>야시장 소재</td>
+<td>생활 어드벤처</td>
+</tr>
+<tr>
+<td>Night Market Simulator</td>
+<td>Steam</td>
+<td>복합적 60% · 10</td>
+<td>야시장 상점 경영</td>
+<td>1인칭 상점 시뮬</td>
+</tr>
+<tr>
+<td>도깨비 야시장 (SML)</td>
+<td>Steam(발표 예정)</td>
+<td>리뷰 없음</td>
+<td>야시장 소재</td>
+<td>마을 탐색 + 조리 리듬</td>
+</tr>
+<tr>
+<td>Tiny Night Market</td>
+<td>Steam(출시 예정)</td>
+<td>리뷰 없음</td>
+<td>야시장 노점</td>
+<td>작업 표시줄 방치형</td>
+</tr>
+<tr>
+<td>중국 길거리 음식 전설</td>
+<td>Steam</td>
+<td>압도적으로 긍정적 98% · 749</td>
+<td>노점 경영</td>
+<td>조리·판매</td>
+</tr>
+<tr>
+<td>도깨비 야시장 / 야시장 한입특급 (NINETOSIXLAB)</td>
+<td>Google Play</td>
+<td>다운로드 0+</td>
+<td>야시장 소재</td>
+<td>(세부 확인 필요)</td>
+</tr>
+<tr>
+<td>Night Market: Cosy Tycoon / Night Market Tycoon(2종) / 야시장 타이쿤</td>
+<td>Google Play</td>
+<td>(확인 필요)</td>
+<td>야시장 타이쿤</td>
+<td>방치·타이쿤</td>
+</tr>
+<tr>
+<td>Traffix / 스테이트 커넥트</td>
+<td>Google Play</td>
+<td>(확인 필요)</td>
+<td>흐름 퍼즐</td>
+<td>차량 교통</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li><strong>Steam &quot;night market&quot;</strong>: Mineko's Night Market(76%·319), Tiny Night Market(출시 예정), Night Market Simulator(60%·10), 도깨비 야시장(발표 예정), Luxman Moonlit Market(85%·21), 중국 길거리 음식 전설(98%·749), Yokai Parade.</li>
+<li><strong>Steam &quot;crowd flow tycoon&quot;</strong>: Overcrowd(81%·1,705), Prison Architect, Train Valley 2, SoundFest: Music Festival Manager.</li>
+<li><strong>Steam &quot;market stall&quot;</strong>: Is It Organic?, Tidy Up the Christmas Market, Bazaar Simulator(59%·196), Oboro no Ichi(98%·360).</li>
+<li><strong>Steam &quot;crowd path&quot; / &quot;festival layout&quot;</strong>: 직접 관련작 없음(Anarcute, 플래닛 코스터 등). 야시장 동선 퍼즐은 상위에서 확인 안 됨.</li>
+<li><strong>Steam &quot;Mini Motorways&quot;</strong>: Mini Motorways(한국어 95%·960), Mini Airways(92%·1,419), Arteria(73%·116).</li>
+<li><strong>Google Play &quot;야시장&quot;</strong>: 도깨비 야시장, 야시장 한입특급, 포켓 야시장, 야시장 요리, 야시장 디펜스, 야시장 짐싣기, 달수네 야시장 — 소재는 흔하나 동선 설계는 없음.</li>
+<li><strong>Google Play &quot;night market tycoon&quot;</strong>: Night Market: Cosy Tycoon, Night Market Tycoon 2종, 미드나잇마켓, 야시장 타이쿤: 대만 길거리 음식, Night Market Rush.</li>
+<li><strong>Google Play &quot;Mini Motorways&quot; / &quot;노점 인파 동선&quot;</strong>: 미니 메트로, Traffix, 스테이트 커넥트 / 무관한 앱만.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>흐름 설계 퍼즐은 대표작이 영어 리뷰 1.6만 개로 강한 수요.</li>
+<li>야시장 소재 게임은 Steam·모바일 모두 많지만 거의 조리·타이쿤·생활 장르 → 흐름 설계 + 야시장은 빈칸.</li>
+<li>아늑한 시장 경영(Oboro no Ichi 98%)도 높은 평가.</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ul>
+<li><strong>길을 그리지 않고 '배치'로 사람을 흐르게</strong> 하는 보행 동선 퍼즐.</li>
+<li><strong>인기 노점 = 수익이자 정체 원인</strong>이라는 긴장.</li>
+<li><strong>매일 밤 리셋 + 개장 후 수정 횟수 제한</strong>: 준비의 계획성과 실시간 대응의 균형.</li>
+<li>막차 역류·비 같은 시간대·날씨 이벤트로 같은 지도도 다른 퍼즐.</li>
+</ul>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>흐름 퍼즐 규칙 유사성</td>
+<td>대법원 2017다212095</td>
+<td>하</td>
+<td>도로 그리기·색 매칭 규칙을 쓰지 않고 보행 배치 체계로 독자 구성</td>
+</tr>
+<tr>
+<td>트레이드드레스</td>
+<td>미니멀 파스텔 지도 화풍·UI 연상 금지</td>
+<td>하</td>
+<td>따뜻한 등불·밤 골목 화풍, 스토어 문구에 참고작명 미사용</td>
+</tr>
+<tr>
+<td>실존 시장·상호명</td>
+<td>상표</td>
+<td>하</td>
+<td>가상 지명·가상 노점명</td>
+</tr>
+<tr>
+<td>등급분류</td>
+<td>자체등급분류 설문(세부 확인 필요)</td>
+<td>하</td>
+<td>풍선 다트 등 놀이 노점은 현금·경품 연출 없음(사행성 오인 회피)</td>
+</tr>
+<tr>
+<td>개인정보</td>
+<td>온라인 순위표 도입 시</td>
+<td>하</td>
+<td>필수 범위는 로컬 기록만</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li><strong>재미 가설의 강도</strong>: 강함. 흐름 설계 퍼즐의 검증된 재미에 '인기 노점 = 정체' 긴장이 더해진다.</li>
+<li><strong>유사작 밀도</strong>: 틈새. 구성 요소는 흔하지만 이 조합은 상위 검색에서 확인되지 않음.</li>
+<li><strong>제작량</strong>: 적음. 탑다운 단순 아트.</li>
+<li><strong>유통</strong>: 군중이 흐르는 장면은 짧은 영상에 좋고, 데모(3밤)로 재미 전달 쉬움. 모바일 포트 가능.</li>
+<li><strong>1인 적합성</strong>: 높음.</li>
+<li><strong>종합: A</strong> — 재미 가설·틈새·1인 제작이 모두 맞는다. 보행 인파 시뮬레이션이 '읽히는' 수준인지가 첫 검증 대상.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li><strong>엔진</strong>: Godot 4 (2D 탑다운, PC·모바일 동시 빌드).</li>
+<li><strong>핵심 시스템</strong>: 흐름장(목적지별 거리장) 기반 군중 이동, 노점 끌어당김·줄 형성, 밀도 기반 정체 판정, 이탈 확률, 결정적 시드(같은 배치 = 같은 결과).</li>
+<li><strong>데이터 주도</strong>: 노점 수치, 지도(격자·입구·장애물), 시간대 인파 곡선, 날씨 규칙을 JSON.</li>
+<li><strong>저장</strong>: 진행·해금 로컬 저장, Steam 클라우드 / Google Play 백업.</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>서버 없음. 예상 CS: 군중 끼임 버그, 저사양 모바일 성능 → 군중 수 상한 옵션, 결정적 시뮬레이션으로 재현 후 패치.</li>
+<li>밸런스는 노점 수치 데이터 패치로 대응.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>프로토타입(지도 2개) 테스트에서 테스터가 정체 원인을 보고 스스로 고칠 수 있는 비율 50% 미만이면 시뮬레이션 단순화, 재테스트 미달 시 중단.</li>
+<li>'한 판 더' 비율 50% 미만이면 중단.</li>
+<li>데모 공개 후 스토어 방문 대비 위시리스트 전환율 10% 미만이면 모바일 전용 소품으로 범위 축소.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/1127500/" target="_blank" rel="noopener noreferrer">Mini Motorways — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2289650/" target="_blank" rel="noopener noreferrer">Mini Airways — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/726110/" target="_blank" rel="noopener noreferrer">Overcrowd: A Commute 'Em Up — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4559930/" target="_blank" rel="noopener noreferrer">Oboro no Ichi — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/762940/" target="_blank" rel="noopener noreferrer">Mineko's Night Market — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3109210/" target="_blank" rel="noopener noreferrer">Night Market Simulator — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/5507410/" target="_blank" rel="noopener noreferrer">도깨비 야시장 (SML) — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/5480430/" target="_blank" rel="noopener noreferrer">Tiny Night Market — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3584920/" target="_blank" rel="noopener noreferrer">중국 길거리 음식 전설 — Steam</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.ninetosixlab.dokkaebimarket" target="_blank" rel="noopener noreferrer">도깨비 야시장 (NINETOSIXLAB) — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.ninetosixlab.pickuprush" target="_blank" rel="noopener noreferrer">야시장 한입특급 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.waytrk.nightmarket" target="_blank" rel="noopener noreferrer">Night Market: Cosy Tycoon — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.pixeltropics.nightmarkettycoon" target="_blank" rel="noopener noreferrer">Night Market Tycoon — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=nz.co.codepoint.minimetro" target="_blank" rel="noopener noreferrer">미니 메트로 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.infinity.traffix" target="_blank" rel="noopener noreferrer">Traffix — Google Play</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G27_수리_탐정.html">← G27. 수리 탐정</a><a class="next" href="G29_열차_다이어그램.html">G29. 열차 다이어그램 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

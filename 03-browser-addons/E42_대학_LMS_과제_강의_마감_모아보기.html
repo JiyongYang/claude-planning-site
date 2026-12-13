@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>E42. 대학 LMS 과제·강의 마감 모아보기 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">브라우저 애드온 50선</a> <span>/</span> <strong>E42</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-기능">3. 기능</a></li><li><a href="#4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</a></li><li><a href="#5-유사-서비스-분석">5. 유사 서비스 분석</a></li><li><a href="#6-차별화-포인트">6. 차별화 포인트</a></li><li><a href="#7-법률-리스크">7. 법률 리스크</a></li><li><a href="#8-사업화-가능성-평가">8. 사업화 가능성 평가</a></li><li><a href="#9-기술-구성">9. 기술 구성</a></li><li><a href="#10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</a></li><li><a href="#11-중단-kill-기준">11. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="e42-대학-lms-과제-강의-마감-모아보기">E42. 대학 LMS 과제·강의 마감 모아보기</h1>
+<blockquote>
+<p>국내 대학 LMS(Canvas 기반 LearningX, Moodle 기반 코스모스 등)에서 여러 과목의 과제·퀴즈·영상 출석 마감을 한 화면에 모으고, 마감 전에 알려 주는 학생용 확장.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>학습</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>국내 4년제·전문대 재학생, 사이버대·평생교육원 수강생</td>
+</tr>
+<tr>
+<td>지원 브라우저</td>
+<td>Chrome·Edge·Whale (필요 시 Firefox)</td>
+</tr>
+<tr>
+<td>대상 사이트</td>
+<td>대학별 LMS 도메인(LearningX·Canvas 계열, 코스모스·Moodle 계열). 학교별로 사용자가 권한을 켜는 방식</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 과목 통합 마감 목록·브라우저 알림 / 프로 월 1,900원 또는 학기권 6,900원(구글 캘린더·ics 동기화, 카카오톡·메일 알림, 학점 계산·과목 메모)</td>
+</tr>
+<tr>
+<td>경쟁 강도</td>
+<td>경쟁</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>중</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B (조건부: 다학교 통합에 한정, 지불 의사 약함)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 중 · 서버 없음~경량(메일·푸시 알림 시)</td>
+</tr>
+<tr>
+<td>락인</td>
+<td>중</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>E41(구글 캘린더 연동), E38(논문 서지)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>보완 조사(2026-12-01)</strong>: 학교별 확장은 늘고 있으나 여러 학교·여러 LMS 통합은 나오지 않았다. 학교별 확장이 이미 여럿이라 유료화가 어렵다. 조건부 B. 아래 본문과 다르면 5장의 보완 내용을 따른다.</p>
+</blockquote>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<ul>
+<li>국내 대학생은 과목마다 LMS 안의 과제·퀴즈·온라인 영상(출석 인정 기간)을 따로 확인해야 한다. 영상 출석은 '기간 내 시청'이 조건이라 놓치면 결석 처리된다.</li>
+<li>해외에는 Tasks for Canvas(약 90만 명, Canvas·Blackboard·D2L 지원), BetterCampus(Canvas·Brightspace·Blackboard·Moodle·Google Classroom, Pro 월 19달러) 같은 강자가 있다. 그러나 국내 LMS는 Canvas를 한국형으로 확장한 LearningX, Moodle 기반 코스모스처럼 학교마다 커스터마이징이 달라 해외 도구가 영상 출석 마감 같은 국내 특유 항목을 잡지 못한다(확인 필요).</li>
+<li>국내에는 학교별 개인 제작 확장(한림대 확인 'LMS Helper' 412명, 코스모스용 MyCourse·ClassPlus, 한양대 Firefox용 HYU LMS Helper, 경희대 LearningX 강의 다운로더)과 경기대 전용 앱 '아차'가 흩어져 있다 → <strong>'여러 학교를 지원하는 국내 LMS 통합 마감판'은 비어 있다</strong>.</li>
+</ul>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>페르소나 A — 21세 '도윤'(LearningX 사용 대학): 6과목, 매주 영상 출석 4개·과제 2개. 에브리타임 시간표는 보지만 마감은 LMS 과목별로 들어가야 보인다.</li>
+<li>페르소나 B — 38세 '지은'(사이버대 직장인 학생): 퇴근 후 몰아서 수강. 영상 출석 마감을 두 번 놓쳐 결석 처리됐다. 회사 PC에서는 앱 알림을 못 본다.</li>
+<li>핵심 타겟: 영상 강의 비중이 큰 학교 학생, 사이버대·원격 수업 수강생(놓쳤을 때 손해가 크다).</li>
+</ul>
+<h2 id="3-기능">3. 기능</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>통합 마감 목록: 로그인된 LMS 세션으로 수강 과목의 과제·퀴즈·영상 출석 항목과 마감 시각을 읽어 하나의 목록(남은 시간순)으로. 제출·시청 완료 상태 표시.</li>
+<li>LMS 어댑터 구조: Canvas/LearningX 어댑터(학생 본인 세션으로 Canvas 할 일·플래너 정보를 읽는 방식, 학교별 허용 여부 확인 필요), 코스모스/Moodle 어댑터(화면 파싱). 학교 도메인은 사용자가 추가하고 권한을 그때 요청.</li>
+<li>마감 알림: 브라우저 알림(24시간 전·3시간 전 등 사용자 선택). 서버 없이 chrome.alarms로.</li>
+<li>직접 추가: LMS에 없는 팀플·시험 일정을 수동 추가.</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>구글 캘린더·ics 동기화(프로): 마감을 캘린더 일정으로 내보내기. E41과 같은 OAuth 모듈 공유.</li>
+<li>메일·카카오톡 알림(프로): 앱 알림을 못 보는 직장인 학생용. 서버 필요.</li>
+<li>과목 메모·학점 계산기.</li>
+<li>학교별 어댑터 공개 목록: 동작 확인된 학교 표시, 사용자가 &quot;우리 학교 안 됨&quot; 제보.</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>모바일 위젯(앱 별도 필요) — 확장 범위를 넘으므로 수요 확인 후.</li>
+<li>학교·학과 단위 라이선스(학생회·학습지원센터).</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>설치 → &quot;우리 학교 LMS 주소 추가&quot; → 해당 도메인 권한 허용.</li>
+<li>LMS에 평소처럼 로그인 → 확장이 과목 목록·마감 수집(사용자 브라우저 안에서만).</li>
+<li>팝업·사이드패널에서 이번 주 마감 확인, 알림 시점 설정.</li>
+<li>(프로) 구글 캘린더 동기화 켜기.</li>
+</ol>
+<h2 id="4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>과금 방식: 구독(월 1,900원 / 학기권 6,900원). 학생 지불 의사가 낮아 가격을 낮게 둔다. 광고·제휴는 넣지 않는다(학업 도구 신뢰도, 웹스토어 제휴 정책).</li>
+<li>비용 구조: 기본 기능은 서버 없음. 메일·카카오톡 알림 시 서버리스·메일 발송 월 1~3만 원, 알림톡 건당 비용(확인 필요). 결제 수수료 약 5% 가정.</li>
+<li>손익분기: 월 고정비 3만 원 → 월 환산 순매출 1인 약 1,500원(학기권 위주 혼합 가정) 기준 유료 20명.</li>
+<li>1차 목표 월 매출 50만 원: 1인 월 환산 약 1,500원 → <strong>유료 약 340명</strong>. 활성 설치 대비 유료 전환 3% 가정 시 활성 설치 약 11,000명.</li>
+<li>확장 목표 월 매출 300만 원: <strong>유료 약 2,000명</strong> → 활성 설치 약 67,000명. 여러 학교 어댑터가 안정적으로 돌아가야 가능한 규모.</li>
+</ul>
+<h2 id="5-유사-서비스-분석">5. 유사 서비스 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>형태</th>
+<th>가격</th>
+<th>강점</th>
+<th>약점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tasks for Canvas(현재 BetterCampus 계열)</td>
+<td>크롬 확장(해외)</td>
+<td>무료(웹스토어 기준), 운영사 BetterCampus Pro 월 19달러·연 119달러</td>
+<td>약 90만 명, 평점 4.9, Canvas·Blackboard·D2L·Gradescope, 공식 API만 사용</td>
+<td>국내 LearningX 커스텀 항목(영상 출석 기간)·코스모스 미지원(확인 필요), 한국어 UI 약함</td>
+</tr>
+<tr>
+<td>BetterCampus</td>
+<td>웹·확장(해외)</td>
+<td>무료 + Pro 월 19달러/연 119달러</td>
+<td>Canvas·Brightspace·Blackboard·Moodle·Google Classroom, 캘린더 동기화, AI 노트</td>
+<td>국내 학생에게 비싼 가격, 국내 LMS 커스텀 대응 미확인</td>
+</tr>
+<tr>
+<td>DeadlineHub, Canvas Tracker, Canvas Priority 등</td>
+<td>크롬 확장(해외)</td>
+<td>Canvas Tracker는 유료 Pro 존재(금액 확인 필요)</td>
+<td>다중 LMS 마감 탐지, 메일 알림</td>
+<td>국내 LMS 대응 미확인</td>
+</tr>
+<tr>
+<td>LMS Helper</td>
+<td>크롬 확장(국내 개인)</td>
+<td>무료로 보임</td>
+<td>코스모스 미제출 과제·미응시 퀴즈 확인, 영상 바로가기</td>
+<td>412명, 한림대만 확인, 영상 시간 기록 저장 기능 포함(학사 리스크)</td>
+</tr>
+<tr>
+<td>MyCourse / ClassPlus</td>
+<td>크롬 확장(국내, ClassPlus 오픈소스)</td>
+<td>무료</td>
+<td>코스모스 미제출 과제·미수강 영상 수 확인</td>
+<td>업데이트 정체(ClassPlus 2022.4), 학교 한정</td>
+</tr>
+<tr>
+<td>아차</td>
+<td>iOS 앱(경기대 전용)</td>
+<td>(확인 필요)</td>
+<td>LMS 연동·시간표·반복 알림</td>
+<td>한 학교 전용, 평점 수 적음</td>
+</tr>
+<tr>
+<td>에브리타임</td>
+<td>앱·웹</td>
+<td>무료</td>
+<td>대학생 대다수 사용, 시간표·위젯</td>
+<td>앱 설명상 LMS 과제 마감 연동 확인 안 됨</td>
+</tr>
+<tr>
+<td>LMS 자체 캘린더·앱(코스모스 앱 등)</td>
+<td>앱</td>
+<td>무료</td>
+<td>공식</td>
+<td>학교마다 기능 차이, 과목 통합·알림 세부 설정 약함(확인 필요)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>Tasks for Canvas 약 90만 명 → '과목 통합 마감판'은 검증된 수요다.</li>
+<li>국내에는 같은 문제를 학교별로 학생 개발자가 각자 푸는 중(최소 4~5개 확장) → 수요는 있으나 학교 하나를 넘는 제품이 없다.</li>
+<li>2026.5 보도: Canvas 운영사 인프라 해킹으로 전 세계 9,000여 학교 영향, 국내에도 Canvas 직접·Canvas 엔진 기반 플랫폼 사용 대학 다수. 대학이 외부 도구 보안에 민감해질 수 있다(신뢰 확보가 차별점이자 리스크).</li>
+</ul>
+<h3 id="크롬-웹스토어-직접-검색-보완-2026-12-01">크롬 웹스토어 직접 검색 보완 (2026-12-01)</h3>
+<p>검색어: LMS 과제 / 코스모스 LMS / LearningX. 사용자 수는 스토어 표시값이고, &quot;미조회&quot;는 상세 페이지를 열지 않은 항목, &quot;표시 없음&quot;은 스토어에 수치가 없는 항목이다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>확장·서비스</th>
+<th>사용자 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LMS Helper(코스모스)</td>
+<td>406</td>
+</tr>
+<tr>
+<td>HY LMS plus(한양대)</td>
+<td>193</td>
+</tr>
+<tr>
+<td>Cosmate(코스모스 LXP)</td>
+<td>19</td>
+</tr>
+<tr>
+<td>경기모아, SSU LMS Helper, 콩알 등 학교별</td>
+<td>표시 없음 또는 미조회</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>판정 영향</strong>: 학교별 확장은 늘고 있으나 여러 학교·여러 LMS 통합은 나오지 않았다. 학교별 확장이 이미 여럿이라 유료화가 어렵다. 조건부 B.</li>
+</ul>
+<h2 id="6-차별화-포인트">6. 차별화 포인트</h2>
+<ol>
+<li>국내 LMS 전용 어댑터: LearningX(영상 출석 인정 구간·학습 모듈 항목), 코스모스(미수강 영상·퀴즈)를 1급 지원. 해외 도구가 못 잡는 '영상 출석 마감'이 핵심.</li>
+<li>여러 학교 지원 + 제보 기반 확장: 어댑터를 LMS 계열별로 만들고 학교는 설정값만 다르게. &quot;우리 학교 됨/안 됨&quot; 공개 목록.</li>
+<li>데이터가 밖으로 안 나감: 학번·성적·과제 정보는 사용자 브라우저에만 저장. Canvas 해킹 보도 이후 신뢰 포인트로 내세운다.</li>
+<li>학사 부정 기능 배제: 영상 배속·시청 시간 조작, 강의 영상 다운로드는 넣지 않는다(경쟁 개인 확장과 구분).</li>
+</ol>
+<h2 id="7-법률-리스크">7. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거(법령·판례·약관·스토어 정책)</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>학교 시스템 접근 방식</td>
+<td>정보통신망법 제48조(정당한 접근권한 없는 침입 금지). 본인 계정·본인 세션으로 본인 정보를 읽는 것은 일반적으로 정당 접근이나, 학교 정보시스템 이용 규정이 자동화 도구를 금지하는지 학교별로 다름(확인 필요)</td>
+<td>중</td>
+<td>계정·비밀번호 저장 안 함, 사용자가 연 세션 범위에서만 읽기, 호출 빈도 제한, 학교 요청 시 해당 도메인 지원 중단 정책 공개</td>
+</tr>
+<tr>
+<td>학사 부정(출석 조작)</td>
+<td>영상 출석 시간 조작은 학칙 위반, 경우에 따라 업무방해(형법 제314조) 소지</td>
+<td>상(기능 넣을 경우) → 하(배제 시)</td>
+<td>조작·자동 재생·배속 기능 일절 미제공, 스토어 설명에 명시</td>
+</tr>
+<tr>
+<td>강의 저작물</td>
+<td>저작권법상 강의 영상·자료는 교수자·학교의 저작물. 다운로드·재배포 기능은 침해 소지</td>
+<td>상(기능 넣을 경우)</td>
+<td>다운로드 기능 미제공, 링크만 제공</td>
+</tr>
+<tr>
+<td>개인정보</td>
+<td>개인정보보호법. 학번·이름·성적은 개인정보. 서버 전송 시 처리방침·국외이전 고지 필요</td>
+<td>중</td>
+<td>기본 기능은 로컬 저장. 메일·카카오톡 알림 시 마감 제목·시각만 최소 전송, 동의 받기</td>
+</tr>
+<tr>
+<td>상표</td>
+<td>Canvas·LearningX·코스모스는 각 사 상표</td>
+<td>하</td>
+<td>&quot;비공식 도구, ○○와 무관&quot; 표기(Tasks for Canvas도 같은 방식)</td>
+</tr>
+<tr>
+<td>스토어 정책</td>
+<td>Limited Use: 단일 목적, 판매·광고 이용 금지. 광범위 호스트 권한 지양</td>
+<td>중</td>
+<td>optional_host_permissions로 학교 도메인만 사용자가 허용</td>
+</tr>
+<tr>
+<td>유료 판매</td>
+<td>전자상거래법·정기결제 고지</td>
+<td>하</td>
+<td>MoR 결제, 학기권은 자동 갱신 없음으로 단순화</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-사업화-가능성-평가">8. 사업화 가능성 평가</h2>
+<ul>
+<li>수요: 높음(해외 90만 명 도구, 국내 학교별 자작 확장 다수).</li>
+<li>지불 의사: 낮음~중간. 학생은 무료를 기대한다. 사이버대·직장인 학생과 '메일·카카오톡 알림'은 지불 가능성이 있다.</li>
+<li>유통 채널: 에브리타임·학교 커뮤니티 입소문이 강력하지만 커뮤니티 홍보 규정 확인 필요. 학교 하나에서 퍼지면 빠르다.</li>
+<li>경쟁: 틈새. 해외 강자는 국내 LMS 커스텀을 못 잡고, 국내는 파편화.</li>
+<li>플랫폼 의존: 학교 LMS 화면·API 변경, 학교가 확장을 차단할 가능성. 영상 출석 데이터 위치가 학교마다 다르다.</li>
+<li><strong>종합 B</strong>: 수요와 차별화는 분명하나 학생 지불 의사와 학교별 대응 비용이 조건이다. 무료로 점유율을 먼저 얻고, 직장인·사이버대 학생 대상 알림 기능으로 유료화하는 경로에서만 가능.</li>
+</ul>
+<h2 id="9-기술-구성">9. 기술 구성</h2>
+<ul>
+<li>Manifest V3. content script는 사용자가 추가한 LMS 도메인에만 주입(optional_host_permissions).</li>
+<li>어댑터: Canvas 계열은 사용자 세션으로 같은 출처 요청(할 일·과제·모듈 목록), 코스모스·Moodle 계열은 강의실·과제 목록 화면 파싱. 어댑터는 원격 설정이 아니라 확장 코드에 포함(MV3 원격 코드 금지 준수), 학교별 셀렉터 차이는 JSON 설정으로.</li>
+<li>service worker: chrome.alarms 주기 갱신(사용자가 LMS에 로그인되어 있을 때만), chrome.notifications 알림.</li>
+<li>저장: chrome.storage.local. 서버 없음(기본).</li>
+<li>프로: 구글 캘린더 API(E41 모듈 재사용), 메일·카카오톡 알림용 서버리스 함수(마감 제목·시각만 저장).</li>
+<li>결제: 토스페이먼츠 또는 MoR(학기권 1회 결제 + 월 구독).</li>
+</ul>
+<h2 id="10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</h2>
+<ul>
+<li>장애 시 사용자 영향: 어댑터가 깨지면 마감을 놓칠 수 있어 체감이 크다 → &quot;마지막 동기화 시각&quot;과 &quot;LMS에서 직접 확인&quot; 경고를 항상 표시해 책임 범위를 분명히 한다.</li>
+<li>비동기 대응: 학교별 셀렉터 설정만 바꾸면 되는 구조면 비동기 수정 가능. 다만 학교 수가 늘수록 테스트 계정이 없어 재현이 어렵다 → 사용자 제보에 HTML 구조 스냅숏(개인정보 제거) 첨부 기능.</li>
+<li>CS: 중. &quot;우리 학교 안 돼요&quot; 문의가 주류. 지원 학교 목록 공개와 제보 폼으로 비동기 처리.</li>
+<li>락인: 중. 직접 추가한 일정·메모·알림 설정, 캘린더 동기화가 쌓인다.</li>
+</ul>
+<h2 id="11-중단-kill-기준">11. 중단(Kill) 기준</h2>
+<ul>
+<li>첫 지원 LMS 계열 2개(LearningX·코스모스)에서 동작 확인된 학교가 5곳 미만이면 범용화를 중단하고 오픈소스 공개로 전환.</li>
+<li>무료 활성 설치 5,000명에서 유료 전환율 1% 미만이면 유료 기능을 접고 무료 도구로 유지.</li>
+<li>학교 측의 공식 차단 요청이 지원 학교의 30% 이상에서 발생하면 중단.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://chrome.google.com/webstore/detail/tasks-for-canvas/kabafodfnabokkkddjbnkgbcbmipdlmb?hl=en-US" target="_blank" rel="noopener noreferrer">Tasks for Canvas (Chrome 웹스토어)</a>, <a href="https://addons.mozilla.org/en-GB/firefox/addon/tasks-for-canvas/" target="_blank" rel="noopener noreferrer">Tasks for Canvas (Firefox)</a></li>
+<li><a href="https://bettercampus.com/" target="_blank" rel="noopener noreferrer">BetterCampus 요금</a></li>
+<li><a href="https://chromewebstore.google.com/detail/npabijmpfanfefmeboomclhejkknmcmi" target="_blank" rel="noopener noreferrer">DeadlineHub</a>, <a href="https://chromewebstore.google.com/detail/canvas-tracker/kjihlgnchocfelfcamkfkkcoinokmbkk?hl=ja" target="_blank" rel="noopener noreferrer">Canvas Tracker</a>, <a href="https://chromewebstore.google.com/detail/ejhpagihnlfhiagihfpibjemojpfknkf" target="_blank" rel="noopener noreferrer">Canvas Priority</a></li>
+<li><a href="https://chromewebstore.google.com/detail/bmonjgjijokomnmppgcngmkfblinfkcf" target="_blank" rel="noopener noreferrer">LMS Helper (코스모스)</a></li>
+<li><a href="https://chromewebstore.google.com/detail/mycourse/hccakmcanlejgbahgglencckckkbhohn" target="_blank" rel="noopener noreferrer">MyCourse</a>, <a href="https://chrome.google.com/webstore/detail/classplus/kmbnhpalnepccnjgaobhndnkimepecbl" target="_blank" rel="noopener noreferrer">ClassPlus</a></li>
+<li><a href="https://addons.mozilla.org/en-US/firefox/addon/hyu-lms-helper" target="_blank" rel="noopener noreferrer">HYU LMS Helper (Firefox)</a>, <a href="https://chrome.google.com/webstore/detail/khu-learningx-lecture-dow/opgeblamcghbggfoocchhedadcfabhil" target="_blank" rel="noopener noreferrer">KHU LearningX Lecture Downloader</a></li>
+<li><a href="https://apps.apple.com/kr/app/%EC%95%84%EC%B0%A8-%EC%9D%B4%EC%A0%A0-%EB%86%93%EC%B9%98%EC%A7%80-%EB%A7%88%EC%84%B8%EC%9A%94/id6742465621" target="_blank" rel="noopener noreferrer">아차 (App Store)</a>, <a href="https://apps.apple.com/KR/app/id642416310" target="_blank" rel="noopener noreferrer">에브리타임 (App Store)</a></li>
+<li><a href="https://xinics.atlassian.net/wiki/spaces/XinicsleaningxEN/overview" target="_blank" rel="noopener noreferrer">Xinics LearningX (Canvas 기반)</a>, <a href="https://ncloud.com/marketplace/COURSEMOSLMS" target="_blank" rel="noopener noreferrer">코스모스 LMS (네이버클라우드 마켓)</a></li>
+<li><a href="https://v.daum.net/v/20260511180517129?f=p" target="_blank" rel="noopener noreferrer">Canvas 해킹·국내 대학 보안 보도 (2026.5)</a></li>
+<li><a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use" target="_blank" rel="noopener noreferrer">Chrome 웹스토어 Limited Use 정책</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="E41_구글_캘린더_음력_한국_기념일_확장.html">← E41. 구글 캘린더 음력·한국 기념일 확장</a><a class="next" href="E43_네이버_블로그_뉴스_광고성_글_판별.html">E43. 네이버 블로그·뉴스 광고성 글 판별 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

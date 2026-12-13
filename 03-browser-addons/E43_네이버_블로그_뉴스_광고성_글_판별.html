@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>E43. 네이버 블로그·뉴스 광고성 글 판별 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">브라우저 애드온 50선</a> <span>/</span> <strong>E43</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-기능">3. 기능</a></li><li><a href="#4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</a></li><li><a href="#5-유사-서비스-분석">5. 유사 서비스 분석</a></li><li><a href="#6-차별화-포인트">6. 차별화 포인트</a></li><li><a href="#7-법률-리스크">7. 법률 리스크</a></li><li><a href="#8-사업화-가능성-평가">8. 사업화 가능성 평가</a></li><li><a href="#9-기술-구성">9. 기술 구성</a></li><li><a href="#10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</a></li><li><a href="#11-중단-kill-기준">11. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="e43-네이버-블로그-뉴스-광고성-글-판별">E43. 네이버 블로그·뉴스 광고성 글 판별</h1>
+<blockquote>
+<p>네이버 검색 결과와 블로그·뉴스 본문에서 협찬·광고 표기 문구, 체험단 배너, 기사형 광고 표시를 찾아 &quot;광고 표기 발견&quot; 배지로 보여 주고, 표기 없는 글은 판정하지 않고 '패턴 신호'만 보여 주는 확장.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>쇼핑·가격 추적</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>맛집·제품 후기를 네이버에서 찾는 20~40대, 육아·인테리어 정보 검색이 잦은 사람</td>
+</tr>
+<tr>
+<td>지원 브라우저</td>
+<td>Chrome·Edge·Whale</td>
+</tr>
+<tr>
+<td>대상 사이트</td>
+<td>search.naver.com(통합·블로그 탭), blog.naver.com, n.news.naver.com (나중: 티스토리·다음 뉴스)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 검색 결과 협찬 표기 배지·광고 글 접기 / 프로 월 2,900원(이미지 속 협찬 배너 인식, 블로그별 표기 이력, 키워드 필터, 숨김 규칙)</td>
+</tr>
+<tr>
+<td>경쟁 강도</td>
+<td>틈새</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>상 (판정형 설계 시) → 중 (표기 감지형 설계 시)</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>C</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 중 · 서버 없음(로컬 판정) ~ 경량(이미지 인식 서버 시)</td>
+</tr>
+<tr>
+<td>락인</td>
+<td>약</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>E10(쇼핑 리뷰 신뢰도), E16(다크패턴 경고)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<ul>
+<li>네이버 블로그 후기의 상당수가 체험단·원고료 글이라는 불만은 오래됐다. 협찬 표기를 모호하게 하거나 가리는 사례가 계속된다는 보도가 있다.</li>
+<li>규제 변화: 공정위 '추천·보증 등에 관한 표시·광고 심사지침' 개정에 맞춰 네이버는 2024.12.1부터 블로그 협찬 글은 <strong>제목이나 본문 첫 부분</strong>에 광고임을 표시하도록 고지했다. 구매 링크 수수료·구매 후 환급도 경제적 이해관계에 포함된다. → 표기가 '첫 부분'으로 모이면서 <strong>기계적으로 찾기 쉬워졌다</strong>.</li>
+<li>네이버는 2023.9 '내돈내산' 인증(1년 내 방문·구매 이력 첨부) 기능을 도입했고, 지도에서 내돈내산 후기를 모아 보는 기능도 보도됐다. 즉 플랫폼이 '진짜 후기' 쪽을 직접 표시하는 방향이다.</li>
+<li>기존 탐지 도구는 모두 작다: Safari 전용 NDNS lite(명시적 체험단 배너만), 크롬 AD Finder(11명), ADvice(8명), 1Sec(4명, 이미지 OCR+서버 판정). 수요는 있는데 <strong>크롬에서 쓸 만한 도구가 자리 잡지 못했다</strong>.</li>
+</ul>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>페르소나 A — 33세 '하린': 주말 데이트 맛집을 블로그로 찾다가 &quot;소정의 원고료&quot; 문구를 글 끝에서 발견하고 시간을 버렸다. 검색 결과에서 미리 걸러지면 좋겠다.</li>
+<li>페르소나 B — 40세 '준혁': 육아용품 후기를 비교하는데 업체 제공 글과 직접 구매 글을 구분하고 싶다.</li>
+<li>핵심 타겟: 검색 결과 단계에서 광고 글을 걸러내고 싶은 정보 탐색형 사용자.</li>
+</ul>
+<h2 id="3-기능">3. 기능</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>검색 결과 배지: 네이버 검색 결과의 블로그 카드에 &quot;광고 표기 발견(제목/첫 부분)&quot; 배지. 판단 근거는 표기 문구(협찬·광고·원고료·제품 제공·체험단 등)와 네이버 '내돈내산' 인증 표시. 검색 결과 단계에서 알 수 있는 정보만 사용하고, 본문 확인이 필요하면 사용자가 연 글에서만 확인.</li>
+<li>본문 표기 하이라이트: 사용자가 연 블로그 글에서 표기 문구 위치(첫 부분/중간/끝)를 하이라이트. &quot;첫 부분 표기 아님&quot;은 사실만 표시.</li>
+<li>광고 글 접기: 표기 발견 글을 검색 결과에서 접기(펼치기 가능).</li>
+<li>뉴스: 기사 본문에 '광고'·'AD'·'제휴 콘텐츠' 등 표기가 있으면 배지(언론사 표기 기준만).</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>이미지 속 체험단 배너 인식(프로): 블로그 하단 업체 배너 이미지를 브라우저 내 OCR(로컬)로 읽어 표기 여부 판단.</li>
+<li>패턴 신호(프로, 판정 아님): 같은 업체 링크 반복, 체험단 플랫폼 배너 이미지 해시 일치 등을 &quot;참고 신호&quot;로만 표시.</li>
+<li>키워드 숨김 규칙: &quot;체험단&quot;, &quot;원고료&quot; 포함 글 숨김 등 사용자 규칙.</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>티스토리·다음 뉴스·인스타그램 웹 확장.</li>
+<li>사용자 제보 기능 — 명예훼손·허위 제보 대응 부담 때문에 넣지 않는 것을 기본으로 한다.</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>네이버에서 &quot;성수 파스타&quot; 검색 → 블로그 카드에 배지 표시.</li>
+<li>배지 있는 글은 접기, 내돈내산 인증 글은 위로 강조.</li>
+<li>글을 열면 표기 문구 위치 하이라이트.</li>
+</ol>
+<h2 id="4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>과금 방식: 월 2,900원 구독. 제휴·광고는 넣지 않는다(광고 필터가 광고를 팔면 신뢰가 무너지고, 웹스토어 제휴 정책 위반 위험).</li>
+<li>비용 구조: 기본은 서버 없음(로컬 규칙). 로컬 OCR은 사용자 기기 연산. 서버 OCR을 쓰면 월 수만 원 이상(확인 필요). 결제 수수료 약 5%.</li>
+<li>손익분기: 고정비 월 1만 원 → 유료 4명.</li>
+<li>1차 목표 월 매출 50만 원: 1인 순 약 2,750원 → <strong>유료 약 182명</strong>. 활성 설치 대비 전환 1% 가정 시 활성 설치 약 18,200명.</li>
+<li>확장 목표 월 매출 300만 원: <strong>유료 약 1,091명</strong> → 활성 설치 약 109,000명. 기존 경쟁 확장들이 수십 명을 넘지 못한 점을 보면 매우 도전적이다.</li>
+</ul>
+<h2 id="5-유사-서비스-분석">5. 유사 서비스 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>형태</th>
+<th>가격</th>
+<th>강점</th>
+<th>약점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>네이버 '내돈내산' 인증·협찬 표기 의무</td>
+<td>플랫폼 자체 기능</td>
+<td>무료</td>
+<td>공식, 방문·구매 이력 인증, 지도 모아보기</td>
+<td>인증은 작성자 선택 사항. 표기 없는 협찬 글을 걸러 주지는 않음</td>
+</tr>
+<tr>
+<td>NDNS lite (내돈내산 탐지기)</td>
+<td>iOS·macOS Safari 확장</td>
+<td>무료</td>
+<td>네이버 검색 화면에 '내돈내산 지수'</td>
+<td>Safari 전용, 명시적 체험단 배너만, 무료판 대응 느림(개발자 고지), 평가 수 부족</td>
+</tr>
+<tr>
+<td>AD Finder</td>
+<td>크롬 확장</td>
+<td>무료로 보임</td>
+<td>광고성 리뷰 감지 표시</td>
+<td>사용자 11명, 2023.11 v1.0 이후 정체</td>
+</tr>
+<tr>
+<td>ADvice</td>
+<td>크롬 확장</td>
+<td>무료로 보임</td>
+<td>네이버 블로그 실시간 분석</td>
+<td>사용자 8명, 평점 없음</td>
+</tr>
+<tr>
+<td>1Sec</td>
+<td>크롬 확장</td>
+<td>무료(결제 코드 없음)</td>
+<td>검색 결과 스캔, 이미지 OCR(Tesseract.js), 서버 판정</td>
+<td>사용자 4명, 외부 서버(api.alwzsoft.com) 판정 구조 비공개</td>
+</tr>
+<tr>
+<td>네이버 뉴스 필터</td>
+<td>크롬 확장</td>
+<td>무료</td>
+<td>날씨·포토·부고 숨김</td>
+<td>기사형 광고 판별 기능 없음</td>
+</tr>
+<tr>
+<td>AdGuard 등 광고 차단기</td>
+<td>확장·앱</td>
+<td>무료/유료</td>
+<td>배너 광고 차단</td>
+<td>블로그 본문 협찬 글·기사형 광고는 대상 아님</td>
+</tr>
+<tr>
+<td>학술 연구(기사형 광고 탐지 크롬 확장 구현)</td>
+<td>논문</td>
+<td>—</td>
+<td>탐지 방법론</td>
+<td>제품화되지 않음</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>탐지 확장이 최소 4개 만들어졌지만 모두 사용자 두 자릿수 이하 → <strong>만들기는 쉽지만 유통·신뢰 확보가 어렵다</strong>는 신호. 정확도·노출 중 하나가 막혀 있다.</li>
+<li>표기 위치 규정 강화(제목·첫 부분)로 표기 감지 정확도는 올라가는 방향. 대신 &quot;표기 없는 뒷광고&quot; 판별은 여전히 근거가 약하다.</li>
+<li>네이버가 내돈내산 인증을 키우는 방향이라 플랫폼이 이 기능을 흡수할 가능성이 있다.</li>
+</ul>
+<h3 id="크롬-웹스토어-직접-검색-보완-2026-12-01">크롬 웹스토어 직접 검색 보완 (2026-12-01)</h3>
+<p>검색어: 블로그 광고 판별 / 협찬 내돈내산. 사용자 수는 스토어 표시값이고, &quot;미조회&quot;는 상세 페이지를 열지 않은 항목, &quot;표시 없음&quot;은 스토어에 수치가 없는 항목이다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>확장·서비스</th>
+<th>사용자 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JinjaHugi(네이버 광고성 후기 탐지)</td>
+<td>미조회</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>판정 영향</strong>: 같은 개념의 확장이 있다. C 유지.</li>
+</ul>
+<h2 id="6-차별화-포인트">6. 차별화 포인트</h2>
+<ol>
+<li>'판정' 대신 '표기 사실' 표시: &quot;광고다&quot;가 아니라 &quot;제목/첫 부분에 '협찬' 표기 있음&quot;, &quot;글 끝에만 표기 있음&quot;처럼 확인 가능한 사실만 보여 준다. 법적 리스크와 오탐 불만을 동시에 낮춘다.</li>
+<li>표기 위치 규정 반영: 개정 지침 기준(제목·첫 부분)에 맞춰 '규정 위치 밖 표기'를 별도 표시 — 사용자가 직접 판단하게 한다.</li>
+<li>서버 없는 로컬 처리: 검색·열람 기록을 서버로 보내지 않는다(1Sec과 반대).</li>
+<li>내돈내산 인증 글 우선 정렬: 플랫폼 기능을 활용해 '걸러내기'와 '찾아내기'를 같이 한다.</li>
+</ol>
+<h2 id="7-법률-리스크">7. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거(법령·판례·약관·스토어 정책)</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>특정 블로거·언론사를 '광고/뒷광고'로 표시</td>
+<td>정보통신망법 제70조(사실·허위사실 적시 명예훼손), 형법 제307조, 형법 제314조(업무방해). 표시가 사용자 화면에만 보이면 공연성이 약하나, 판정 결과를 서버에서 공유하거나 목록을 공개하면 공연성 인정 위험</td>
+<td>상(판정형) / 중(표기 감지형)</td>
+<td>판정 문구 금지, 확인 가능한 표기 사실만 표시, 판정 결과 서버 공유·공개 목록 미제공, 이의 제기 경로 마련</td>
+</tr>
+<tr>
+<td>네이버 페이지 자동 처리</td>
+<td>공통 기준: 사용자가 연 페이지를 사용자 본인 용도로 읽는 방식은 상대적으로 낮은 리스크. 서버가 대량 수집해 DB화하면 부정경쟁방지법 성과도용(판결 당시 카목, 현행 파목)(성과도용) 쟁점</td>
+<td>중</td>
+<td>사용자 화면 안에서만 처리. 검색 결과 단계에서 본문 대량 선조회 금지(트래픽 유발·차단 위험)</td>
+</tr>
+<tr>
+<td>블로그 이미지 OCR</td>
+<td>저작권(이미지 복제)은 사용자 브라우저 내 일시적 처리면 낮음. 서버 업로드 시 복제·저장 쟁점</td>
+<td>중</td>
+<td>로컬 OCR만, 이미지 저장 안 함</td>
+</tr>
+<tr>
+<td>공정위 지침 해석 오류</td>
+<td>공정위 추천·보증 심사지침. 확장이 '법 위반'을 단정하면 법적 판단 오인</td>
+<td>중</td>
+<td>&quot;규정 위반&quot;이 아니라 &quot;표기 위치 정보&quot;로 표시, 지침 링크 제공</td>
+</tr>
+<tr>
+<td>사용자 데이터</td>
+<td>크롬 웹스토어 Limited Use. 검색어·열람 기록은 민감</td>
+<td>하</td>
+<td>서버 전송 없음, 처리방침 명시</td>
+</tr>
+<tr>
+<td>유료 판매</td>
+<td>전자상거래법·정기결제 고지</td>
+<td>하</td>
+<td>MoR 결제</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-사업화-가능성-평가">8. 사업화 가능성 평가</h2>
+<ul>
+<li>수요: 높음(광고 블로그 불만 보편적).</li>
+<li>지불 의사: 낮음. 기존 도구 모두 무료이고, &quot;광고 거르기&quot;는 무료여야 한다는 인식이 강하다.</li>
+<li>유통 채널: 웹스토어 검색, 커뮤니티 입소문. 기존 확장들이 유통에 실패한 점이 경고 신호.</li>
+<li>경쟁: 틈새(작은 개인 확장만). 대신 네이버 자체 기능이 커지는 중.</li>
+<li>플랫폼 의존: 네이버 검색 결과 DOM 변경에 매우 취약(NDNS도 검색 화면 변경 대응 업데이트 이력).</li>
+<li><strong>종합 C</strong>: 만들기 쉽고 서버가 필요 없지만, 지불 의사가 약하고 판정형으로 가면 법적 부담이 크다. 표기 감지형 무료 도구로 배포해 E10(리뷰 신뢰도)·E16 등과 묶는 '소비자 보호 번들'의 유입 수단으로 쓰는 것이 현실적이다.</li>
+</ul>
+<h2 id="9-기술-구성">9. 기술 구성</h2>
+<ul>
+<li>Manifest V3. content script: search.naver.com, blog.naver.com(본문은 iframe 구조라 all_frames 필요), n.news.naver.com.</li>
+<li>표기 감지: 제목·본문 첫 N문단 키워드 사전(협찬·광고·원고료·제품 제공·체험단·소정의·수수료 등) + 네이버 내돈내산 인증 요소 감지. 사전은 확장 업데이트로 배포.</li>
+<li>이미지 배너(프로): Tesseract.js 등 WASM OCR을 offscreen document에서 로컬 실행, 체험단 플랫폼 배너 이미지 퍼셉추얼 해시 비교(해시 목록은 확장에 포함).</li>
+<li>서버: 없음(라이선스 확인용 경량 함수만).</li>
+<li>결제: MoR 또는 토스페이먼츠 정기결제.</li>
+</ul>
+<h2 id="10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</h2>
+<ul>
+<li>장애 시 사용자 영향: 배지가 안 뜨거나 잘못 뜬다 → 정보 손실은 없지만 &quot;이 글 광고 아닌데 왜 표시하냐&quot;는 블로거 측 항의 가능성이 가장 큰 CS다.</li>
+<li>비동기 대응: 셀렉터·키워드 사전 수정은 비동기 가능. 블로거 항의는 &quot;표기 문구가 실제로 있는 위치&quot;를 근거로 응답 템플릿 처리.</li>
+<li>CS: 중(사용자보다 피표시자 항의가 리스크).</li>
+<li>락인: 약. 사용자 숨김 규칙 정도.</li>
+</ul>
+<h2 id="11-중단-kill-기준">11. 중단(Kill) 기준</h2>
+<ul>
+<li>표본 검수(무작위 블로그 글 수백 건)에서 표기 감지 정밀도가 95% 미만이면 배포하지 않는다.</li>
+<li>피표시자(블로거·언론사)의 법적 문제 제기(내용증명 등)가 1건이라도 발생하면 해당 기능을 즉시 끄고 법률 검토.</li>
+<li>활성 설치 5,000명에서 유료 전환 0.5% 미만이면 유료화를 중단하고 무료 번들 기능으로 전환.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://news.mtn.co.kr/news-detail/2024112813355447139" target="_blank" rel="noopener noreferrer">MTN — 네이버 블로그 협찬 표시 의무 강화 (2024.12.1 적용)</a></li>
+<li><a href="https://biz.sbs.co.kr/amp/article/20000136770" target="_blank" rel="noopener noreferrer">SBS Biz — 네이버 '내돈내산' 후기 작성 기능 도입</a>, <a href="https://www.newsis.com/view/NISX20230921_0002459982" target="_blank" rel="noopener noreferrer">뉴시스 보도</a>, <a href="https://v.daum.net/v/20250813170037061?f=p" target="_blank" rel="noopener noreferrer">다음 — 내돈내산 후기 지도 모아보기</a>, <a href="https://navercorp.com/media/pressReleasesDetail?seq=31283" target="_blank" rel="noopener noreferrer">네이버 보도자료</a></li>
+<li><a href="https://apps.apple.com/us/app/ndns-lite-%EB%82%B4%EB%8F%88%EB%82%B4%EC%82%B0-%ED%83%90%EC%A7%80%EA%B8%B0-lite/id6474062471" target="_blank" rel="noopener noreferrer">NDNS lite (App Store)</a></li>
+<li><a href="https://chrome.google.com/webstore/detail/ad-finder/dpejebfcoldoidndlolgclngnpikpnbj" target="_blank" rel="noopener noreferrer">AD Finder (Chrome 웹스토어)</a>, <a href="https://chromewebstore.google.com/detail/advice/cgmebchjbknoffidjeophpjfgcimhkbf" target="_blank" rel="noopener noreferrer">ADvice (Chrome 웹스토어)</a>, <a href="https://extscope.org/extension/gapddbbbgjbegjienolahlcmimplgbea" target="_blank" rel="noopener noreferrer">1Sec (ExtScope)</a></li>
+<li><a href="https://chrome.google.com/webstore/detail/naver-news-filter/gcfojpdampmbfjifhbgdcfalhimgplic" target="_blank" rel="noopener noreferrer">네이버 뉴스 필터 (Chrome 웹스토어)</a></li>
+<li><a href="https://koreascience.or.kr/article/JAKO202419156717731.pdf" target="_blank" rel="noopener noreferrer">기사형 광고 관련 논문 (KoreaScience)</a>, <a href="https://www.newswire.co.kr/?ed=359" target="_blank" rel="noopener noreferrer">광고 기사와 보도자료의 차이 (뉴스와이어)</a></li>
+<li><a href="https://adguard.com/ko/article/naver.html" target="_blank" rel="noopener noreferrer">AdGuard — 네이버 광고 차단</a></li>
+<li><a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use" target="_blank" rel="noopener noreferrer">Chrome 웹스토어 Limited Use 정책</a></li>
+<li>크롤링 판례 정리: <a href="https://v.daum.net/v/Fi3RbZBWW5" target="_blank" rel="noopener noreferrer">야놀자–여기어때 대법원 보도</a>, <a href="https://www.hankyung.com/article/202601040488i" target="_blank" rel="noopener noreferrer">네이버–다윈프로퍼티 항소심 보도</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="E42_대학_LMS_과제_강의_마감_모아보기.html">← E42. 대학 LMS 과제·강의 마감 모아보기</a><a class="next" href="E44_외국인_한국어_학습_듀얼_자막_형태소_단어장.html">E44. 외국인 한국어 학습 듀얼 자막·형태소 단어장 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

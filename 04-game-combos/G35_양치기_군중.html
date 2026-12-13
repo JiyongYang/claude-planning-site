@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G35. 양치기 군중 (가칭) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G35</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g35-양치기-군중-가칭">G35. 양치기 군중 (가칭)</h1>
+<blockquote>
+<p>칼도 활도 없는 목동이 휘파람 소리와 서 있는 위치만으로 양·염소·소 무리를 이끌고 계곡을 넘어 여름 목초지까지 데려가는 군중 유도 퍼즐 어드벤처.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>군중 유도 퍼즐 어드벤처 (탑다운, 전투 없음)</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>종류별 역할을 가진 무리를 이끌고 다니는 원정(Pikmin) + 양몰이 군집 행동(양몰이 장르) + 제약: 직접 공격·직접 집기 불가, 소리(휘파람 3종)와 위치로만 유도</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Steam(PC) — 컨트롤러·마우스로 위치와 휘파람을 동시에 다루는 조작. 모바일은 나중</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>코지·퍼즐 어드벤처 유저, 동물·자연 소재 선호층, 전투 없는 게임을 찾는 층</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>프리미엄 $9.99, 무료 데모(첫 계곡)</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (코드 3 · 아트 3 · 콘텐츠 3)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>경쟁</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G37(직접 공격 없는 회피), G24(생태 균형 — 다른 담당)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>종류마다 능력이 다른 무리를 데리고 다니며 환경을 푼다</td>
+<td>Pikmin</td>
+<td>양(무리 수 담당, 겁 많음), 염소(바위 등반·좁은 길), 숫양(돌 밀기), 소(물 건너기·느림). 단, 던지거나 직접 지시하지 못하고 &quot;몰기&quot;로만 움직인다</td>
+<td>외계·식물 캐릭터, 던지기 조작, 전투, 아트, 음악, 레벨, 날짜 제한 구조</td>
+</tr>
+<tr>
+<td>군집 행동: 무리는 압력에서 멀어지고 서로 붙는다</td>
+<td>양몰이 장르 일반</td>
+<td>휘파람 3종 — 짧게(모여라), 길게(멈춰라), 두 번(흩어져라) — 이 무리 반응을 바꾼다</td>
+<td>특정 게임의 명령 체계·개 캐릭터·코스</td>
+</tr>
+<tr>
+<td>지킬 대상이 줄어드는 원정</td>
+<td>원정·호송 게임 일반</td>
+<td>목초지 도착 마릿수가 점수. 늑대·급류·낙석을 &quot;피해 가는&quot; 것만 가능</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>군중 조작 게임은 &quot;명령하면 따른다&quot;라 무리가 도구에 가깝다. 양몰이 원리를 넣으면 무리가 &quot;말을 반쯤만 듣는 생명&quot;이 되어 조작 자체가 퍼즐이 된다.</li>
+<li>양몰이 게임은 한 종류 동물을 우리에 넣는 반복이라 단조롭다. 종류별 역할을 넣으면 &quot;누구를 먼저 보낼지&quot;라는 순서 퍼즐이 생긴다.</li>
+<li>직접 공격 금지 → 늑대도 쫓아낼 수 없고 피해 가는 길을 찾아야 한다. 위협이 퍼즐 요소가 된다.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간(1~5초)</strong>: 무리 뒤쪽 비스듬한 위치로 걸어가 압력을 주고, 낭떠러지 앞에서 길게 휘파람(멈춰라)으로 세운다.</li>
+<li><strong>한 판(계곡 하나, 10~20분)</strong>: 출발 마릿수로 시작 → 갈림길·좁은 다리·급류·늑대 영역을 지나 다음 야영지까지. 야영지 도착 마릿수가 기록.</li>
+<li><strong>판과 판 사이(메타)</strong>: 계곡 사이 마을에서 새 동물 종류가 무리에 합류(염소 → 숫양 → 소). 휘파람 강화(소리 범위), 목동 지팡이(낮은 울타리를 잠깐 세움) 같은 도구. 계곡별 &quot;전원 도착&quot; 도전.</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>봄 아침, 양 12마리. 화면 위쪽에 첫 야영지 깃발. &quot;당신은 무리를 밀 수 없습니다. 무리는 당신을 피해 움직입니다.&quot;</li>
+<li>무리 뒤로 돌아가자 양들이 앞으로 걷는다. 너무 가까이 가면 흩어진다 — 거리 감각을 익힌다.</li>
+<li>좁은 나무다리. 짧은 휘파람(모여라)으로 무리를 한 줄로 좁히고 천천히 민다. 한 마리가 옆으로 빠져 물가로 간다.</li>
+<li>길게 휘파람(멈춰라)으로 나머지를 세우고, 빠진 한 마리 쪽으로 돌아가 다리로 몰아넣는다.</li>
+<li>계곡 중턱에 늑대 울음. 늑대의 시야 원뿔이 보인다. 무리를 바위 그늘 쪽 우회로로 몬다 — 길이 길어져 해가 지기 전에 도착해야 한다.</li>
+<li>바위가 막은 길. 아직 숫양이 없어 밀 수 없다 — 다음 계곡에서 숫양을 얻으면 이 지름길이 열린다는 표시가 남는다.</li>
+<li>야영지 도착 11/12. &quot;마을에서 염소 3마리가 합류합니다. 염소는 바위 비탈을 오를 수 있습니다.&quot;</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>군집 행동 시뮬레이션(분리·정렬·응집 + 목동 압력 회피)</li>
+<li>목동 이동과 휘파람 3종</li>
+<li>동물 2종(양·염소), 위협 2종(늑대 시야, 급류)</li>
+<li>계곡 4개(손으로 설계), 야영지 기록, 로컬 저장</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>동물 4종(숫양·소 추가), 위협 확장(낙석, 안개 = 시야 감소)</li>
+<li>지팡이 도구(임시 울타리), 계곡 8개</li>
+<li>지름길 재방문(나중에 얻은 동물로 옛 계곡 다시 가기)</li>
+<li>접근성: 무리 반응 표시(압력 범위 시각화), 느린 모드</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>2인 로컬 협동(목동 둘)</li>
+<li>오프라인 데일리 계곡(블록 조합)</li>
+<li>모바일 이식</li>
+<li>의존 관계: 군집 시뮬 → 목동 압력·휘파람 → 동물 종류별 규칙 → 위협 → 계곡 설계 → 지름길·협동.</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li><strong>아트</strong>: 탑다운 2D 또는 단순한 로우폴리 3D. 동물은 같은 몸통에 색·뿔만 바꿔 4종. 계곡 지형이 가장 큰 작업 → 타일셋 기반 2D가 1인에 유리.</li>
+<li><strong>데이터 주도</strong>: 동물 종류별 파라미터(겁·속도·응집력·이동 가능 지형), 위협 정의, 계곡은 손으로 설계하되 지형 블록 재사용.</li>
+<li><strong>외주</strong>: 필요 시 동물 애니메이션(걷기·놀람) 소량. 음악은 상업 라이선스 어쿠스틱 트랙으로 대체 가능.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li><strong>가격 근거</strong>: 같은 검색의 양몰이 게임 Flock ₩24,000, Sheepherds! ₩16,500, Herder ₩5,500(검색 시점 표시가). 1인 싱글 소품으로 $9.99.</li>
+<li><strong>순수입 계산(가정: 환율 1,400원/$, 부가세 10% 제외, Steam 30%)</strong>: 9.99 ÷ 1.1 × 0.7 × 1,400 ≈ <strong>8,900원/장</strong>(실효가 70% 가정 ≈ 6,230원).</li>
+<li><strong>1차 목표 누적 600만 원</strong>: 약 <strong>680장</strong>(실효 약 970장).</li>
+<li><strong>확장 목표 누적 3,600만 원</strong>: 약 <strong>4,050장</strong>(실효 약 5,780장).</li>
+<li><strong>판매량 가정(모두 가정)</strong>: 위시리스트 전환 10~20%면 1차 목표에 위시리스트 약 3,400~6,800. 리뷰 1개당 판매 30~60장 추정이면 680장 ≈ 리뷰 11~23개. 양몰이 장르의 최근 성과(Sheepherds! 327개 리뷰)를 보면 도달 가능한 범위로 보인다(가정).</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>쉬퍼즈! (Sheepherds!)</td>
+<td>Steam</td>
+<td>98%·327 (₩16,500)</td>
+<td>양몰이 장르 최근 흥행작</td>
+<td>1~4인 협동 파티 게임, 원정·종류별 역할 구조 아님</td>
+</tr>
+<tr>
+<td>Flock</td>
+<td>Steam</td>
+<td>94%·260 (₩24,000)</td>
+<td>무리를 모으고 이끄는 평화로운 게임</td>
+<td>날아다니는 생물 수집·탐험, 협동 중심, 위협 회피 퍼즐 아님</td>
+</tr>
+<tr>
+<td>Tiny Flock</td>
+<td>Steam</td>
+<td>99%·115 (₩20,000)</td>
+<td>&quot;Flock&quot; 이름 검색 상위</td>
+<td>장르·구조 (확인 필요)</td>
+</tr>
+<tr>
+<td>CORGI &amp; WOOLLY - Little Horizon -</td>
+<td>Steam</td>
+<td>94%·53</td>
+<td>개와 양 소재</td>
+<td>구조 (확인 필요)</td>
+</tr>
+<tr>
+<td>Sheepdog</td>
+<td>Steam</td>
+<td>발표 예정</td>
+<td>낮에 양 지키기 + 밤 숲 방어 마이크로 전략 로그라이트</td>
+<td>방어·전략형, 원정 퍼즐 아님</td>
+</tr>
+<tr>
+<td>Keep the Sheep</td>
+<td>Steam</td>
+<td>출시 예정</td>
+<td>목동 + 개 2인 협동 양몰이</td>
+<td>협동 전용</td>
+</tr>
+<tr>
+<td>Herder</td>
+<td>Steam</td>
+<td>92%·13 (₩5,500)</td>
+<td>3인칭 양몰이 + 타워 디펜스</td>
+<td>디펜스 결합</td>
+</tr>
+<tr>
+<td>The Shepherd: Black Sheep</td>
+<td>Steam</td>
+<td>리뷰 요약 없음</td>
+<td>목동 소재</td>
+<td>구조 (확인 필요)</td>
+</tr>
+<tr>
+<td>Moo Who?</td>
+<td>Steam</td>
+<td>68%·225</td>
+<td>가축 소재</td>
+<td>장르 다름</td>
+</tr>
+<tr>
+<td>Herd: 양몰이 퍼즐 (Huge Brain Labs) / Herd: 양치기 개 퍼즐</td>
+<td>Google Play</td>
+<td>(확인 필요)</td>
+<td>양몰이 퍼즐</td>
+<td>한 종류·코스형</td>
+</tr>
+<tr>
+<td>양몰이 — 달빛 목장, Sheepdog.io, Bark &amp; Baa, Sheepdog Rescue 등</td>
+<td>Google Play</td>
+<td>(확인 필요)</td>
+<td>모바일 양몰이 다수</td>
+<td>대부분 개 조종 코스·io형</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li><strong>Steam &quot;sheepdog herding&quot;</strong>: The Shepherd: Black Sheep, <strong>쉬퍼즈!(98%·327)</strong>, Sheepdog(발표 예정), Keep the Sheep(출시 예정) 등.</li>
+<li><strong>Steam &quot;herding sheep&quot;</strong>: CORGI &amp; WOOLLY(94%·53), Moo Who?(68%·225), <strong>Flock(94%·260)</strong>, Lambslide, Get Your Sheep Together 등.</li>
+<li><strong>Steam &quot;lure crowd no combat&quot;</strong>: 무관 결과(대작 액션 등)만.</li>
+<li><strong>Steam 이름 확인</strong>: &quot;Flock&quot; → Flock(94%·260), Tiny Flock(99%·115). &quot;Sheepdog&quot; → 발표 예정. &quot;Herder&quot; → 92%·13.</li>
+<li><strong>Google Play &quot;양몰이&quot;</strong>: 양몰이 — 달빛 목장, Sheepdog.io, Herd: 양몰이 퍼즐, Sheep Master 등.</li>
+<li><strong>Google Play &quot;sheep herding&quot;</strong>: Sheep Herding Simulator, Sniff Sheep, Herd: 양치기 개 퍼즐, Sheep Dog Challenge, Bark &amp; Baa, Sheepdog Rescue, Sheeping Around, 시독 월드 등 — 모바일 양몰이는 많다.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>양몰이는 최근 Steam에서 작은 흥행 장르(Sheepherds! 98%, Flock 94%). 다만 흥행작은 대부분 협동 파티형이다.</li>
+<li>출시 예정 양몰이 게임도 여럿(Keep the Sheep, Sheepdog, Herding Adventures) — 관심이 몰리는 중이라 경쟁이 늘고 있다.</li>
+<li>&quot;종류별 역할 무리 + 휘파람·위치 유도 + 위협 회피 원정&quot;을 1인용 퍼즐 어드벤처로 묶은 게임은 상위 결과에서 확인되지 않았다(상위 결과만 본 한계).</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ol>
+<li><strong>무리 구성 퍼즐</strong>: 양·염소·숫양·소의 역할이 달라 &quot;누구를 어디로 먼저&quot;가 퍼즐이 된다.</li>
+<li><strong>소리로 지휘</strong>: 휘파람 3종으로 무리의 성질(모임·멈춤·흩어짐)을 바꾼다.</li>
+<li><strong>전투 없는 위협</strong>: 늑대·급류·낙석은 피해 가는 대상. 도착 마릿수가 긴장을 만든다.</li>
+<li><strong>1인용 원정 서사</strong>: 계절 이동(봄 → 여름 목초지)이라는 짧은 여정. 협동 파티형 경쟁작과 다른 자리.</li>
+</ol>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임 규칙·구성 유사성</td>
+<td>대법원 2017다212095</td>
+<td>하</td>
+<td>군집 유도·종류별 역할은 장르 일반 원리. 참고작의 던지기 조작·생물 종류·지도 구조를 옮기지 않는다</td>
+</tr>
+<tr>
+<td>이름·트레이드드레스</td>
+<td>공통 기준 2</td>
+<td>하</td>
+<td>목동·동물 디자인 독자 설계, 스토어 설명에 참고작 이름 금지</td>
+</tr>
+<tr>
+<td>동물 묘사</td>
+<td>등급분류 공통 기준 3</td>
+<td>하</td>
+<td>늑대에게 잡히면 &quot;도망쳐 사라짐&quot; 연출, 유혈 없음 (세부 확인 필요)</td>
+</tr>
+<tr>
+<td>에셋 라이선스</td>
+<td>공통 기준 6</td>
+<td>하</td>
+<td>효과음(동물 울음 포함) 상업 라이선스 기록</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li><strong>재미 가설의 강도: 중상</strong> — 양몰이의 &quot;말을 반쯤 듣는 무리&quot; 재미는 장르 흥행으로 증명됨. 종류별 역할이 퍼즐 깊이를 더하는지는 검증 필요.</li>
+<li><strong>유사작 밀도: 경쟁</strong> — 양몰이 게임 다수, 다만 대부분 협동 파티·디펜스형.</li>
+<li><strong>제작량: 중</strong> — 계곡을 손으로 설계해야 해 콘텐츠량이 레벨 수에 비례.</li>
+<li><strong>유통: 중상</strong> — 귀여운 동물 무리는 GIF·짧은 영상에 강하다. 장르 관심이 높은 시기.</li>
+<li><strong>1인 적합성: 중상</strong> — 서버 없음. 군집 AI 튜닝이 가장 큰 기술 과제.</li>
+<li><strong>종합: B</strong> — 수요는 확인됐지만 같은 소재 신작이 몰리는 중이라, 1인용 원정 퍼즐이라는 자리가 비어 있는지 데모 반응으로 확인해야 한다.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li><strong>엔진</strong>: Godot 4(2D) 또는 Unity(3D 선택 시). 동물 100마리 이하라 일반 물리로 충분.</li>
+<li><strong>핵심 시스템</strong>: Boids(분리·정렬·응집) + 목동 압력장 + 휘파람 상태 변화, 종류별 지형 통과 규칙, 위협 시야·급류 흐름장.</li>
+<li><strong>데이터 주도</strong>: 동물 파라미터 표, 계곡 정의(지형 블록·위협 배치·목표), 휘파람 효과 표.</li>
+<li><strong>저장</strong>: 로컬(진행·계곡별 최고 도착 수), Steam Cloud.</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>예상 문의: 무리가 끼어서 못 움직인다(물리 끼임), 특정 계곡이 너무 어렵다.</li>
+<li>대응: &quot;무리 다시 모으기&quot; 버튼(가까운 체크포인트로 이동), 압력 시각화 옵션. 끼임 지점은 패치로 수정. 서버 없음.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>계곡 1개 프로토타입에서 &quot;한 판 더&quot; 비율 50% 미만이면 중단.</li>
+<li>테스터 과반이 &quot;무리가 말을 안 들어 답답하다&quot;를 &quot;몰아가는 게 재미있다&quot;보다 많이 고르면 군집 파라미터를 재설계, 재설계 후에도 같으면 중단.</li>
+<li>동물 종류를 2종에서 3종으로 늘렸을 때 &quot;새 퍼즐이 생겼다&quot;는 응답이 과반이 안 되면 종류 확장 축을 버리고 범위를 축소.</li>
+<li>데모 위시리스트가 1차 목표 필요치(약 3,400)의 절반에 못 미치면 중단.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/3006280/" target="_blank" rel="noopener noreferrer">쉬퍼즈! (Sheepherds!) — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1472930/" target="_blank" rel="noopener noreferrer">Flock — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3133010/" target="_blank" rel="noopener noreferrer">Tiny Flock — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4481560/" target="_blank" rel="noopener noreferrer">CORGI &amp; WOOLLY - Little Horizon - — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3404270" target="_blank" rel="noopener noreferrer">Sheepdog — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/5656010" target="_blank" rel="noopener noreferrer">Keep the Sheep — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1583170" target="_blank" rel="noopener noreferrer">Herder — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2963930/" target="_blank" rel="noopener noreferrer">The Shepherd: Black Sheep — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4950380/" target="_blank" rel="noopener noreferrer">Herding Adventures — Steam</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.alexmeckes.herd" target="_blank" rel="noopener noreferrer">Herd: 양몰이 퍼즐 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.StudioNeoGames.Herd" target="_blank" rel="noopener noreferrer">Herd: 양치기 개 퍼즐 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.ledeuxions.sheepdog" target="_blank" rel="noopener noreferrer">양몰이 — 달빛 목장 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.fantasticsiur.SheepHerding" target="_blank" rel="noopener noreferrer">Sheep Herding Simulator — Google Play</a></li>
+<li>원작 명칭·캐릭터·아트·음악·레벨·고유 수치·고유 효과는 사용하지 않는다. 참고작은 원리(메커닉) 설명에만 언급한다.</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G34_탄막_매치.html">← G34. 탄막 매치 (가칭)</a><a class="next" href="G36_공이_파티원.html">G36. 공이 파티원 (가칭) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G25. 동네 목욕탕 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G25</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g25-동네-목욕탕">G25. 동네 목욕탕</h1>
+<blockquote>
+<p>새벽 어르신, 퇴근길 직장인, 주말 가족으로 시간대마다 손님이 바뀌는 동네 목욕탕을 맡아 보일러 연료와 탕 온도를 맞추고, 단골들의 사연을 쌓아 가는 시간대 경영 게임.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>경영 / 시간대 운영 + 관계</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>시간대별 손님 흐름 경영(Two Point 시리즈) + 단골 관계 서사 + 제약: 물 온도·보일러 연료를 직접 관리(열탕·온탕·냉탕 선호가 손님마다 다름)</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Steam(PC) 우선 — 배치·시간대 관리 UI가 넓은 화면에 적합. 모바일은 나중</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>아늑한 경영 시뮬 선호층, 한국 동네 목욕탕 정서에 향수를 느끼는 국내 플레이어 + 대중목욕탕 문화에 호기심 있는 해외 플레이어</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>프리미엄 $9.99</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (코드 3 · 아트 3 · 콘텐츠 3)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>경쟁</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>중 (목욕 장면 표현 수위 관리)</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G26, G28</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>시설 배치 + 손님 욕구 게이지 + 시간대별 수요 변화</td>
+<td>Two Point 시리즈(병원·학교 경영)</td>
+<td>시설은 탕·사우나·세신실·평상·매점. 하루를 새벽/낮/저녁/밤 4구간으로 나눠 손님 유형이 바뀜</td>
+<td>병원·질병 유머 체계, 캐릭터 디자인, UI 배치, 음악·아트</td>
+</tr>
+<tr>
+<td>손님과의 반복 만남으로 관계·사연이 열림</td>
+<td>관계 시뮬 일반</td>
+<td>단골은 선호 탕 온도·시간대가 있고, 맞춰 주면 사연(가족·일·건강)이 한 조각씩 열림</td>
+<td>특정 작품의 호감도 UI·이벤트</td>
+</tr>
+<tr>
+<td>자원·설비 관리의 물리적 제약</td>
+<td>신규</td>
+<td>보일러 연료(연탄 → 기름 → 가스로 개량), 물 데우는 시간, 탕 온도가 시간이 지나며 식음. 손님 수가 많으면 온도가 더 빨리 떨어짐</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>시간대 경영은 &quot;어느 시간에 무엇을 준비할지&quot;의 계획이 재미인데, 물 온도라는 느린 자원이 계획을 앞당기게 만든다(물은 바로 데워지지 않는다).</li>
+<li>단골 관계가 숫자 경영에 얼굴을 준다. 온도를 맞추는 일이 곧 특정 사람을 챙기는 일이 된다.</li>
+<li>동네 목욕탕은 국내 정서가 강하면서도 해외에는 이국적인 공중목욕 문화로 읽힌다.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간(초 단위)</strong>: 열탕 온도계가 내려가면 보일러 밸브를 열고, 세신실 대기 줄이 길면 직원 배치를 바꾸고, 단골이 들어오면 말풍선을 눌러 짧은 대화.</li>
+<li><strong>한 판(하루 영업, 10~15분)</strong>: 새벽(어르신 단골, 뜨거운 탕 선호) → 낮(한산, 청소·연료 보충) → 저녁(퇴근 손님 몰림, 사우나 수요) → 밤(마감 정리). 하루 정산: 수입·연료비·만족도·단골 관계 변화.</li>
+<li><strong>판과 판 사이(메타)</strong>: 시설 업그레이드(타일 교체, 보일러 개량, 냉탕 추가), 단골 사연 연작 진행, 동네 변화 사건(재개발 소문, 근처 대형 찜질방 개업)이 손님 흐름을 바꿈. 엔딩 몇 갈래(목욕탕을 지킬지, 업종을 바꿀지).</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>첫날 새벽 5시 전, 보일러에 연탄을 넣고 열탕·온탕 물을 데운다. 물이 데워지는 데 게임 시간 1시간이 걸린다.</li>
+<li>6시, 단골 할아버지가 들어와 열탕 온도를 확인한다. 아직 40도라 불만 표시. 다음 날엔 더 일찍 불을 넣어야 한다.</li>
+<li>낮에는 손님이 거의 없다. 연료를 아끼려 온탕만 유지하고 바닥 청소를 한다.</li>
+<li>저녁 7시, 퇴근 손님이 몰려 탕 온도가 빠르게 떨어진다. 보일러를 최대로 올리고, 세신 대기 줄이 길어져 매점 직원을 세신실로 돌린다.</li>
+<li>평상에서 쉬던 단골 아주머니가 &quot;아들이 취직했다&quot;는 이야기를 꺼낸다. 관계 게이지가 오르고 다음 사연이 예고된다.</li>
+<li>마감 정산: 연료비가 수입의 절반. 다음 날 새벽 손님용 연료와 저녁 연료 배분을 다시 계획한다.</li>
+<li>일주일 뒤, 근처에 대형 찜질방이 개업한다는 소문. 젊은 손님이 줄어들 예정이다.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>목욕탕 평면 배치(탕·사우나·세신실·평상·매점·탈의실)</li>
+<li>시간대 4구간 손님 생성(유형별 선호 온도·체류 시간·지출)</li>
+<li>물 온도 모델(가열 속도, 자연 냉각, 사용 인원에 따른 냉각)과 보일러 연료</li>
+<li>직원 배치(세신사·매점·청소)</li>
+<li>하루 정산, 저장</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>단골 8~12명의 사연 연작과 관계 게이지</li>
+<li>동네 사건(경쟁 업소, 수도 요금 인상, 명절 대목)</li>
+<li>엔딩 분기</li>
+<li>꾸미기(타일 색, 벽화, 화분)</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>모바일 포트(세로 화면 단순화)</li>
+<li>다국어(영어·일본어)</li>
+<li>자유 영업 모드</li>
+<li>의존 관계: 평면 배치 → 손님 생성 → 물 온도·연료 → 직원 → 정산 → 단골 사연 → 동네 사건·엔딩</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li><strong>1인 제작 가능성</strong>: 가능하나 아트가 가장 큰 부담. 손님 캐릭터는 여러 유형 × 수건·가운 차림.</li>
+<li><strong>절차 생성·데이터 주도</strong>: 일반 손님은 부위별 조합(머리·체형·수건 색)으로 생성. 손님 유형·선호·사건은 데이터.</li>
+<li><strong>수작업</strong>: 단골 캐릭터 8~12명, 시설 스프라이트, 사연 텍스트.</li>
+<li><strong>외주 후보</strong>: 단골 캐릭터 일러스트, 대표 캡슐 아트. 효과음(물소리)은 라이선스 라이브러리.</li>
+<li><strong>남탕·여탕</strong>: 둘을 모두 만들면 아트가 두 배 → 필수 범위는 하나의 공용 구역(탈의 후 수건 차림 공용 휴게 공간 + 탕은 시간대 분리)이나 성별 구분을 추상화하는 방식으로 축소 검토.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li><strong>가격</strong>: $9.99. 근거: 몰티즈와 복실복실 온천 ₩6,700, 온천골 스토리 ₩4,320 / 스토리2 ₩12,000, Spirittea ₩8,600, The Bathhouse ₩8,900.</li>
+<li><strong>1장당 순수입(가정)</strong>: $9.99 × 0.75 = $7.49 → 부가세 10% 제외 $6.81 → 수수료 30% 제외 $4.77 → 약 <strong>6,700원</strong>.</li>
+<li><strong>1차 목표(누적 600만 원)</strong>: 약 <strong>900장</strong>.</li>
+<li><strong>확장 목표(누적 3,600만 원)</strong>: 약 <strong>5,400장</strong>.</li>
+<li><strong>판매량 가정(가정)</strong>: 위시리스트 × 0.3~0.5 → 1차 약 2,000~3,000, 확장 약 11,000~18,000. 국내 향수 소재로 국내 커뮤니티·스트리머 노출이 쉽다고 가정하되, 해외 판매 비중은 확인 필요.</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>몰티즈와 복실복실 온천</td>
+<td>Steam</td>
+<td>영어 리뷰 97% · 577 / 한국어 90% · 380</td>
+<td>동물 손님 목욕탕 운영, 다양한 온도의 탕 배치</td>
+<td>화면 하단에 두는 방치형 소품. 연료·관계 서사 없음</td>
+</tr>
+<tr>
+<td>몰티즈와 따끈따끈 온천마을</td>
+<td>Steam(발표 예정)</td>
+<td>리뷰 없음</td>
+<td>같은 개발사의 온천 후속</td>
+<td>(세부 확인 필요)</td>
+</tr>
+<tr>
+<td>온천골 스토리 / 스토리2</td>
+<td>Steam · Google Play</td>
+<td>81% · 274 / 82% · 200, Play 다운로드 5만+ · 리뷰 3.52천</td>
+<td>온천 여관 시설 배치 경영</td>
+<td>여관 경영, 물 온도·단골 서사 없음</td>
+</tr>
+<tr>
+<td>Spirittea</td>
+<td>Steam</td>
+<td>매우 긍정적 84% · 689</td>
+<td>낡은 목욕탕 운영 + 마을 생활</td>
+<td>영혼 소재 생활 RPG, 경영은 일부</td>
+</tr>
+<tr>
+<td>The Bathhouse 地獄銭湯</td>
+<td>Steam</td>
+<td>매우 긍정적 90% · 1,276</td>
+<td>목욕탕 근무</td>
+<td>공포 게임</td>
+</tr>
+<tr>
+<td>WarmSpot</td>
+<td>Steam</td>
+<td>리뷰 없음(신작)</td>
+<td>온천 소재</td>
+<td>논리 퍼즐</td>
+</tr>
+<tr>
+<td>찜질방 키우기 / 수달 찜질방 타이쿤 / 냥탕 / 퐁당 온천여관</td>
+<td>Google Play</td>
+<td>다운로드 0~100+</td>
+<td>목욕탕·찜질방 타이쿤</td>
+<td>동물·방치형 캐주얼, 규모 작음</td>
+</tr>
+<tr>
+<td>달님탕 – 목욕탕 방탈출 추리 게임</td>
+<td>Google Play</td>
+<td>(확인 필요)</td>
+<td>목욕탕 소재</td>
+<td>방탈출</td>
+</tr>
+<tr>
+<td>Sauna Tycoon(2종)</td>
+<td>Google Play</td>
+<td>(확인 필요)</td>
+<td>사우나 타이쿤</td>
+<td>방치형</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li><strong>Steam &quot;bathhouse&quot;</strong>: The Bathhouse(90%·1,276), 몰티즈와 복실복실 온천(한국어 90%·380), Spirittea(84%·689), WarmSpot, Hamam: The Steaming Backrooms.</li>
+<li><strong>Steam &quot;public bath&quot; / &quot;sento&quot;</strong>: 관련 경영 게임 없음(花都之恋, KUROSHIO만 노출).</li>
+<li><strong>Steam &quot;hot spring&quot; / &quot;onsen&quot;</strong>: 온천골 스토리 1·2, one night, hot springs(95%·3,221, 비주얼노벨), Hot Springs 温泉(75%·53), 안개의 온천(57%·33), Animal Onsen: A Cozy Retreat(출시 예정), Beer Onsen Resort(출시 예정).</li>
+<li><strong>Steam &quot;spa tycoon&quot;</strong>: 관련 결과 없음.</li>
+<li><strong>Google Play &quot;목욕탕&quot;</strong>: 동물온천, 실제 사우나 지도 앱, 달님탕(방탈출), 냥냥탕, 꼬질키링 목욕탕, 찜질방 키우기, 수달 찜질방 타이쿤, 퐁당 온천여관.</li>
+<li><strong>Google Play &quot;bathhouse tycoon&quot;</strong>: 찜질방 키우기, Sauna Tycoon 2종, 마이 리틀 사우나.</li>
+<li><strong>Google Play &quot;온천 경영&quot;</strong>: 온천마을, 냥탕, 온천골 스토리 1·2, 카와이 온천.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>온천·목욕탕 경영은 동물·방치형 캐주얼이 주류이고, 한국 동네 목욕탕을 정면으로 다룬 경영 게임은 상위에서 보이지 않는다.</li>
+<li>몰티즈 온천(국내 개발)이 한국어·영어 모두 높은 평가 → 목욕탕 경영 소재의 국내외 수용성 신호.</li>
+<li>공포·비주얼노벨 쪽 목욕탕·온천 작품이 리뷰 수천 개 수준 → 소재 관심은 있다.</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ul>
+<li><strong>물 온도·연료라는 느린 자원</strong>: 시간대 수요를 미리 예측해 불을 넣어야 하는 계획 경영.</li>
+<li><strong>한국 동네 목욕탕 고유 요소</strong>: 세신, 평상, 새벽 단골 문화(고유 문화 요소는 공공 문화라 자유롭게 사용 가능, 실존 업소명·상표 제품명은 쓰지 않음).</li>
+<li><strong>단골 사연 연작 + 동네 변화</strong>(대형 찜질방 개업, 재개발)로 경영 결과가 이야기가 됨.</li>
+<li>동물 방치형이 아닌 사람 이야기 중심.</li>
+</ul>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>목욕 장면 노출 표현</td>
+<td>게임물 등급분류 기준·스토어 성적 콘텐츠 정책(세부 확인 필요)</td>
+<td>중</td>
+<td>모든 인물은 수건·가운 차림, 탕 안은 수증기·실루엣. 성적 연출 금지. 자체등급분류 설문의 노출 항목을 정확히 작성</td>
+</tr>
+<tr>
+<td>시간대 경영 구조 유사성</td>
+<td>대법원 2017다212095</td>
+<td>하</td>
+<td>특정 작품의 시설 체계·UI·유머 표현을 옮기지 않음</td>
+</tr>
+<tr>
+<td>실존 상표(우유·비누 등)</td>
+<td>상표</td>
+<td>하</td>
+<td>가상 제품명만 사용</td>
+</tr>
+<tr>
+<td>등급분류</td>
+<td>자체등급분류사업자 범위(세부 확인 필요)</td>
+<td>하</td>
+<td>정확히 작성</td>
+</tr>
+<tr>
+<td>폰트·음원</td>
+<td>라이선스</td>
+<td>하</td>
+<td>출처 기록</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li><strong>재미 가설의 강도</strong>: 중상. 온도·연료 계획은 분명한 긴장을 만들지만, 시간대 경영이 반복적으로 느껴지지 않게 동네 사건 설계가 필요.</li>
+<li><strong>유사작 밀도</strong>: 경쟁. 온천·목욕탕 경영은 있으나 대부분 동물·방치형이고 이 조합(연료·온도 + 단골 서사)은 드묾.</li>
+<li><strong>제작량</strong>: 중간. 캐릭터 아트가 가장 큼.</li>
+<li><strong>유통</strong>: 국내 향수 소재로 커뮤니티 노출에 유리. 해외는 '한국 대중목욕탕'이라는 이국성.</li>
+<li><strong>1인 적합성</strong>: 중상. 서버 없음.</li>
+<li><strong>종합: B</strong> — 소재 고유성은 좋지만 아트 부담과 표현 수위 관리가 조건. 수건 차림 단순화 화풍으로 캐릭터 제작량을 묶을 수 있으면 진행.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li><strong>엔진</strong>: Godot 4 (2D 탑다운 또는 쿼터뷰).</li>
+<li><strong>핵심 시스템</strong>: 손님 에이전트(욕구 게이지·동선), 시간대 스케줄러, 물 온도 열 모델(단순 지수 냉각 + 가열률), 연료 재고, 직원 배치, 관계·사연 트리거.</li>
+<li><strong>데이터 주도</strong>: 손님 유형, 시설 수치, 단골 사연(조건·대사), 동네 사건을 JSON으로.</li>
+<li><strong>저장</strong>: 일차별 상태 로컬 저장, Steam 클라우드.</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>서버 없음. 예상 CS: 손님 동선 끼임, 밸런스(연료비 과다) → 데이터·경로 패치로 대응.</li>
+<li>표현 수위 관련 문의 → 스토어 페이지에 표현 원칙(수건 차림, 성적 요소 없음)을 미리 명시.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>프로토타입(하루 3일분) 테스트에서 &quot;온도·연료 관리가 귀찮다&quot; 응답이 절반 이상이면 시스템 단순화, 재테스트에서도 미달이면 중단.</li>
+<li>단골 대화를 스킵하는 비율이 70% 이상이면 서사 비중 축소.</li>
+<li>스토어 페이지 공개 후 방문 대비 위시리스트 전환율 8% 미만이면 중단 또는 모바일 소품으로 범위 축소.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/3404470/" target="_blank" rel="noopener noreferrer">몰티즈와 복실복실 온천 — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4466570/" target="_blank" rel="noopener noreferrer">몰티즈와 따끈따끈 온천마을 — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1823710/" target="_blank" rel="noopener noreferrer">온천골 스토리 — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2089450/" target="_blank" rel="noopener noreferrer">온천골 스토리2 — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1931010/" target="_blank" rel="noopener noreferrer">Spirittea — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2989950/" target="_blank" rel="noopener noreferrer">The Bathhouse 地獄銭湯 Restored Edition — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/5192330/" target="_blank" rel="noopener noreferrer">WarmSpot — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/917680/" target="_blank" rel="noopener noreferrer">one night, hot springs — Steam</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=net.kairosoft.android.onsen_en" target="_blank" rel="noopener noreferrer">온천골 스토리 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.dumbgamelab.muinthief" target="_blank" rel="noopener noreferrer">찜질방 키우기 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.studiosolum.purrsprings" target="_blank" rel="noopener noreferrer">냥탕: 고양이 온천 타이쿤 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.hadam.onseninn" target="_blank" rel="noopener noreferrer">퐁당 온천여관 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.potatolab.moonbath" target="_blank" rel="noopener noreferrer">달님탕 – 목욕탕 방탈출 추리 게임 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=fi.wels.saunatycoon" target="_blank" rel="noopener noreferrer">Sauna Tycoon — Google Play</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G24_섬_생태_균형.html">← G24. 섬 생태 균형</a><a class="next" href="G26_대필_우체국.html">G26. 대필 우체국 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

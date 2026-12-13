@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>E13. 온라인 서점 가격 비교·도서관 소장 표시 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">브라우저 애드온 50선</a> <span>/</span> <strong>E13</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-기능">3. 기능</a></li><li><a href="#4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</a></li><li><a href="#5-유사-서비스-분석">5. 유사 서비스 분석</a></li><li><a href="#6-차별화-포인트">6. 차별화 포인트</a></li><li><a href="#7-법률-리스크">7. 법률 리스크</a></li><li><a href="#8-사업화-가능성-평가">8. 사업화 가능성 평가</a></li><li><a href="#9-기술-구성">9. 기술 구성</a></li><li><a href="#10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</a></li><li><a href="#11-중단-kill-기준">11. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="e13-온라인-서점-가격-비교-도서관-소장-표시">E13. 온라인 서점 가격 비교·도서관 소장 표시</h1>
+<blockquote>
+<p>교보·예스24·알라딘 도서 페이지에서 세 서점의 실결제가(적립·쿠폰·배송비 포함)와 중고가, 내 근처 공공도서관 소장·대출 가능 여부, 전자책 구독 포함 여부를 한 박스에 보여 주는 확장 프로그램.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>쇼핑·가격 추적</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>책을 자주 사거나 빌리는 PC 사용자, 대학생·연구자</td>
+</tr>
+<tr>
+<td>지원 브라우저</td>
+<td>Chrome·Edge·Whale·Firefox</td>
+</tr>
+<tr>
+<td>대상 사이트</td>
+<td>kyobobook.co.kr, yes24.com, aladin.co.kr (추가: 영풍문고, 인터파크도서 — 확인 필요)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 서점 비교 + 도서관 1곳 / 프로 월 1,900원(연 19,000원): 도서관 여러 곳·상호대차 안내, 전자책 구독 포함 여부, 희망도서 신청 바로가기, 대출 가능 알림</td>
+</tr>
+<tr>
+<td>경쟁 강도</td>
+<td>경쟁</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>중</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>C (보완 조사 후 B→C: 핵심 기능 확장 존재, 낮은 지불 의사)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 경량(API 키 보호용 프록시)</td>
+</tr>
+<tr>
+<td>락인</td>
+<td>중</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>E04, E38</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>보완 조사(2026-12-01)</strong>: 핵심 기능인 &quot;서점 페이지에서 도서관 소장 표시&quot;를 제공하는 확장이 있다. 아래 본문과 다르면 5장의 보완 내용을 따른다.</p>
+</blockquote>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<ul>
+<li>도서정가제로 신간 할인 폭은 제한되지만(출판문화산업 진흥법상 정가 대비 할인·적립 상한 — 조문 확인 필요), 실제 결제가는 서점별 적립금·쿠폰·배송비·중고 재고에 따라 달라진다.</li>
+<li>독자가 실제로 고민하는 것은 &quot;살까, 빌릴까, 구독에 있나&quot;다. 이 세 가지를 서점 페이지에서 한 번에 보여 주는 크롬 확장은 확인되지 않았다.</li>
+<li>해외 Library Extension(약 9만 명, 평점 4.9)은 5,000개 이상 도서관을 지원하지만 한국 도서관 지원 설명이 없다.</li>
+<li>도서관 정보나루(data4library.kr) Open API의 <code>bookExist</code>로 도서관 코드 + ISBN 소장 여부를 조회할 수 있다. 공공데이터라 서점 데이터를 긁지 않고도 핵심 가치(도서관 소장)를 만들 수 있다.</li>
+</ul>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 한 달에 여러 권 읽는 독자, 도서관과 서점을 병행하는 사람</li>
+<li>페르소나 A — 33세 직장인 '은지': 예스24에서 책을 담고 나서 동네 도서관에 있는지 따로 검색한다.</li>
+<li>페르소나 B — 대학원생 '태호': 전공서는 비싸서 학교·공공도서관 소장을 먼저 확인하고, 없으면 알라딘 중고를 찾는다.</li>
+<li>페르소나 C — 밀리의서재 구독자 '소영': 읽고 싶은 책이 구독에 포함되는지 몰라 종이책을 샀다가 후회한 적이 있다.</li>
+</ul>
+<h2 id="3-기능">3. 기능</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>서점 상품 페이지에서 ISBN 추출 → 박스 표시</li>
+<li>내 도서관(사용자가 지정한 1곳 이상) 소장 여부(정보나루 <code>bookExist</code>), 도서관 검색 페이지 바로가기</li>
+<li>다른 두 서점 같은 ISBN 검색 링크와, 사용자가 연 페이지에서 읽은 가격·적립·배송비 비교</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>대출 가능 여부(정보나루 API의 대출 가능 필드 제공 범위 확인 필요)</li>
+<li>중고 재고 표시(알라딘·예스24 중고 — 공식 API 제공 여부 확인 필요)</li>
+<li>전자책 구독 포함 여부(밀리의서재·리디셀렉트·크레마클럽·교보 sam) — 공개 검색 결과 링크 수준부터</li>
+<li>희망도서 신청 페이지 바로가기</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>대출 불가 → 대출 가능 전환 알림</li>
+<li>독서 기록(E38 서지 내보내기와 연결)</li>
+<li>대학 도서관(서울대·KAIST 등) 소장 조회 — 기관별 시스템 확인 필요</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>설치 → 지역·도서관 선택</li>
+<li>교보·예스24·알라딘 책 페이지 열기 → 박스: &quot;○○도서관 소장(대출 가능) / 알라딘 중고 있음 / 리디셀렉트 포함(확인 필요)&quot;</li>
+<li>도서관 링크 클릭 → 대출 예약, 또는 서점 링크 → 구매</li>
+</ol>
+<p><strong>의존 관계</strong>: 대출 알림은 대출 가능 여부 조회에 의존. 전자책 구독 표시는 각 구독 서비스 검색 방식 확인에 의존.</p>
+<h2 id="4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>과금: 기본 무료 + 프로 구독(월 1,900원 / 연 19,000원). 서점 제휴(알라딘 등의 제휴 프로그램 — 조건 확인 필요)는 사용자가 클릭한 링크에만, 공개 후 적용.</li>
+<li>비용 구조(월 추정): API 키를 숨기기 위한 프록시(Cloudflare Workers 무료~1만 원), 도메인, 결제대행 수수료 약 3~5%</li>
+<li>손익분기: 고정비 약 1.5만 원 ÷ 1,900원 ≈ <strong>유료 8명</strong></li>
+<li>1차 목표 월 50만 원: 500,000 ÷ 1,900 ≈ <strong>유료 264명</strong>. 가정: 설치 13,200명 × 전환 2%</li>
+<li>확장 목표 월 300만 원: 3,000,000 ÷ 1,900 ≈ <strong>유료 1,579명</strong>. 가정: 설치 79,000명 × 전환 2%, 또는 구독 1,000명 + 제휴 수익 월 100만 원 조합</li>
+<li>구독 단독으로 300만 원은 어렵다. 1차 목표는 구독, 확장 목표는 제휴 병행으로 본다.</li>
+</ul>
+<h2 id="5-유사-서비스-분석">5. 유사 서비스 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>형태</th>
+<th>가격</th>
+<th>강점</th>
+<th>약점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Library Extension (Quotidian)</td>
+<td>크롬·Firefox 확장(해외)</td>
+<td>무료(확인 필요)</td>
+<td>약 9만 명, 평점 4.9, 5,000개 이상 도서관</td>
+<td>한국 도서관·국내 서점 지원 설명 없음</td>
+</tr>
+<tr>
+<td>LibrarianBugi</td>
+<td>크롬 확장</td>
+<td>무료</td>
+<td>서점 책의 학교 도서관 소장 확인</td>
+<td>교보문고 + 한성대 도서관만, 마지막 업데이트 2023.8</td>
+</tr>
+<tr>
+<td>북프라이스(인터버드)</td>
+<td>iPhone 앱</td>
+<td>무료(확인 필요)</td>
+<td>알라딘·YES24·교보·인터파크·영풍 등 새책·중고 가격 비교, 바코드 검색</td>
+<td>PC 확장 없음, 도서관 정보 없음(확인 필요)</td>
+</tr>
+<tr>
+<td>알뜰독서</td>
+<td>iPhone 앱</td>
+<td>무료</td>
+<td>새책 가격, 알라딘·예스24 중고, 주변 공공도서관 소장·대출 가능(정보나루)</td>
+<td>PC 확장 없음, 전자책 정보 없음</td>
+</tr>
+<tr>
+<td>전자책 검색기(ebook-search.org)</td>
+<td>웹</td>
+<td>확인 필요</td>
+<td>전자책 가격, 공공도서관 대출 가능, 리디셀렉트 등 구독 포함 확인</td>
+<td>확장 아님(서점 페이지에서 바로 보이지 않음)</td>
+</tr>
+<tr>
+<td>서울대·KAIST 도서관 확장</td>
+<td>크롬 확장</td>
+<td>무료</td>
+<td>기관 원문 접속</td>
+<td>기관 구성원 전용, 서점 연동 없음</td>
+</tr>
+<tr>
+<td>Pages on Pages</td>
+<td>크롬 확장(해외)</td>
+<td>확인 필요</td>
+<td>도서 가격 비교</td>
+<td>해외 서점 중심</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>알뜰독서·북프라이스·전자책 검색기 등 개인·소규모 개발자의 결과물이 이어진다는 것은 수요가 있다는 신호지만, 모두 무료이고 앱·웹 형태다.</li>
+<li>PC 서점 페이지에서 &quot;도서관 소장&quot;을 바로 보여 주는 국내 확장은 확인되지 않았다(틈새).</li>
+</ul>
+<h3 id="크롬-웹스토어-직접-검색-보완-2026-12-01">크롬 웹스토어 직접 검색 보완 (2026-12-01)</h3>
+<p>검색어: 도서관 소장 / 교보문고 알라딘. 사용자 수는 스토어 표시값이고, &quot;미조회&quot;는 상세 페이지를 열지 않은 항목, &quot;표시 없음&quot;은 스토어에 수치가 없는 항목이다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>확장·서비스</th>
+<th>사용자 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NearbyBook(온라인 서점 도서의 근처 공공도서관 소장 확인)</td>
+<td>3</td>
+</tr>
+<tr>
+<td>BookReview Scouter(서점 간 평점 비교)</td>
+<td>미조회</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>판정 영향</strong>: 핵심 기능인 &quot;서점 페이지에서 도서관 소장 표시&quot;를 제공하는 확장이 있다.</li>
+<li><strong>새로 확인한 사실</strong>:
+<ul>
+<li>도서관 정보나루에 도서관별 소장 조회(bookExist) API가 있음을 확인했다(<a href="http://data4library.kr/apiUtilization" target="_blank" rel="noopener noreferrer">안내</a>). 상업 이용 조건은 이용약관을 열지 못해 여전히 확인 필요.</li>
+</ul>
+</li>
+</ul>
+<h2 id="6-차별화-포인트">6. 차별화 포인트</h2>
+<ol>
+<li><strong>서점 페이지 안에서 바로</strong>: 앱·웹으로 옮겨 다시 검색할 필요 없음.</li>
+<li><strong>살까·빌릴까·구독에 있나를 한 박스에</strong>: 가격 비교 단독 도구와 다르다.</li>
+<li>공공데이터(정보나루) 중심이라 서점 데이터 대량 수집이 필요 없다.</li>
+<li>도서관 여러 곳 + 상호대차 안내 같은 &quot;자주 빌리는 사람&quot;용 기능을 유료로.</li>
+</ol>
+<h2 id="7-법률-리스크">7. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거(법령·판례·약관·스토어 정책)</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>정보나루 API 이용 조건</td>
+<td>도서관 정보나루 Open API 이용약관(호출 한도·상업적 이용 조건 확인 필요)</td>
+<td>중</td>
+<td>유료 앱에서의 이용 가능 여부를 운영기관에 문의. 키는 프록시로 보호</td>
+</tr>
+<tr>
+<td>서점 가격 수집</td>
+<td>서버가 서점 가격을 대량 수집해 DB화하면 성과도용 쟁점(야놀자–여기어때 민사, 잡코리아–사람인 판결)</td>
+<td>중</td>
+<td>사용자가 연 페이지의 가격만 읽거나, 공식 Open API(알라딘 등 제공 여부 확인 필요)만 사용</td>
+</tr>
+<tr>
+<td>제휴 링크</td>
+<td>크롬 웹스토어 제휴 광고 정책, 공정위 추천·보증 심사지침</td>
+<td>중</td>
+<td>사용자 클릭 시에만, 스토어 등록 정보·UI에 제휴 공개, 링크 바꿔치기 금지</td>
+</tr>
+<tr>
+<td>전자책 구독 포함 표시 오류</td>
+<td>잘못된 정보로 인한 소비자 불만</td>
+<td>하</td>
+<td>&quot;확인용 링크&quot; 중심, 확정 표시는 공식 검색 결과가 있을 때만</td>
+</tr>
+<tr>
+<td>위치 정보</td>
+<td>지역 선택을 위치 권한으로 받으면 위치정보법 쟁점(확인 필요)</td>
+<td>하</td>
+<td>위치 권한 대신 지역·도서관 수동 선택</td>
+</tr>
+<tr>
+<td>Limited Use</td>
+<td>크롬 웹스토어 사용자 데이터 정책</td>
+<td>하</td>
+<td>도서 ISBN만 프록시로 전송, 브라우징 기록 미수집</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-사업화-가능성-평가">8. 사업화 가능성 평가</h2>
+<blockquote>
+<p>보완 조사 후 <strong>C로 하향</strong>. 아래 종합 B는 하향 전 판단이다.</p>
+</blockquote>
+<ul>
+<li>수요: 있음(유사 앱 다수, Library Extension 해외 성공).</li>
+<li>지불 의사: 낮음~중. 독자는 무료 기대가 강하다. 자주 빌리는 다독자·연구자는 소액 지불 가능성.</li>
+<li>유통 채널: 독서 커뮤니티, 도서관 이용자 카페, 대학생.</li>
+<li>경쟁: 틈새(확장 형태 국내 경쟁 거의 없음).</li>
+<li>플랫폼 의존: 정보나루 API 정책, 서점 페이지 구조.</li>
+<li><strong>종합: B</strong> — 경쟁 빈틈과 낮은 운영 부담은 좋다. 지불 의사가 약해 구독만으로 확장 목표는 어렵고, 제휴 수익 병행이 조건.</li>
+</ul>
+<h2 id="9-기술-구성">9. 기술 구성</h2>
+<ul>
+<li>Manifest V3. content script: 세 서점 상품 페이지에서 ISBN·가격 파싱, 박스 삽입.</li>
+<li>service worker: 프록시를 통해 정보나루 API 호출(키 은닉), 결과 캐시(<code>chrome.storage</code>, ISBN·도서관 단위).</li>
+<li>서버: Cloudflare Workers 프록시 + 라이선스 검증. 서점 데이터 저장 없음.</li>
+<li>결제: 토스페이먼츠 또는 Lemon Squeezy, 라이선스 키.</li>
+</ul>
+<h2 id="10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</h2>
+<ul>
+<li>장애 시 영향: 박스 일부가 비는 정도. 구매·대출에 직접 피해 없음.</li>
+<li>비동기 대응: 서점 셀렉터는 원격 설정으로 수정. API 장애는 &quot;도서관 홈페이지에서 확인&quot; 링크로 대체.</li>
+<li>락인: 내 도서관 설정, 대출 알림 목록, 읽고 싶은 책 목록(중).</li>
+</ul>
+<h2 id="11-중단-kill-기준">11. 중단(Kill) 기준</h2>
+<ul>
+<li>정보나루 API의 유료 서비스 이용이 불가하다는 답변</li>
+<li>설치 3,000명 이상에서 박스 클릭률(도서관·서점 링크) 10% 미만</li>
+<li>설치 5,000명 이상에서 프로 전환 1% 미만이고 제휴 수익도 고정비 미만</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://chromewebstore.google.com/detail/library-extension/chkgcmmjoejpekoegkedcpifgfhpjmec?hl=ko" target="_blank" rel="noopener noreferrer">Library Extension (Chrome 웹스토어)</a></li>
+<li><a href="https://addons.mozilla.org/ko/firefox/addon/libraryextension" target="_blank" rel="noopener noreferrer">Library Extension (Firefox)</a></li>
+<li><a href="https://chromewebstore.google.com/detail/librarianbugi/hpdlbpefdncfoagjhdgnlnnpfefgfgfl?hl=ko" target="_blank" rel="noopener noreferrer">LibrarianBugi</a></li>
+<li><a href="https://apps.apple.com/kr/app/id1606265960" target="_blank" rel="noopener noreferrer">북프라이스 (App Store)</a></li>
+<li><a href="https://apps.apple.com/kr/app/id6670601061" target="_blank" rel="noopener noreferrer">알뜰독서 (App Store)</a></li>
+<li><a href="https://news.hada.io/topic?id=26039" target="_blank" rel="noopener noreferrer">전자책 검색기 소개(GeekNews)</a></li>
+<li><a href="https://chrome.google.com/webstore/detail/pages-on-pages/pghlenkokfmgaomdedhndfmmphaokece" target="_blank" rel="noopener noreferrer">Pages on Pages</a></li>
+<li><a href="https://www.data4library.kr/apiUtilization" target="_blank" rel="noopener noreferrer">도서관 정보나루 API 활용 안내</a></li>
+<li><a href="https://raw.githubusercontent.com/NomaDamas/k-skill/main/docs/features/library-book-search.md" target="_blank" rel="noopener noreferrer">정보나루 API 기능 정리(k-skill 문서)</a></li>
+<li><a href="https://chrome.google.com/webstore/detail/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90-%EB%8F%84%EC%84%9C%EA%B4%80-%EA%B2%80%EC%83%89-%EC%A7%80%EC%9B%90-%ED%94%8C%EB%9F%AC%EA%B7%B8%EC%9D%B8/edefhmnlcmopdnkeofmojgnfpclehgmh" target="_blank" rel="noopener noreferrer">서울대학교 도서관 검색 지원 플러그인</a></li>
+<li><a href="https://chromewebstore.google.com/detail/kaist-remote-library-unof/bimcagjkamhahmalicmannddednjgnjf" target="_blank" rel="noopener noreferrer">KAIST Remote Library (unofficial)</a></li>
+<li><a href="https://byline.network/2019/04/26-48/" target="_blank" rel="noopener noreferrer">전자책 구독 4종 비교(바이라인네트워크)</a></li>
+<li><a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=98844" target="_blank" rel="noopener noreferrer">잡코리아–사람인 크롤링 판결(법률신문)</a></li>
+<li><a href="https://developer.chrome.com/blog/cws-policy-update-affiliate-ads-2025?hl=ko" target="_blank" rel="noopener noreferrer">크롬 웹스토어 제휴 광고 정책 업데이트</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="E12_스팀_게임_원화_가격_추적_한국어_지원_표시.html">← E12. 스팀 게임 원화 가격 추적·한국어 지원 표시</a><a class="next" href="E14_중고_시세_오버레이.html">E14. 중고 시세 오버레이 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

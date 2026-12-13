@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>129. 엄마표 영어 집중듣기·그림책 기록 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">2차 기획 100선 (101~200)</a> <span>/</span> <strong>129</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="129-엄마표-영어-집중듣기-그림책-기록">129. 엄마표 영어 집중듣기·그림책 기록</h1>
+<blockquote>
+<p>집에서 영어 그림책과 음원으로 아이와 영어를 익히는 엄마표 영어 가정이 집중듣기 시간·읽은 책·단계 진행을 기록하고, 단계별 추천 목록과 월간 리포트를 보는 앱.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>교육 B2C / 영어</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>초등 저학년 자녀와 엄마표 영어를 하는 학부모</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android 앱</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 2 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료(기본 기록) / 프로 월 3,900원 / 연 29,000원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 기획 (2026-11-24) — C · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>119(레슨 기록), 157(가정통신문), 095(한글 퍼즐)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>엄마표 영어는 집중듣기·흘려듣기·책 읽기 시간을 매일 기록하고, 읽은 책 목록과 레벨을 관리하는 것이 핵심 루틴이다. 종이 표, 카페 글, 엑셀로 기록하는 가정이 많다. 이미 기록 앱이 있으나 평점이 낮고 기능이 단순해 기록 외 분석·추천은 약하다.</p>
+<p><strong>왜 지금인가</strong>: 엄마표 영어 커뮤니티가 크고 영어 교육 열의가 높아 기록·단계 관리 도구에 지불 의사가 있을 수 있다. 다만 경쟁 앱이 이미 존재한다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 초등 저학년 자녀와 엄마표 영어를 하는 학부모(월 영어 교육비 지출 중)</li>
+<li>페르소나 A — 38세 엄마표 영어 3년차 '수정': 집중듣기 시간과 읽은 책을 엑셀에 기록</li>
+<li>페르소나 B — 34세 초보 엄마표 영어 '해인': 단계별로 어떤 책을 읽어야 하는지 정리가 필요</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>일일 활동 기록(집중듣기·흘려듣기·읽기 시간)과 읽은 책 목록(표지·레벨 메모)</li>
+<li>단계·시리즈별 진행률과 월간 리포트</li>
+<li>책 레벨 DB(사용자 입력 + 공개 레벨 정보 링크)</li>
+<li>연속 기록·목표 설정과 알림</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>음원 재생 연동(사용자 소유 음원)</li>
+<li>형제 프로필</li>
+<li>가족 공유 리포트</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>아이 프로필 등록</li>
+<li>매일 활동 시간 기록</li>
+<li>읽은 책 추가</li>
+<li>월간 리포트 확인</li>
+<li>다음 단계 책 목록 체크</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료: 기본 기록·1명</li>
+<li>프로 월 3,900원 / 연 29,000원: 리포트·추천·가족 공유</li>
+<li>손익분기 추정: 서버비 월 3만 원 기준 유료 8명</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>집듣로그 — 엄마표 영어 기록장(iOS)</td>
+<td>날짜별 활동 기록·통계·음원 재생. 무료·광고 포함, 앱스토어 평점 3.3점(평가 3개). 기록 중심이고 단계별 분석은 약해 보임</td>
+</tr>
+<tr>
+<td>육아·학습 기록 앱 일반</td>
+<td>엄마표 영어 특화 단계·책 레벨 구조가 없음(지식 기반)</td>
+</tr>
+<tr>
+<td>엑셀·종이 표·카페 글</td>
+<td>현재 방식</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>엄마표 영어 전용 기록 앱이 이미 존재 — 시장 신호이자 경쟁 신호(앱스토어 확인)</li>
+<li>기존 앱은 평가 수가 적어 시장이 아직 초기이거나 수요가 작을 수 있음(해석 주의)</li>
+<li>엄마표 영어 가구 수·지불 의사는 이번 조사에서 확인하지 못함 — 등급 C</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>기록 외에 '월간 리포트·단계별 진행·책 레벨 관리'를 더해 기록 앱과 차별화</li>
+<li>학부모 커뮤니티에서 쓰는 용어·루틴(집듣·흘듣)에 맞춘 UX</li>
+<li>가족 공유 리포트로 아빠·조부모와 공유</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>Android(Kotlin/Compose) + Room, 백업 Supabase</li>
+<li>알림: WorkManager</li>
+<li>결제: Google Play Billing</li>
+<li>보안: 아동 정보 최소(이름 대신 닉네임)</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>엄마표 영어 커뮤니티에서 기록표 템플릿 배포</td>
+<td>다운로드 500회</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~5주</td>
+<td>기록·책 목록·월간 리포트</td>
+<td>활성 사용자 200명</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>6~8주</td>
+<td>리포트·추천·가족 공유 유료화</td>
+<td>유료 전환 4%</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>9주~</td>
+<td>단계 추천·음원 연동</td>
+<td>유료 300명</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>경쟁 앱 선점·낮은 지불 의사</td>
+<td>차별 기능 검증 전에는 개발량 최소화, 커뮤니티 템플릿으로 수요 확인</td>
+</tr>
+<tr>
+<td>아동 개인정보</td>
+<td>닉네임·최소 수집</td>
+</tr>
+<tr>
+<td>음원 저작권</td>
+<td>음원은 사용자 소유 파일 재생만, 서버 저장·공유 없음</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>템플릿 다운로드가 500회 미만이거나 유료 전환 2% 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://apps.apple.com/kr/app/%EC%A7%91%EB%93%A3%EB%A1%9C%EA%B7%B8-%EC%97%84%EB%A7%88%ED%91%9C-%EC%98%81%EC%96%B4-%EA%B8%B0%EB%A1%9D%EC%9E%A5/id6477473887?l=ko" target="_blank" rel="noopener noreferrer">집듣로그 — 엄마표 영어 기록장(앱스토어)</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="128_연구실_공용_장비_예약_사용일지.html">← 128. 연구실 공용 장비 예약·사용일지</a><a class="next" href="130_앱_광고_인앱_수익_통합_장부.html">130. 앱 광고·인앱 수익 통합 장부 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

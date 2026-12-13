@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>077. 소매점 유통기한 임박 관리 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>077</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="077-소매점-유통기한-임박-관리">077. 소매점 유통기한 임박 관리</h1>
+<blockquote>
+<p>반찬가게·정육점·베이커리·무인 할인점처럼 유통기한이 짧은 매장이 바코드로 입고·유통기한을 기록하고, 임박 상품은 '마감 할인' 가격표와 당근·카카오 채널 홍보 이미지로 바꿔 폐기를 매출로 돌리는 도구.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>자영업자</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>편의점·반찬가게·소형 마트·카페</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android 앱</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●○○ <strong>3/5</strong> (개발 3 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>월 4,900원 / 56번 위생 기록과 번들 월 6,900원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>강화 후 유지 — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>56(위생 기록), 74(무인매장), 63</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>유통기한이 짧은 소형 매장은 폐기 손실이 이익을 직접 깎지만, 유통기한 관리는 수기로 하거나 하지 않는다. 소비자용 유통기한 앱은 많고, 해외에는 Beep(영국)처럼 소매점 폐기 추적 B2B 앱이 운영되지만 국내 소형 매장용 도구는 드물다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 반찬가게·정육점·베이커리·무인 아이스크림 할인점</li>
+<li>페르소나 — 반찬가게 사장 '경숙'(52): 하루 폐기 3~5만 원, 마감 할인 홍보를 못 함</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>바코드 스캔/수기 입력으로 입고·유통기한 등록</li>
+<li>임박(D-1·당일) 목록 + 알림</li>
+<li>마감 할인 가격표 출력·홍보 이미지(당근 비즈프로필·카카오 채널용)</li>
+<li>월 폐기 손실 리포트</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>56번 위생 기록과 번들</li>
+<li>74번 무인매장 점포 연동</li>
+<li>할인율별 판매 결과 기록</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>입고 시 스캔</li>
+<li>임박 알림</li>
+<li>마감 할인 가격표·이미지 생성</li>
+<li>폐기 수량 기록 → 월 리포트</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>월 4,900원</li>
+<li>56번 위생 기록과 번들 월 6,900원</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Beep (영국)</td>
+<td>소매점 유통기한·폐기 추적 앱 — 해외에서 B2B로 운영 중</td>
+</tr>
+<tr>
+<td>TimeForge, Cleverence</td>
+<td>슈퍼마켓 유통기한 관리 소프트웨어</td>
+</tr>
+<tr>
+<td>부탁해 유통기한, FreshKeeper, Pantry Check</td>
+<td>소비자용 유통기한 앱</td>
+</tr>
+<tr>
+<td>국내 유통기한 관리 스타트업(벤처스퀘어 보도)</td>
+<td>국내 관련 서비스 존재(재확인 필요)</td>
+</tr>
+<tr>
+<td>기타 대체재</td>
+<td>소비자용 유통기한 앱은 많지만 매장용 폐기 손실 리포트는 적음.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>유통기한 관리 앱은 소비자용이 다수(유통기한 달력 등). 매장용 폐기 손실 리포트는 틈.</li>
+<li>해외에서는 '소매점 폐기 손실 줄이기' B2B 앱이 운영 중 → 문제 정의는 검증됨.</li>
+<li>국내 소비자용 앱은 많지만 소형 매장용은 적음.</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>타겟을 '반찬가게·정육점·베이커리·무인 아이스크림 할인점'처럼 유통기한이 짧고 POS가 단순한 업종으로 좁힌다.</li>
+<li>임박 상품 '마감 할인' 문구·가격표를 자동 생성하고, 당근 비즈프로필/카카오 채널에 바로 올릴 이미지를 만든다(폐기 → 매출 전환).</li>
+<li>월 폐기 손실 리포트를 사장님에게 보여주는 것이 유료 전환 포인트.</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>Android: Kotlin + Jetpack Compose, Room(오프라인), FCM 푸시 — ML Kit 바코드, 오프라인 우선</li>
+<li>이미지: 템플릿 기반 생성(공유 시트로 당근·카톡 전송)</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>매장 5곳에 임박 목록·할인 이미지 수작업 제공</td>
+<td>3곳 지속</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~5주</td>
+<td>등록·알림·가격표·리포트</td>
+<td>매장 20곳</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>6주~</td>
+<td>구독·번들</td>
+<td>유료 15곳</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>입고 입력 부담</td>
+<td>주요 품목만 등록 유도</td>
+</tr>
+<tr>
+<td>당근 등 플랫폼 정책</td>
+<td>공유 시트로 사용자가 직접 게시</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>시범 5곳 중 2곳 미만 지속 시 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://apps.apple.com/kr/app/%EC%9C%A0%ED%86%B5%EA%B8%B0%ED%95%9C-%EB%8B%AC%EB%A0%A5/id6737801030?l=ko" target="_blank" rel="noopener noreferrer">유통기한 달력 앱</a></li>
+<li><a href="https://betterretailing.com/beep-waste-tracking-expiry-date-app-reduce-food-wastage-sustainability" target="_blank" rel="noopener noreferrer">Beep 유통기한 추적 앱</a></li>
+<li><a href="https://www.cleverence.com/amp/articles/use-cases/food-and-beverage-retail-cut-expired-waste-4736/" target="_blank" rel="noopener noreferrer">Cleverence 폐기 감소 사례</a></li>
+<li><a href="https://apps.apple.com/kr/app/%EB%B6%80%ED%83%81%ED%95%B4-%EC%9C%A0%ED%86%B5%EA%B8%B0%ED%95%9C/id6450455777" target="_blank" rel="noopener noreferrer">부탁해 유통기한</a></li>
+<li><a href="https://www.venturesquare.net/833749/" target="_blank" rel="noopener noreferrer">국내 관련 보도</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="076_노쇼_방지_예약_확인_예약금_링크.html">← 076. 노쇼 방지 예약 확인·예약금 링크</a><a class="next" href="078_팬_나눔_신청_추첨_현장_수령_관리.html">078. 팬 나눔 신청·추첨·현장 수령 관리 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

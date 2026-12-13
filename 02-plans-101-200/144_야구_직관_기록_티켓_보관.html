@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>144. 야구 직관 기록·티켓 보관 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">2차 기획 100선 (101~200)</a> <span>/</span> <strong>144</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="144-야구-직관-기록-티켓-보관">144. 야구 직관 기록·티켓 보관</h1>
+<blockquote>
+<p>KBO 직관 팬이 관람 경기(날짜·구장·좌석·동행·결과)를 기록하고 직관 승률·구장별 기록·티켓 사진을 모아 시즌 요약 카드로 공유하는 직관 일지 앱.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>스포츠 팬 B2C</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>KBO 직관을 시즌 5회 이상 하는 20~40대 야구 팬</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android 앱</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 2 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 시즌 기록 20경기 / 프로 월 2,900원 / 연 19,000원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 기획 (2026-11-24) — C · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>143(관극 기록), 060(팬 지출), 146(러닝 기록)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>직관 팬은 승패 징크스와 직관 승률을 자랑하며 티켓을 모으지만 기록은 SNS와 사진첩에 흩어진다. 2025년 KBO는 최초로 1,200만 관중을 돌파했고 321경기가 매진될 만큼 직관 열기가 높다. 직관 기록 앱은 이미 몇 가지 있으나 모바일 티켓화로 종이 티켓 수집이 줄어 디지털 기록 수요가 생겼다.</p>
+<p><strong>왜 지금인가</strong>: 관중이 사상 최초 1,200만 명을 넘었고 20·30대와 여성 팬 유입이 늘었다는 보도가 이어진다. 시즌 요약 카드는 SNS 공유 확산에 적합하다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 시즌 중 직관을 5회 이상 하는 KBO 팬</li>
+<li>페르소나 A — 31세 야구 팬 '민수': 직관 승률과 구장 기록을 엑셀로 관리</li>
+<li>페르소나 B — 27세 직장인 팬 '서윤': 모바일 티켓 캡처가 사진첩에 쌓여 정리가 어려움</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>경기 기록(날짜·구장·좌석·동행·결과·한 줄 메모)과 티켓 사진</li>
+<li>직관 승률·구장별·월별 기록, 징크스 통계</li>
+<li>시즌 종료 요약 카드(공유 이미지)</li>
+<li>경기 일정은 사용자 입력 또는 공식 일정 링크 안내</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>동행 친구 기록·공유</li>
+<li>구장 먹거리·좌석 시야 메모</li>
+<li>다른 종목(KBL·K리그) 확장</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>경기 후 기록(1분)</li>
+<li>티켓 사진 첨부</li>
+<li>승률·통계 확인</li>
+<li>시즌 요약 카드 생성</li>
+<li>SNS 공유</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료: 시즌 20경기 기록</li>
+<li>프로 월 2,900원 / 연 19,000원: 무제한, 요약 카드 템플릿, 다년 통계</li>
+<li>손익분기 추정: 서버비 월 3만 원 기준 유료 12명</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>야구 직관 일지 앱(여러 종류)</td>
+<td>이미 존재(지식 기반, 앱 확인 필요). 기능 단순·구단별 쏠림이 있을 수 있음</td>
+</tr>
+<tr>
+<td>KBO 공식 앱·구단 앱</td>
+<td>일정·예매·응원 중심. 개인 직관 기록은 약함(지식 기반)</td>
+</tr>
+<tr>
+<td>SNS·사진첩</td>
+<td>현재 방식</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>2025 KBO 누적 관중 1,201만 9,267명(703경기 기준), 321경기 매진, 평균 1만 7,097명, 좌석 점유율 82.9%(뉴시스)</li>
+<li>7개 구단이 100만 관중을 넘겼고 한화는 홈 71경기 중 60회 매진(뉴시스)</li>
+<li>경쟁 직관 일지 앱이 있어 차별 요소 검증이 필수</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>기록 앱 중에서 '시즌 요약 카드 디자인과 통계'로 공유 가능한 결과물을 강조</li>
+<li>구단 로고·선수 이미지를 쓰지 않는 중립 디자인</li>
+<li>다른 종목으로 확장 가능한 구조</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>Android(Kotlin/Compose) + Room 오프라인</li>
+<li>공유 카드: 앱 내 이미지 생성</li>
+<li>결제: Google Play Billing</li>
+<li>보안: 개인 기록 로컬 우선</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>야구 커뮤니티에서 직관 기록표 템플릿 배포</td>
+<td>다운로드 500, 계속 사용 30명</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~4주</td>
+<td>기록·승률·요약 카드</td>
+<td>활성 200명</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>5~7주</td>
+<td>다년 통계·카드 템플릿 유료화</td>
+<td>유료 전환 3%</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>8주~</td>
+<td>다른 종목</td>
+<td>유료 400명</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>경쟁 앱·낮은 지불 의사</td>
+<td>차별 요약 카드 검증 후 착수, 개발량 최소</td>
+</tr>
+<tr>
+<td>구단 로고·선수 이미지 저작권·상표</td>
+<td>텍스트·중립 색상만 사용</td>
+</tr>
+<tr>
+<td>시즌성(비시즌 사용 감소)</td>
+<td>다른 종목·연간 회고로 보완</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>템플릿 다운로드가 500회 미만이거나 유료 전환 2% 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.newsis.com/view/NISX20250927_0003346770" target="_blank" rel="noopener noreferrer">뉴시스 — KBO 2025 최초 1,200만 관중 돌파</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="143_뮤지컬_연극_관극_기록_회전_캐스팅_캘린더.html">← 143. 뮤지컬·연극 관극 기록·회전 캐스팅 캘린더</a><a class="next" href="145_백패킹_캠핑_장비_무게_패킹_리스트.html">145. 백패킹·캠핑 장비 무게·패킹 리스트 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

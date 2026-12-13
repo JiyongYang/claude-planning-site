@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>091. 방탈출 미스터리 챕터형 퍼즐 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>091</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="091-방탈출-미스터리-챕터형-퍼즐">091. 방탈출 미스터리 챕터형 퍼즐</h1>
+<blockquote>
+<p>한옥·폐교·오래된 다방 같은 한국 공간을 배경으로 한 오리지널 미스터리 방탈출 퍼즐. 첫 챕터 무료, 챕터별 구매, 힌트는 무료(보상형 광고)로 평점을 지킨다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>게임 (인앱결제, Android/iOS)</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>추리·퍼즐 유저</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android/iOS (Unity)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●○○ <strong>3/5</strong> (개발 4 · 운영 1)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>챕터 1 무료 / 챕터 2,200원 / 전체 5,500원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>강화 후 유지(우선 검증 후보, 게임) — A · 우선 검증</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>64(퍼즐·내러티브 툴 공유), 67</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>방탈출·추리 퍼즐은 챕터 판매·프리미엄 모델이 여러 차례 성공한 장르다(Adventure Escape Mysteries 챕터 판매, The Room 시리즈, Mini Escapes 연속 출시, PC Escape Simulator 2 첫 주 15만 장). 광고 의존이 낮고 '추천 프리미엄 방탈출' 목록 노출이 유입원이 된다. 한국 공간을 무대로 한 오리지널 미스터리는 해외 퍼즐 팬에게 신선하다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 프리미엄 퍼즐을 사는 25~45세 국내·해외 유저</li>
+<li>페르소나 — 'Grace'(38, 미국): The Room 시리즈를 모두 구매한 퍼즐 팬</li>
+<li>페르소나 — '지훈'(30): 오프라인 방탈출 카페 마니아</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>챕터 1~3(각 40~60분), 퍼즐 30종</li>
+<li>상호작용 오브젝트(서랍·자물쇠·한지 등) + 단계형 힌트</li>
+<li>한국어·영어</li>
+<li>챕터 1 무료</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>챕터 4~6 DLC</li>
+<li>오프라인 방탈출 카페 협업 테마</li>
+<li>64번 괴담 VN과 세계관 연결</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>챕터 1 무료 플레이</li>
+<li>힌트(보상형 광고 또는 무료 대기)</li>
+<li>챕터 2~3 구매</li>
+<li>시즌 완결 후 DLC</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>챕터 1 무료</li>
+<li>챕터 2,200원 / 전체 5,500원</li>
+<li>광고는 힌트 보상형만</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adventure Escape Mysteries (Haiku Games)</td>
+<td>챕터별 구매형 방탈출 시리즈 — 챕터 판매 모델 검증 사례</td>
+</tr>
+<tr>
+<td>The Room 시리즈</td>
+<td>프리미엄 방탈출 대표작</td>
+</tr>
+<tr>
+<td>Mini Escapes 시리즈, Aurora Hills (챕터 2 출시)</td>
+<td>인디 방탈출이 챕터 단위로 계속 출시</td>
+</tr>
+<tr>
+<td>Escape Simulator 2</td>
+<td>PC 방탈출 첫 주 15만 장 판매</td>
+</tr>
+<tr>
+<td>Mystery Box: Escape The Room</td>
+<td>미니 퍼즐 박스형</td>
+</tr>
+<tr>
+<td>기타 대체재</td>
+<td>방탈출류 모바일 게임 존재. 한국 배경 오리지널 스토리.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>방탈출/추리 퍼즐 모바일 게임 존재. 챕터 판매형 프리미엄 모델 가능.</li>
+<li>방탈출/추리 퍼즐은 '챕터 판매·프리미엄' 모델이 여러 차례 성공한 장르 → 1인 개발 수익 구조에 적합.</li>
+<li>광고 의존이 낮고 리뷰·추천 목록(best premium escape games) 노출이 유입원.</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>한국 배경(한옥, 폐교, 오래된 다방 등) 오리지널 미스터리로 해외 퍼즐 팬에게 신선함을 준다.</li>
+<li>퍼즐 제작 툴(상호작용 오브젝트 에디터)을 먼저 만들어 챕터 생산 속도를 높인다(볼륨 관리).</li>
+<li>첫 챕터 무료 → 챕터별 2,200원 또는 전체 5,500원, 힌트는 무료(광고 시청)로 해서 평점을 지킨다.</li>
+<li>우선 검증 후보(게임) — 첫 챕터 데모로 스토어 평점과 전환율을 측정한다.</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>게임 엔진: Unity 2D/URP(C#), 결제: Unity IAP(Google Play Billing·StoreKit), 분석: Firebase Analytics</li>
+<li>퍼즐 툴: 상호작용 오브젝트 에디터(문·자물쇠·조합 규칙 데이터화)로 챕터 생산 속도 확보</li>
+<li>3D 대신 2.5D 고정 시점(아트 제작량 절감)</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~4주</td>
+<td>챕터 1 웹/모바일 데모</td>
+<td>스토어 평점 4.3 이상·완주율 50%</td>
+</tr>
+<tr>
+<td>출시</td>
+<td>5~14주</td>
+<td>챕터 1~3</td>
+<td>챕터 2 구매 전환 8%</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>15주~</td>
+<td>DLC·영어권 마케팅</td>
+<td>월 매출 300만 원</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>퍼즐 설계 노동량</td>
+<td>오브젝트 에디터 + 퍼즐 유형 재조합</td>
+</tr>
+<tr>
+<td>너무 어렵거나 쉬움</td>
+<td>단계형 힌트 + 플레이테스트 이탈 지점 분석</td>
+</tr>
+<tr>
+<td>유입 채널</td>
+<td>퍼즐 리뷰 매체·레딧 r/EscapeRoomGames 등</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>데모 평점 낮으면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.pocketgamer.biz/mobile-gaming-iap-dipped-2-as-ad-spend-climbed-in-h1-2026/" target="_blank" rel="noopener noreferrer">2026 H1 모바일 게임 IAP -2%, 광고비 증가</a></li>
+<li><a href="https://www.invenglobal.com/articles/27606/japan-mobile-game-revenue-surpasses-10-billion-in-2026-more-than-double-south-koreas" target="_blank" rel="noopener noreferrer">일본 모바일 게임 매출, 한국의 2배 이상</a></li>
+<li><a href="https://appgoblin.info/apps/1419796608" target="_blank" rel="noopener noreferrer">Adventure Escape Mysteries</a></li>
+<li><a href="https://www.pulse.bot/gaming/news/point-and-click-escape-mystery-aurora-hills-chapter-2-is-now-out-6259388f-1db4-4bf7-8f01-68fab62819cf/" target="_blank" rel="noopener noreferrer">Aurora Hills 챕터 2</a></li>
+<li><a href="https://www.pocketgamer.com/mini-escapes-the-below/" target="_blank" rel="noopener noreferrer">Mini Escapes</a></li>
+<li><a href="https://worthplaying.com/article/2025/11/3/news/148115-escape-simulator-2-sells-150k-copies-in-its-first-week-launches-5k-build-a-room-competition" target="_blank" rel="noopener noreferrer">Escape Simulator 2 판매</a></li>
+<li><a href="https://www.appspy.com/features/the-best-premium-room-escape-mobile-games-for-ios/" target="_blank" rel="noopener noreferrer">프리미엄 방탈출 게임 목록</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="090_웹툰_팀_어시스턴트_작업_분배_컷_단가_정산.html">← 090. 웹툰 팀 어시스턴트 작업 분배·컷 단가 정산</a><a class="next" href="092_뷰티샵_전자_동의서_시술_후_주의사항_안내.html">092. 뷰티샵 전자 동의서·시술 후 주의사항 안내 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

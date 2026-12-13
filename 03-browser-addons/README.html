@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>브라우저 애드온 기획 50개 — 종합 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">브라우저 애드온 50선</a> <span>/</span> <strong>브라우저 애드온 기획 50개 — 종합</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#0-보완-조사로-바뀐-것-먼저-읽기">0. 보완 조사로 바뀐 것 (먼저 읽기)</a></li><li><a href="#1-전체-목록">1. 전체 목록</a></li><li><a href="#2-추천-우선순위">2. 추천 우선순위</a></li><li><a href="#3-락인-중심-묶음">3. 락인 중심 묶음</a></li><li><a href="#4-확인된-공통-사실">4. 확인된 공통 사실</a></li><li><a href="#5-공통-설계-원칙">5. 공통 설계 원칙</a></li><li><a href="#6-확인하지-못한-것과-한계">6. 확인하지 못한 것과 한계</a></li></ol></aside><article class="md"><h1 id="브라우저-애드온-기획-50개-종합">브라우저 애드온 기획 50개 — 종합</h1>
+<p>작성일 2026-11-30 · 보완 2026-12-01 · 대상: 1인 직장인 개발자 · 형태: 크롬 확장(Chrome·Edge·Whale)</p>
+<p>평가 기준은 기존 기획서와 같습니다. 지속 CS가 큰 것은 낮게, 버그가 나도 비동기로 고칠 수 있는 구조와 락인이 있는 구조는 높게 봤습니다. 방송 관련 도구는 제외했습니다. 우선순위는 날짜가 아니라 범위(필수/추가/나중)와 의존 관계로만 표현합니다.</p>
+<h2 id="0-보완-조사로-바뀐-것-먼저-읽기">0. 보완 조사로 바뀐 것 (먼저 읽기)</h2>
+<p>첫 판은 일반 웹 검색으로 경쟁을 조사했고, <strong>크롬 웹스토어를 직접 검색하지 않았습니다.</strong> 보완 조사에서 50개 전부를 웹스토어에서 직접 검색하자 놓친 직접 경쟁자가 많이 나왔습니다.</p>
+<ul>
+<li><strong>사업화 판정: A 0 · B 14(그중 조건부 8) · C 36.</strong> 첫 판(B 23 · C 27)에서 9개를 C로 내렸습니다: E04, E06, E13, E15, E22, E24, E25, E27, E38.</li>
+<li>첫 판의 추천 1~5순위(E24, E27, E36, E25, E38) 중 <strong>E36만 남았습니다.</strong> 대표 기획이던 E04도 내려갔습니다.</li>
+<li><strong>가장 중요한 발견은 &quot;기능의 빈자리는 거의 없고, 만들어도 사용자가 모이지 않는다&quot;는 것입니다.</strong> 제가 골라 상세 페이지를 연 경쟁 확장 62개 중 사용자 수가 표시된 53개 가운데 35개가 50명 이하였고, 62개 중 44개가 2026년 9~11월에 업데이트됐습니다. 만들기는 쉽고 유통이 어려운 시장입니다. 사용자가 적은 것이 수요 부족 때문인지 나온 지 얼마 안 되었기 때문인지는 구분하지 못했습니다.</li>
+<li>사용자가 1천 명을 넘은 것은 AiPrice(1만), 리펀디(1만, 캐시백), Kimchi Reader(3천, 유료), 쿠팡 결제내역 추출(2천), TonyCartoni(1천) 정도입니다. 이 밖에 첫 조사에서 본 셀러 도구(아이템스카우트·셀록홈즈)는 웹 서비스에 딸린 확장입니다.</li>
+</ul>
+<h2 id="1-전체-목록">1. 전체 목록</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>기획</th>
+<th>경쟁</th>
+<th>핵심 경쟁자</th>
+<th>법적</th>
+<th>사업화</th>
+<th>CS</th>
+<th>락인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="E01_%EC%BF%A0%ED%8C%A1_%EA%B0%80%EA%B2%A9_%ED%9E%88%EC%8A%A4%ED%86%A0%EB%A6%AC_%EC%B5%9C%EC%A0%80%EA%B0%80_%EC%95%8C%EB%A6%BC.html">E01</a></td>
+<td>쿠팡 가격 히스토리·최저가 알림</td>
+<td>포화</td>
+<td>폴센트(앱), AliPrice 쿠팡 쇼핑 도우미, 특가요정·똑소</td>
+<td>중</td>
+<td>C</td>
+<td>중</td>
+<td>중</td>
+</tr>
+<tr>
+<td><a href="E02_%EC%95%8C%EB%A6%AC%EC%9D%B5%EC%8A%A4%ED%94%84%EB%A0%88%EC%8A%A4_%EA%B0%80%EA%B2%A9_%EC%B6%94%EC%A0%81_%EA%B0%80%EC%A7%9C_%ED%95%A0%EC%9D%B8_%ED%8C%90%EB%B3%84.html">E02</a></td>
+<td>알리익스프레스 가격 추적·가짜 할인 판별</td>
+<td>포화</td>
+<td>AliHelper, AliPrice, AliTrusts</td>
+<td>중</td>
+<td>C</td>
+<td>중</td>
+<td>중</td>
+</tr>
+<tr>
+<td><a href="E03_%ED%83%80%EC%98%A4%EB%B0%94%EC%98%A4_1688_%EA%B0%80%EA%B2%A9_%EC%B6%94%EC%A0%81_%EA%B5%AC%EB%A7%A4%EB%8C%80%ED%96%89_%EC%B4%9D%EB%B9%84%EC%9A%A9.html">E03</a></td>
+<td>타오바오·1688 가격 추적·구매대행 총비용</td>
+<td>틈새</td>
+<td>쓩패스, 리펀디, AiPrice 1688</td>
+<td>중</td>
+<td>B 조건부</td>
+<td>중</td>
+<td>중</td>
+</tr>
+<tr>
+<td><a href="E04_%ED%86%B5%ED%95%A9_%EC%9C%84%EC%8B%9C%EB%A6%AC%EC%8A%A4%ED%8A%B8_%EC%B5%9C%EC%A0%80%EA%B0%80_%ED%8A%B8%EB%9E%98%EC%BB%A4.html">E04</a></td>
+<td>통합 위시리스트 최저가 트래커</td>
+<td>포화</td>
+<td>AlarmBot, TonyCartoni, AiPrice 네이버 가격추적기, Dropy</td>
+<td>중</td>
+<td>C (B에서 하향)</td>
+<td>중</td>
+<td><strong>강</strong></td>
+</tr>
+<tr>
+<td><a href="E05_%EB%8F%99%EC%9D%BC%EC%83%81%ED%92%88_%ED%81%AC%EB%A1%9C%EC%8A%A4%EB%A7%88%EC%BC%93_%EC%B0%BE%EA%B8%B0.html">E05</a></td>
+<td>동일상품 크로스마켓 찾기</td>
+<td>포화</td>
+<td>Google Lens(크롬 내장), AliPrice 이미지 검색</td>
+<td>중</td>
+<td>C</td>
+<td>중</td>
+<td>약</td>
+</tr>
+<tr>
+<td><a href="E06_%ED%95%B4%EC%99%B8%EC%A7%81%EA%B5%AC_%EC%8B%A4%EA%B5%AC%EB%A7%A4%EA%B0%80_%EA%B4%80%EB%B6%80%EA%B0%80%EC%84%B8_%EA%B3%84%EC%82%B0%EA%B8%B0.html">E06</a></td>
+<td>해외직구 실구매가·관부가세 계산기</td>
+<td>경쟁</td>
+<td>직구렌즈, 직구계산기, 쓩패스</td>
+<td>중</td>
+<td>C (B에서 하향)</td>
+<td>중</td>
+<td>중</td>
+</tr>
+<tr>
+<td><a href="E07_%EC%BF%A0%ED%8C%A1_%EA%B2%80%EC%83%89_%EA%B2%B0%EA%B3%BC_%EC%A0%95%EB%A6%AC_%ED%95%84%ED%84%B0.html">E07</a></td>
+<td>쿠팡 검색 결과 정리 필터</td>
+<td>공백</td>
+<td>쿠팡 자체 필터, 범용 광고 차단기</td>
+<td>하~중</td>
+<td><strong>B</strong></td>
+<td>중</td>
+<td>약~중</td>
+</tr>
+<tr>
+<td><a href="E08_%EC%9E%A5%EB%B3%B4%EA%B8%B0_%EB%8B%A8%EC%9C%84%EA%B0%80%EA%B2%A9_%EB%B9%84%EA%B5%90.html">E08</a></td>
+<td>장보기 단위가격 비교</td>
+<td>경쟁</td>
+<td>쿠팡·네이버 의무 단위가격 표시, 참가격</td>
+<td>중</td>
+<td>C</td>
+<td>중</td>
+<td>중</td>
+</tr>
+<tr>
+<td><a href="E09_%EA%B2%B0%EC%A0%9C_%EB%8B%A8%EA%B3%84_%ED%95%A0%EC%9D%B8_%EC%B5%9C%EC%A0%81%ED%99%94.html">E09</a></td>
+<td>결제 단계 할인 최적화</td>
+<td>경쟁</td>
+<td>뱅크샐러드, 토스, Kudos(해외)</td>
+<td>중~상</td>
+<td>C</td>
+<td>상</td>
+<td>중</td>
+</tr>
+<tr>
+<td><a href="E10_%EC%87%BC%ED%95%91_%EB%A6%AC%EB%B7%B0_%EC%8B%A0%EB%A2%B0%EB%8F%84_%EB%B6%84%EC%84%9D.html">E10</a></td>
+<td>쇼핑 리뷰 신뢰도 분석</td>
+<td>경쟁</td>
+<td>JJINPANG, 쿠팡·네이버 AI 리뷰 요약</td>
+<td>상</td>
+<td>C</td>
+<td>상</td>
+<td>약</td>
+</tr>
+<tr>
+<td><a href="E11_%ED%8C%A8%EC%85%98%EB%AA%B0_%EC%9E%AC%EC%9E%85%EA%B3%A0_%EC%84%B8%EC%9D%BC_%EC%95%8C%EB%A6%BC.html">E11</a></td>
+<td>패션몰 재입고·세일 알림</td>
+<td>경쟁</td>
+<td>AlarmBot·Dropy(범용 재입고), 무신사·29CM 자체 알림</td>
+<td>중</td>
+<td>B 조건부</td>
+<td>중</td>
+<td>중</td>
+</tr>
+<tr>
+<td><a href="E12_%EC%8A%A4%ED%8C%80_%EA%B2%8C%EC%9E%84_%EC%9B%90%ED%99%94_%EA%B0%80%EA%B2%A9_%EC%B6%94%EC%A0%81_%ED%95%9C%EA%B5%AD%EC%96%B4_%EC%A7%80%EC%9B%90_%ED%91%9C%EC%8B%9C.html">E12</a></td>
+<td>스팀 원화 가격 추적·한국어 지원 표시</td>
+<td>포화</td>
+<td>Augmented Steam, SteamDB, KOSTEAM</td>
+<td>중</td>
+<td>C</td>
+<td>하</td>
+<td>약</td>
+</tr>
+<tr>
+<td><a href="E13_%EC%98%A8%EB%9D%BC%EC%9D%B8_%EC%84%9C%EC%A0%90_%EA%B0%80%EA%B2%A9_%EB%B9%84%EA%B5%90_%EB%8F%84%EC%84%9C%EA%B4%80_%EC%86%8C%EC%9E%A5_%ED%91%9C%EC%8B%9C.html">E13</a></td>
+<td>온라인 서점 가격 비교·도서관 소장 표시</td>
+<td>경쟁</td>
+<td>NearbyBook, Library Extension</td>
+<td>중</td>
+<td>C (B에서 하향)</td>
+<td>하</td>
+<td>중</td>
+</tr>
+<tr>
+<td><a href="E14_%EC%A4%91%EA%B3%A0_%EC%8B%9C%EC%84%B8_%EC%98%A4%EB%B2%84%EB%A0%88%EC%9D%B4.html">E14</a></td>
+<td>중고 시세 오버레이</td>
+<td>틈새</td>
+<td>플리렌즈, 중고미</td>
+<td>상</td>
+<td>C</td>
+<td>상</td>
+<td>약</td>
+</tr>
+<tr>
+<td><a href="E15_%EC%87%BC%ED%95%91_%EC%A3%BC%EB%AC%B8%EB%82%B4%EC%97%AD_%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0_%EC%A7%80%EC%B6%9C_%EB%B6%84%EC%84%9D.html">E15</a></td>
+<td>쇼핑 주문내역 내보내기·지출 분석</td>
+<td>포화</td>
+<td>쿠팡 결제내역 추출, 쿠팡 가계부, eolma exporter</td>
+<td>중</td>
+<td>C (B에서 하향)</td>
+<td>중</td>
+<td>중</td>
+</tr>
+<tr>
+<td><a href="E16_%EC%87%BC%ED%95%91_%EB%8B%A4%ED%81%AC%ED%8C%A8%ED%84%B4_%EA%B2%BD%EA%B3%A0.html">E16</a></td>
+<td>쇼핑 다크패턴 경고</td>
+<td>틈새</td>
+<td>다크패턴 탐지기(한국어), Donna</td>
+<td>중</td>
+<td><strong>B</strong></td>
+<td>중</td>
+<td>중</td>
+</tr>
+<tr>
+<td><a href="E17_%ED%95%B4%EC%99%B8_%EC%87%BC%ED%95%91%EB%AA%B0_%EB%B0%B0%EB%8C%80%EC%A7%80_%EC%9E%90%EB%8F%99_%EC%9E%85%EB%A0%A5_%ED%95%9C%EA%B5%AD_%EB%B0%B0%EC%86%A1_%EA%B0%80%EB%8A%A5_%EC%97%AC%EB%B6%80.html">E17</a></td>
+<td>배대지 자동 입력·한국 배송 가능 여부</td>
+<td>틈새</td>
+<td>크롬 자동 채우기, 셀록홈즈</td>
+<td>중</td>
+<td>C</td>
+<td>중</td>
+<td>중</td>
+</tr>
+<tr>
+<td><a href="E18_1688_%ED%83%80%EC%98%A4%EB%B0%94%EC%98%A4_%EC%86%8C%EC%8B%B1_%EB%A7%88%EC%A7%84_%EA%B3%84%EC%82%B0%EA%B8%B0.html">E18</a></td>
+<td>1688·타오바오 소싱 마진 계산기</td>
+<td>경쟁</td>
+<td>아이템스카우트, 1688 직접구매 솔루션, 쿠플러스</td>
+<td>하</td>
+<td>C</td>
+<td>중</td>
+<td>중</td>
+</tr>
+<tr>
+<td><a href="E19_%EC%BF%A0%ED%8C%A1_%EA%B2%BD%EC%9F%81%EC%83%81%ED%92%88_%EB%AA%A8%EB%8B%88%ED%84%B0_%EC%85%80%EB%9F%AC%EC%9A%A9.html">E19</a></td>
+<td>쿠팡 경쟁상품 모니터(셀러용)</td>
+<td>경쟁</td>
+<td>셀록홈즈, 쿠플러스, 헬프스토어</td>
+<td>상</td>
+<td>C</td>
+<td>상</td>
+<td>강</td>
+</tr>
+<tr>
+<td><a href="E20_%EB%84%A4%EC%9D%B4%EB%B2%84_%EC%87%BC%ED%95%91_%EA%B2%80%EC%83%89_%EB%B6%84%EC%84%9D_%EC%98%A4%EB%B2%84%EB%A0%88%EC%9D%B4.html">E20</a></td>
+<td>네이버 쇼핑 검색 분석 오버레이</td>
+<td>포화</td>
+<td>아이템스카우트, 셀록홈즈, 판다랭크</td>
+<td>중</td>
+<td>C</td>
+<td>중</td>
+<td>약</td>
+</tr>
+<tr>
+<td><a href="E21_%EC%83%81%EC%84%B8%ED%8E%98%EC%9D%B4%EC%A7%80_%EC%9D%B4%EB%AF%B8%EC%A7%80_%EC%9D%BC%EA%B4%84_%EC%A0%80%EC%9E%A5_%EC%A4%91%EA%B5%AD%EC%96%B4_%EC%9D%B4%EB%AF%B8%EC%A7%80_%EB%B2%88%EC%97%AD.html">E21</a></td>
+<td>상세페이지 이미지 저장·중국어 이미지 번역</td>
+<td>경쟁</td>
+<td>불사자, Product Image Downloader, SmartSellUp</td>
+<td>중</td>
+<td>B 조건부</td>
+<td>중</td>
+<td>중</td>
+</tr>
+<tr>
+<td><a href="E22_%EA%B2%BD%EC%9F%81_%EC%83%81%ED%92%88_%EB%A6%AC%EB%B7%B0_%EC%88%98%EC%A7%91_%EB%B6%88%EB%A7%8C_%EC%9A%94%EC%95%BD_%EC%85%80%EB%9F%AC%EC%9A%A9.html">E22</a></td>
+<td>경쟁 상품 리뷰 불만 요약(셀러용)</td>
+<td>포화</td>
+<td>리뷰렌즈, Coupang Review AI, 이커머스 AI 솔루션</td>
+<td>중</td>
+<td>C (B에서 하향)</td>
+<td>중</td>
+<td>중</td>
+</tr>
+<tr>
+<td><a href="E23_%EB%84%A4%EC%9D%B4%EB%B2%84_%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4_%EC%88%9C%EC%9C%84_%EB%A6%AC%EB%B7%B0_%EB%AA%A8%EB%8B%88%ED%84%B0.html">E23</a></td>
+<td>네이버 플레이스 순위·리뷰 모니터</td>
+<td>포화</td>
+<td>플레이스피드, 하이랭크</td>
+<td>상</td>
+<td>C</td>
+<td>중</td>
+<td>중</td>
+</tr>
+<tr>
+<td><a href="E24_%EB%82%98%EB%9D%BC%EC%9E%A5%ED%84%B0_%EC%9E%85%EC%B0%B0_%EA%B3%B5%EA%B3%A0_%ED%95%84%ED%84%B0_%EC%95%8C%EB%A6%BC.html">E24</a></td>
+<td>나라장터 입찰 공고 필터·알림</td>
+<td>포화</td>
+<td>BidEasy, MyBidWise, 오픈보조금</td>
+<td><strong>하</strong></td>
+<td>C (B에서 하향)</td>
+<td><strong>하</strong></td>
+<td>중</td>
+</tr>
+<tr>
+<td><a href="E25_%EC%A0%95%EB%B6%80_%EC%A7%80%EC%9B%90%EC%82%AC%EC%97%85_%EA%B3%B5%EA%B3%A0_%EB%A7%9E%EC%B6%A4_%ED%95%84%ED%84%B0.html">E25</a></td>
+<td>정부 지원사업 공고 맞춤 필터</td>
+<td>경쟁</td>
+<td>지원금·공고 핵심 요약기, 지원비서, MyBidWise</td>
+<td><strong>하</strong></td>
+<td>C (B에서 하향)</td>
+<td><strong>하</strong></td>
+<td>중</td>
+</tr>
+<tr>
+<td><a href="E26_B2B_%EC%98%81%EC%97%85_%EA%B8%B0%EC%97%85%EC%A0%95%EB%B3%B4_%EC%98%A4%EB%B2%84%EB%A0%88%EC%9D%B4.html">E26</a></td>
+<td>B2B 영업 기업정보 오버레이</td>
+<td>경쟁</td>
+<td>마음데이타, Apollo.io</td>
+<td>중</td>
+<td>B 조건부</td>
+<td>중</td>
+<td>중</td>
+</tr>
+<tr>
+<td><a href="E27_%EC%85%80%EB%9F%AC_%EB%AC%B8%EC%9D%98_%EB%8B%B5%EB%B3%80_%ED%85%9C%ED%94%8C%EB%A6%BF.html">E27</a></td>
+<td>셀러 문의 답변 템플릿</td>
+<td>포화</td>
+<td>리뷰답글 AI, 답댕이, 답장고</td>
+<td><strong>하</strong></td>
+<td>C (B에서 하향)</td>
+<td><strong>하</strong></td>
+<td>중~강</td>
+</tr>
+<tr>
+<td><a href="E28_%EC%B1%84%EC%9A%A9%EA%B3%B5%EA%B3%A0_%ED%9A%8C%EC%82%AC%EC%A0%95%EB%B3%B4_%EC%98%A4%EB%B2%84%EB%A0%88%EC%9D%B4.html">E28</a></td>
+<td>채용공고 회사정보 오버레이</td>
+<td>포화</td>
+<td>블라인드, 잡플래닛 평점 확인기</td>
+<td>중</td>
+<td>C</td>
+<td>중</td>
+<td>약</td>
+</tr>
+<tr>
+<td><a href="E29_%EB%84%A4%EC%9D%B4%EB%B2%84_%EB%B6%80%EB%8F%99%EC%82%B0_%EB%A7%A4%EB%AC%BC_%EC%98%A4%EB%B2%84%EB%A0%88%EC%9D%B4.html">E29</a></td>
+<td>네이버 부동산 매물 오버레이</td>
+<td>경쟁</td>
+<td>중개라이프, 부동산레이더, 호갱노노</td>
+<td>중</td>
+<td>B 조건부</td>
+<td>중</td>
+<td>약</td>
+</tr>
+<tr>
+<td><a href="E30_%EC%A0%84%EC%84%B8_%EC%9C%84%ED%97%98_%EC%B2%B4%ED%81%AC.html">E30</a></td>
+<td>전세 위험 체크</td>
+<td>경쟁</td>
+<td>호갱노노, HUG 등 공공 서비스</td>
+<td>상</td>
+<td>C</td>
+<td>상</td>
+<td>약</td>
+</tr>
+<tr>
+<td><a href="E31_%EC%A4%91%EA%B3%A0%EC%B0%A8_%EB%A7%A4%EB%AC%BC_%EC%8B%9C%EC%84%B8_%EC%9D%B4%EB%A0%A5_%EC%98%A4%EB%B2%84%EB%A0%88%EC%9D%B4.html">E31</a></td>
+<td>중고차 매물 시세·이력 오버레이</td>
+<td>경쟁</td>
+<td>AutoVerdict, 중고차 시세 조회, 엔카 자체 시세</td>
+<td>중</td>
+<td>B 조건부</td>
+<td>중</td>
+<td>약</td>
+</tr>
+<tr>
+<td><a href="E32_LCC_%ED%95%AD%EA%B3%B5_%ED%8A%B9%EA%B0%80_%EA%B0%80%EA%B2%A9_%EC%B6%94%EC%A0%81.html">E32</a></td>
+<td>LCC 항공 특가·가격 추적</td>
+<td>포화</td>
+<td>구글 항공편, 스카이스캐너</td>
+<td>상</td>
+<td>C</td>
+<td>중</td>
+<td>약</td>
+</tr>
+<tr>
+<td><a href="E33_%EC%A3%BC%EC%8B%9D_%EA%B3%B5%EC%8B%9C_%EC%9A%94%EC%95%BD.html">E33</a></td>
+<td>주식 공시 요약</td>
+<td>경쟁</td>
+<td>토스증권 AI 시그널(웹스토어에는 DART 확장 없음)</td>
+<td>중</td>
+<td><strong>B</strong></td>
+<td>중</td>
+<td>중</td>
+</tr>
+<tr>
+<td><a href="E34_%EC%88%99%EB%B0%95_%EC%98%88%EC%95%BD_%EC%B5%9C%EC%A0%80%EA%B0%80_%EB%B9%84%EA%B5%90.html">E34</a></td>
+<td>숙박 예약 최저가 비교</td>
+<td>포화</td>
+<td>호텔스컴바인, 트리바고, 네이버 호텔</td>
+<td>상</td>
+<td>C</td>
+<td>중</td>
+<td>약</td>
+</tr>
+<tr>
+<td><a href="E35_%ED%95%9C%EA%B5%AD%EC%96%B4_%EB%A7%9E%EC%B6%A4%EB%B2%95_%EB%9D%84%EC%96%B4%EC%93%B0%EA%B8%B0_%EA%B2%80%EC%82%AC.html">E35</a></td>
+<td>한국어 맞춤법·띄어쓰기 검사</td>
+<td>포화</td>
+<td>Grammarly(한국어 무료), 바른한글</td>
+<td>상</td>
+<td>C</td>
+<td>중</td>
+<td>약</td>
+</tr>
+<tr>
+<td><a href="E36_%EB%B2%95%EB%A0%B9_%EC%A1%B0%EB%AC%B8_%EC%9E%90%EB%8F%99_%EB%A7%81%ED%81%AC_%ED%88%B4%ED%8C%81.html">E36</a></td>
+<td>법령 조문 자동 링크·툴팁</td>
+<td>틈새</td>
+<td>즉시로(Windows), 국가법령정보센터 Vanced(law.go.kr 전용)</td>
+<td><strong>하</strong></td>
+<td><strong>B</strong></td>
+<td><strong>하</strong></td>
+<td>중</td>
+</tr>
+<tr>
+<td><a href="E37_%ED%95%9C%EA%B5%AD%EC%96%B4_%EB%B9%84%EC%A6%88%EB%8B%88%EC%8A%A4_%EC%9D%B4%EB%A9%94%EC%9D%BC_%EB%A9%94%EC%8B%A0%EC%A0%80_%ED%86%A4_%EB%8B%A4%EB%93%AC%EA%B8%B0.html">E37</a></td>
+<td>비즈니스 이메일·메신저 톤 다듬기</td>
+<td>경쟁</td>
+<td>정중한 문장 도우미, 네이버웍스 AI, Gemini</td>
+<td>중</td>
+<td>C</td>
+<td>중</td>
+<td>약</td>
+</tr>
+<tr>
+<td><a href="E38_%ED%95%9C%EA%B5%AD_%EB%85%BC%EB%AC%B8_DB_%EC%84%9C%EC%A7%80_%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0_%EC%9D%B8%EC%9A%A9_%EC%83%9D%EC%84%B1.html">E38</a></td>
+<td>한국 논문 DB 서지 내보내기·인용 생성</td>
+<td>경쟁</td>
+<td>Zotero 범용 번역기, Citeasy, DBpia Connect</td>
+<td><strong>하</strong></td>
+<td>C (B에서 하향)</td>
+<td><strong>하</strong></td>
+<td>중</td>
+</tr>
+<tr>
+<td><a href="E39_%EA%B3%B5%EA%B3%B5_%EA%B8%88%EC%9C%B5_%EC%9B%B9_%EC%A0%91%EA%B7%BC%EC%84%B1_%EB%8F%84%EC%9A%B0%EB%AF%B8.html">E39</a></td>
+<td>공공·금융 웹 접근성 도우미</td>
+<td>경쟁</td>
+<td>은행 고령자 모드, Easy Reader</td>
+<td>중</td>
+<td>C</td>
+<td>상</td>
+<td>약</td>
+</tr>
+<tr>
+<td><a href="E40_%ED%99%88%ED%83%9D%EC%8A%A4_%EC%A0%95%EB%B6%8024_%EB%8B%A8%EA%B3%84%EB%B3%84_%EA%B0%80%EC%9D%B4%EB%93%9C_%EC%98%A4%EB%B2%84%EB%A0%88%EC%9D%B4.html">E40</a></td>
+<td>홈택스·정부24 단계별 가이드</td>
+<td>경쟁</td>
+<td>ldry-scrtry, Doumi, 국세청 AI 챗봇</td>
+<td>중</td>
+<td>C</td>
+<td>중</td>
+<td>약</td>
+</tr>
+<tr>
+<td><a href="E41_%EA%B5%AC%EA%B8%80_%EC%BA%98%EB%A6%B0%EB%8D%94_%EC%9D%8C%EB%A0%A5_%ED%95%9C%EA%B5%AD_%EA%B8%B0%EB%85%90%EC%9D%BC_%ED%99%95%EC%9E%A5.html">E41</a></td>
+<td>구글 캘린더 음력·한국 기념일</td>
+<td>틈새</td>
+<td>Multi Calendar, 한음달, iOS 26 한국음력</td>
+<td>하</td>
+<td>C</td>
+<td>하</td>
+<td>약</td>
+</tr>
+<tr>
+<td><a href="E42_%EB%8C%80%ED%95%99_LMS_%EA%B3%BC%EC%A0%9C_%EA%B0%95%EC%9D%98_%EB%A7%88%EA%B0%90_%EB%AA%A8%EC%95%84%EB%B3%B4%EA%B8%B0.html">E42</a></td>
+<td>대학 LMS 과제·강의 마감 모아보기</td>
+<td>경쟁</td>
+<td>LMS Helper, HY LMS plus, 학교별 확장 다수</td>
+<td>중</td>
+<td>B 조건부</td>
+<td>중</td>
+<td>중</td>
+</tr>
+<tr>
+<td><a href="E43_%EB%84%A4%EC%9D%B4%EB%B2%84_%EB%B8%94%EB%A1%9C%EA%B7%B8_%EB%89%B4%EC%8A%A4_%EA%B4%91%EA%B3%A0%EC%84%B1_%EA%B8%80_%ED%8C%90%EB%B3%84.html">E43</a></td>
+<td>블로그·뉴스 광고성 글 판별</td>
+<td>틈새</td>
+<td>NDNS lite, AD Finder, 네이버 내돈내산 인증</td>
+<td>상→중</td>
+<td>C</td>
+<td>중</td>
+<td>약</td>
+</tr>
+<tr>
+<td><a href="E44_%EC%99%B8%EA%B5%AD%EC%9D%B8_%ED%95%9C%EA%B5%AD%EC%96%B4_%ED%95%99%EC%8A%B5_%EB%93%80%EC%96%BC_%EC%9E%90%EB%A7%89_%ED%98%95%ED%83%9C%EC%86%8C_%EB%8B%A8%EC%96%B4%EC%9E%A5.html">E44</a></td>
+<td>외국인 한국어 듀얼 자막·단어장</td>
+<td>포화</td>
+<td>Kimchi Reader, Language Reactor, Migaku</td>
+<td>상</td>
+<td>C</td>
+<td>중</td>
+<td>중</td>
+</tr>
+<tr>
+<td><a href="E45_%EC%99%B8%EA%B5%AD%EC%9D%B8_%ED%95%9C%EA%B5%AD%EC%96%B4_%EC%9B%B9_%EC%9D%BD%EA%B8%B0_%EB%8F%84%EC%9A%B0%EB%AF%B8.html">E45</a></td>
+<td>외국인 한국어 웹 읽기 도우미</td>
+<td>경쟁</td>
+<td>Kimchi Reader, Ihaegun, KRA</td>
+<td>중</td>
+<td>B 조건부</td>
+<td>중</td>
+<td>중</td>
+</tr>
+<tr>
+<td><a href="E46_%ED%95%9C%EC%9E%90%EC%96%B4_%EC%A0%84%EB%AC%B8%EC%9A%A9%EC%96%B4_%ED%92%80%EC%9D%B4_%ED%88%B4%ED%8C%81.html">E46</a></td>
+<td>한자어·전문용어 풀이 툴팁</td>
+<td>틈새</td>
+<td>옥편, 네이버 사전</td>
+<td>중</td>
+<td><strong>B</strong></td>
+<td>하</td>
+<td>약</td>
+</tr>
+<tr>
+<td><a href="E47_%EC%9B%B9_%ED%91%9C_%EC%97%91%EC%85%80_%EC%B6%94%EC%B6%9C.html">E47</a></td>
+<td>웹 표 → 엑셀 추출</td>
+<td>포화</td>
+<td>Instant Data Scraper, Table Capture</td>
+<td>하</td>
+<td>C</td>
+<td>중</td>
+<td>중</td>
+</tr>
+<tr>
+<td><a href="E48_%ED%94%BC%EC%8B%B1_%EC%82%AC%EC%B9%AD_%EC%82%AC%EC%9D%B4%ED%8A%B8_%EA%B2%BD%EA%B3%A0.html">E48</a></td>
+<td>피싱·사칭 사이트 경고</td>
+<td>포화</td>
+<td>크롬 Safe Browsing, GetFish, KISA 보호나라</td>
+<td>중</td>
+<td>C</td>
+<td>중</td>
+<td>약</td>
+</tr>
+<tr>
+<td><a href="E49_%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4_%EC%9E%85%EB%A0%A5_%EA%B2%BD%EA%B3%A0_%EC%B2%98%EB%A6%AC%EB%B0%A9%EC%B9%A8_%EC%9A%94%EC%95%BD.html">E49</a></td>
+<td>개인정보 입력 경고·처리방침 요약</td>
+<td>틈새</td>
+<td>ToS;DR, AI 약관 요약 확장</td>
+<td>중</td>
+<td>C</td>
+<td>하</td>
+<td>약~중</td>
+</tr>
+<tr>
+<td><a href="E50_%EA%B0%80%EC%A7%9C_%EC%87%BC%ED%95%91%EB%AA%B0_%ED%8C%90%EB%B3%84.html">E50</a></td>
+<td>가짜 쇼핑몰 판별</td>
+<td>틈새</td>
+<td>Ingam, 공정위 정보공개, 더치트</td>
+<td>상</td>
+<td><strong>B</strong></td>
+<td>중</td>
+<td>약</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-추천-우선순위">2. 추천 우선순위</h2>
+<h3 id="필수-후보-어려운-문서-도우미-e36-e46">필수 후보: 어려운 문서 도우미 (E36 → E46)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>기획</th>
+<th>이유</th>
+<th>약점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>E36 법령 조문 자동 링크·툴팁</strong></td>
+<td>웹스토어 직접 검색에서도 '모든 사이트'용 한국 확장이 없음. 법제처가 영리 목적 포함 자유 활용을 명시. CS 하, 대상 사이트 화면에 의존하지 않음</td>
+<td>무료 데스크톱 프로그램 '즉시로'가 대체재. 유료 지불 의사 미확인</td>
+</tr>
+<tr>
+<td><strong>E46 한자어·전문용어 툴팁</strong></td>
+<td>우리말샘·한국어기초사전이 CC BY-SA로 상업 이용 허용. CS 하, 서버 없음. 법률·금융 용어 풀이 확장은 나오지 않음</td>
+<td>한자 풀이는 이미 있음. 고친 뜻풀이는 같은 라이선스로 공개해야 함</td>
+</tr>
+</tbody>
+</table></div>
+<p>두 기획은 텍스트 스캔·툴팁 엔진을 공유합니다. E36의 엔진이 선행이고 E46은 그 위에 사전을 얹는 구조입니다. 락인은 개인 용어장과 저장한 조문입니다.</p>
+<h3 id="추가-후보">추가 후보</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>기획</th>
+<th>조건</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E16 다크패턴</td>
+<td>소비자용이 아니라 사업자 자가점검 리포트로 팔 때만</td>
+</tr>
+<tr>
+<td>E33 공시 요약</td>
+<td>웹스토어에 DART 확장이 없음. 투자자문에 해당하지 않도록 사실 정리만</td>
+</tr>
+<tr>
+<td>E07 쿠팡 검색 필터</td>
+<td>50개 중 유일한 공백. 지불 의사가 낮고 쿠팡 화면 변경에 약함</td>
+</tr>
+<tr>
+<td>E50 가짜 쇼핑몰</td>
+<td>공정위 공식 API 확인됨. 법적 '상'이라 사실 표시만</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="나중-조건부-b">나중(조건부 B)</h3>
+<p>E03 배대지 중립 총액, E11 사이즈 재입고, E21 이미지 번역, E26 영업 메모, E29 빌라 전용, E31 교차 비교표, E42 다학교 통합, E45 생활 문서. 각각 괄호 안 범위로 좁혔을 때만 성립합니다.</p>
+<h3 id="요청하신-가격-추적">요청하신 가격 추적</h3>
+<ul>
+<li>단일 몰(E01 쿠팡, E02 알리)도, <strong>여러 몰 통합(E04)도 무료 확장이 이미 있습니다.</strong> AlarmBot은 쿠팡·G마켓·11번가·옥션을, TonyCartoni는 쿠팡·알리·테무를 기기 저장 방식으로 추적합니다.</li>
+<li>남은 차이는 &quot;같은 상품을 채널별로 묶어 배송비·관부가세까지 더한 총액으로 최저 채널을 판정&quot;하는 것뿐입니다. 이것만으로 구독을 받을 근거는 없습니다.</li>
+<li>그래도 이 축을 원하면 <strong>구독이 아니라 실제 혜택을 주는 캐시백·제휴형</strong>이 사용자가 모인 유일한 선례입니다(리펀디 1만 명). 크롬 정책의 공개·사용자 조치·실제 혜택 조건과 각 제휴 프로그램 약관을 지켜야 합니다.</li>
+</ul>
+<h2 id="3-락인-중심-묶음">3. 락인 중심 묶음</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>묶음</th>
+<th>구성</th>
+<th>락인 장치</th>
+<th>판단</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>어려운 문서 도우미</td>
+<td><strong>E36</strong> + E46 (+ E49 무료)</td>
+<td>개인 용어장, 저장한 조문</td>
+<td>추천</td>
+</tr>
+<tr>
+<td>사업자 점검</td>
+<td>E16 (+ E50 공용 조회 모듈)</td>
+<td>점검 이력</td>
+<td>검토</td>
+</tr>
+<tr>
+<td>공공 데이터 B2B 알림</td>
+<td>E24 + E25 + E26</td>
+<td>필터 세트, 회사 프로필</td>
+<td>보류(무료 경쟁)</td>
+</tr>
+<tr>
+<td>셀러 툴킷</td>
+<td>E27 + E21 + E22</td>
+<td>템플릿, 용어집</td>
+<td>보류(무료 경쟁)</td>
+</tr>
+<tr>
+<td>가격 추적 통합</td>
+<td>E04 + E03·E06</td>
+<td>누적 가격 기록</td>
+<td>보류(무료 경쟁)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-확인된-공통-사실">4. 확인된 공통 사실</h2>
+<ul>
+<li><strong>공공 데이터 이용허락</strong> — &quot;제한 없음&quot; 확인: 나라장터 입찰공고, K-Startup, 국세청 사업자 상태조회, 국민연금 사업장, 아파트 매매 실거래가, 건축물대장, 천문연 음양력, KCI 인용 정보, 공정위 통신판매사업자 등록상세. 나라장터 API는 2026.11.10에 조회기간이 7일로 줄었습니다.</li>
+<li><strong>법령정보</strong>: 법제처가 영리 목적 이용을 포함해 보장한다고 안내합니다. 상업 이용이 불가능한 API가 따로 있다고 하므로 API별 확인이 필요합니다.</li>
+<li><strong>사전 데이터</strong>: 우리말샘·한국어기초사전은 CC BY-SA 2.0 KR(상업 이용 가능, 동일조건변경허락).</li>
+<li><strong>크롬 웹스토어 제휴 정책</strong>(2025.6.10 시행): 공개 + 사용자 조치 + 실제 혜택이 있을 때만 제휴 링크를 쓸 수 있습니다. 금지가 아니라 조건부 허용입니다.</li>
+<li><strong>쿠팡 파트너스</strong>: 2025.10 '납치광고' 파트너 10여 곳 업무방해 고소 발표, 2026.6 위반 170개 계정 제재·재적발 시 수익금 몰수 보도.</li>
+<li><strong>크롤링 판례</strong>: 야놀자–여기어때 형사 무죄(대법원 2021도1533) / 민사 10억 원 배상(부정경쟁방지법 성과도용, 판결 당시 카목·현행 파목). 2026.1 특허법원 네이버–다윈프로퍼티 사건에서 가공한 DB의 권리를 인정한 취지의 보도.</li>
+<li><strong>네이버 쇼핑 검색 API</strong>: 2026.7.31 종료 보도(공식 공지 원문은 확인하지 못함).</li>
+<li><strong>플랫폼의 기능 흡수</strong>: 쿠팡·네이버 단위가격 표시 의무(2026.4.7), AI 리뷰 요약, Grammarly 한국어 베타, iOS 26 한국 음력, 국세청 AI 챗봇.</li>
+</ul>
+<h2 id="5-공통-설계-원칙">5. 공통 설계 원칙</h2>
+<ol>
+<li>서버가 대상 사이트를 긁지 않습니다. 사용자가 연 페이지, 또는 공식·공공 API만 씁니다.</li>
+<li>제휴 링크를 자동으로 바꾸거나 강제로 이동시키지 않습니다.</li>
+<li>&quot;가짜다&quot;, &quot;사기다&quot; 같은 판정 대신 확인 가능한 사실만 표시합니다(명예훼손·업무방해 회피).</li>
+<li>데이터는 가능한 한 로컬에 저장합니다.</li>
+<li>결제는 자체 결제로 하고 사업자등록·통신판매업 신고를 갖춥니다.</li>
+<li><strong>만들기 전에 유통을 먼저 검증합니다.</strong> 설치를 모을 채널이 없으면 기능이 좋아도 사용자가 모이지 않는다는 것이 이번 조사 결과입니다.</li>
+</ol>
+<h2 id="6-확인하지-못한-것과-한계">6. 확인하지 못한 것과 한계</h2>
+<ul>
+<li>웹스토어 검색은 아이디어당 검색어 1~3개의 <strong>상위 8개 결과</strong>만 봤습니다. &quot;없음&quot;은 존재하지 않는다는 뜻이 아닙니다. 사용자 수는 일부만 조회했고 나머지는 문서에 '미조회'로 적었습니다.</li>
+<li>경쟁 확장은 스토어 설명만 읽었고 <strong>설치해서 써 보지 않았습니다.</strong></li>
+<li>쿠팡 이용약관(자동 요청 403), 정보나루 이용약관, 표준국어대사전 저작권 정책, 네이버 공식 공지, 쿠팡 Wing 내장 답변 템플릿 여부, 아이템스카우트·셀록홈즈·판다랭크 월 요금은 끝내 확인하지 못했습니다.</li>
+<li>개별 문서에 남은 '(확인 필요)'는 대부분 경쟁 서비스의 요금·세부 기능입니다. 판정을 바꿀 가능성이 낮아 남겨 두었습니다.</li>
+<li>수익 목표의 설치 수·전환율은 가정이며, 이번에 확인한 경쟁 확장의 사용자 수를 보면 <strong>대부분 낙관적입니다.</strong></li>
+<li>법률 내용은 자문이 아닙니다.</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="E50_가짜_쇼핑몰_판별.html">← E50. 가짜 쇼핑몰 판별</a><span></span></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

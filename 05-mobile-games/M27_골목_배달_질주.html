@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>M27. 골목 배달 질주 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">모바일 게임 50선</a> <span>/</span> <strong>M27</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-기준-성공작-분석">1. 기준 성공작 분석</a></li><li><a href="#2-변형-공식">2. 변형 공식</a></li><li><a href="#3-핵심-루프">3. 핵심 루프</a></li><li><a href="#4-플레이-예시">4. 플레이 예시</a></li><li><a href="#5-기능-범위">5. 기능 범위</a></li><li><a href="#6-콘텐츠-아트-볼륨">6. 콘텐츠·아트 볼륨</a></li><li><a href="#7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</a></li><li><a href="#8-유사-게임-클론-분석">8. 유사 게임·클론 분석</a></li><li><a href="#9-차별화-포인트">9. 차별화 포인트</a></li><li><a href="#10-유저-획득">10. 유저 획득</a></li><li><a href="#11-법률-리스크">11. 법률 리스크</a></li><li><a href="#12-사업화-가능성-평가">12. 사업화 가능성 평가</a></li><li><a href="#13-기술-구성">13. 기술 구성</a></li><li><a href="#14-운영-부담-cs-비동기-대응">14. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#15-중단-kill-기준">15. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="m27-골목-배달-질주">M27. 골목 배달 질주</h1>
+<blockquote>
+<p>3레인으로 달리다 갈림길마다 배달 경로를 고르는 러너.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>엔드리스 러너(3레인) + 경로 선택</td>
+</tr>
+<tr>
+<td>기준 성공작</td>
+<td>Subway Surfers(Google Play 한국 스토어 다운로드 10억+, 평점 4.5, 리뷰 4,130만개)</td>
+</tr>
+<tr>
+<td>변형 공식</td>
+<td>3레인 러너(회피·슬라이드·점프) + 갈림길에서 배달지(경로)를 선택해 보상·위험이 달라짐</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android·iOS</td>
+</tr>
+<tr>
+<td>수익 모델</td>
+<td>광고(IAA) 중심 + 광고 제거·스킨 소액</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (코드 3 · 아트 3 · 콘텐츠 2)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>경쟁</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>중</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>M28, M29</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-기준-성공작-분석">1. 기준 성공작 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>근거(다운로드·매출·순위)</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Subway Surfers</td>
+<td>다운로드 10억+, 평점 4.5, 리뷰 4,130만개(조회 2026-12-13). 매출·순위는 공개 보도 미확인(확인 필요)</td>
+<td><a href="https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf&amp;hl=ko&amp;gl=KR" target="_blank" rel="noopener noreferrer">Play</a></td>
+</tr>
+<tr>
+<td>Subway Surfers City</td>
+<td>다운로드 1,000만+, 평점 4.6, 리뷰 34.2만개</td>
+<td><a href="https://play.google.com/store/apps/details?id=com.sybogames.subway.surfers.game&amp;hl=ko&amp;gl=KR" target="_blank" rel="noopener noreferrer">Play</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>(Google Play 수치는 play.py detail로 한국 스토어 페이지 기준 직접 조회. 해외 합산·매출은 서드파티 추정치이며 출처마다 다르다.)</p>
+<h3 id="왜-성공했나">왜 성공했나</h3>
+<ul>
+<li>핵심 루프: 3레인 이동과 점프·슬라이드로 장애물 회피, 코인 수집, 무한 달리기.</li>
+<li>리텐션: 캐릭터·보드 수집, 월드 투어(정기 업데이트), 일일 미션.</li>
+<li>수익: 광고와 인앱의 혼합.</li>
+<li>확산: 장기 라이브 운영과 대규모 마케팅.</li>
+</ul>
+<h3 id="1인이-재현할-수-있는-것-없는-것">1인이 재현할 수 있는 것 / 없는 것</h3>
+<ul>
+<li>재현 가능: 3레인 러너 코어, 갈림길 선택. 코드는 단순.</li>
+<li>재현 불가·제외: 정기 월드 투어, 3D 캐릭터 대량 제작, 대규모 UA. 원작 캐릭터·맵·UI.</li>
+</ul>
+<h2 id="2-변형-공식">2. 변형 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>기준 성공작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3레인 러너</td>
+<td>Subway Surfers</td>
+<td>골목길 배달 오토바이, 갈림길 선택</td>
+<td>원작 캐릭터·맵·보드</td>
+</tr>
+<tr>
+<td>수집 메타</td>
+<td>Subway Surfers</td>
+<td>배달 가방·배달지 도감</td>
+<td>원작 보상 구조</td>
+</tr>
+</tbody>
+</table></div>
+<p>러너 장르는 포화에 가깝고, 경로 선택 러너(갈림길)는 일부 앱에 이미 있다. 배달지에 따라 위험·보상·시간이 달라지는 선택이 변형 핵심이다.</p>
+<h2 id="3-핵심-루프">3. 핵심 루프</h2>
+<ul>
+<li>한 판: 달리기 → 갈림길(안전·지름길·고수익) 선택 → 배달 완료 → 2~3분.</li>
+<li>레벨 진행: 동네(시장·주택가·학교) 구역 6개.</li>
+<li>메타: 배달 가방·스킨·단골.</li>
+</ul>
+<h2 id="4-플레이-예시">4. 플레이 예시</h2>
+<p>갈림길에서 '시장 지름길'(장애물 많음, 팁 2배)을 골라 폭주 후 배달 성공. 다음엔 '골목 우회로' 선택해 시간 보너스 포기. (예시)</p>
+<h2 id="5-기능-범위">5. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>3레인 러너 코어</li>
+<li>갈림길 선택 시스템</li>
+<li>동네 3~4구역</li>
+<li>보상형 광고·로컬 저장</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>스킨</li>
+<li>미션</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>월드 투어</li>
+<li>이벤트</li>
+</ul>
+<p>의존 관계: 러너 코어 → 갈림길 → 구역 → 메타.</p>
+<h2 id="6-콘텐츠-아트-볼륨">6. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li>코드 3/5</li>
+<li>아트: 3D 또는 2.5D 구역·장애물 (3/5)</li>
+<li>콘텐츠: 구역 패턴 (2/5)</li>
+</ul>
+<h2 id="7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>구조: 보상형 광고(부활·코인 2배) + 광고 제거.</li>
+<li>스토어 수수료: Google Play·Apple 모두 소규모 사업자 조건에서 인앱 결제 수수료 15%가 적용되는 프로그램이 있다(적용 조건·한도는 가입 시점 공식 문서로 확인 필요). 광고 수익은 광고 네트워크에서 직접 정산되어 스토어 수수료 대상이 아니다. 한국 부가세 10%·종합소득세는 별도(세무 확인 필요). 아래 수치는 모두 세전 기준이다.</li>
+<li>가정(확인 필요, 실측 전 추정): 광고 중심 DAU당 일 매출(ARPDAU) 약 40원. 하이퍼캐주얼 러너의 낮은 eCPM 가정.</li>
+<li>계산: 월 50만 원 = 500,000 ÷ (40원 × 30일) ≈ DAU 417명. 월 300만 원 = 3,000,000 ÷ (40원 × 30일) ≈ DAU 2,500명.</li>
+<li>해석: 낮은 ARPDAU 때문에 필요 DAU가 크다.</li>
+</ul>
+<h2 id="8-유사-게임-클론-분석">8. 유사 게임·클론 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>다운로드</th>
+<th>겹치는 점</th>
+<th>다른 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Subway Surfers City</td>
+<td>1,000만+</td>
+<td>러너</td>
+<td>같은 개발사 후속</td>
+</tr>
+<tr>
+<td>Pizza Dash: Moto Delivery</td>
+<td>1,000만+</td>
+<td>배달 소재 러너</td>
+<td>경로 선택 여부 확인 필요</td>
+</tr>
+<tr>
+<td>Doorstep Dash: Delivery Runner</td>
+<td>10+</td>
+<td>배달 러너</td>
+<td>소규모</td>
+</tr>
+<tr>
+<td>Baermes Dash - 곰 배달 러너</td>
+<td>1+</td>
+<td>배달 러너</td>
+<td>소규모</td>
+</tr>
+<tr>
+<td>Temple Run 2·토킹톰 골드런 등</td>
+<td>(확인 필요)</td>
+<td>러너</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<p>(play.py search / detail, 조회일 2026-12-13. 검색 결과의 앱 이름과 패키지 순서가 어긋나는 경우가 있어 다운로드는 모두 detail로 패키지를 확인했다. 상위 12개만 본 한계가 있다.)</p>
+<ul>
+<li>&quot;Subway Surfers&quot; → Subway Surfers City·Temple Run 등</li>
+<li>&quot;배달 러너&quot; → 배달 앱 위주, Baermes Dash</li>
+<li>&quot;delivery runner&quot; → Doorstep Dash, Pizza Dash 등</li>
+<li>결론: 러너 장르는 포화, 배달 소재도 존재. '갈림길 경로 선택'이 정확히 같은 게임은 확인하지 못했으나 Pizza Dash는 가까울 수 있어 확인 필요. 밀도 '경쟁'.</li>
+</ul>
+<h2 id="9-차별화-포인트">9. 차별화 포인트</h2>
+<ul>
+<li>배달지 선택이 위험·보상을 바꿈(러너에 판단 요소).</li>
+</ul>
+<h2 id="10-유저-획득">10. 유저 획득</h2>
+<ul>
+<li>광고비 없이: 배달 성공 아슬아슬 연출 숏폼.</li>
+<li>한계: 러너 CPI 높음, 대형 게임 압도.</li>
+</ul>
+<h2 id="11-법률-리스크">11. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>구조 유사</td>
+<td>대법원 2019.6.27. 2017다212095</td>
+<td>중</td>
+<td>원작 캐릭터·UI·장애물 미사용</td>
+</tr>
+<tr>
+<td>배달 상표</td>
+<td>배달 서비스 브랜드</td>
+<td>하</td>
+<td>실제 브랜드 미사용</td>
+</tr>
+<tr>
+<td>확률형 아이템</td>
+<td>게임산업법 확률형 아이템 정보 공개 의무(2024.3.22 시행)</td>
+<td>하</td>
+<td>확률형 없음</td>
+</tr>
+<tr>
+<td>등급분류</td>
+<td>구글·애플 자체등급분류</td>
+<td>하</td>
+<td>스토어 설문에 광고·폭력 표현 정확히 응답</td>
+</tr>
+<tr>
+<td>광고 SDK·개인정보</td>
+<td>앱 추적 투명성(ATT), 구글 가족 정책, 개인정보 보호법</td>
+<td>중</td>
+<td>아동 대상 앱으로 설정하지 않음(일반 이용자 대상), 동의 UI·개인정보 처리방침 준비. 아동 대상으로 바꾸면 인증된 광고 SDK만 사용</td>
+</tr>
+<tr>
+<td>구글 신규 개인 계정</td>
+<td>비공개 테스트 12명·14일 요건</td>
+<td>하</td>
+<td>지인·커뮤니티에서 테스터 모집(요건은 공식 문서로 재확인 필요)</td>
+</tr>
+<tr>
+<td>구조 복제</td>
+<td>대법원 2019.6.27. 2017다212095(규칙의 선택·배열·조합이 창작적이면 보호, 실질적 유사성 있으면 침해)</td>
+<td>중</td>
+<td>이름·캐릭터·아트·음악·레벨·고유 수치를 가져오지 않고, 한 게임의 구조를 통째로 옮기지 않는다</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="공식-문서로-확인한-공통-정책-2026-12-13-보완">공식 문서로 확인한 공통 정책 (2026-12-13 보완)</h3>
+<p>아래는 Google Play 고객센터와 Apple 개발자 페이지를 직접 열어 확인한 내용이다. 이 문서 위쪽에 같은 항목이 <code>(확인 필요)</code>로 남아 있으면 이 표를 따른다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>공식 문서 내용</th>
+<th>이 기획에 주는 영향</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google Play 수수료(한국 등 나머지 시장)</td>
+<td><strong>15% 수수료 등급에 등록한 개발자는 연 수익 첫 100만 달러까지 15%</strong>, 초과분 30%. 자동 갱신 구독은 15%</td>
+<td>수익 계산의 15% 가정은 한국 사용자에 대해 맞다. 단 15% 등급 <strong>등록이 필요</strong></td>
+</tr>
+<tr>
+<td>Google Play 수수료(미국·EEA·영국·일본·호주)</td>
+<td>지역별 시행일(미국·EEA·영국 2026.6.30, 호주·일본 2026.9.30) 이후 새 구조: <strong>연 수익 첫 100만 달러는 10% + 결제 수수료 5%</strong>. 그 이상은 신규 설치 기준 20% + 5% 등. Play Games Level Up 참여 시 더 낮은 구간</td>
+<td>해외 매출은 사실상 약 15%로 비슷하지만 계산식이 다르다</td>
+</tr>
+<tr>
+<td>한국 대체 결제</td>
+<td>한국·인도에서 Google Play 결제 외 대체 결제 시스템을 함께 제공하면 그 거래 수수료는 4%p 낮음</td>
+<td>선택 사항. 구현·정산 부담과 비교</td>
+</tr>
+<tr>
+<td>Apple 수수료</td>
+<td><strong>App Store Small Business Program: 전년도 수익 100만 달러 이하 개발자는 유료 앱·인앱 결제 수수료 15%</strong> (가입 필요). 100만 달러를 넘으면 그해 남은 기간 표준 요율</td>
+<td>15% 가정 맞음, 가입 필요</td>
+</tr>
+<tr>
+<td>Google Play 신규 개인 계정 테스트 요건</td>
+<td><strong>2023.11.13 이후 만든 개인 계정은 최소 12명이 14일 이상 연속 참여한 비공개 테스트</strong>를 거쳐야 프로덕션 출시를 신청할 수 있다</td>
+<td>출시 전에 테스터 12명을 모으는 방법이 필요</td>
+</tr>
+<tr>
+<td>아동 대상 앱</td>
+<td>아동을 대상에 포함하면 Google Play 가족 정책(광고 SDK·데이터 수집 제한)이 적용</td>
+<td>광고 수익 모델이면 대상 연령 설정을 신중히</td>
+</tr>
+<tr>
+<td>확률형 아이템</td>
+<td>게임산업법상 유료 확률형 아이템은 종류·확률 공개 의무(2024.3.22 시행)</td>
+<td>이 사이클은 유료 확률형 아이템을 넣지 않는 것을 기본으로 한다</td>
+</tr>
+</tbody>
+</table></div>
+<p>출처: <a href="https://support.google.com/googleplay/android-developer/answer/112622?hl=en" target="_blank" rel="noopener noreferrer">Google Play 서비스 수수료</a>, <a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=en" target="_blank" rel="noopener noreferrer">신규 개인 계정 테스트 요건</a>, <a href="https://support.google.com/googleplay/android-developer/answer/9893335?hl=en" target="_blank" rel="noopener noreferrer">Google Play 가족 정책</a>, <a href="https://developer.apple.com/app-store/small-business-program/" target="_blank" rel="noopener noreferrer">Apple App Store Small Business Program</a></p>
+<h2 id="12-사업화-가능성-평가">12. 사업화 가능성 평가</h2>
+<p>기준 성공작의 근거는 압도적이나 러너 장르는 거대 경쟁이다. 변형은 약하게 틈새. B.</p>
+<p>등급: <strong>B</strong></p>
+<h2 id="13-기술-구성">13. 기술 구성</h2>
+<ul>
+<li>Unity, 레인 구간 프리팹 풀</li>
+<li>로컬 저장</li>
+<li>AdMob 보상형 + UMP</li>
+</ul>
+<h2 id="14-운영-부담-cs-비동기-대응">14. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>CS 낮음</li>
+<li>패치 비동기</li>
+<li>이벤트 없음</li>
+</ul>
+<h2 id="15-중단-kill-기준">15. 중단(Kill) 기준</h2>
+<ul>
+<li>클로즈드 테스트 12명 중 3일차 재접속 비율이 낮고(기준 20% 미만), 설문에서 '재미없음'이 과반이면 설계를 바꾸거나 중단</li>
+<li>D1 리텐션이 낮고 갈림길 선택이 체감되지 않으면 중단</li>
+</ul>
+<p>(일정이 아니라 지표만 기준으로 한다.)</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf&amp;hl=ko&amp;gl=KR" target="_blank" rel="noopener noreferrer">Google Play — Subway Surfers</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.sybogames.subway.surfers.game&amp;hl=ko&amp;gl=KR" target="_blank" rel="noopener noreferrer">Google Play — Subway Surfers City</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.xgame.crazypizzadash&amp;hl=ko&amp;gl=KR" target="_blank" rel="noopener noreferrer">Google Play — Pizza Dash</a></li>
+<li>매출은 공개 근거 미확인</li>
+<li>이 게임에서 쓰지 않는 것: 원작의 이름·캐릭터·아트·음악·레벨·고유 수치</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="M26_로봇청소기_대작전.html">← M26. 로봇청소기 대작전</a><a class="next" href="M28_소풍_행렬.html">M28. 소풍 행렬 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

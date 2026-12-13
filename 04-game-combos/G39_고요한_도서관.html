@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G39. 고요한 도서관 (가칭) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G39</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g39-고요한-도서관-가칭">G39. 고요한 도서관 (가칭)</h1>
+<blockquote>
+<p>시험 기간 열람실의 사서. 벽시계 째깍, 빗소리, 환풍기 웅웅거림 — 주변 소리의 박자에 맞춰 움직이면 내 소리가 묻히고, 박자를 놓치면 책 한 권 꽂는 소리가 열람실을 깨운다. 리듬으로 하는 잠입형 책 정리.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>리듬 타이밍 + 잠입(소음 관리) 퍼즐, 코지</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>박자에 맞춰 움직이는 리듬 이동(Crypt of the NecroDancer 계열) + 소음으로 발각되는 잠입(잠입 장르 일반) + 제약: 내 소리는 주변 소리 박자에 겹칠 때만 가려진다, 적은 괴물이 아니라 집중이 깨지는 이용자</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Steam(PC) — 키보드 박자 입력. 모바일은 나중(탭 리듬)</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>코지 게임 유저, 리듬 입문층, 전투·호러 없는 잠입을 원하는 층, 책·도서관 소재 선호층</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>프리미엄 $7.99, 무료 데모(1층 열람실)</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (코드 2 · 아트 3 · 콘텐츠 3)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하(입력 지연 문의) · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>틈새</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G31(리듬 타이밍), G37(잠입)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>박자에 맞춰 한 칸씩 움직이는 리듬 이동</td>
+<td>Crypt of the NecroDancer</td>
+<td>박자의 원천이 배경 음악이 아니라 &quot;방 안의 소리&quot;(시계·빗소리·환풍기·복사기). 방마다 박자가 다르고 겹치기도 한다</td>
+<td>던전·전투·캐릭터·곡·적 패턴·아트·고유 수치</td>
+</tr>
+<tr>
+<td>소음 반경으로 발각되는 잠입</td>
+<td>잠입 장르 일반</td>
+<td>발각 대상은 &quot;집중 게이지&quot;를 가진 이용자. 소음이 닿으면 게이지가 깎이고, 0이 되면 그 이용자가 한숨 쉬며 떠난다(평판 감소)</td>
+<td>특정 작품의 경비 AI·장비·레벨</td>
+</tr>
+<tr>
+<td>책 정리(분류 퍼즐)</td>
+<td>정리·분류 게임 일반</td>
+<td>반납 수레의 책을 청구기호대로 꽂는 경로 퍼즐. 무거운 책은 박자 2개, 얇은 책은 1개</td>
+<td>특정 게임의 정리 연출·물건 목록</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>리듬 게임은 &quot;박자에 맞추는 이유&quot;가 음악뿐이다. 소리 가림(마스킹)은 박자에 맞추는 이유를 세계 안에서 만든다 — 시계가 째깍할 때 걸으면 발소리가 안 들린다.</li>
+<li>잠입 게임은 대부분 &quot;숨기&quot;가 수동적이다. 리듬을 넣으면 숨는 동작 자체가 능동적인 연주가 된다.</li>
+<li>호러 대신 코지 — 들키면 죽는 게 아니라 누군가의 공부를 방해할 뿐이라, 긴장은 있되 따뜻한 톤이 유지된다.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간(1~3초)</strong>: 벽시계 &quot;째깍&quot;에 맞춰 한 칸, 다음 &quot;째깍&quot;에 책 꽂기. 박자를 놓쳐 &quot;탁&quot; 소리가 나면 가까운 이용자의 집중 게이지가 깎인다.</li>
+<li><strong>한 판(열람실 하루, 5~10분)</strong>: 반납 수레의 책 8~15권을 제자리에 꽂고 퇴근. 비가 오기 시작하면 빗소리 박자가 추가되어 더 자유롭게 움직일 수 있다(날씨가 박자를 바꾼다).</li>
+<li><strong>판과 판 사이(메타)</strong>: 층(열람실 → 어린이실 → 고서실 → 시험 기간 24시간 열람실)이 열린다. 소리 원천이 늘고(복사기, 엘리베이터, 난방기), 이용자 종류가 늘어난다(이어폰 낀 학생 = 둔감, 할아버지 = 예민하지만 졸 때는 무감). 사서 도구(소리 안 나는 수레 바퀴, 책갈피 표시) 해금.</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>1층 열람실, 밤 9시. 화면 위에 &quot;소리 막대&quot; — 벽시계(1초 간격) 박자가 흐른다. 이용자 4명, 머리 위에 집중 게이지.</li>
+<li>첫 책(800번대 문학). 시계 &quot;째깍&quot;마다 한 칸씩 걸어 서가 앞에 도착, 다음 &quot;째깍&quot;에 꽂는다 — 무음 처리 표시.</li>
+<li>두 번째 책은 두꺼운 사전(박자 2개 필요). 첫 박자에 빼고 두 번째 박자에 꽂아야 한다. 두 번째를 놓쳐 &quot;쿵&quot; — 옆 학생의 게이지가 반으로 줄고 고개를 든다.</li>
+<li>환풍기가 켜지며 &quot;웅—웅—&quot; 느린 박자가 추가된다. 시계 박자와 환풍기 박자가 겹치는 순간에는 두 칸 이동도 가려진다.</li>
+<li>창밖에 비가 시작된다. 빗소리 박자가 촘촘해 이동이 자유로워진다 — 지금 먼 서가를 다녀온다.</li>
+<li>할아버지 이용자가 졸기 시작(집중 게이지 대신 &quot;Zzz&quot;) — 이 근처는 잠시 마음껏 지나간다.</li>
+<li>퇴근: 책 12/12, 떠난 이용자 0명, 평판 +3. &quot;다음 날: 어린이실이 열립니다. 아이들은 시끄럽지만, 동화 구연 시간에는 조용해집니다.&quot;</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>소리 원천별 박자 엔진(여러 박자 층 동시 재생, 오디오 동기 판정)</li>
+<li>격자 이동·책 꽂기 입력과 박자 판정, 소음 반경</li>
+<li>이용자 집중 게이지와 이탈</li>
+<li>책 분류(청구기호 간략화), 반납 수레</li>
+<li>열람실 1층(하루 5개), 입력 지연 보정, 로컬 저장</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>층 4개, 소리 원천 6종, 날씨(비·천둥 — 천둥은 큰 소리를 숨기는 기회)</li>
+<li>이용자 종류 4종(둔감·예민·조는·대화하는)</li>
+<li>사서 도구, 평판 메타</li>
+<li>접근성: 시각 박자 표시만으로 플레이(청각 장애 대응), 판정 폭 조절</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>오프라인 데일리 열람실(날짜 시드 배치)</li>
+<li>모바일 이식</li>
+<li>짧은 이용자 사연(단골 이용자와 대화 몇 줄)</li>
+<li>의존 관계: 박자 엔진·판정 → 이동·소음·집중 게이지 → 책 분류 → 소리 원천·이용자 확장 → 날씨·데일리.</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li><strong>아트</strong>: 위에서 비스듬히 본 열람실(서가·책상 타일), 사서 1명, 이용자 몸통 공용 + 머리·옷 교체. 따뜻한 조명 분위기. 1인 제작 가능.</li>
+<li><strong>사운드</strong>: 핵심이지만 &quot;곡&quot;이 아니라 환경음 루프(시계·비·환풍기·복사기) — 녹음·라이브러리로 해결 가능해 G31보다 음악 부담이 훨씬 작다. 배경 음악은 최소(조용한 피아노 1~2곡).</li>
+<li><strong>데이터 주도</strong>: 방 정의(서가 배치, 소리 원천, 이용자 배치), 소리 원천 표(주기·세기·가림 범위), 책 데이터(분류·박자 수).</li>
+<li><strong>외주</strong>: 불필요. 필요 시 캡슐 일러스트.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li><strong>가격 근거</strong>: 도서관 소재 LIBRITOPIA: Librarian Simulator ₩7,800, 리듬 이동 대표작 Crypt of the NecroDancer ₩1,650(할인가로 보임)·Rift of the NecroDancer ₩4,300(할인가로 보임)(검색 시점 표시가). 코지 퍼즐 소품으로 $7.99.</li>
+<li><strong>순수입 계산(가정: 환율 1,400원/$, 부가세 10% 제외, Steam 30%)</strong>: 7.99 ÷ 1.1 × 0.7 × 1,400 ≈ <strong>7,120원/장</strong>(실효가 70% 가정 ≈ 4,980원).</li>
+<li><strong>1차 목표 누적 600만 원</strong>: 약 <strong>850장</strong>(실효 약 1,210장).</li>
+<li><strong>확장 목표 누적 3,600만 원</strong>: 약 <strong>5,060장</strong>(실효 약 7,230장).</li>
+<li><strong>판매량 가정(모두 가정)</strong>: 위시리스트 전환 10~20%면 1차 목표에 위시리스트 약 4,300~8,500. 리뷰 1개당 판매 30~60장 추정이면 850장 ≈ 리뷰 15~30개.</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<blockquote>
+<p>&quot;(한국어)&quot;는 Steam이 한국어 리뷰만 집계한 값이라 전체 리뷰 수보다 작다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>After Hours: Library</td>
+<td>Steam(웹 검색으로 확인, 스토어 이름 검색에는 안 잡힘)</td>
+<td>(확인 필요)</td>
+<td><strong>야간 근무 사서 + 책 정리 + 소리로 추적하는 상대</strong> — 가장 가까움</td>
+<td>괴물이 사냥하는 잠입 생존 호러. 리듬·소리 가림 구조 아님</td>
+</tr>
+<tr>
+<td>Quiet in the Library</td>
+<td>Steam</td>
+<td>리뷰 요약 없음(₩990)</td>
+<td>야간 도서관 근무</td>
+<td>숨은그림 호러</td>
+</tr>
+<tr>
+<td>Date Due / 深夜閲覧 Midnight Reading</td>
+<td>Steam</td>
+<td>발표 예정 / 출시 예정</td>
+<td>도서관 소재</td>
+<td>구조 (확인 필요)</td>
+</tr>
+<tr>
+<td>LIBRITOPIA: Librarian Simulator</td>
+<td>Steam</td>
+<td>84%·109 (₩7,800)</td>
+<td>사서 시뮬</td>
+<td>경영 시뮬, 잠입·리듬 없음</td>
+</tr>
+<tr>
+<td>Librarian / Librarian Together: Manga Tidy Up</td>
+<td>Steam</td>
+<td>88%·18 / 71%·14</td>
+<td>사서·책 정리</td>
+<td>정리 시뮬</td>
+</tr>
+<tr>
+<td>Crypt of the NecroDancer</td>
+<td>Steam</td>
+<td>96%·1,990(한국어)</td>
+<td>박자 이동 원리 참고작</td>
+<td>던전 전투, 도서관·소음 없음</td>
+</tr>
+<tr>
+<td>Rift of the NecroDancer</td>
+<td>Steam</td>
+<td>94%·419(한국어)</td>
+<td>리듬</td>
+<td>리듬 액션, 잠입 없음</td>
+</tr>
+<tr>
+<td>Silence</td>
+<td>itch.io</td>
+<td>(집계 없음)</td>
+<td>소음으로부터 책을 지키는 잼 게임</td>
+<td>72시간 잼 소품</td>
+</tr>
+<tr>
+<td>Tidy Up Books: Magic Librarian / Librarian Game: Tidy Books / Little Library: A Cozy Game 등</td>
+<td>Google Play</td>
+<td>(확인 필요)</td>
+<td>도서관 정리</td>
+<td>분류 퍼즐, 잠입·리듬 없음</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li><strong>Steam &quot;library stealth&quot;</strong>: TerraTech, 인격해체, ShipShaper 등 무관 결과만. 도서관 잠입 게임은 상위에 없음.</li>
+<li><strong>Steam &quot;librarian&quot;</strong>: Librarian(88%·18), LIBRITOPIA(84%·109), Librarian Together, Library Of Ruina, <strong>Quiet in the Library</strong>, Date Due(발표 예정), Midnight Reading 등.</li>
+<li><strong>Steam &quot;rhythm stealth&quot;</strong>: Azooma Escape(89%·78), Moth Lake 등. 리듬 잠입 결합은 상위에서 확인 안 됨(Azooma Escape 구조는 확인 필요).</li>
+<li><strong>Steam 이름 확인</strong>: &quot;After Hours Library&quot; → 결과 없음(Office After Hours 등 다른 게임만). &quot;Crypt of the NecroDancer&quot; → 96%·1,990(한국어).</li>
+<li><strong>Google Play &quot;도서관 사서 게임&quot;</strong>: Tidy Up Books, Librarian Game Tidy Up Library, Librarian Game: Tidy Books, Tidy Library Match Sort Puzzle 등 정리 퍼즐.</li>
+<li><strong>Google Play &quot;library stealth&quot;</strong>: 도서관 관리 앱·무관 잠입 앱만. 게임 없음.</li>
+<li><strong>Google Play &quot;quiet library game&quot;</strong>: Little Library: A Cozy Game, Library Tidy Simulator 등 코지 정리.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>도서관 소재는 최근 Steam에 신작이 꾸준하다(정리 시뮬·야간 호러). 소재 수요가 있다는 신호.</li>
+<li>&quot;도서관 + 소리&quot; 결합은 호러 쪽(After Hours: Library)에서 먼저 나왔다. 코지 + 리듬 + 소리 가림 조합은 상위 결과에서 확인되지 않았다(상위 결과만 본 한계).</li>
+<li>리듬 이동 장르는 대표작 리뷰가 많아(NecroDancer) 원리 수요는 검증됨.</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ol>
+<li><strong>소리 가림 = 박자의 이유</strong>: 배경 음악이 아니라 방 안의 소리가 리듬. 방마다·날씨마다 박자가 바뀐다.</li>
+<li><strong>괴물 없는 잠입</strong>: 상대는 공부하는 이용자. 실패는 죽음이 아니라 누군가의 집중이 깨지는 것.</li>
+<li><strong>환경음 기반</strong>: 곡 제작 부담이 작아 1인 개발에 유리하고, 시각 박자 표시만으로도 플레이 가능하게 설계(접근성).</li>
+</ol>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임 규칙·구성 유사성</td>
+<td>대법원 2017다212095</td>
+<td>하</td>
+<td>박자 이동·소음 잠입은 장르 일반 원리. 참고작의 던전 구조·적 패턴·곡·화면 배치를 옮기지 않는다</td>
+</tr>
+<tr>
+<td>이름·트레이드드레스</td>
+<td>공통 기준 2</td>
+<td>하</td>
+<td>스토어 설명에 참고작 이름 금지. 실제 도서관 명칭·로고 사용 금지</td>
+</tr>
+<tr>
+<td>실제 분류 체계</td>
+<td>한국십진분류법(KDC) 등</td>
+<td>하</td>
+<td>분류 체계 자체는 사실 정보로 보이나 게임에서는 간략화한 가상 청구기호 사용 (확인 필요)</td>
+</tr>
+<tr>
+<td>등급분류</td>
+<td>공통 기준 3</td>
+<td>하</td>
+<td>폭력 없음. 설문 정확히 작성 (세부 확인 필요)</td>
+</tr>
+<tr>
+<td>음원·효과음</td>
+<td>공통 기준 6</td>
+<td>하</td>
+<td>환경음은 직접 녹음 또는 상업 라이선스, 출처 기록</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li><strong>재미 가설의 강도: 중상</strong> — &quot;시계가 째깍할 때 걸으면 안 들린다&quot;는 한 문장으로 전달되고, 날씨·소리 원천으로 변주가 자연스럽다. 리듬 + 잠입 동시 판단의 부담은 검증 필요.</li>
+<li><strong>유사작 밀도: 틈새</strong> — 도서관 소재·리듬 이동·소음 잠입 각각은 있으나 조합은 드묾. 가장 가까운 작품은 호러 톤.</li>
+<li><strong>제작량: 중</strong> — 방 설계가 손으로 필요하지만 아트·사운드 부담은 낮다.</li>
+<li><strong>유통: 중</strong> — 코지 + 도서관 소재는 SNS 친화적이지만, 리듬 게임 유저와 코지 유저 교집합이 작을 수 있다.</li>
+<li><strong>1인 적합성: 상</strong> — 서버 없음, 싱글 프리미엄.</li>
+<li><strong>종합: B</strong> — 조합은 비어 있고 1인 제작도 가능하지만, 리듬·잠입·코지의 교집합 수요가 실제로 있는지 불확실해 조건부. 데모 반응이 좋으면 A로 올린다.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li><strong>엔진</strong>: Godot 4(오디오 시계 기반 판정, 2D 타일).</li>
+<li><strong>핵심 시스템</strong>: 다중 박자 스케줄러(소리 원천마다 주기·위상), &quot;현재 가림 창&quot; 계산(어느 박자가 지금 열려 있는가), 격자 이동·행동 판정, 소음 전파(벽 감쇠), 이용자 집중 게이지 AI.</li>
+<li><strong>데이터 주도</strong>: 방 JSON(타일·서가·소리 원천·이용자), 소리 원천 표, 책 표.</li>
+<li><strong>저장</strong>: 로컬(진행·평판·보정값), Steam Cloud.</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>예상 문의: 입력 지연, 박자가 잘 안 들린다(작은 스피커), 특정 방이 너무 어렵다.</li>
+<li>대응: 첫 실행 보정 + 시각 박자 막대 상시 표시, 판정 폭 옵션. 방 난이도는 데이터 패치. 서버 없음.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>열람실 하루 3개 프로토타입에서 &quot;한 판 더&quot; 비율 50% 미만이면 중단.</li>
+<li>테스터 과반이 &quot;박자를 무시하고 그냥 천천히 다녀도 된다&quot;고 하면(소리 가림이 무의미) 규칙 재설계, 재설계 후에도 같으면 중단.</li>
+<li>소리 원천 2개가 겹치는 방에서 &quot;재미있다&quot;보다 &quot;헷갈린다&quot; 응답이 과반이면 다중 박자 축을 버리고 범위 축소.</li>
+<li>데모 위시리스트가 1차 목표 필요치(약 4,300)의 절반에 못 미치면 중단.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/4106220" target="_blank" rel="noopener noreferrer">Quiet in the Library — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3372420/" target="_blank" rel="noopener noreferrer">LIBRITOPIA: Librarian Simulator — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1505390/" target="_blank" rel="noopener noreferrer">Librarian — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/5399880/" target="_blank" rel="noopener noreferrer">Librarian Together: Manga Tidy Up — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4774770/" target="_blank" rel="noopener noreferrer">Date Due — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/247080/" target="_blank" rel="noopener noreferrer">Crypt of the NecroDancer — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2073250/" target="_blank" rel="noopener noreferrer">Rift of the NecroDancer — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2896760/" target="_blank" rel="noopener noreferrer">Azooma Escape — Steam</a></li>
+<li><a href="https://finalweapon.net/2026/01/18/solitary-in-the-library-review/" target="_blank" rel="noopener noreferrer">Solitary in the Library 리뷰 — Final Weapon</a></li>
+<li><a href="https://andyman404.itch.io/silence" target="_blank" rel="noopener noreferrer">Silence — itch.io</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.GilviusGames.TidyUpBooksMagicLibrarian" target="_blank" rel="noopener noreferrer">Tidy Up Books: Magic Librarian — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.bitqueststudio.littlelibrary" target="_blank" rel="noopener noreferrer">Little Library: A Cozy Game — Google Play</a></li>
+<li>After Hours: Library는 웹 검색 결과로만 확인(Steam 페이지 번호 확인 필요).</li>
+<li>원작 명칭·캐릭터·아트·음악·레벨·고유 수치·고유 효과는 사용하지 않는다. 참고작은 원리(메커닉) 설명에만 언급한다.</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G38_한_버튼_등반.html">← G38. 한 버튼 등반 (가칭)</a><a class="next" href="G40_중력_골프_로그라이크.html">G40. 중력 골프 로그라이크 (가칭) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

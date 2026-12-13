@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>054. 현장 서비스 기사 작업 보고서 (사진 전후 PDF) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>054</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="054-현장-서비스-기사-작업-보고서-사진-전후-pdf">054. 현장 서비스 기사 작업 보고서 (사진 전후 PDF)</h1>
+<blockquote>
+<p>현장에서 작업 전·후 사진을 찍고 체크리스트를 누르면, 업체 로고가 들어간 작업 완료 보고서 PDF와 고객 공유 링크(다음 점검 알림 포함)가 바로 만들어지는 1인 기사용 앱.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>자영업자 / B2B 소규모</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>에어컨 청소·입주 청소·방역·설비·하자보수 1인 기사</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android 앱 + 고객용 웹 보고서 링크</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 3 · 운영 1)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료 월 5건 / 월 6,900원 무제한</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 대체 기획 (2026-11-05) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>18, 82(수리점)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>에어컨 청소·입주 청소·방역 기사는 작업 전후 사진을 카톡으로 수십 장 보내고, 고객은 '제대로 했는지' 확인하기 어렵다. 보고서가 깔끔하면 단가 협상과 재주문·소개에 유리하지만, 1인 기사가 PPT로 만들 시간은 없다. 해외에는 JobPhotoLog, Site Report Pro, Inkspect처럼 사진 보고서 앱이 많지만 한국어·카톡 공유·국내 업종 체크리스트를 지원하지 않는다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 숨고·당근·지역 카페로 일감을 받는 1인 현장 기사</li>
+<li>페르소나 — 에어컨 청소 기사 '성민'(38): 하루 4건, 사진 카톡 전송에 매번 10분, '분해 청소 맞냐'는 의심 받음</li>
+<li>시장 신호: 크몽에 '사진 체크리스트 PDF 보고서 앱' 제작 의뢰 상품 존재 → 필요한 사람은 외주로 만들고 있음</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>업종별 체크리스트 템플릿(에어컨·입주청소·방역·설비)</li>
+<li>작업 전/후 사진 쌍 촬영(같은 각도 가이드 오버레이)</li>
+<li>보고서 PDF 자동 생성(로고·고객명·작업 항목·사진)</li>
+<li>고객 공유 링크(카톡) + 다음 점검일 안내</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>견적서·영수증 같은 화면에서 발행</li>
+<li>재방문 알림(6개월 후 에어컨 청소)</li>
+<li>후기 요청 링크(숨고·네이버)</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>작업 시작 시 고객·업종 선택</li>
+<li>체크리스트 따라 전/후 사진 촬영</li>
+<li>완료 → PDF·링크 생성</li>
+<li>카톡으로 고객에게 전송</li>
+<li>다음 점검 시기에 자동 알림</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료: 월 5건(워터마크)</li>
+<li>월 6,900원: 무제한·로고·재방문 알림</li>
+<li>연 69,000원</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JobPhotoLog: Work Reports</td>
+<td>작업 사진 보고서 앱(해외)</td>
+</tr>
+<tr>
+<td>Site Report Pro, Inkspect, Punch List</td>
+<td>현장 점검 PDF 보고서 앱(해외)</td>
+</tr>
+<tr>
+<td>Commusoft, Jobber(지식 기반)</td>
+<td>해외 현장 서비스 관리 SaaS — 고가·팀용</td>
+</tr>
+<tr>
+<td>카톡 사진 전송</td>
+<td>국내 1인 기사의 실제 방법</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>현장 사진 보고서 앱이 해외에 다수 출시(JobPhotoLog 2026 등) → 카테고리 검증</li>
+<li>크몽에 사진 체크리스트 PDF 보고서 앱 외주 상품 → 국내 수요 신호</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>국내 업종 체크리스트 기본 제공(에어컨 분해 단계 등)</li>
+<li>카톡 공유 링크 + 다음 점검 알림으로 재주문 유도</li>
+<li>전후 사진 같은 구도 가이드로 '전문가 느낌' 보고서</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>Android: Kotlin + Jetpack Compose, Room(오프라인), FCM 푸시 — CameraX(전후 사진 가이드 오버레이)</li>
+<li>PDF: 온디바이스 생성(Android PdfDocument) 또는 서버리스</li>
+<li>공유 링크: Supabase Storage 서명 URL(90일 보관)</li>
+<li>결제: 토스페이먼츠 정기결제(웹) / Google Play Billing(앱)</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>기사 10명에게 PDF 보고서 수작업 생성 대행(사진 받아서)</td>
+<td>5명 이상 계속 요청</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~6주</td>
+<td>체크리스트·사진·PDF·링크</td>
+<td>활성 기사 30명</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>7~9주</td>
+<td>구독</td>
+<td>유료 25명</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>10주~</td>
+<td>견적·재방문 알림</td>
+<td>유료 120명</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기사들의 앱 사용 습관</td>
+<td>사진 촬영 → PDF까지 3탭 이내</td>
+</tr>
+<tr>
+<td>숨고 등 플랫폼의 기능 추가</td>
+<td>플랫폼 밖 단골·재주문 관리로 차별</td>
+</tr>
+<tr>
+<td>사진 저장 비용</td>
+<td>90일 후 자동 삭제, 원본은 기기 보관</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>수작업 대행 10명 중 5명 미만이 계속 요청하거나, 출시 3개월 유료 20명 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://apps.apple.com/app/id6790251598" target="_blank" rel="noopener noreferrer">JobPhotoLog: Work Reports</a></li>
+<li><a href="https://apps.apple.com/py/app/site-report-pro-audit-pdf-go/id1246734455?l=en-GB" target="_blank" rel="noopener noreferrer">Site Report Pro</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.inkspect.app" target="_blank" rel="noopener noreferrer">Inkspect: Site Inspection PDF</a></li>
+<li><a href="https://kmong.com/gig/813286" target="_blank" rel="noopener noreferrer">크몽 사진 체크리스트 PDF 보고서 앱 제작</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="053_쇼핑몰_반품_교환_사유_분석_리포트.html">← 053. 쇼핑몰 반품·교환 사유 분석 리포트</a><a class="next" href="055_뉴스레터_광고_슬롯_판매_스폰서_관리.html">055. 뉴스레터 광고 슬롯 판매·스폰서 관리 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>E28. 채용공고 회사정보 오버레이 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">브라우저 애드온 50선</a> <span>/</span> <strong>E28</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-기능">3. 기능</a></li><li><a href="#4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</a></li><li><a href="#5-유사-서비스-분석">5. 유사 서비스 분석</a></li><li><a href="#6-차별화-포인트">6. 차별화 포인트</a></li><li><a href="#7-법률-리스크">7. 법률 리스크</a></li><li><a href="#8-사업화-가능성-평가">8. 사업화 가능성 평가</a></li><li><a href="#9-기술-구성">9. 기술 구성</a></li><li><a href="#10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</a></li><li><a href="#11-중단-kill-기준">11. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="e28-채용공고-회사정보-오버레이">E28. 채용공고 회사정보 오버레이</h1>
+<blockquote>
+<p>사람인·잡코리아·원티드 채용공고 화면에 국민연금 기반 평균 연봉 추정·직원 수 추이·입퇴사율과 평점 링크를 한 카드로 보여 주는 구직자용 확장.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>생산성</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>이직·첫 취업 구직자(특히 중소기업 공고를 많이 보는 사람)</td>
+</tr>
+<tr>
+<td>지원 브라우저</td>
+<td>Chrome·Edge·Whale</td>
+</tr>
+<tr>
+<td>대상 사이트</td>
+<td>사람인, 잡코리아, 원티드, 잡플래닛 링크</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 기본 카드(직원 수 추이·평균 연봉 추정, 국민연금 공공데이터 기준) / 프로 월 2,900원 또는 이직 시즌 1회 9,900원(비교함·관심 회사 변동 알림·메모)</td>
+</tr>
+<tr>
+<td>경쟁 강도</td>
+<td>포화</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>중</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>C</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 중 · 서버 경량(공공데이터 적재·조회)</td>
+</tr>
+<tr>
+<td>락인</td>
+<td>약</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>E26(B2B 기업정보 오버레이)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>보완 조사(2026-12-01)</strong>: 같은 개념의 확장이 있다. C 유지. 아래 본문과 다르면 5장의 보완 내용을 따른다.</p>
+</blockquote>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>구직자는 공고를 볼 때마다 잡플래닛·블라인드·원티드인사이트(구 크레딧잡)를 따로 검색한다. 확장으로 이를 합치려는 시도는 이미 여러 개 있다.</p>
+<p>조사 결과 예상과 다른 점: <strong>잡플래닛·사람인 기업 페이지가 이미 '연봉 출처: 국민연금'을 표시</strong>하고 입사자·퇴사자 수를 보여 주며, 원티드인사이트는 국민연금·금감원·국세청 데이터를 공단 갱신 후 빠르게 반영한다. 즉 '국민연금 기반 연봉 추정·입퇴사율'은 채용 플랫폼 자체와 대형 서비스가 무료로 제공하는 기능이 되었다. 남은 가치는 &quot;공고 화면을 떠나지 않고 한 카드로&quot; 보는 편의뿐이다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 하루 수십 개 공고를 훑는 이직 준비자</li>
+<li>페르소나 A — 30세 마케터 '소연': 사람인 공고마다 새 탭으로 잡플래닛·원티드인사이트를 연다.</li>
+<li>페르소나 B — 26세 첫 취업자 '민재': 중소기업 공고의 '연봉 협의'가 실제로 얼마인지 감을 잡고 싶다.</li>
+</ul>
+<h2 id="3-기능">3. 기능</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>공고 화면에서 회사명·사업자번호(가능 시) 인식 → 회사 매칭(사용자 확인)</li>
+<li>국민연금 공공데이터 기반 카드: 가입자 수 추이, 1인당 평균 고지금액 → 연봉 추정 구간(계산식·한계 명시)</li>
+<li>잡플래닛·블라인드·원티드인사이트 '검색 링크' 버튼(평점 수치는 직접 가져오지 않음)</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>관심 회사 비교함(최대 5곳)</li>
+<li>가입자 수 급감 경고(최근 갱신 기준 감소율)</li>
+<li>메모·지원 상태 관리</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>E26 기업정보(사업자 상태·DART 재무) 카드 공유</li>
+<li>구직자 연봉 협상 메모 템플릿</li>
+</ul>
+<p>의존 관계: 회사 매칭(필수) → 국민연금 카드(필수) → 비교함·급감 경고(추가, 같은 데이터 재사용).</p>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>사람인 공고 열기 → 우측에 회사 카드 자동 표시(사용자 설정 시) 또는 아이콘 클릭.</li>
+<li>&quot;(주)○○, 서울 강남구 맞나요?&quot; 확인.</li>
+<li>직원 수 추이·연봉 추정 구간 확인 → '잡플래닛에서 보기' 링크.</li>
+<li>관심 회사에 담아 비교.</li>
+</ol>
+<h2 id="4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>과금 방식: 저가 구독 또는 1회 구매(이직 기간용 패스). 구직자는 이직이 끝나면 해지하므로 반복 매출이 약하다.</li>
+<li>비용 구조(월 추정): 국민연금 공공데이터 파일 주기 적재·조회 서버 월 1~2만 원.</li>
+<li>손익분기: 2,900원 기준 유료 약 7명.</li>
+<li>1차 목표 월 매출 50만 원: 2,900원 기준 <strong>유료 173명</strong>. 가정: 설치 17,000명 × 전환 1%(구직자 저지불 성향).</li>
+<li>확장 목표 월 매출 300만 원: <strong>유료 1,035명</strong>. 가정: 설치 70,000명 × 전환 1.5% — 무료 대체재가 강해 달성 가능성 낮음.</li>
+</ul>
+<h2 id="5-유사-서비스-분석">5. 유사 서비스 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>형태</th>
+<th>가격</th>
+<th>강점</th>
+<th>약점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>사람인 기업정보</td>
+<td>채용 플랫폼 내장</td>
+<td>무료</td>
+<td>국민연금 출처 정보 표시(최신 정보와 상이할 수 있다고 안내)</td>
+<td>공고와 별도 페이지</td>
+</tr>
+<tr>
+<td>잡플래닛</td>
+<td>웹·앱</td>
+<td>무료(일부 유료 콘텐츠, 확인 필요)</td>
+<td>리뷰·평점, 연봉 출처 국민연금 표시, 입사자·퇴사자 수</td>
+<td>공고 화면과 분리</td>
+</tr>
+<tr>
+<td>원티드인사이트(구 크레딧잡)</td>
+<td>웹</td>
+<td>확인 필요</td>
+<td>국민연금·금감원·알리오·클린아이·나이스·고용보험·국세청 데이터, 공단 갱신 후 1시간 내 연동</td>
+<td>별도 사이트</td>
+</tr>
+<tr>
+<td>블라인드</td>
+<td>앱·웹</td>
+<td>무료</td>
+<td>재직자 익명 리뷰</td>
+<td>확장 연동 없음</td>
+</tr>
+<tr>
+<td>JobPlanet 평점 확인기</td>
+<td>크롬 확장</td>
+<td>무료(데이터 미수집 표기)</td>
+<td>사람인·잡코리아 기업명 옆 잡플래닛 평점, 사용자 5명</td>
+<td>평점만, 데이터 출처 권리 불명확</td>
+</tr>
+<tr>
+<td>잡플래닛 평점 검색기</td>
+<td>크롬 확장</td>
+<td>무료</td>
+<td>사람인 기업명 hover 툴팁, 사용자 3명</td>
+<td>초기</td>
+</tr>
+<tr>
+<td>잡코리아&amp;잡플래닛</td>
+<td>크롬 확장</td>
+<td>무료</td>
+<td>잡코리아 공고 → 잡플래닛 새 탭</td>
+<td>2019 업데이트, 작동 불확실</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>같은 아이디어의 확장이 여러 개 존재하지만 사용자 수가 한 자릿수 → 구직자가 확장 설치까지 하는 수요 자체가 작을 가능성.</li>
+<li>국민연금 기반 연봉 정보는 이미 플랫폼 기본 기능으로 흡수됨.</li>
+</ul>
+<h3 id="크롬-웹스토어-직접-검색-보완-2026-12-01">크롬 웹스토어 직접 검색 보완 (2026-12-01)</h3>
+<p>검색어: 채용공고 연봉 / 잡플래닛 사람인. 사용자 수는 스토어 표시값이고, &quot;미조회&quot;는 상세 페이지를 열지 않은 항목, &quot;표시 없음&quot;은 스토어에 수치가 없는 항목이다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>확장·서비스</th>
+<th>사용자 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>구직 도우미(잡플래닛 평점·통근·입퇴사율)</td>
+<td>미조회</td>
+</tr>
+<tr>
+<td>잡플래닛 점수 표시기 여러 개</td>
+<td>미조회</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>판정 영향</strong>: 같은 개념의 확장이 있다. C 유지.</li>
+<li><strong>새로 확인한 사실</strong>:
+<ul>
+<li>국민연금 가입 사업장 내역 <strong>이용허락범위 제한 없음</strong> 확인(<a href="https://www.data.go.kr/data/15083277/fileData.do" target="_blank" rel="noopener noreferrer">데이터셋</a>).</li>
+</ul>
+</li>
+</ul>
+<h2 id="6-차별화-포인트">6. 차별화 포인트</h2>
+<ol>
+<li><strong>공고 화면 안의 한 카드</strong>: 탭 이동 없이 직원 수 추이·연봉 구간.</li>
+<li><strong>급감 경고</strong>: 최근 가입자 수가 크게 줄어든 회사 표시(구조조정 신호) — 플랫폼들이 강조하지 않는 정보.</li>
+<li><strong>계산식 공개</strong>: 연봉 추정의 한계(고지금액 상한·임원 포함 등)를 명시해 신뢰 확보.
+다만 모두 기존 무료 서비스와 겹치는 정보라 차별화가 약하다.</li>
+</ol>
+<h2 id="7-법률-리스크">7. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거(법령·판례·약관·스토어 정책)</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>잡플래닛·블라인드 평점 가져오기</td>
+<td>잡코리아–사람인 사건에서 채용정보 사이트를 DB로 보고 DB 제작자 권리 침해 인정(항소심 손해배상 2.5억 원, 대법원 DB 제작자 인정 보도)</td>
+<td>상</td>
+<td>평점·리뷰 수치를 가져오지 않고 '검색 링크'만 제공</td>
+</tr>
+<tr>
+<td>채용 플랫폼 화면 수정·약관</td>
+<td>사람인·잡코리아·원티드 이용약관의 자동 수집 금지 조항(확인 필요)</td>
+<td>중</td>
+<td>사용자가 연 공고 화면에서 회사명만 읽음, 공고 데이터 서버 수집 없음</td>
+</tr>
+<tr>
+<td>국민연금 공공데이터 이용</td>
+<td>공공데이터 이용허락 범위·항목(확인 필요)</td>
+<td>하~중</td>
+<td>출처 표시, 데이터셋 이용조건 확인</td>
+</tr>
+<tr>
+<td>연봉 추정의 부정확성·명예훼손</td>
+<td>잘못된 추정이 회사 평판에 영향(업무방해·명예훼손 주장 가능성)</td>
+<td>중</td>
+<td>'국민연금 가입자 평균 고지금액 기반 추정, 실제와 다를 수 있음' 명시, 계산식 공개</td>
+</tr>
+<tr>
+<td>브라우징 활동 수집</td>
+<td>크롬 웹스토어 Limited Use(브라우징 활동 수집 원칙 금지)</td>
+<td>중</td>
+<td>어떤 공고를 봤는지 서버로 보내지 않음(회사 조회 요청만, 로그 미보관)</td>
+</tr>
+<tr>
+<td>유료 판매</td>
+<td>통신판매업 신고, 정기결제 고지</td>
+<td>하</td>
+<td>일반 준수</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-사업화-가능성-평가">8. 사업화 가능성 평가</h2>
+<ul>
+<li>수요: 중. 정보 욕구는 크지만 무료 대체재가 충분.</li>
+<li>지불 의사: 낮음. 구직자는 일시적 사용자이고 무료 정보에 익숙.</li>
+<li>유통: 취업 커뮤니티. 확장 설치 습관이 약한 층.</li>
+<li>경쟁: 포화(플랫폼 내장 + 원티드인사이트 + 동일 확장 다수).</li>
+<li>플랫폼 의존: 높음(3개 채용 사이트 화면).</li>
+<li><strong>종합: C</strong> — 핵심 데이터가 이미 무료로 플랫폼에 흡수되었고, 평점 결합은 DB 권리 리스크가 있으며, 구직자 지불 의사가 낮다. 별도 사업보다 E26의 무료 부가 화면으로만 고려.</li>
+</ul>
+<h2 id="9-기술-구성">9. 기술 구성</h2>
+<ul>
+<li>Manifest V3. 대상 사이트 content script가 회사명·주소를 추출, 서버에서 국민연금 사업장 데이터 매칭 후보 반환.</li>
+<li>서버(경량): 공공데이터 파일 주기 적재(사업장명·주소·가입자 수·고지금액, 항목 확인 필요) → 검색 인덱스.</li>
+<li>저장: 비교함·메모 로컬.</li>
+<li>결제: 토스페이먼츠 1회 결제·구독.</li>
+</ul>
+<h2 id="10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</h2>
+<ul>
+<li>장애 시 영향: 3개 사이트 중 하나의 화면 변경 → 카드 미표시.</li>
+<li>비동기 수정: 선택자 설정 분리로 가능.</li>
+<li>CS: &quot;연봉이 실제와 다르다&quot;, &quot;다른 회사가 매칭됐다&quot; 문의가 반복될 가능성 높음 → 사용자 확인 단계 필수.</li>
+<li>락인: 약함(이직 끝나면 삭제).</li>
+</ul>
+<h2 id="11-중단-kill-기준">11. 중단(Kill) 기준</h2>
+<ul>
+<li>설치 2,000명 기준 유료 전환 0.5% 미만</li>
+<li>회사 매칭 오류 신고율 10% 이상</li>
+<li>채용 플랫폼이 동일 카드를 공고 화면에 기본 노출할 때</li>
+<li>데이터 출처 측의 중단 요청 시</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.jobplanet.co.kr/companies/44434/salaries/%EA%B5%AD%EB%AF%BC%EC%97%B0%EA%B8%88%EA%B3%B5%EB%8B%A8" target="_blank" rel="noopener noreferrer">잡플래닛 연봉 페이지(출처: 국민연금 표시 예)</a>, <a href="https://www.jobplanet.co.kr/companies/45004/salaries/%EA%B3%B5%EB%AC%B4%EC%9B%90%EC%97%B0%EA%B8%88%EA%B3%B5%EB%8B%A8" target="_blank" rel="noopener noreferrer">잡플래닛 연봉 페이지(사용자 입력 출처 예)</a></li>
+<li><a href="https://www.wanted.co.kr/events/article_rebranding06" target="_blank" rel="noopener noreferrer">구)크레딧잡, 현)원티드인사이트의 데이터 이야기</a></li>
+<li><a href="https://m.saramin.co.kr/job-search/company-info-view/csn/L3lkdVNzcmw0WXFvVXRhV3lrM0wvQT09/company_nm/%28%EC%A3%BC%29%ED%81%AC%EB%A0%88%EB%93%9C%EC%9E%87" target="_blank" rel="noopener noreferrer">사람인 기업정보 페이지 예</a></li>
+<li><a href="https://comento.kr/job-questions/%EB%AA%A8%EB%93%A0%ED%9A%8C%EC%82%AC/%EB%AA%A8%EB%93%A0%EC%A7%81%EB%AC%B4/%ED%81%AC%EB%A0%88%EB%94%A7%EC%9E%A1_%EC%9E%A1%EB%8D%B0%EC%9D%B4%ED%84%B0_%EC%98%A4%ED%94%88%EC%83%90%EB%9F%AC%EB%A6%AC_%EC%A4%91%EC%97%90%EC%84%9C_%ED%87%B4%EC%82%AC%EC%9C%A8_%ED%99%95%EC%9D%B8-556447" target="_blank" rel="noopener noreferrer">코멘토 크레딧잡 신뢰도 답변</a></li>
+<li><a href="https://chromewebstore.google.com/detail/jobplanet-%ED%8F%89%EC%A0%90-%ED%99%95%EC%9D%B8%EA%B8%B0/gboilaclomabflckfbaafgfkcbojpmje?hl=ko" target="_blank" rel="noopener noreferrer">JobPlanet 평점 확인기 - 크롬 웹스토어</a></li>
+<li><a href="https://chromeboard.com/extension/%EC%9E%A1%ED%94%8C%EB%9E%98%EB%8B%9B-%ED%8F%89%EC%A0%90-%EA%B2%80%EC%83%89%EA%B8%B0-nikampmedmdaipgkobkcmecnoipbkkgn" target="_blank" rel="noopener noreferrer">잡플래닛 평점 검색기 - ChromeBoard</a></li>
+<li><a href="https://chrome.google.com/webstore/detail/job-korea-planet/ccdkeffpkoaekjmjfindhinbnefjkifm" target="_blank" rel="noopener noreferrer">잡코리아&amp;잡플래닛 - 크롬 웹스토어</a></li>
+<li><a href="https://www.lawtalk.co.kr/posts/171714" target="_blank" rel="noopener noreferrer">크롤링 판례 정리(잡코리아–사람인 DB 제작자, 2.5억 원) - 로톡</a></li>
+<li><a href="https://www.hankyung.com/article/202601040488i" target="_blank" rel="noopener noreferrer">네이버–다윈 항소심 보도(대법원 잡코리아 DB 제작자 인정 언급) - 한국경제</a></li>
+<li><a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use?hl=ko" target="_blank" rel="noopener noreferrer">크롬 웹스토어 Limited Use 정책</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="E27_셀러_문의_답변_템플릿.html">← E27. 셀러 문의 답변 템플릿</a><a class="next" href="E29_네이버_부동산_매물_오버레이.html">E29. 네이버 부동산 매물 오버레이 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

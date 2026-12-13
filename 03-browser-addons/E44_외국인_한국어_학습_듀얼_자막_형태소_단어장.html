@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>E44. 외국인 한국어 학습 듀얼 자막·형태소 단어장 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">브라우저 애드온 50선</a> <span>/</span> <strong>E44</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-기능">3. 기능</a></li><li><a href="#4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</a></li><li><a href="#5-유사-서비스-분석">5. 유사 서비스 분석</a></li><li><a href="#6-차별화-포인트">6. 차별화 포인트</a></li><li><a href="#7-법률-리스크">7. 법률 리스크</a></li><li><a href="#8-사업화-가능성-평가">8. 사업화 가능성 평가</a></li><li><a href="#9-기술-구성">9. 기술 구성</a></li><li><a href="#10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</a></li><li><a href="#11-중단-kill-기준">11. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="e44-외국인-한국어-학습-듀얼-자막-형태소-단어장">E44. 외국인 한국어 학습 듀얼 자막·형태소 단어장</h1>
+<blockquote>
+<p>유튜브·넷플릭스에서 한국어 자막과 모국어 자막을 함께 띄우고, 한국어 자막을 형태소 단위(어간·조사·어미)로 나눠 클릭하면 사전형·뜻·문법을 보여 주며 단어장·복습 카드로 저장하는 확장.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>학습</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>K-드라마·K-팝 예능으로 한국어를 공부하는 해외 학습자(초급 후반~중급), 국내 유학생</td>
+</tr>
+<tr>
+<td>지원 브라우저</td>
+<td>Chrome·Edge (필요 시 Firefox)</td>
+</tr>
+<tr>
+<td>대상 사이트</td>
+<td>youtube.com, netflix.com (나중: Viki·TVING·Wavve 해외 서비스)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 듀얼 자막·단어 클릭 뜻 보기·단어장 100개 / 프로 월 4.99달러·연 39달러(무제한 단어장, 간격 반복 복습, Anki 내보내기, 문법 설명, 문장 반복 재생)</td>
+</tr>
+<tr>
+<td>경쟁 강도</td>
+<td>포화</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>상</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>C</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 중 · 서버 경량(계정·동기화)</td>
+</tr>
+<tr>
+<td>락인</td>
+<td>중</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>E45(한국어 웹 읽기 도우미), E46(한자어 풀이)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>보완 조사(2026-12-01)</strong>: C 유지. 아래 본문과 다르면 5장의 보완 내용을 따른다.</p>
+</blockquote>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<ul>
+<li>한국어는 교착어라 자막의 '먹었는데요'를 사전에서 그대로 찾을 수 없다. 단어 클릭 → 사전형(먹다) + 어미(-었-, -는데요) 분해가 학습 가치의 핵심이다.</li>
+<li>범용 언어 학습 확장(Language Reactor, Trancy, Migaku)은 다국어 지원이 강점이지만 한국어 형태소 분해·어미 설명의 품질은 확인이 필요하다(확인 필요).</li>
+<li><strong>예상과 달리 한국어 특화 강자가 이미 있다</strong>: Kimchi Reader는 유튜브·넷플릭스·Viki 한국어 듀얼 자막, 팝업 사전(krdict·표준국어대사전·한자), 단어 상태 추적, 문장 마이닝·Anki 연동, 어휘 수준 기반 콘텐츠 추천까지 제공한다(월 12유로·연 99유로).</li>
+<li>기회는 &quot;가격·초급자 친화·모국어 다양성(영어 외 언어)&quot;에만 남는다.</li>
+</ul>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>페르소나 A — 24세 베트남 학습자 'Linh': TOPIK 3급 준비. 넷플릭스 한국 드라마를 보며 공부하고 싶지만 영어 자막·영어 설명 도구가 대부분이라 불편하다.</li>
+<li>페르소나 B — 30세 미국 학습자 'Emma': 유튜브 예능으로 공부. Language Reactor 무료판을 쓰는데 '-거든요', '-잖아요' 같은 어미 설명이 아쉽다.</li>
+<li>핵심 타겟: 영어 외 모국어(베트남어·인도네시아어·태국어·스페인어 등)를 쓰는 한국어 학습자.</li>
+</ul>
+<h2 id="3-기능">3. 기능</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>듀얼 자막: 플랫폼이 제공하는 한국어 자막 트랙 + 학습자 모국어 자막 트랙을 함께 표시(플랫폼에 있는 자막만 사용, 기계 번역은 추가 기능).</li>
+<li>형태소 분해 클릭: 자막 문장을 형태소 분석해 어절을 '사전형 + 조사/어미'로 표시, 클릭 시 뜻(학습자 언어)·발음·예문.</li>
+<li>단어장 저장: 단어 + 자막 문장 + 시간 위치(영상 링크)를 저장. 자막 원문 전체는 저장하지 않는다.</li>
+<li>문장 반복·일시정지: 문장 단위 이동, 자막 끝에서 자동 일시정지.</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>간격 반복 복습(프로): 저장 단어를 카드로 복습, Anki 내보내기.</li>
+<li>어미·문법 설명(프로): '-는데요'·'-잖아요' 등 빈출 어미 설명 카드(직접 작성 콘텐츠).</li>
+<li>단어 수준 표시: 한국어기초사전 등급(초·중·고급) 기준 색상.</li>
+<li>기계 번역 자막(프로): 학습자 언어 자막이 없을 때 번역 API 사용(비용 발생, AI 고지).</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>Viki·국내 OTT 해외판 지원(약관 검토 후).</li>
+<li>발음 비교·쉐도잉 녹음.</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>넷플릭스에서 한국 드라마 재생 → 확장이 한국어+모국어 자막을 함께 표시.</li>
+<li>모르는 어절 클릭 → 사전형·어미 분해·뜻 → 저장.</li>
+<li>시청 후 단어장에서 복습, 문장을 누르면 그 장면으로 이동.</li>
+</ol>
+<h2 id="4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>과금 방식: 구독(월 4.99달러 / 연 39달러). 해외 결제 중심이라 Paddle·Lemon Squeezy 같은 MoR이 맞다(부가세 처리).</li>
+<li>비용 구조: 형태소 분석을 브라우저(WASM)에서 하면 서버 비용 없음. 계정·단어장 동기화 서버 월 2~5만 원. 기계 번역 자막은 사용량 비례(확인 필요) → 프로 전용, 사용량 상한. 결제 수수료 MoR 약 5%+건당 수수료.</li>
+<li>손익분기: 고정비 월 5만 원 → 1인 월 환산 순매출 약 4,500원(연간 결제 혼합 가정) 기준 유료 12명.</li>
+<li>1차 목표 월 매출 50만 원: 1인 약 4,500원 → <strong>유료 약 112명</strong>. 활성 설치 대비 유료 전환 3% 가정 시 활성 설치 약 3,700명.</li>
+<li>확장 목표 월 매출 300만 원: <strong>유료 약 667명</strong> → 활성 설치 약 22,000명. Kimchi Reader가 웹스토어에서 '1,000명 이상 학습자'를 내세우는 규모와 비교하면 한국어 특화 시장 크기 자체가 크지 않다.</li>
+</ul>
+<h2 id="5-유사-서비스-분석">5. 유사 서비스 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>형태</th>
+<th>가격</th>
+<th>강점</th>
+<th>약점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kimchi Reader</td>
+<td>확장(Chrome·Firefox)+웹앱+모바일</td>
+<td>월 12유로 / 연 99유로 / 3년 249유로, 7일 무료 체험</td>
+<td>한국어 전용. 유튜브·넷플릭스·Viki 듀얼 자막, krdict·표준국어대사전·한자 팝업, 단어 상태·빈도 순위, 문장 마이닝·Anki, 콘텐츠 추천, 전자책·웹 글 읽기</td>
+<td>가격이 높음, 설명 언어가 영어 중심(확인 필요), 소규모 평점</td>
+</tr>
+<tr>
+<td>Language Reactor</td>
+<td>크롬 확장</td>
+<td>무료 + Pro 약 월 5달러(3개월 14달러·연 28달러, 경쟁사 블로그 기준)</td>
+<td>넷플릭스·유튜브 듀얼 자막 표준, 무료판으로 충분한 기능, 대부분 한국 넷플릭스 작품 듀얼 자막 가능(사용자 포럼)</td>
+<td>다국어 범용 → 한국어 어미 분해 깊이 확인 필요</td>
+</tr>
+<tr>
+<td>Trancy</td>
+<td>확장+앱</td>
+<td>한국 앱스토어 월 5,500원·연 44,000원, AI 포함 월 12,000원·연 99,000원</td>
+<td>기존 자막 듀얼 표시 무료, AI 자막, 한·중·일 발음 자막 추가</td>
+<td>한국인의 영어 학습 쪽 마케팅이 중심</td>
+</tr>
+<tr>
+<td>Migaku</td>
+<td>확장+앱</td>
+<td>한국어 페이지 기준 연 96달러(할인가), 평생 499달러 등(자료마다 다름)</td>
+<td>웹·스트리밍 지원, 모든 언어 하나의 구독, SRS</td>
+<td>계정 필수, 가격 변동 많음</td>
+</tr>
+<tr>
+<td>Lingopie</td>
+<td>스트리밍 학습 서비스</td>
+<td>(확인 필요)</td>
+<td>자체 콘텐츠 라이브러리</td>
+<td>넷플릭스·유튜브 오버레이가 아님</td>
+</tr>
+<tr>
+<td>Readlang</td>
+<td>확장+웹</td>
+<td>Premium 월 6달러·연 48달러</td>
+<td>웹 읽기·자막, 한국어 일부 기능</td>
+<td>자막 형태소 분해 미확인</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>듀얼 자막은 이미 무료 표준(Language Reactor·Trancy 무료판). 유료 가치는 '분석 깊이·복습·콘텐츠'로 이동했다.</li>
+<li>한국어 특화 Kimchi Reader가 고가(월 12유로)로 운영 중 → 한국어 학습자의 지불 의사는 존재한다는 신호이자, 정면 경쟁이 어렵다는 신호.</li>
+<li>경쟁사들이 서로 비교 블로그를 대량 생산(Trancy의 Language Reactor·Migaku 비교 글) → 마케팅 경쟁이 치열한 시장.</li>
+</ul>
+<h3 id="크롬-웹스토어-직접-검색-보완-2026-12-01">크롬 웹스토어 직접 검색 보완 (2026-12-01)</h3>
+<p>검색어: 한국어 자막 학습 / learn korean subtitles. 사용자 수는 스토어 표시값이고, &quot;미조회&quot;는 상세 페이지를 열지 않은 항목, &quot;표시 없음&quot;은 스토어에 수치가 없는 항목이다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>확장·서비스</th>
+<th>사용자 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kimchi Reader(유료)</td>
+<td>3,000</td>
+</tr>
+<tr>
+<td>Jupjup, K Talk Subtitles, Tokki, K-Drama Dual Subs</td>
+<td>미조회</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>판정 영향</strong>: C 유지.</li>
+<li><strong>새로 확인한 사실</strong>:
+<ul>
+<li>한국어기초사전 자료는 <strong>CC BY-SA 2.0 KR, 상업적 이용 포함 허용</strong>(<a href="https://krdict.korean.go.kr/kor/kboardPolicy/copyRightTermsInfo" target="_blank" rel="noopener noreferrer">저작권 정책</a>). 저작자 표시와 동일조건변경허락 의무가 있고, 이미지·소리 등 다중 매체는 자료별로 다르다.</li>
+</ul>
+</li>
+</ul>
+<h2 id="6-차별화-포인트">6. 차별화 포인트</h2>
+<ol>
+<li>영어 외 모국어 설명: 한국어기초사전 오픈 API가 제공하는 11개 언어 번역 뜻풀이를 활용해 베트남어·인도네시아어·태국어 등 학습자 언어로 직접 설명. 영어 중심 경쟁자와 다른 축.</li>
+<li>어미·조사 분해 중심 UI: 단어 뜻보다 '어절 = 사전형 + 어미' 분해를 기본 화면으로. 초급 후반 학습자가 가장 막히는 지점.</li>
+<li>저가: Kimchi Reader 대비 절반 이하 가격, 무료판에서 핵심 기능 체험.</li>
+<li>자막 원문 비저장 설계: 단어+짧은 문맥+시간 위치만 저장해 저작권 리스크를 낮춤(동시에 신뢰 포인트).</li>
+</ol>
+<h2 id="7-법률-리스크">7. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거(법령·판례·약관·스토어 정책)</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>넷플릭스 이용약관</td>
+<td>넷플릭스 약관은 명시적 허락 없이 서비스로 얻은 콘텐츠·정보의 보관·복제·배포·2차적 저작물 작성, 로봇·스크레이퍼 등 자동화 수단 접근, 서비스 콘텐츠 조작 등을 금지한다</td>
+<td>상</td>
+<td>계정 정지 위험을 사용자 고지, 자막을 서버로 수집·저장하지 않음, 재생 화면 위 표시에 한정. 같은 방식의 Language Reactor가 장기 운영 중이나 이는 허용의 근거가 아님</td>
+</tr>
+<tr>
+<td>유튜브 약관</td>
+<td>유튜브 약관은 자동화 수단 접근 제한·콘텐츠 다운로드 금지 조항을 둔다(정확한 문구 확인 필요). 비공식 자막 엔드포인트 사용 여부</td>
+<td>상</td>
+<td>플레이어가 이미 받은 자막 트랙만 사용, 다운로드 기능 미제공</td>
+</tr>
+<tr>
+<td>자막 저작권</td>
+<td>자막(특히 번역 자막)은 저작물·2차적 저작물. 저작권법 제30조(사적이용 복제)는 개인 이용 범위, 서버 저장·공유는 복제·전송권 침해 소지</td>
+<td>상</td>
+<td>단어장에는 짧은 문맥만 저장, 자막 전문 내보내기 기능 미제공, 사용자 간 공유 기능 없음</td>
+</tr>
+<tr>
+<td>기술적 보호조치</td>
+<td>저작권법 제104조의2(기술적 보호조치 무력화 금지). DRM 우회</td>
+<td>상(우회 시)</td>
+<td>DRM·영상 스트림에 접근하지 않고 화면에 렌더링된 자막 정보만 사용</td>
+</tr>
+<tr>
+<td>사전 데이터</td>
+<td>한국어기초사전 오픈 API: 인증키 필요, 일 50,000건 호출 한도, 11개 언어 번역 제공. 라이선스·상업적 이용 조건은 원문 약관 확인 필요(CC BY-SA 계열로 알려짐, 확인 필요)</td>
+<td>중</td>
+<td>약관 확인 후 출처 표시·동일조건 변경허락 준수, 호출 캐싱. 상업 이용 불가 시 자체 사전 구축</td>
+</tr>
+<tr>
+<td>형태소 분석기 라이선스</td>
+<td>mecab-ko-dic은 Apache 2.0, Kiwi는 LGPL 계열로 알려짐(최신 버전 확인 필요)</td>
+<td>중</td>
+<td>라이선스 고지, LGPL이면 동적 링크·교체 가능 구조 유지</td>
+</tr>
+<tr>
+<td>해외 사용자 개인정보</td>
+<td>개인정보보호법 국외이전 고지, EU 사용자 있으면 GDPR 검토(확인 필요)</td>
+<td>중</td>
+<td>단어장 외 최소 수집, 처리방침 다국어</td>
+</tr>
+<tr>
+<td>AI 기능</td>
+<td>AI 기본법(2026.1.22 시행): 생성형 AI 이용 고지</td>
+<td>하</td>
+<td>기계 번역·AI 문법 설명에 표시</td>
+</tr>
+<tr>
+<td>스토어 정책</td>
+<td>Limited Use</td>
+<td>하</td>
+<td>시청 기록 서버 전송 없음</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-사업화-가능성-평가">8. 사업화 가능성 평가</h2>
+<ul>
+<li>수요: 있음(K-콘텐츠 학습자). 다만 한국어 특화 시장 규모는 크지 않다.</li>
+<li>지불 의사: 있음(Kimchi Reader·Migaku 유료 운영).</li>
+<li>유통 채널: 해외 커뮤니티(레딧 등)·유튜브 한국어 교육 채널 제휴 필요 → 1인 직장인 개발자에게 마케팅 부담이 크다.</li>
+<li>경쟁: 포화. 무료 듀얼 자막 강자 + 한국어 특화 유료 강자.</li>
+<li>플랫폼 의존: 넷플릭스·유튜브 플레이어 변경 시 즉시 장애, 약관 리스크 상존.</li>
+<li><strong>종합 C</strong>: 경쟁과 약관 리스크가 동시에 크다. 단독 사업보다 E45(웹 읽기)와 묶어 '비영어권 모국어 설명'이라는 좁은 축으로만 검토할 가치가 있다.</li>
+</ul>
+<h2 id="9-기술-구성">9. 기술 구성</h2>
+<ul>
+<li>Manifest V3. content script: youtube.com, netflix.com. 플레이어가 표시하는 자막 텍스트(DOM 렌더링 결과 또는 플레이어가 이미 받은 자막 트랙)를 읽어 오버레이 렌더링.</li>
+<li>형태소 분석: Kiwi 또는 mecab-ko-dic 기반 WASM 빌드를 offscreen document에서 실행(라이선스 확인 필요). 서버 없음.</li>
+<li>사전: 한국어기초사전 API를 서버 프록시로 호출·캐싱(인증키 보호), 빈출 어휘는 확장 내 캐시.</li>
+<li>저장: 로컬 우선, 프로는 서버 동기화(단어·문맥·영상 시간 위치만).</li>
+<li>결제: Paddle·Lemon Squeezy(해외 부가세 처리).</li>
+</ul>
+<h2 id="10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</h2>
+<ul>
+<li>장애 시 사용자 영향: 플레이어 구조가 바뀌면 자막 오버레이가 즉시 멈춘다. 단어장은 그대로라 데이터 손실은 없다.</li>
+<li>비동기 대응: 셀렉터 수정은 비동기 가능하나 웹스토어 심사 대기 동안 장애가 지속된다. 해외 사용자라 시간대 차이로 문의가 몰려도 즉시 대응이 필요 없는 구조(이메일 기반).</li>
+<li>CS: 중(다국어 문의, 환불 요청).</li>
+<li>락인: 중. 단어장·복습 기록이 쌓일수록 이탈이 어렵다. Anki 내보내기는 신뢰를 위해 제공하되 복습 기록은 자체 보관.</li>
+</ul>
+<h2 id="11-중단-kill-기준">11. 중단(Kill) 기준</h2>
+<ul>
+<li>사전 데이터 라이선스가 상업적 이용을 허용하지 않고 대체 사전 확보가 불가능하면 착수하지 않는다.</li>
+<li>넷플릭스·유튜브로부터 약관 위반 통지를 받으면 해당 플랫폼 지원을 즉시 중단.</li>
+<li>무료 활성 설치 2,000명에서 유료 전환 1% 미만이면 E45와 통합하거나 중단.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://kimchi-reader.app/" target="_blank" rel="noopener noreferrer">Kimchi Reader 홈</a>, <a href="https://kimchi-reader.app/pricing" target="_blank" rel="noopener noreferrer">Kimchi Reader 요금</a>, <a href="https://addons.mozilla.org/addon/kimchi-reader/" target="_blank" rel="noopener noreferrer">Kimchi Reader (Firefox)</a></li>
+<li><a href="https://languagereactor.com/pro-mode" target="_blank" rel="noopener noreferrer">Language Reactor Pro</a>, <a href="https://forum.languagelearningwithnetflix.com/t/pro-mode/8467" target="_blank" rel="noopener noreferrer">Language Reactor 포럼 — Pro mode</a>, <a href="https://www.trancy.org/blog/language-reactor-pro-vs-trancy-2026-which-is-better-for-language-learners-31f9d225200580a48aa8c5f28602a2b3" target="_blank" rel="noopener noreferrer">Trancy 블로그 — Language Reactor Pro vs Trancy (경쟁사 작성)</a></li>
+<li><a href="https://apps.apple.com/kr/app/trancy-%EC%98%81%EC%83%81-%EC%9D%B4%EC%A4%91-%EC%9E%90%EB%A7%89-%EC%98%81%EC%96%B4-%ED%95%99%EC%8A%B5-%EB%A7%90%ED%95%98%EA%B8%B0-%EC%97%B0%EC%8A%B5/id6475022743" target="_blank" rel="noopener noreferrer">Trancy (한국 App Store)</a>, <a href="https://manual.trancy.org/en/billing-and-plans/premium" target="_blank" rel="noopener noreferrer">Trancy Premium 안내</a>, <a href="https://trancy.org/changelog" target="_blank" rel="noopener noreferrer">Trancy 변경 이력</a></li>
+<li><a href="https://migaku.com/offer-korean" target="_blank" rel="noopener noreferrer">Migaku 한국어 오퍼</a>, <a href="https://migaku.com/learn-korean" target="_blank" rel="noopener noreferrer">Migaku 한국어</a>, <a href="https://chromewebstore.google.com/detail/migaku-really-learn-langu/lkhiljgmbeecmljiogckofcalncmfnfo" target="_blank" rel="noopener noreferrer">Migaku (Chrome 웹스토어)</a></li>
+<li><a href="https://readlang.com/pricing" target="_blank" rel="noopener noreferrer">Readlang 요금</a></li>
+<li><a href="https://help.netflix.com/legal/termsofuse" target="_blank" rel="noopener noreferrer">Netflix 이용약관</a>, <a href="https://help.netflix.com/ko/legal/termsofuse" target="_blank" rel="noopener noreferrer">Netflix 이용약관(한국어)</a></li>
+<li><a href="https://krdict.korean.go.kr/kor/openApi/openApiInfo" target="_blank" rel="noopener noreferrer">한국어기초사전 오픈 API 안내</a></li>
+<li><a href="https://www.npmjs.com/package/mecab-ko-dic" target="_blank" rel="noopener noreferrer">mecab-ko-dic (npm, Apache 2.0)</a>, <a href="https://pypi.org/project/kiwipiepy/0.6.0/" target="_blank" rel="noopener noreferrer">kiwipiepy (PyPI)</a>, <a href="https://konlpy-ko.readthedocs.io/ko/latest/references/" target="_blank" rel="noopener noreferrer">KoNLPy 참고 문서</a></li>
+<li><a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use" target="_blank" rel="noopener noreferrer">Chrome 웹스토어 Limited Use 정책</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="E43_네이버_블로그_뉴스_광고성_글_판별.html">← E43. 네이버 블로그·뉴스 광고성 글 판별</a><a class="next" href="E45_외국인_한국어_웹_읽기_도우미.html">E45. 외국인 한국어 웹 읽기 도우미 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

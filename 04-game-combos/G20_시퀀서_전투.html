@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G20. 시퀀서 전투 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G20</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g20-시퀀서-전투">G20. 시퀀서 전투</h1>
+<blockquote>
+<p>카드는 악기 패턴(킥 4박, 엇박 하이햇, 워킹 베이스…)이다. 4개 트랙 × 16스텝 시퀀서에 카드를 끼워 4마디 루프를 만들면, 그 루프가 연주되는 동안 음 하나하나가 공격·방어로 터지는 로그라이크 덱빌더. 전투가 끝나면 내 덱이 만든 곡이 남는다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>로그라이크 덱빌더 / 음악(시퀀서)</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>덱빌더(카드 획득·강화·분기 진행) + 루프 시퀀서(스텝 시퀀서·트랙 레이어로 음악 만들기) + 신규 요소: 카드 = 악기 패턴, 4마디 루프가 곧 공격</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Steam(PC) 우선 — 정밀 배치·헤드폰 환경. 시퀀서 격자는 터치와도 맞아 모바일은 나중</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>덱빌더 팬 중 음악·비트메이킹을 좋아하는 사람, 음악 만들기 앱(루프 믹서) 사용자, 리듬 로그라이크 팬</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>프리미엄 $7.99 (데모 무료) + 사운드트랙 DLC(나중)</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (코드 3 · 아트 2 · 콘텐츠 4) — 콘텐츠 4는 사운드 샘플·패턴 제작 때문</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>틈새</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하~중 (음원 샘플 라이선스)</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G13(입력·리듬 감각), G11(격자에 블록 배치) / 이미 다룬 '리듬+전투', '국악 장단'과 구분 필요</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>덱 구축·카드 보상·분기 지도·유물</td>
+<td>로그라이크 덱빌더 일반(Slay the Spire 계열)</td>
+<td>카드 = 패턴 클립. 강화 = 고스트 노트 추가·스윙. 유물 = 템포·박자 규칙 변형</td>
+<td>특정 게임의 카드 이름·효과·수치·캐릭터·지도 아트</td>
+</tr>
+<tr>
+<td>스텝 시퀀서, 트랙을 겹쳐 루프를 쌓는 음악 만들기</td>
+<td>루프 시퀀서·드럼 머신·루프 믹서 앱</td>
+<td>트랙 4개(드럼·베이스·화음·리드) × 16스텝. 루프 1회(4마디) = 1턴. 음이 울리는 순간 효과 발동</td>
+<td>특정 앱의 UI 배치·사운드 팩·캐릭터(루프 믹서 앱의 고유 캐릭터 등)</td>
+</tr>
+<tr>
+<td>(신규) 적도 루프를 가진다</td>
+<td>—</td>
+<td>적의 공격 패턴이 '적 트랙'으로 미리 표시. 내 방어 음(베이스)이 적 공격 음과 같은 스텝에 있으면 막음 → 박자 맞추기가 곧 방어</td>
+<td>—</td>
+</tr>
+<tr>
+<td>(신규) 자동 화성</td>
+<td>—</td>
+<td>모든 음은 현재 조성(키)에 자동 보정 → 음악을 몰라도 항상 듣기 좋은 결과. '전조 카드'로 키를 바꾸면 효과 계열이 바뀜</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>덱빌더는 효과가 숫자로만 쌓여 감각적 피드백이 약하다. 시퀀서는 빌드가 강해질수록 곡이 풍성해져 성장이 귀로 들린다.</li>
+<li>음악 만들기 앱은 재미있지만 목표가 없다. 전투 목표가 &quot;어떤 패턴을 어디에 넣을까&quot;에 이유를 준다.</li>
+<li>실시간 타이밍 입력이 없는 '계획형' 리듬이라 리듬 게임 실력이 없어도 플레이 가능 — 리듬+전투(타이밍 입력형)와의 구분점.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간</strong>: 손패에서 '엇박 하이햇' 카드를 드럼 트랙 2~3마디에 끌어 넣음 → 미리 듣기(루프 재생 버튼) → 적 트랙과 겹치는 스텝에 방어 표시 → 연주 시작, 음마다 피해 숫자가 박자에 맞춰 튐.</li>
+<li><strong>한 판(약 30분)</strong>: 3막 × 층 12개. 전투(루프 2~5회 안에 적 처치) → 패턴 카드 보상 3택1 → 상점·휴식(카드 강화)·이벤트. 막 보스는 템포 변경·변박(7/8)·트랙 봉인 같은 규칙 변형.</li>
+<li><strong>판과 판 사이</strong>: 장르 덱(전자·재즈·록 풍 시작 세트) 해금, 패턴 도감, 클리어한 판의 '최종 루프'를 저장해 다시 듣기·오디오 파일 내보내기.</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>시작 덱: 4박 킥 ×3, 스네어 2·4박 ×2, 루트 베이스 ×3, 기본 화음 ×2. 루프 슬롯: 트랙 4 × 4마디.</li>
+<li>첫 전투: 버섯 적, 적 트랙은 3박마다 공격. 4박 킥을 1~2마디에, 루트 베이스를 적 공격 스텝(3박)에 맞춰 배치.</li>
+<li>연주: 킥 8회 × 2 피해 = 16, 베이스가 적 공격 2회를 막음. 루프 2회째에 처치.</li>
+<li>보상: '엇박 하이햇'(16분 엇박 8회 × 1 피해, 연속 적중 시 +1씩), '셔플 스네어', '파워 코드' 중 엇박 하이햇.</li>
+<li>휴식에서 4박 킥 강화 → 고스트 노트 추가(작은 피해 2회 추가, 소리도 풍성해짐).</li>
+<li>1막 보스 '불규칙 박자 골렘': 루프가 7/8로 바뀌어 4박 패턴이 어긋남 → 짧은 패턴 카드 위주로 재배치해 통과.</li>
+<li>판 종료: 최종 루프(드럼·베이스·화음·리드 4트랙)를 저장 → &quot;오늘 만든 곡&quot; 공유.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>4트랙 × 16스텝 시퀀서 UI, 카드 = 패턴(스텝 마스크 + 음 높이 + 효과)</li>
+<li>오디오 엔진: 샘플 재생·박자 동기(오디오 클럭 기준 이벤트 스케줄), 자동 조성 보정</li>
+<li>적 트랙·방어 판정, 전투 결과 = 음 이벤트 합산</li>
+<li>카드 50장, 적 15종, 보스 3종, 유물 20종, 분기 지도, 저장</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>장르 덱 3종(샘플 세트 교체), 템포·변박 규칙, 최종 루프 저장·오디오 내보내기(WAV)</li>
+<li>접근성: 소리 없이도 판단 가능한 시각 표시(색·모양), 색약 모드</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>사용자 샘플 불러오기(모드), 모바일 이식</li>
+<li>사운드트랙 DLC</li>
+<li>의존: 오디오 클럭 동기 → 패턴 데이터 → 시퀀서 UI → 효과 판정 → 적 트랙 → 지도·보상 → 장르 덱·내보내기.</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li>아트: 시퀀서 격자·카드(패턴 모양 그래픽)·적 실루엣 — 가벼움.</li>
+<li>사운드: 장르별 샘플 세트(드럼 키트·베이스·화음·리드 음색)와 패턴 50개 이상이 핵심 비용(콘텐츠 4점 이유). 상업 이용 가능한 로열티 프리 샘플 팩으로 시작 가능하나, 섞였을 때 잘 어울리게 다듬는 믹싱 작업이 필요.</li>
+<li>데이터 주도: 패턴은 스텝 마스크(16비트) + 음정 오프셋 + 효과식 → 표로 추가. 적 트랙도 같은 형식.</li>
+<li>외주 후보: 샘플 선별·믹싱(사운드 디자이너), 장르 덱 추가 시 음색 제작.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>가격 $7.99. 근거 — Cobalt Core $7.99(₩8,600), Ratatan ₩39,000(대형), Crypt of the NecroDancer 정가 대비 할인가 ₩1,650(할인 중 표기), 덱빌더 소품 대부분 ₩8,000~₩15,000대 (7절).</li>
+<li>1장당 순수입(가정): $7.99 ÷ 1.1 × 0.7 × 0.75 × ₩1,400 ≈ <strong>₩5,339</strong></li>
+<li>1차 목표 누적 600만 원 → <strong>약 1,124장</strong></li>
+<li>확장 목표 누적 3,600만 원 → <strong>약 6,744장</strong></li>
+<li>가정(확인 필요): 위시리스트 → 첫 달 구매 10~20%, 리뷰 1개당 30~60장. 사운드트랙 DLC 부착률은 확인 필요라 목표 계산에서 제외.</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attunement (데모)</td>
+<td>Steam</td>
+<td>—</td>
+<td><strong>악보 카드로 덱을 짜고 플레이하면서 곡을 작곡하는 덱빌더 턴제 RPG</strong></td>
+<td>음악가 서사 RPG. 루프 시퀀서 격자·적 트랙 동기 방어 여부는 확인 필요</td>
+</tr>
+<tr>
+<td>Kord</td>
+<td>itch.io</td>
+<td>—</td>
+<td><strong>덱빌더 + 시퀀서</strong>, 카세트형 카드를 방어 슬롯에 넣고 미션 후 트랙이 하나의 곡으로 합쳐짐</td>
+<td>행성 방어, 소규모 itch 작품</td>
+</tr>
+<tr>
+<td>Fretless: The Wrath of Riffson</td>
+<td>(Steam 검색 미노출, 확인 필요)</td>
+<td>(확인 필요)</td>
+<td>악기마다 카드 메커닉이 다른 덱빌더 음악 RPG(Kotaku 리뷰)</td>
+<td>악기 = 카드 계열, 루프 시퀀서 아님(리뷰 발췌 기준)</td>
+</tr>
+<tr>
+<td>Ratatan</td>
+<td>Steam</td>
+<td>매우 긍정적 80%·2,790 · ₩39,000</td>
+<td>리듬 + 로그라이크</td>
+<td>실시간 리듬 액션 대형작</td>
+</tr>
+<tr>
+<td>Crypt of the NecroDancer</td>
+<td>Steam</td>
+<td>압도적으로 긍정적 96%·1,990(한국어 리뷰만) / 전체 리뷰 23,717개</td>
+<td>음악 박자 = 행동</td>
+<td>실시간 이동 리듬, 덱빌딩 없음</td>
+</tr>
+<tr>
+<td>KORRIDOR</td>
+<td>Steam</td>
+<td>매우 긍정적 82%·1,015 · ₩8,950</td>
+<td>박자 기반 로그라이크(검색어 &quot;beat maker roguelike&quot;로 노출)</td>
+<td>장르 세부 확인 필요</td>
+</tr>
+<tr>
+<td>Cobalt Core</td>
+<td>Steam</td>
+<td>압도적으로 긍정적 95%·4,169(전체) · ₩8,600</td>
+<td>단일 축 배치 전술 덱빌더(위치 = 전략)</td>
+<td>음악 요소 없음</td>
+</tr>
+<tr>
+<td>Incredibox</td>
+<td>Google Play</td>
+<td>(확인 필요)</td>
+<td>루프를 겹쳐 곡을 만드는 재미의 대표 앱</td>
+<td>목표·전투 없음 — &quot;루프 쌓기 자체가 재밌다&quot;는 수요 신호</td>
+</tr>
+<tr>
+<td>Music Maker JAM / Groovepad / Drum Pad Machine</td>
+<td>Google Play</td>
+<td>(확인 필요)</td>
+<td>루프·비트 메이커</td>
+<td>도구 앱</td>
+</tr>
+<tr>
+<td>Rhythm Card</td>
+<td>Google Play</td>
+<td>다운로드 1천+</td>
+<td>리듬 카드</td>
+<td>어린이 리듬 학습 앱</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li>Steam &quot;rhythm deckbuilder&quot;: 桜降る代に決闘を, 골든 스윌 등 — 음악 덱빌더 직접 노출 없음.</li>
+<li>Steam &quot;sequencer roguelike&quot;: Ratatan, Soulslinger 등 — 시퀀서 덱빌더 없음.</li>
+<li>Steam &quot;music deckbuilder&quot;: Cobalt Core, Shady O'Grady's 벼락스타, Blood Card 등 — 직접 경쟁 없음.</li>
+<li>Steam &quot;beat maker roguelike&quot;: Crypt of the NecroDancer, KORRIDOR, Ratatan 등 리듬 로그라이크.</li>
+<li>Steam &quot;music roguelike&quot; / &quot;beat deckbuilder&quot;: Windowkill, Cobalt Core 등 — 직접 경쟁 없음.</li>
+<li>Steam &quot;music sequencer game&quot;: Marbles Music 등 음악 소품 — 덱빌더 없음.</li>
+<li>Steam &quot;Kord&quot; / &quot;Fretless&quot;: 결과 없음(Kord는 itch.io 작품, Fretless는 국내 스토어 노출 확인 필요).</li>
+<li>Google Play &quot;music deckbuilder&quot;: DJ 플레이어·덱 관리 앱 등 무관 + 일반 덱빌더.</li>
+<li>Google Play &quot;rhythm card battle&quot; / &quot;음악 카드 게임&quot;: TCG·피아노 타일·음악 퀴즈 — 직접 경쟁 없음.</li>
+<li>Google Play &quot;beat maker game&quot;: Incredibox, Music Maker JAM, Groovepad 등 루프 앱.</li>
+<li>한계: 상위 12개만 확인. Attunement는 웹 검색에서 찾은 Steam 페이지로 확인.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>스토어 상위 결과에서 &quot;시퀀서 덱빌더&quot;는 거의 보이지 않음. 웹 검색으로 Attunement(데모)·Kord(itch)·Fretless 정도 → 틈새.</li>
+<li>리듬 로그라이크(NecroDancer 2.3만, Ratatan 2,790 리뷰)와 루프 음악 앱(Incredibox 등)은 각각 수요가 검증됨.</li>
+<li>계획형(실시간 입력 없음) 음악 덱빌더는 리듬 게임이 어려운 사람에게도 열려 있다는 점이 시장 확장 요소.</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ul>
+<li><strong>루프가 곧 공격</strong>: 빌드가 강해지는 것이 귀로 들림 — 숫자 덱빌더와 감각이 다름.</li>
+<li><strong>적 트랙과의 박자 동기 방어</strong>: 같은 스텝에 방어 음을 놓는 퍼즐.</li>
+<li><strong>자동 화성</strong>: 음악을 몰라도 항상 듣기 좋은 결과.</li>
+<li><strong>결과물이 곡</strong>: 판마다 '오늘 만든 곡' 저장·공유 — 스트리밍·SNS 확산 요소.</li>
+<li>이미 다룬 기획과의 차이: '리듬+전투'는 실시간 타이밍 입력, '국악 장단'은 전통 장단 학습 — 이 기획은 시퀀서 배치형 덱빌더.</li>
+</ul>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>음원·샘플 라이선스</td>
+<td>저작권(음원·샘플 팩 이용 약관)</td>
+<td>중</td>
+<td>상업 게임 재배포 허용 샘플만 사용, 출처·라이선스 기록. 오디오 내보내기 기능이 샘플 재배포에 해당하는지 약관 확인(확인 필요)</td>
+</tr>
+<tr>
+<td>기존 곡 패턴</td>
+<td>저작권</td>
+<td>하~중</td>
+<td>유명 곡의 리프·멜로디를 패턴 카드로 넣지 않음. 장르 관용 패턴(4박 킥 등)은 일반 표현</td>
+</tr>
+<tr>
+<td>사용자 샘플(나중)</td>
+<td>저작권</td>
+<td>중</td>
+<td>모드로만 지원, 게임 내 공유 기능 없음</td>
+</tr>
+<tr>
+<td>메커닉 유사성</td>
+<td>대법원 2017다212095</td>
+<td>하</td>
+<td>덱빌더 일반 원리. Attunement·Kord의 구체 규칙을 옮기지 않음</td>
+</tr>
+<tr>
+<td>루프 앱 트레이드드레스</td>
+<td>상표·부정경쟁</td>
+<td>하</td>
+<td>특정 음악 앱의 캐릭터·UI 연상 회피</td>
+</tr>
+<tr>
+<td>등급분류</td>
+<td>자체등급분류(Steam)</td>
+<td>하</td>
+<td>설문 정확히(세부 확인 필요)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>참고한 덱빌더·시퀀서·음악 앱의 이름·캐릭터·아트·음악·레벨·고유 수치·고유 효과는 가져오지 않는다. 가져오는 것은 &quot;덱 구축·분기 진행&quot;과 &quot;스텝 시퀀서에 트랙을 쌓는 루프 음악 제작&quot;이라는 일반 원리뿐이다.</li>
+</ul>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li>재미 가설의 강도: 중상 — &quot;루프가 공격&quot; 연출은 강렬하지만, 덱빌더 판단과 음악 미적 만족이 충돌(강한 패턴이 듣기 싫을 때)할 위험.</li>
+<li>유사작 밀도: 틈새 — 웹 검색에서만 소수 확인.</li>
+<li>제작량: 중상 — 사운드 품질이 핵심이고 개발자의 음악 역량에 좌우됨.</li>
+<li>유통: 영상·스트리밍에서 소리로 전달되는 강점, 곡 공유.</li>
+<li>1인 적합성: 중 — 코드는 감당 가능, 사운드는 역량 또는 외주 필요.</li>
+<li><strong>종합: B</strong> — 조합은 드물고 훅도 좋지만 사운드 제작 부담과 미적·전략 충돌 위험이 조건. 개발자가 음악 작업이 가능하면 A에 가까움.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li>엔진: Godot 4(AudioStreamPlayer + 오디오 서버 시간 기준 스케줄링) 또는 Unity(AudioSettings.dspTime 기반 스케줄링). 게임 프레임이 아닌 오디오 클럭에 판정 이벤트를 묶는 것이 핵심.</li>
+<li>핵심 시스템: 스텝 시퀀서(BPM·마디·박자표), 샘플 재생 풀, 자동 조성 보정(음계 스냅), 효과 이벤트 큐(음 → 효과), 적 트랙 판정, 카드·유물 규칙 엔진, WAV 렌더러(오프라인 믹스다운).</li>
+<li>데이터 주도: 패턴(스텝 마스크·음정·벨로시티·효과), 샘플 세트 매핑, 적 트랙을 JSON으로.</li>
+<li>저장: 노드 단위 저장, 최종 루프는 패턴 데이터로 저장(오디오는 필요 시 렌더).</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>서버 없음. 예상 문의: 오디오 지연·싱크 어긋남(블루투스 헤드폰 등) → 오디오 지연 보정 설정 제공, 판정은 오디오 클럭 기준이라 화면과 무관하게 일관.</li>
+<li>샘플 라이선스 문의 대비 크레딧 화면 정리.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>프로토타입(카드 15장, 적 5종)에서 '한 판 더' 비율 40% 미만이면 중단.</li>
+<li>테스터 중 &quot;강한 빌드가 듣기 싫다/음악이 시끄럽다&quot; 응답이 과반이면 자동 화성·믹스 규칙 재설계, 재테스트에서도 과반이면 중단.</li>
+<li>소리 끈 상태 플레이에서 재미가 크게 떨어지지 않는다면(음악이 장식뿐) 핵심 가설 실패로 재검토.</li>
+<li>데모 위시리스트 전환율이 업계 통상치(확인 필요)의 절반 이하이면 범위 축소.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/5313330/" target="_blank" rel="noopener noreferrer">Attunement Demo — Steam</a></li>
+<li><a href="https://octavegamesstudio.itch.io/kord" target="_blank" rel="noopener noreferrer">Kord — itch.io</a></li>
+<li><a href="https://kotaku.com/fretless-wrath-riffson-deck-builder-music-rpg-review-1851786514" target="_blank" rel="noopener noreferrer">Fretless: The Wrath of Riffson 리뷰 — Kotaku</a></li>
+<li><a href="https://store.steampowered.com/app/2949320/Ratatan/" target="_blank" rel="noopener noreferrer">Ratatan — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/247080/Crypt_of_the_NecroDancer/" target="_blank" rel="noopener noreferrer">Crypt of the NecroDancer — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3739580/KORRIDOR/" target="_blank" rel="noopener noreferrer">KORRIDOR — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2179850/Cobalt_Core/" target="_blank" rel="noopener noreferrer">Cobalt Core — Steam</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.sofarsogood.incredibox" target="_blank" rel="noopener noreferrer">Incredibox — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.magix.android.mmjam" target="_blank" rel="noopener noreferrer">Music Maker JAM — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.easybrain.make.music" target="_blank" rel="noopener noreferrer">Groovepad — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.meiyu.rhythmcard" target="_blank" rel="noopener noreferrer">Rhythm Card — Google Play</a></li>
+<li><a href="https://dawn57.itch.io/loop-deck" target="_blank" rel="noopener noreferrer">Loop Deck — itch.io</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G19_지도_그리는_원정.html">← G19. 지도 그리는 원정</a><a class="next" href="G21_분실물_센터.html">G21. 분실물 센터 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

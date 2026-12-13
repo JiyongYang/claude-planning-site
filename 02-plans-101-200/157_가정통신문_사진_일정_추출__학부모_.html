@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>157. 가정통신문 사진→일정 추출 (학부모) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">2차 기획 100선 (101~200)</a> <span>/</span> <strong>157</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="157-가정통신문-사진-일정-추출-학부모">157. 가정통신문 사진→일정 추출 (학부모)</h1>
+<blockquote>
+<p>학부모가 가정통신문·알림장 사진을 찍으면 온디바이스 OCR로 날짜·준비물·제출 기한을 추출해 캘린더 일정과 체크리스트로 만들고, 자녀별로 한눈에 정리해 주는 앱.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>교육·가족 B2C</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>초등·유치원 자녀를 둔 학부모(자녀 1~3명)</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android 앱</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●○○ <strong>3/5</strong> (개발 3 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 월 10장 / 프로 월 3,900원 / 연 29,000원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 기획 (2026-11-24) — A · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>120(상담 일정), 121(수행평가), 129(엄마표 영어)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>학부모는 가정통신문(종이 또는 앱 공지)에서 준비물·행사일·제출 서류 기한을 놓치지 않으려 사진을 찍어 두지만, 사진첩에 쌓이기만 하고 일정으로 옮기지 않는다. 자녀가 둘 이상이면 학교·반마다 일정이 다르고, 급식·방과후·현장학습·상담 일정이 뒤섞인다. 학급 소통 앱은 공지를 보여 줄 뿐 학부모의 개인 캘린더로 정리해 주지는 않는다.</p>
+<p><strong>왜 지금인가</strong>: 온디바이스 OCR이 정확해지고 날짜 문장을 구조화하는 일이 쉬워졌다. 학기 초·학기 말에 반복되는 필요라 사용 지속성이 높다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 초등·유치원 자녀를 둔 학부모(맞벌이 포함)</li>
+<li>페르소나 A — 38세 맞벌이 엄마 '수현': 가정통신문 사진 50장이 사진첩에 쌓여 있고 현장학습 준비물을 놓침</li>
+<li>페르소나 B — 41세 두 아이 아빠 '민호': 학교 두 곳의 일정이 겹쳐 확인이 어려움</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>사진 촬영/불러오기 → 온디바이스 OCR → 날짜·시간·준비물·제출 기한 추출(확인 화면에서 수정)</li>
+<li>자녀별 일정 캘린더와 체크리스트(준비물 체크)</li>
+<li>D-3·D-1 알림과 구글 캘린더 내보내기</li>
+<li>원본 사진 보관·검색(키워드)</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>학교 앱 공지 캡처 일괄 처리</li>
+<li>가정 일정과 겹침 경고</li>
+<li>가족 공유(배우자 알림)</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>자녀 등록(학교·학년)</li>
+<li>통신문 사진 촬영</li>
+<li>추출 결과 확인·수정</li>
+<li>일정·체크리스트 등록</li>
+<li>알림 수신·준비물 체크</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료: 월 10장</li>
+<li>프로 월 3,900원 / 연 29,000원: 무제한, 가족 공유, 캘린더 연동</li>
+<li>손익분기 추정: 서버비 월 3만 원 기준 유료 6명(온디바이스 처리로 서버비 최소)</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>학급 소통 앱(하이클래스·클래스팅 등)</td>
+<td>공지·알림장 전달 중심. 학부모 개인 일정 자동 정리는 약함(지식 기반)</td>
+</tr>
+<tr>
+<td>범용 OCR·메모 앱</td>
+<td>문자 인식은 가능하나 날짜·준비물 구조화·자녀별 캘린더가 없음</td>
+</tr>
+<tr>
+<td>사진첩·카톡 나에게 보내기</td>
+<td>현재 방식</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>학부모의 일정 누락은 학기마다 반복되는 문제(지식 기반, 학부모 인터뷰 필요)</li>
+<li>온디바이스 OCR(ML Kit)은 한국어를 지원하며 서버 비용 없이 구현 가능(공식 문서 확인 필요)</li>
+<li>학부모 시장 규모는 이번 조사에서 확인하지 못함</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>공지 열람이 아닌 '내 캘린더로 옮기기'까지 자동화</li>
+<li>온디바이스 처리로 아동·학교 정보를 서버에 보내지 않는 개인정보 친화 설계</li>
+<li>자녀별 색상 캘린더·준비물 체크리스트</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>Android(Kotlin/Compose) + ML Kit 문자 인식(온디바이스)</li>
+<li>날짜 파서: 규칙 기반 + 사용자 확인 화면</li>
+<li>결제: Google Play Billing</li>
+<li>보안: 사진·추출 결과는 기기 내 저장</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>학부모 10명이 보낸 통신문 사진 30장으로 추출 정확도 수동 평가</td>
+<td>날짜·준비물 추출 정확도 80% 이상</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~6주</td>
+<td>OCR·확인·캘린더·알림</td>
+<td>활성 150명</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>7~9주</td>
+<td>월 장수 한도·가족 공유</td>
+<td>유료 전환 5%</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>10주~</td>
+<td>학교 앱 캡처 일괄·겹침 경고</td>
+<td>유료 400명</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OCR·날짜 추출 오류로 일정 누락</td>
+<td>확인·수정 단계 필수, 원본 사진 항상 보관</td>
+</tr>
+<tr>
+<td>아동·학교 개인정보</td>
+<td>온디바이스 처리, 서버 미전송</td>
+</tr>
+<tr>
+<td>학교 앱이 캘린더 연동 제공</td>
+<td>개인 가족 단위·여러 학교 통합으로 차별</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>정확도 80% 미만이거나 유료 전환 2% 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li>검색으로 확인된 출처 없음 — 지식 기반으로 작성했으며 착수 전 재확인 필요</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="156_형제_부모_돌봄_비용_정산_역할_분담.html">← 156. 형제 부모 돌봄 비용 정산·역할 분담</a><a class="next" href="158_동물병원_입원_수술_보호자_안내_카드.html">158. 동물병원 입원·수술 보호자 안내 카드 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

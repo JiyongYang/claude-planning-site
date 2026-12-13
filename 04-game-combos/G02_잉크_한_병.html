@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G02. 잉크 한 병 (가칭: 먹물 한 병의 지도) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G02</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g02-잉크-한-병-가칭-먹물-한-병의-지도">G02. 잉크 한 병 (가칭: 먹물 한 병의 지도)</h1>
+<blockquote>
+<p>정해진 양의 먹물 한 병으로 마을과 마을을 잇는 길을 그린다. 한 번 그은 선은 지울 수 없고, 선이 겹치는 곳은 번져 길이 막힌다. 모든 마을이 이어지기 전에 먹물이 떨어지면 실패.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>퍼즐 (선 그리기·경로 설계)</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>점을 잇는 노선 설계와 수요 연결(Mini Metro의 '선으로 연결망을 짠다' 원리) + 한붓그리기(장르 일반) + 제약: 먹물 총량 고정, 지울 수 없음, 교차하면 번짐</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>둘 다 — Steam(PC) 프리미엄 우선(마우스 정밀 그리기), 손가락 그리기가 자연스러워 모바일 프리미엄 동시 검토</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>미니멀 전략·퍼즐 선호층, 짧은 한 판(3~10분)을 원하는 퇴근길·자기 전 플레이어</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>Steam 프리미엄 $5.99 / 모바일 ₩4,400 유료(광고 없음)</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●○○○ 2/5 (코드 3 · 아트 1 · 콘텐츠 2)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>틈새 (단, 모바일 한붓그리기 단독 장르는 포화)</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하~중 (노선도 트레이드드레스 회피 필요)</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G05(흐름 연결), G19(잉크로 지도 그리기 — 이쪽은 로그라이크, 이 기획은 순수 퍼즐)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>점(정류장)을 선으로 이어 연결망을 만들고, 자원 한도 안에서 효율을 겨룸</td>
+<td>Mini Metro</td>
+<td>실시간 승객 대신 '정적 퍼즐': 모든 마을을 하나의 연결망으로 묶는 것이 목표. 자원은 선 개수가 아니라 먹물 '길이'</td>
+<td>지하철 노선도 시각 언어(원색 노선·원형 역), 도시 맵, 승객 도형, 시계 UI, 음향</td>
+</tr>
+<tr>
+<td>한 번에 이어 그리기, 같은 길 두 번 지나기 금지</td>
+<td>한붓그리기(전통 퍼즐 장르)</td>
+<td>한 획 강제는 아니지만 '붓을 떼면 새 획이 먹물을 더 먹는다'(획 시작 비용) → 한 획으로 길게 그릴수록 유리</td>
+<td>특정 앱의 레벨·도형</td>
+</tr>
+<tr>
+<td>신규 제약</td>
+<td>—</td>
+<td>지울 수 없음, 교차점은 번짐(길 막힘), 지형(강·산)은 먹물 소모 2배, 먹물 웅덩이(줍는 보너스)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Mini Metro의 핵심은 &quot;한정된 자원으로 늘어나는 연결 수요를 감당하는가&quot;이고, 한붓그리기의 핵심은 &quot;순서를 잘못 잡으면 되돌릴 수 없다&quot;이다. 둘을 합치면 '자원 계산'과 '획 순서'라는 서로 다른 두 사고가 한 선 위에서 동시에 요구된다.</li>
+<li>지울 수 없음은 신중함을, 번짐은 공간 배치 사고를 만든다. 실패해도 한 판이 짧아 재시도 부담이 적다.</li>
+<li>먹물·붓 질감은 화면 요소가 적어도 아름답게 보이게 하는 장치이며, 원작의 노선도 미감과 시각적으로 확실히 구분된다.</li>
+<li>결과물이 '한 장의 수묵 지도'로 남아 공유하고 싶은 이미지가 된다.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간(초 단위)</strong>: 붓을 누른 채 끌기 → 먹물 게이지가 실시간으로 줄고, 지형에 따라 선이 굵어지거나 번짐 → 다른 선과 닿으면 번짐 경고 → 손을 떼면 획 확정.</li>
+<li><strong>한 판(3~10분)</strong>: 지도 관찰(마을, 강, 산, 먹물 웅덩이) → 머릿속 경로 설계 → 그리기 → 모든 마을이 연결되면 남은 먹물 양으로 별 1~3개.</li>
+<li><strong>판과 판 사이(메타 진행)</strong>: 지방(챕터)별로 새 지형 규칙 도입(다리 놓기, 나루터 점프, 비 오는 날 번짐 확대). 완성한 지도가 '화첩'에 모여 하나의 큰 지도가 된다. 남은 먹물 기록은 재도전 동기.</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>첫 지도: 마을 3개가 삼각형으로 놓여 있고 먹물 병 게이지가 가득. 안내 한 줄 &quot;모든 마을을 이어라. 지울 수 없다.&quot;</li>
+<li>플레이어가 왼쪽 마을에서 오른쪽 마을로 곧게 긋는다. 먹물이 40% 줄었다.</li>
+<li>손을 뗐다가 위쪽 마을로 새 획을 시작하자 '획 시작'에 먹물이 조금 더 든다는 표시가 뜬다.</li>
+<li>다시 하기를 눌러, 이번엔 왼쪽 → 위쪽 → 오른쪽으로 한 획에 꺾어 그린다. 먹물이 30% 남아 별 3개.</li>
+<li>다섯 번째 지도: 강이 가운데를 가로지른다. 강 위로 그으면 먹물이 두 배로 든다. 강 상류 쪽 좁은 구간을 찾아 건넌다.</li>
+<li>여덟 번째 지도: 마을 6개, 이미 그려진 옛길(회색) 하나. 옛길과 교차하면 번진다. 옛길을 피해 돌아가다 먹물이 부족해지고, 실패.</li>
+<li>재도전: 먹물 웅덩이를 지나는 경로로 바꿔 먹물을 보충하고 성공. 완성 지도가 화첩 한 칸에 붙는다.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>자유 곡선 그리기(마우스·터치), 길이 기반 먹물 소모 계산</li>
+<li>교차 판정(선분 교차) → 번짐 처리, 지형별 소모 배율</li>
+<li>연결 판정(그래프 연결 요소 수 = 1)</li>
+<li>지도 데이터 파일(마을 좌표, 지형 다각형, 먹물 양), 지도 40개</li>
+<li>별 평가, 다시 하기, 저장</li>
+<li>먹물 번짐 셰이더(간단한 가장자리 노이즈)</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>지형 규칙 3종(다리, 나루터, 비)과 지도 30개</li>
+<li>오늘의 지도(시드 기반 생성, 로컬 전용) — 서버 없이 날짜 시드로 생성</li>
+<li>완성 지도 이미지 저장(공유용 PNG)</li>
+<li>고스트 경로(내 최고 기록 경로 반투명 표시)</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>
+<p>지도 에디터</p>
+</li>
+<li>
+<p>온라인 순위표(먹물 잔량) — 개인정보 처리방침 필요</p>
+</li>
+<li>
+<p>모바일 출시(터치 정밀도 보정 포함)</p>
+</li>
+<li>
+<p>의존 관계: 그리기·소모 계산 → 교차·연결 판정 → 지도 데이터 → 오늘의 지도 생성(추가, 연결 가능성 검증 필요) → 에디터(나중).</p>
+</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li><strong>1인 제작 가능성</strong>: 높음. 종이 배경, 마을 아이콘 몇 종, 붓 선 셰이더가 거의 전부.</li>
+<li><strong>절차적·데이터 주도로 줄일 수 있는 부분</strong>: 마을 배치·지형을 시드로 생성하고, 최소 신장 트리(MST) 길이로 '필요 최소 먹물'을 계산해 먹물 양을 자동 설정(난도 = 여유 비율). 수제 지도는 규칙 도입용으로만 만든다.</li>
+<li><strong>외주가 필요한 부분</strong>: 수묵 질감 배경 일러스트 몇 장(또는 상업 이용 가능 텍스처 구매), 음악.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li><strong>가격</strong>: Steam $5.99 / 모바일 ₩4,400. 근거 — Mini Metro $9.99, Mini Motorways $6.99, 소형 선 그리기 퍼즐 One Line Coloring $0.99. 모바일 한붓그리기는 무료+광고가 대다수라 모바일 유료는 소수 고객층 대상.</li>
+<li><strong>Steam 1장당 순수입(가정)</strong>: $5.99 ÷ 1.1 × 0.7 × 0.75 × ₩1,400 ≈ <strong>₩4,002</strong>
+<ul>
+<li>1차 목표 600만 원: 6,000,000 ÷ 4,002 ≈ <strong>1,499장</strong></li>
+<li>확장 목표 3,600만 원: 36,000,000 ÷ 4,002 ≈ <strong>8,996장</strong></li>
+</ul>
+</li>
+<li><strong>모바일 1건당 순수입(가정)</strong>: ₩4,400 ÷ 1.1(부가세) × 0.85(수수료 15% 가정 — 소규모 개발자 감면 적용 시) ≈ <strong>₩3,400</strong>
+<ul>
+<li>1차 목표만 모바일로 달성 시 ≈ 1,765건 / 확장 목표 ≈ 10,589건</li>
+</ul>
+</li>
+<li><strong>판매량 가정(모두 가정)</strong>: 누적 판매 ≈ 출시 시점 위시리스트 × 0.5~1(경험칙, 편차 큼) → Steam만으로 1차 목표에 위시리스트 약 1,500~3,000개. 모바일은 무료 한붓그리기 앱 사이에서 유료 전환이 낮을 것으로 가정하여 보조 수입으로만 본다.</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mini Metro</td>
+<td>Steam</td>
+<td>매우 긍정적, 영어 리뷰 7,154개 중 95%</td>
+<td>선으로 연결망 설계, 자원 한도</td>
+<td>실시간 승객 시뮬. 먹물 길이·지울 수 없음·번짐 없음</td>
+</tr>
+<tr>
+<td>Mini Motorways</td>
+<td>Steam</td>
+<td>영어 리뷰 16,272개 중 96%</td>
+<td>도로망 설계</td>
+<td>실시간·도로 타일. 정적 퍼즐 아님</td>
+</tr>
+<tr>
+<td>One Line Coloring</td>
+<td>Steam</td>
+<td>매우 긍정적, 54개 중 92%</td>
+<td>한붓그리기</td>
+<td>단순 한붓그리기 + 색칠. 자원·교차 제약 없음</td>
+</tr>
+<tr>
+<td>NICO DRAW</td>
+<td>Steam</td>
+<td>리뷰 없음(신작)</td>
+<td>'제한된 잉크'로 그림</td>
+<td>캐릭터를 그려 진행하는 플랫포머</td>
+</tr>
+<tr>
+<td>INKOMPETENT</td>
+<td>Steam(출시 예정)</td>
+<td>리뷰 없음</td>
+<td>잉크 제한 그리기</td>
+<td>물리 퍼즐·협동, 연결망 아님</td>
+</tr>
+<tr>
+<td>Shwoop</td>
+<td>Steam</td>
+<td>리뷰 없음</td>
+<td>곡선 그리기 퍼즐</td>
+<td>투사체 유도 물리 퍼즐</td>
+</tr>
+<tr>
+<td>Draw Puzzle 画之谜</td>
+<td>Steam</td>
+<td>압도적으로 긍정적, 801개 중 97%</td>
+<td>선 그리기 퍼즐</td>
+<td>세부 규칙 (확인 필요)</td>
+</tr>
+<tr>
+<td>한붓그리기 앱 다수(Trace, 띠한붓, 한붓 등)</td>
+<td>Google Play</td>
+<td>Trace 1K+ 다운로드·별점 4.2, 나머지 (확인 필요)</td>
+<td>한붓그리기</td>
+<td>무료+광고 위주, 자원·연결망 개념 없음</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li><strong>Steam</strong>
+<ul>
+<li><code>one line drawing puzzle</code>: Mini One-Line Drawing(리뷰 없음), One Line Coloring(54개 92%), 그 밖에 관련 없는 그림 게임.</li>
+<li><code>ink puzzle</code>: Garden Ink(98개 98% — 꾸미기 샌드박스, 무관), Inked: A Tale of Love(259개 79%), Coloratis, NICO DRAW.</li>
+<li><code>limited ink line</code>: NICO DRAW, INKOMPETENT(출시 예정), Shwoop, Ink &amp; Lore 등. 연결망 퍼즐 없음.</li>
+<li><code>draw line puzzle</code>: Draw Puzzle 画之谜(801개 97%), Puzzle - LINES AND KNOTS 1~3, Line Loops.</li>
+</ul>
+</li>
+<li><strong>Google Play</strong>
+<ul>
+<li><code>한붓그리기</code>: 한붓그리기 앱 10개(Ecapyc, PROU studio, Trace, Appstellr, 띠한붓, 한붓, Navistella 등) — 포화.</li>
+<li><code>ink line drawing puzzle</code>: Single Line Drawing류 10개.</li>
+<li><code>잉크 선 그리기 퍼즐</code>: 한붓·점 잇기·파이프 아트류. 먹물 총량·번짐 결합은 없음.</li>
+</ul>
+</li>
+<li><strong>웹 검색(1회)</strong>: iOS에도 한붓·점 잇기 퍼즐이 다수이나 '잉크 한도 + 지울 수 없음 + 연결망'을 결합한 게임은 확인 안 됨.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>연결망 설계(Mini Metro·Motorways)는 리뷰 수천~만 단위의 검증된 수요.</li>
+<li>한붓그리기 단독은 모바일에서 무료 광고 게임으로 포화되어, 같은 장르 이름으로는 차별화가 안 된다.</li>
+<li>'제한된 잉크'는 최근 신작에서 반복 등장하는 키워드지만 모두 물리·플랫포머 계열이다. 정적 연결망 퍼즐 쪽은 비어 있다.</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ul>
+<li>자원 = <strong>먹물 길이</strong>, 실수 = <strong>번짐</strong>이라는 물성(物性)으로 규칙을 설명 없이 이해시킨다.</li>
+<li>완성 결과가 한 장의 수묵 지도 → 스크린샷 공유 가치.</li>
+<li>정적 퍼즐이라 실시간 압박 없음(Mini Metro류의 '언젠가 무너지는' 구조와 반대로, 반드시 해답이 있는 설계).</li>
+<li>획 시작 비용으로 한붓그리기 감각을 강제 대신 '유리한 선택'으로 넣었다.</li>
+</ul>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임 규칙의 저작물성</td>
+<td>대법원 2017다212095: 규칙 자체는 아이디어, 선택·배열·조합이 창작적이면 보호</td>
+<td>하</td>
+<td>연결망 원리만 차용. 실시간 승객·노선 확장·시간 흐름 구조는 쓰지 않는다</td>
+</tr>
+<tr>
+<td>트레이드드레스</td>
+<td>원작의 지하철 노선도 미감(원색 직선·원형 역·흰 배경)</td>
+<td>중</td>
+<td>먹·종이·붓 질감, 마을 아이콘. 원색 노선·역 기호 금지</td>
+</tr>
+<tr>
+<td>상표</td>
+<td>원작명을 설명에 쓰는 것</td>
+<td>하</td>
+<td>스토어 문구에 원작명 미사용</td>
+</tr>
+<tr>
+<td>게임물 등급분류</td>
+<td>자체등급분류사업자 제도 (세부 확인 필요)</td>
+<td>하</td>
+<td>스토어 설문 정확히 작성</td>
+</tr>
+<tr>
+<td>개인정보</td>
+<td>온라인 순위표(나중) 도입 시</td>
+<td>하</td>
+<td>도입 시 닉네임만 저장, 처리방침 게시</td>
+</tr>
+<tr>
+<td>에셋 라이선스</td>
+<td>수묵 텍스처·폰트</td>
+<td>하</td>
+<td>상업 이용 가능 확인·출처 기록</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>이 기획은 Mini Metro와 한붓그리기의 <strong>원리만</strong> 가져오며, 이름·아트·UI 배치·음악·맵·고유 수치는 가져오지 않는다. 제목은 가칭이다.</li>
+</ul>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li><strong>재미 가설의 강도</strong>: 중. 자원 계산 + 획 순서는 분명한 사고 재미가 있으나, 정적 퍼즐이라 Mini Metro의 '긴장' 재미는 없다. '번짐'이 재미 요소로 작동하는지 검증 필요.</li>
+<li><strong>유사작 밀도</strong>: 틈새(조합은 드묾). 단 모바일 한붓그리기 시장은 포화라 모바일 단독으로는 약함.</li>
+<li><strong>제작량</strong>: 적음. 절차 생성 + MST로 먹물 양 자동 조정 가능.</li>
+<li><strong>유통</strong>: 결과 이미지가 예뻐 SNS·스토어 캡슐에 유리. 데모로 충분히 전달됨.</li>
+<li><strong>1인 적합성</strong>: 높음.</li>
+<li><strong>종합: B</strong> — 만들기 쉽고 틈새지만, 한 줄 소개가 기존 '선 그리기 퍼즐'로 오인되기 쉽고 시장 크기가 작다. 번짐·지울 수 없음이 실제로 긴장을 만드는지 프로토타입에서 확인되면 A 검토.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li><strong>엔진</strong>: Godot 4 (Line2D·셰이더로 붓 선 구현, 모바일 내보내기 지원).</li>
+<li><strong>핵심 시스템</strong>: 입력 점열 → 단순화(Ramer–Douglas–Peucker) → 선분 목록. 길이×지형 배율로 소모 계산. 선분 교차 검사(공간 해시)로 번짐 지점 생성. 마을 연결은 선분-마을 반경 접촉으로 그래프 구성 → 유니온 파인드로 연결 판정.</li>
+<li><strong>데이터 주도 설계</strong>: 지도 JSON(마을 좌표, 지형 다각형, 배율, 먹물 양, 별 기준). 생성기는 시드 → 지도 JSON → MST 길이 × 여유 비율로 먹물 양 결정.</li>
+<li><strong>저장</strong>: 로컬 JSON(별, 최고 잔량, 화첩 이미지 경로), Steam 클라우드.</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>서버 없음. 오늘의 지도도 날짜 시드 로컬 생성이라 운영 불필요.</li>
+<li>예상 CS: 터치 입력 오차로 의도치 않은 교차(입력 보정·획 확정 전 미리보기로 완화), 생성 지도의 난도 편차(MST 기반 검증으로 완화). 모두 패치로 비동기 대응 가능.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>프로토타입 지도 15개 플레이테스트에서 '한 판 더' 선택 비율이 50% 미만이면 중단.</li>
+<li>테스터 다수가 번짐을 '짜증 나는 벌칙'으로만 평가(재미 평가 5점 척도 평균 3 미만)하면 번짐 규칙을 빼고 재검증, 그래도 낮으면 중단.</li>
+<li>데모 공개 후 위시리스트가 1차 목표 필요치(약 1,500개)의 절반에 못 미치면 모바일 이식 등 추가·나중 범위를 접는다.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/287980/Mini_Metro/" target="_blank" rel="noopener noreferrer">Mini Metro — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1127500/Mini_Motorways/" target="_blank" rel="noopener noreferrer">Mini Motorways — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1367420/One_Line_Coloring/" target="_blank" rel="noopener noreferrer">One Line Coloring — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/5090120/NICO_DRAW/" target="_blank" rel="noopener noreferrer">NICO DRAW — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/5718220/INKOMPETENT/" target="_blank" rel="noopener noreferrer">INKOMPETENT — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4029240/Shwoop/" target="_blank" rel="noopener noreferrer">Shwoop — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/664180/" target="_blank" rel="noopener noreferrer">Draw Puzzle 画之谜 — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3421740/Garden_Ink/" target="_blank" rel="noopener noreferrer">Garden Ink — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4167320/Mini_OneLine_Drawing/" target="_blank" rel="noopener noreferrer">Mini One-Line Drawing — Steam</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.zoeh.trace" target="_blank" rel="noopener noreferrer">Trace : 한붓그리기 퍼즐 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.enjoygame.ttihanbut" target="_blank" rel="noopener noreferrer">띠한붓: 한붓그리기 퍼즐 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.solkim.hanbut" target="_blank" rel="noopener noreferrer">한붓 - 한붓그리기 숫자 퍼즐 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.single.line.drawing.puzzle" target="_blank" rel="noopener noreferrer">Single Line: Drawing Puzzle — Google Play</a></li>
+<li><a href="https://apps.apple.com/us/app/loneline-draw-puzzle/id6479359085" target="_blank" rel="noopener noreferrer">LoneLine: Draw Puzzle — App Store</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G01_역_逆_소코반.html">← G01. 역(逆) 소코반 (가칭: 바닥을 미는 창고)</a><a class="next" href="G03_증언_노노그램.html">G03. 증언 노노그램 (가칭: 그날 밤의 칸) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

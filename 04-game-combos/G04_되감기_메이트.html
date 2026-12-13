@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G04. 되감기 메이트 (가칭: 세 수 전의 왕) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G04</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g04-되감기-메이트-가칭-세-수-전의-왕">G04. 되감기 메이트 (가칭: 세 수 전의 왕)</h1>
+<blockquote>
+<p>판 위에는 이미 몇 수가 진행된 체스 국면이 있다. 플레이어는 상대(흑)의 지난 수를 정해진 횟수만큼 되돌릴 수 있다. 어떤 수를 되돌리면 메이트 한 수가 생기는지 찾아라. 단, 되돌린 국면은 합법적인 체스 진행이어야 한다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>퍼즐 (체스 문제)</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>체스 메이트 문제(장르 일반: &quot;N수 메이트&quot;) + 시간 되감기 퍼즐(Braid의 '되감기가 곧 퍼즐 도구' 원리) + 제약: 되감기는 상대의 수만, 횟수 제한, 합법성 유지</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Steam(PC) 우선 — 체스 퍼즐 앱이 무료로 포화된 모바일은 유료 판매가 어려움. 모바일은 '나중'</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>체스 규칙을 아는 퍼즐 플레이어(초중급 체스 실력), 역행 분석(레트로 문제) 애호가</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>프리미엄 $4.99</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●○○○ 2/5 (코드 3 · 아트 1 · 콘텐츠 3)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>경쟁 (거의 같은 발상의 'Time Chess' 개발 중, 시간 여행 체스 흥행작 존재)</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>C</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G01(역발상 격자 퍼즐), G10(추론 퍼즐)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>정해진 국면에서 강제 수순으로 메이트를 찾는 문제 형식</td>
+<td>체스 문제(공공 장르)</td>
+<td>앞으로 두는 대신 상대의 과거 수를 '취소'하는 것이 플레이어의 수. 취소 후 백 한 수로 메이트</td>
+<td>특정 문제집·출제자의 문제 원문</td>
+</tr>
+<tr>
+<td>되감기를 실수 복구가 아닌 퍼즐 도구로 쓰는 원리, 되감기에 영향받지 않는 예외 물체</td>
+<td>Braid</td>
+<td>되감기 대상이 '상대 수'로 한정. 일부 말(예: 봉인된 말)은 되감기에 영향받지 않아 과거에도 그 자리에 남는다</td>
+<td>캐릭터, 그림체, 음악, 월드·레벨, 녹색 반짝임 같은 고유 시각 효과, 이야기</td>
+</tr>
+<tr>
+<td>역행 분석</td>
+<td>레트로그레이드 체스 문제(공공 장르)</td>
+<td>&quot;이 국면 직전에 상대가 둔 수는 무엇이어야 하나&quot;를 되감기 후보 제한으로 사용. 불가능한 되감기는 회색 처리</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>메이트 문제는 '앞을 내다보는' 계산, 되감기는 '뒤를 거슬러 보는' 추론이다. 둘을 합치면 같은 판에서 시간 양방향 사고를 요구해 기존 체스 퍼즐과 감각이 달라진다.</li>
+<li>되감기 횟수 제한과 합법성 조건은 경우의 수를 줄여, 체스 고수가 아니라도 풀 수 있는 '퍼즐'로 만든다.</li>
+<li>되감기 예외 말(봉인 말)은 Braid의 예외 물체 원리를 체스 규칙 안에 넣는 장치로, 챕터별 새 규칙을 만든다.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간(초 단위)</strong>: 상대 기보 목록에서 수 하나를 고름 → 말이 거꾸로 움직이며 잡혔던 말이 되살아남 → 되감기 카운터 감소 → 백의 메이트 후보 수 표시(힌트 모드일 때).</li>
+<li><strong>한 판(문제 1개, 1~10분)</strong>: 국면 관찰 → 어떤 흑 수가 메이트를 막고 있는지 추론 → 되감기 → 백 한 수 → 메이트면 성공, 아니면 되돌리기.</li>
+<li><strong>판과 판 사이(메타 진행)</strong>: 챕터마다 규칙 추가(되감기 2회, 봉인 말, 백의 수도 하나 되감기, 되감기한 수를 다른 칸으로 다시 두기). 챕터 클리어로 다음 챕터 해금.</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>첫 문제: 백 킹·퀸·룩, 흑 킹·폰 몇 개. 흑의 직전 수 3개가 기보 목록에 표시. 되감기 1회.</li>
+<li>플레이어가 흑의 마지막 수(폰 전진)를 되감는다. 폰이 한 칸 내려가지만 메이트 수가 보이지 않는다. 되돌리기.</li>
+<li>두 번째 수(흑 킹 이동)를 되감으려 하자 회색 — 그 수를 지우면 그다음 흑 수가 불가능해지기 때문(합법성).</li>
+<li>첫 번째 수(흑 룩이 백 비숍을 잡음)를 되감는다. 비숍이 되살아난다.</li>
+<li>되살아난 비숍이 대각선을 막아 흑 킹의 도망칸이 사라진다. 백 퀸 한 수로 메이트.</li>
+<li>다섯 번째 문제: 붉은 테두리의 '봉인 말'은 되감기해도 지금 자리에 그대로 남는다. 봉인 말이 과거 국면에 끼어들어 흑 수 하나가 불가능해지는 효과를 이용해 메이트.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>체스 규칙 엔진(합법 수 생성, 체크·메이트 판정) — 오픈소스 라이브러리 사용 가능</li>
+<li>역방향 수 적용(잡힌 말 복원, 캐슬링·앙파상·승진 역처리)</li>
+<li>되감기 합법성 검사(되감은 뒤 남은 기보가 모두 합법인지)</li>
+<li>문제 데이터(FEN + 기보 + 되감기 횟수 + 정답), 문제 60개</li>
+<li>되돌리기·재시작·저장</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>봉인 말, 백 수 되감기, 재배치 규칙과 문제 40개</li>
+<li>문제 자동 생성기(엔진으로 '되감기 1~2회로만 메이트가 생기는 국면' 탐색) + 유일해 검증</li>
+<li>힌트(되감기 후보 하나 표시)</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>
+<p>문제 에디터·공유</p>
+</li>
+<li>
+<p>모바일 이식</p>
+</li>
+<li>
+<p>의존 관계: 규칙 엔진 → 역방향 수·합법성 검사 → 문제 데이터 → 생성기·유일해 검증(추가) → 에디터(나중).</p>
+</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li><strong>1인 제작 가능성</strong>: 높음. 체스 말 세트 1종(자작 또는 상업 라이선스), 판 디자인, UI.</li>
+<li><strong>절차적·데이터 주도로 줄일 수 있는 부분</strong>: 공개 기보 데이터·엔진 탐색으로 문제 후보를 대량 생성하고 유일해만 남긴다. 단, 공개 기보·문제 데이터는 라이선스 확인 후 사용(국면 자체는 사실 정보지만 특정 문제집의 선택·배열은 보호될 수 있음).</li>
+<li><strong>외주가 필요한 부분</strong>: 음악 정도.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li><strong>가격</strong>: $4.99. 근거 — Zen Chess: Mate in One/Two $0.99(₩1,100), Chesskoban $0.99, Gambit Shifter $7.99, Pawnbarian $6.68(할인가 표시), 5D Chess $11.99. 체스 퍼즐 소품은 저가대가 많다.</li>
+<li><strong>1장당 순수입(가정)</strong>: $4.99 ÷ 1.1 × 0.7 × 0.75 × ₩1,400 ≈ <strong>₩3,334</strong></li>
+<li><strong>1차 목표 600만 원</strong>: ≈ <strong>1,800장</strong></li>
+<li><strong>확장 목표 3,600만 원</strong>: ≈ <strong>10,800장</strong></li>
+<li><strong>판매량 가정(모두 가정)</strong>: 누적 판매 ≈ 위시리스트 × 0.5~1 → 1차 목표에 위시리스트 약 1,800~3,600개. 리뷰당 판매 30~60장 경험칙으로 보면 1차 목표는 리뷰 30~60개 수준인데, 검색된 체스 퍼즐 소품의 다수가 리뷰 40~120개 구간이라 1차 목표는 가능 범위, 확장 목표는 장르 상위권 수준이 필요.</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Time Chess</strong></td>
+<td>Steam(발표 예정) / 데모</td>
+<td>데모 리뷰 32개 중 100% 긍정</td>
+<td><strong>되감기로 과거 수로 돌아가 메이트</strong>, 시간에 영향받지 않는 말, 현재 또는 과거에서 메이트</td>
+<td>거의 같은 발상. 차이는 '상대 수만 되감기'·합법성 역행 분석 정도</td>
+</tr>
+<tr>
+<td>5D Chess With Multiverse Time Travel</td>
+<td>Steam</td>
+<td>영어 리뷰 6,644개 중 96%</td>
+<td>시간 여행 체스</td>
+<td>대전형 변형 체스(분기 타임라인). 퍼즐 문제집 아님</td>
+</tr>
+<tr>
+<td>Turnabout Tactics</td>
+<td>Steam</td>
+<td>리뷰 없음</td>
+<td>체스 퍼즐 + 자유 되감기</td>
+<td>양쪽 모두 조작, 메이트 없음, 목표 달성형</td>
+</tr>
+<tr>
+<td>Chesskoban</td>
+<td>Steam</td>
+<td>긍정적, 40개 중 95%</td>
+<td>체스 말 퍼즐</td>
+<td>소코반 + 체스</td>
+</tr>
+<tr>
+<td>Zen Chess: Mate in One</td>
+<td>Steam</td>
+<td>매우 긍정적, 395개 중 90%</td>
+<td>메이트 문제</td>
+<td>정방향 메이트 문제집</td>
+</tr>
+<tr>
+<td>Gambit Shifter</td>
+<td>Steam</td>
+<td>63개 중 96%</td>
+<td>체스 말 퍼즐</td>
+<td>말 하나 조작 레벨 퍼즐</td>
+</tr>
+<tr>
+<td>Pawnbarian / Gambonanza</td>
+<td>Steam</td>
+<td>454개 중 91% / 2,208개 중 79%</td>
+<td>체스 소재</td>
+<td>로그라이크</td>
+</tr>
+<tr>
+<td>Retro Chess / Recall Chess</td>
+<td>itch.io(웹 검색)</td>
+<td>스토어 리뷰 없음</td>
+<td>역행(레트로그레이드) 체스 퍼즐, 뒤로 두기</td>
+<td>잼·소품 규모</td>
+</tr>
+<tr>
+<td>체스 퍼즐 훈련 앱 다수(Chess King 메이트 시리즈 등)</td>
+<td>Google Play</td>
+<td>(확인 필요)</td>
+<td>메이트 문제</td>
+<td>무료·훈련용으로 포화</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li><strong>Steam</strong>
+<ul>
+<li><code>chess puzzle</code>: Chess Quest, Chesskoban(40개 95%), Stealthmate(출시 예정), Zen Chess 시리즈(395개 90%, 99개 89%), BOT.vinnik 강좌 시리즈.</li>
+<li><code>chess rewind time</code>: Turnabout Tactics(되감기 체스 퍼즐), Gambonanza, 그 밖에 무관.</li>
+<li><code>chess roguelike</code>: Pawnbarian(454개 91%), Chess Survivors(157개 83%), Gambonanza, Kill the Kings 등.</li>
+<li><code>time chess</code>: <strong>Time Chess</strong>(발표 예정), Rooklike Gambit, Stealthmate.</li>
+<li><code>retrograde chess</code>: 결과 없음. <code>chess undo puzzle</code>: Chesskoban Bishop(34개 100%), Chess Lords 등. <code>chess time travel</code>: 무관.</li>
+</ul>
+</li>
+<li><strong>Google Play</strong>
+<ul>
+<li><code>체스 퍼즐 메이트</code>: Chess King의 메이트 문제 시리즈, Mate in 2, WeeChess, Lichess 등 훈련 앱.</li>
+<li><code>chess puzzle rewind</code>: 훈련 앱 10개, 되감기 퍼즐 없음.</li>
+<li><code>retrograde chess puzzle</code>: 훈련 앱만. 역행 퍼즐 전문 앱은 상위에 없음.</li>
+</ul>
+</li>
+<li><strong>웹 검색(1회)</strong>: Retro Chess(itch.io, 역행 퍼즐 20개), Recall Chess(뒤로 두는 체스), Time Chess(Steam, 되감기 메이트), GMTK 2023 잼 작품들. 같은 발상이 잼과 소품에서 반복 등장.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>시간 여행 체스는 5D Chess(리뷰 수천)로 수요가 증명됐지만 그쪽은 대전형이다.</li>
+<li>퍼즐형 '되감기 메이트'는 Time Chess가 정확히 같은 공간을 선점 중이고 데모 반응이 좋다(32개 100%). 출시 순서상 뒤따르는 위치가 된다.</li>
+<li>모바일 체스 퍼즐은 무료 훈련 앱으로 포화되어 유료 판매가 어렵다.</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ul>
+<li>되감기 대상을 <strong>상대 수로만 한정</strong>하고 <strong>합법성 검사</strong>를 퍼즐의 핵심으로 삼는다(역행 분석 = '이 수를 지우면 다음 수가 불가능하다').</li>
+<li>문제 자동 생성 + 유일해 검증으로 문제 수를 늘리고, 초중급 체스 실력으로 풀 수 있게 난도 곡선을 낮게 시작.</li>
+<li>그러나 Time Chess와의 차이는 세부 규칙 수준이며, 한 줄 소개에서는 구분되기 어렵다.</li>
+</ul>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임 규칙의 저작물성</td>
+<td>대법원 2017다212095</td>
+<td>하</td>
+<td>체스 규칙은 공공. Braid는 '되감기 예외 물체' 원리만 차용</td>
+</tr>
+<tr>
+<td>근접작과의 유사성</td>
+<td>Time Chess의 문제·화면 구성</td>
+<td>중→하</td>
+<td>그 게임의 문제·UI·말 디자인을 참고하지 않는다. 고유 규칙(상대 수 한정, 합법성)으로 설계</td>
+</tr>
+<tr>
+<td>문제 데이터 출처</td>
+<td>특정 문제집의 문제 선택·배열</td>
+<td>하</td>
+<td>자체 생성 문제만 사용, 공개 데이터는 라이선스 확인</td>
+</tr>
+<tr>
+<td>체스 말 디자인·폰트</td>
+<td>체스 말 아이콘 세트의 라이선스</td>
+<td>하</td>
+<td>자작 또는 상업 이용 가능 세트</td>
+</tr>
+<tr>
+<td>게임물 등급분류</td>
+<td>자체등급분류 (세부 확인 필요)</td>
+<td>하</td>
+<td>설문 작성</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>이 기획은 체스 문제 형식과 Braid의 <strong>원리만</strong> 가져오며, 이름·캐릭터·아트·음악·레벨·고유 효과는 가져오지 않는다. 제목은 가칭이다.</li>
+</ul>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li><strong>재미 가설의 강도</strong>: 중. 역행 추론의 아하 순간은 있으나 체스를 모르는 사람에게 진입 장벽이 크다.</li>
+<li><strong>유사작 밀도</strong>: 경쟁 — 사실상 같은 발상의 Time Chess가 선점, 역행 체스는 잼·소품에서 반복됨.</li>
+<li><strong>제작량</strong>: 적음(엔진 라이브러리 + 생성기).</li>
+<li><strong>유통</strong>: 체스 커뮤니티는 크지만 무료 문화가 강하고, 퍼즐 커뮤니티에서는 Time Chess와 비교된다.</li>
+<li><strong>1인 적합성</strong>: 높음.</li>
+<li><strong>종합: C</strong> — 제작은 쉽지만 거의 같은 게임이 먼저 나오고 있고, 타겟(체스를 아는 퍼즐 플레이어)이 좁으며 가격대도 낮다. Time Chess 출시 후 반응을 보고, 차별화 규칙이 독자적인 재미를 낸다는 근거가 생길 때만 재검토.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li><strong>엔진</strong>: Godot 4(2D), 체스 규칙은 검증된 오픈소스 라이브러리 이식 또는 자체 구현(비트보드 불필요, 단순 배열로 충분).</li>
+<li><strong>핵심 시스템</strong>: 기보 스택(정방향 수 목록) + 역적용 함수(잡힌 말·특수 수 메타 보관). 되감기 = 스택 중간 수 제거 후 이후 수를 순서대로 재적용하며 합법성 검사.</li>
+<li><strong>생성기</strong>: 오프라인 도구. 무작위 합법 진행 → 마지막 국면에서 '현재 메이트 없음 &amp; 흑 수 k개 중 하나 제거 시 메이트 1수 존재 &amp; 그 해가 유일' 조건 탐색.</li>
+<li><strong>데이터 주도 설계</strong>: 문제 JSON(FEN, 기보, 되감기 횟수, 특수 말 목록, 정답).</li>
+<li><strong>저장</strong>: 로컬 JSON, Steam 클라우드.</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>서버 없음. 예상 CS: &quot;내 답도 메이트인데 오답 처리됨&quot;(유일해 검증으로 예방, 발견 시 정답 목록 패치), 특수 규칙(앙파상 역처리) 버그 — 단위 테스트로 예방, 패치로 비동기 대응.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>프로토타입 문제 15개 테스트에서 체스 초중급 테스터의 '한 문제 더' 비율이 50% 미만이면 중단.</li>
+<li>테스터에게 Time Chess 데모와 나란히 보여 줬을 때 과반이 '차이를 모르겠다'고 답하면 중단.</li>
+<li>생성기 후보 중 유일해 문제 비율이 너무 낮아(예: 5% 미만) 문제 60개 확보가 불가능하면 중단.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/3093330/Time_Chess/" target="_blank" rel="noopener noreferrer">Time Chess — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3196000" target="_blank" rel="noopener noreferrer">Time Chess Demo — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1349230/" target="_blank" rel="noopener noreferrer">5D Chess With Multiverse Time Travel — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4890830/Turnabout_Tactics/" target="_blank" rel="noopener noreferrer">Turnabout Tactics — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1784220/" target="_blank" rel="noopener noreferrer">Chesskoban — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/748970/" target="_blank" rel="noopener noreferrer">Zen Chess: Mate in One — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2331060" target="_blank" rel="noopener noreferrer">Gambit Shifter — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1142080/Pawnbarian/" target="_blank" rel="noopener noreferrer">Pawnbarian — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3509230/" target="_blank" rel="noopener noreferrer">Gambonanza — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/26800/Braid/" target="_blank" rel="noopener noreferrer">Braid — Steam</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.chessking.android.learn.matein1" target="_blank" rel="noopener noreferrer">Chess King 메이트 인 1 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.cisana.ideacheckmate2" target="_blank" rel="noopener noreferrer">Chess Puzzles: Mate in 2 — Google Play</a></li>
+<li><a href="https://kalp.itch.io/retro-chess" target="_blank" rel="noopener noreferrer">Retro Chess — itch.io</a></li>
+<li><a href="https://lucidadragon.itch.io/recall-chess" target="_blank" rel="noopener noreferrer">Recall Chess — itch.io</a></li>
+<li><a href="https://chessvariants.org/diffobjective.dir/retrochess.html" target="_blank" rel="noopener noreferrer">Retrograde Chess 규칙 — chessvariants.org</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G03_증언_노노그램.html">← G03. 증언 노노그램 (가칭: 그날 밤의 칸)</a><a class="next" href="G05_물길_정원.html">G05. 물길 정원 (가칭: 비탈 정원의 물길) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

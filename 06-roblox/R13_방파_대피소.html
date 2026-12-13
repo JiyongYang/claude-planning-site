@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>R13. 방파 대피소 (가칭) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">로블록스 게임 50선</a> <span>/</span> <strong>R13</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-기준-성공작-분석">1. 기준 성공작 분석</a></li><li><a href="#2-변형-공식">2. 변형 공식</a></li><li><a href="#3-핵심-루프-세션-서버-안-상호작용-재방문-장치">3. 핵심 루프 (세션, 서버 안 상호작용, 재방문 장치)</a></li><li><a href="#4-플레이-예시">4. 플레이 예시</a></li><li><a href="#5-기능-범위-필수-추가-나중">5. 기능 범위 (필수/추가/나중)</a></li><li><a href="#6-제작-볼륨-luau-에셋-creator-store-무료-모델은-악성-스크립트-라이선스-확인">6. 제작 볼륨 (Luau, 에셋 — Creator Store 무료 모델은 악성 스크립트·라이선스 확인)</a></li><li><a href="#7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</a></li><li><a href="#8-유사-경험-클론-분석">8. 유사 경험·클론 분석</a></li><li><a href="#9-차별화-포인트">9. 차별화 포인트</a></li><li><a href="#10-유입-전략-추천-알고리즘-지표-썸네일-아이콘-테스트-로블록스-광고-유튜버">10. 유입 전략 (추천 알고리즘 지표, 썸네일·아이콘 테스트, 로블록스 광고, 유튜버)</a></li><li><a href="#11-정책-법적-리스크">11. 정책·법적 리스크</a></li><li><a href="#12-사업화-가능성-평가">12. 사업화 가능성 평가</a></li><li><a href="#13-기술-구성-datastore-서버-권한-치트-방지">13. 기술 구성 (DataStore, 서버 권한, 치트 방지)</a></li><li><a href="#14-운영-부담-라이브-업데이트-기대치와-1인-직장인의-현실">14. 운영 부담 (라이브 업데이트 기대치와 1인 직장인의 현실)</a></li><li><a href="#15-중단-kill-기준">15. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="r13-방파-대피소-가칭">R13. 방파 대피소 (가칭)</h1>
+<blockquote>
+<p>밀려오는 거대 파도를 피해 달리며, 모은 자재로 서버 전원이 함께 방벽·대피소를 세워 버티는 재난 생존.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>생존·재난</td>
+</tr>
+<tr>
+<td>기준 성공작</td>
+<td>Escape Tsunami For Brainrots!(누적 방문 57.6억, 2026-12-13 13:07 현재 접속 3,446) / Natural Disaster Survival(누적 45.9억, 현재 접속 13,140)</td>
+</tr>
+<tr>
+<td>변형 공식</td>
+<td>재난이 오면 안전지대로 피함 + 서버 전체가 자재를 모아 대피소를 협동 건설</td>
+</tr>
+<tr>
+<td>서버 인원</td>
+<td>4~12명</td>
+</tr>
+<tr>
+<td>수익 모델</td>
+<td>게임패스(자재 가방 확장) / 개발자 상품 / 프리미엄 페이아웃</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (스크립트 3 · 에셋 2 · 콘텐츠 2)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>업데이트 기대 주기: 높음(유행 소재 빠르게 식음) · 익스플로잇 대응 · CS 하</td>
+</tr>
+<tr>
+<td>유사 경험 밀도</td>
+<td>포화 (쓰나미 탈출 경험이 다수)</td>
+</tr>
+<tr>
+<td>정책·법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>C</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>R43, R47</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-기준-성공작-분석">1. 기준 성공작 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>경험</th>
+<th>누적 방문</th>
+<th>현재 접속(조회 시각)</th>
+<th>생성일</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[🌊] Escape Tsunami For Brainrots!</td>
+<td>5,762,045,899 (약 57.6억)</td>
+<td>3,446 (2026-12-13 13:07)</td>
+<td>2025-12-15</td>
+<td>roblox.py detail 9363735110</td>
+</tr>
+<tr>
+<td>Natural Disaster Survival</td>
+<td>4,586,331,192 (약 45.9억)</td>
+<td>13,140 (2026-12-13 13:07)</td>
+<td>2008-03-28</td>
+<td>roblox.py detail 65241</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="왜-성공했나">왜 성공했나</h3>
+<ul>
+<li>Natural Disaster Survival: 2008 생성, 누적 45.9억, 즐겨찾기 12,018,864. 재난 한 가지에서 살아남는다는 단순 규칙이 오래 유지된 것(조회값).</li>
+<li>Escape Tsunami: 2025-12-15 생성 후 약 1년에 57.6억. 현재 접속 3,446으로 조회 시각 기준 정점보다 낮다(과거 최고치는 확인 못함). 유행 소재의 급성장 후 감소 곡선은 확인 필요.</li>
+<li>확산 경로와 추천 지표는 확인 불가.</li>
+</ul>
+<h3 id="1인이-재현할-수-있는-것-없는-것">1인이 재현할 수 있는 것 / 없는 것</h3>
+<ul>
+<li>재현 가능: 파도·재난 스케줄러, 자재 줍기, 건설 파트 스냅.</li>
+<li>재현 불가·위험: 유행 밈 소재에 올라타는 타이밍, 대규모 이벤트 운영.</li>
+</ul>
+<h2 id="2-변형-공식">2. 변형 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>기준 성공작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>재난 접근 → 피신</td>
+<td>Natural Disaster Survival, Escape Tsunami For Brainrots!</td>
+<td>파도를 피하는 동시에 자재를 모아 협동 대피소를 건설</td>
+<td>기준작의 밈 캐릭터·맵·파도 수치</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-핵심-루프-세션-서버-안-상호작용-재방문-장치">3. 핵심 루프 (세션, 서버 안 상호작용, 재방문 장치)</h2>
+<ul>
+<li>세션: 한 판 4~6분(게임 안 시간). 파도 예고 → 자재 수집 → 건설 → 파도 통과 → 파손 평가.</li>
+<li>상호작용: 같은 구조물에 함께 설치, 약한 곳을 서로 보강.</li>
+<li>재방문: 대피소 외형 해금, 일일 도전 파도.</li>
+</ul>
+<h2 id="4-플레이-예시">4. 플레이 예시</h2>
+<ol>
+<li>파도 경보 60초 전 해안 구역에서 자재를 줍는다. 2) 세 명이 방벽 조각을 같은 지점에 놓는다. 3) 파도가 방벽 일부를 부수고 한 명이 휩쓸린다. 4) 남은 인원이 대피소를 보강하고 다음 파도를 맞는다.</li>
+</ol>
+<h2 id="5-기능-범위-필수-추가-나중">5. 기능 범위 (필수/추가/나중)</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>파도 스케줄러</li>
+<li>자재 줍기·건설 스냅</li>
+<li>서버 내 협동 건설 동기화</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>파도 종류 3종</li>
+<li>외형 보상</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>밈 소재 이벤트</li>
+<li>순위</li>
+</ul>
+<h2 id="6-제작-볼륨-luau-에셋-creator-store-무료-모델은-악성-스크립트-라이선스-확인">6. 제작 볼륨 (Luau, 에셋 — Creator Store 무료 모델은 악성 스크립트·라이선스 확인)</h2>
+<p>Luau 모듈 약 5개. 파도는 단순 이동 파트. 콘텐츠: 맵 1개 + 건설 조각 10종 정도.</p>
+<ul>
+<li>Creator Store 무료 모델·플러그인은 숨은 스크립트(백도어)와 라이선스를 모델별로 열어 확인하고, 가능하면 직접 만든 기본 파트와 자체 에셋만 쓴다.</li>
+</ul>
+<h2 id="7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>구조: 가방 확장 게임패스, 소액 Robux 상품. 랜덤 아이템 미사용.</li>
+<li>로블록스 공식 문서: 자기 경험에서 패스를 팔면 개발자가 지출 Robux의 70%를 받고 나머지 30%는 마켓플레이스 수수료(출처: 수익 구조 문서). 현금화는 DevEx로, 문서 기준 최소 보유 30,000 적립(earned) Robux와 만 13세 이상 등 요건이 있고 심사 후 승인되며 표준 환율은 적립 Robux당 0.0038 USD(문서·검색 요약 기준, 이전 적립분은 0.0035). 미국 18세 이상 인증 유저의 구매분에는 별도 0.0054 환율이 있음. 나머지 자격 요건은 DevEx 이용약관 원문에서 재확인(확인 필요).</li>
+<li>계산 가정(내 가정, 공식 수치 아님): 1 USD = 1,400원, 환율 0.0038 USD/Robux 적용, 세금·결제 수수료·환전 비용 제외, 한 달 30일, DAU 1인당 일 평균 결제 = 결제 전환율 2.0% x 평균 결제 150 Robux = 3.0 Robux.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>월 순수익 목표</th>
+<th>필요 적립 Robux/월</th>
+<th>필요 지출 Robux/월(70% 몫 역산)</th>
+<th>일 지출 Robux</th>
+<th>필요 DAU(가정 기준)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50만 원</td>
+<td>약 94,000</td>
+<td>약 134,000</td>
+<td>약 4,500</td>
+<td>약 1,500</td>
+</tr>
+<tr>
+<td>300만 원</td>
+<td>약 564,000</td>
+<td>약 806,000</td>
+<td>약 26,900</td>
+<td>약 9,000</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>전환율·평균 결제액은 확인된 수치가 아니라 가정이므로, 출시 후 실측으로 대체한다. 프리미엄 페이아웃은 플레이 시간에 비례한 보상이며 단가는 (확인 필요)라 위 표에서 제외했다.</li>
+</ul>
+<h2 id="8-유사-경험-클론-분석">8. 유사 경험·클론 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>경험</th>
+<th>누적 방문</th>
+<th>겹치는 점</th>
+<th>다른 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Escape Waves For Lucky Blocks</td>
+<td>4.6억</td>
+<td>파도 탈출</td>
+<td>럭키 블록 랜덤 상자(유료 랜덤 정책 영향)</td>
+</tr>
+<tr>
+<td>🔥BATTLES🔥Stop The Tsunami!</td>
+<td>6,627만</td>
+<td>파도 막기 제목 → 방어 변형과 겹칠 수 있음</td>
+<td>실제 규칙 확인 필요</td>
+</tr>
+<tr>
+<td>Survive the TSUNAMI</td>
+<td>1,557만</td>
+<td>쓰나미 생존</td>
+<td>확인 필요</td>
+</tr>
+<tr>
+<td>Escape Tsunami For Baby Brainrots!</td>
+<td>549만</td>
+<td>동일 소재 파생</td>
+<td>밈 소재</td>
+</tr>
+<tr>
+<td>Disaster Island Survival</td>
+<td>1.62억</td>
+<td>재난 생존</td>
+<td>재난 다종</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="roblox-py-검색-기록">roblox.py 검색 기록</h3>
+<ul>
+<li><code>roblox.py search &quot;Escape Tsunami&quot;</code> → Escape Tsunami For Brainrots, Escape Waves For Lucky Blocks, Survive the TSUNAMI 등 다수</li>
+<li><code>roblox.py search &quot;Natural Disaster Survival&quot;</code> → Natural Disaster Survival, Disaster Island, Tsunami Disaster Island Survival 등</li>
+<li><code>roblox.py search &quot;tsunami shelter&quot;</code> → Stop The Tsunami!, Survive the TSUNAMI 등 — 쓰나미를 막거나 대피소를 만든다는 제목이 보임</li>
+<li>한계: 검색은 상위 결과 위주이며 내부 플레이를 직접 해보지 못해 &quot;겹치는 점&quot;은 이름·장르 기반 추정이다(확인 필요 표시).</li>
+<li>가장 가까운 클론: Stop The Tsunami!(누적 6,627만, 규칙은 확인 필요). 협동 건설 변형이 이미 있을 수 있다.</li>
+</ul>
+<h2 id="9-차별화-포인트">9. 차별화 포인트</h2>
+<ul>
+<li>협동 건설이라는 변형은 Stop The Tsunami와 겹칠 수 있어 확실하지 않음.</li>
+<li>건설물이 파도에 부서지는 피드백을 명확히 해 협동의 즐거움을 강조.</li>
+<li>원작을 베끼지 않는다: 기준 성공작의 이름·캐릭터·아트·음악·맵·고유 수치는 가져오지 않는다. 가져오는 것은 장르 수준의 아이디어(대법원 2019.6.27. 2017다212095 취지상 보호되지 않는 아이디어)뿐이며 규칙의 배열·조합은 이 기획 고유의 것으로 새로 짠다.</li>
+</ul>
+<h2 id="10-유입-전략-추천-알고리즘-지표-썸네일-아이콘-테스트-로블록스-광고-유튜버">10. 유입 전략 (추천 알고리즘 지표, 썸네일·아이콘 테스트, 로블록스 광고, 유튜버)</h2>
+<ul>
+<li>유행 소재 의존이 크고 소재가 식으면 접속이 빠르게 감소할 수 있다(추정).</li>
+<li>아이콘은 파도와 대피소를 한 컷에.</li>
+<li>로블록스 광고(Robux로 집행)는 효율 수치를 확인하지 못해(확인 필요) 필수로 보지 않는다. 초기 지표(접속 후 첫 세션 길이, 재방문, 즐겨찾기 비율)가 낮으면 아이콘·썸네일·첫 1분 흐름부터 고친다.</li>
+</ul>
+<h2 id="11-정책-법적-리스크">11. 정책·법적 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>커뮤니티 기준·콘텐츠</td>
+<td>재난 묘사 수위 낮게</td>
+<td>하</td>
+<td>사망 표현 최소</td>
+</tr>
+<tr>
+<td>밈 캐릭터·IP</td>
+<td>자체 캐릭터만</td>
+<td>하</td>
+<td>브레인롯 등 밈 불사용</td>
+</tr>
+<tr>
+<td>콘텐츠 성숙도 설문</td>
+<td>공식 문서: 성숙도 설문으로 라벨을 받으며, 라벨이 없으면 플레이할 수 없다는 개발자 공지, 부정확 답변 시 노출 제한·정지 가능(검색 확인)</td>
+<td>중</td>
+<td>실제 콘텐츠 기준으로 정직하게 답하고 변경 시 재응시</td>
+</tr>
+<tr>
+<td>유료 랜덤 아이템</td>
+<td>공식 문서: Robux로 직·간접 구매하는 랜덤 아이템은 모든 결과와 실제 확률 공개, 확률 변경 아이템 반영</td>
+<td>하</td>
+<td>랜덤 상자 미사용</td>
+</tr>
+<tr>
+<td>에셋·코드 복제</td>
+<td>타 경험의 맵·코드를 가져오면 DMCA·정책 위반 가능(공식 문서 미확인, 확인 필요)</td>
+<td>중</td>
+<td>모든 맵·스크립트 직접 제작, 무료 모델 출처 기록</td>
+</tr>
+<tr>
+<td>연령 확인·채팅 제한</td>
+<td>최신 규정 미확인(확인 필요)</td>
+<td>중</td>
+<td>자유 채팅 의존 기능 배제, 로블록스 기본 채팅 설정을 따름</td>
+</tr>
+<tr>
+<td>아동 대상 결제 유도 표현</td>
+<td>공식 문서 미확인(확인 필요)</td>
+<td>중</td>
+<td>&quot;지금 안 사면 손해&quot; 류 압박 문구·타이머 금지</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="공식-문서로-확인한-공통-정책-2026-12-13-보완">공식 문서로 확인한 공통 정책 (2026-12-13 보완)</h3>
+<p>아래는 로블록스 크리에이터 공식 문서(2026-12-11 갱신본)를 직접 열어 확인한 내용이다. 이 문서의 위쪽에 같은 항목이 <code>(확인 필요)</code>로 남아 있으면 이 표를 따른다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>공식 문서 내용</th>
+<th>이 기획에 주는 영향</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임 안 판매 수익</td>
+<td>게임패스·개발자 상품은 사용된 Robux의 <strong>70%를 개발자가 받고 30%는 로블록스 마켓 수수료</strong></td>
+<td>수익 계산의 70% 가정이 맞다</td>
+</tr>
+<tr>
+<td>DevEx 환율</td>
+<td>표준 <strong>0.0038달러/Earned Robux</strong>(30,000 Robux = 114달러). 미국에서 18세 이상으로 연령 확인된 사용자의 개발자 상품·패스·구독·비공개 서버 구매분은 0.0054달러</td>
+<td>한국 기준 수익 계산은 0.0038 사용</td>
+</tr>
+<tr>
+<td>DevEx 자격</td>
+<td>만 13세 이상, Earned Robux 30,000 이상, 인증된 이메일, DevEx 포털 계정, 미국 W-9 또는 비미국 W-8(세금 양식)</td>
+<td>30,000 Robux를 모으기 전에는 현금화 불가</td>
+</tr>
+<tr>
+<td><strong>16세 미만에게 공개하는 조건</strong></td>
+<td>계정 타입은 Roblox Kids(5~8세), Roblox Select(9~15세), Roblox(연령 확인된 16세 이상). 16세 미만에게 공개하려면 ① 정상 계정 ② 18세 이상은 <strong>정부 신분증 인증</strong> ③ <strong>2단계 인증</strong> ④ <strong>콘텐츠 등급 설문 완료</strong>(Kids는 Minimal·Mild, Select는 Moderate까지) ⑤ <strong>환불 가능한 1회 게시 수수료 또는 Roblox Plus·Premium 2개월 연속 구독</strong> ⑥ <strong>평가</strong>: 처음에는 연령 확인된 16세 이상에게만 공개 → 최근 60일 안에 <strong>몰입도 높은 실제 사용자 100명의 고유 플레이</strong> → 안전 검토 통과</td>
+<td><strong>가장 큰 영향.</strong> 이 기획의 기준 성공작은 대부분 아동·청소년이 주 이용층이다. 새 게임은 출시 직후 16세 이상에게만 보이므로, 첫 100명의 몰입 사용자를 16세 이상에서 확보하는 전략이 필요하다</td>
+</tr>
+<tr>
+<td>설문 일부만 답한 경우</td>
+<td>연령 제한 콘텐츠 질문에 '없음'만 답하고 게시하면 등급이 <strong>Content May Vary</strong>가 되고 <strong>연령 확인된 16세 이상에게만</strong> 공개. 설문 전체를 작성해야 Kids·Select와 일부 지역에 노출</td>
+<td>설문 전체 작성이 필수 작업</td>
+</tr>
+<tr>
+<td>콘텐츠 등급 정확성</td>
+<td>등급 정보가 부정확하면 게임과 계정이 조치 대상</td>
+<td>공포·전투 요소는 실제 수위대로 답한다</td>
+</tr>
+<tr>
+<td>유료 랜덤 아이템</td>
+<td>Robux 또는 Robux로 산 재화로 구매하는 랜덤 아이템은 <strong>모든 결과와 실제 확률(%)을 구매 전에 표시</strong>, 합계 100%. 확률 보정 상품(행운 부스트·천장 등)도 포함</td>
+<td>이 사이클은 유료 랜덤 상품을 넣지 않는 것을 기본으로 한다</td>
+</tr>
+<tr>
+<td>오디언스 확장 보상</td>
+<td>직접 링크·검색으로 들어와 10분 이상 플레이한 신규·복귀 사용자의 구매 중 첫 100달러분에 35% 수익 배분</td>
+<td>외부 유입(유튜브·커뮤니티 링크)이 추가 수익이 된다</td>
+</tr>
+</tbody>
+</table></div>
+<p>확인하지 못한 것: 게시 수수료 금액, 한국 거주자의 DevEx 세금 처리, DMCA 신고 절차의 세부.</p>
+<p>출처: <a href="https://create.roblox.com/docs/production/monetization/developer-exchange" target="_blank" rel="noopener noreferrer">Developer Exchange</a>, <a href="https://create.roblox.com/docs/production/monetization/18-plus-devex-rate" target="_blank" rel="noopener noreferrer">U.S. 18+ exchange rate</a>, <a href="https://create.roblox.com/docs/production/publishing/kids-and-select" target="_blank" rel="noopener noreferrer">Roblox Kids and Select</a>, <a href="https://create.roblox.com/docs/get-started/monetization" target="_blank" rel="noopener noreferrer">How do I make money?</a>, <a href="https://create.roblox.com/docs/production/publishing/publish-games-and-places" target="_blank" rel="noopener noreferrer">Publish games and places</a>, <a href="https://create.roblox.com/docs/production/promotion/content-maturity" target="_blank" rel="noopener noreferrer">Content maturity</a>, <a href="https://create.roblox.com/docs/production/monetization/paid-random-items" target="_blank" rel="noopener noreferrer">Paid random items</a></p>
+<h2 id="12-사업화-가능성-평가">12. 사업화 가능성 평가</h2>
+<p>유행 소재가 포화이고 유사 변형이 이미 보여 C. 건설이 핵심 가치인 만큼 개발은 가능하나 유입 경쟁이 크다.</p>
+<h2 id="13-기술-구성-datastore-서버-권한-치트-방지">13. 기술 구성 (DataStore, 서버 권한, 치트 방지)</h2>
+<ul>
+<li>파도 이동·충돌 서버 판정.</li>
+<li>건설물은 서버가 소유, 클라이언트는 미리보기만.</li>
+<li>DataStore: 해금 저장.</li>
+</ul>
+<h2 id="14-운영-부담-라이브-업데이트-기대치와-1인-직장인의-현실">14. 운영 부담 (라이브 업데이트 기대치와 1인 직장인의 현실)</h2>
+<p>유행 소재라 업데이트 압력이 큼. 직장인에게는 부담.</p>
+<h2 id="15-중단-kill-기준">15. 중단(Kill) 기준</h2>
+<ul>
+<li>출시 후 접속이 하위에 머무르면 중단</li>
+<li>유사 협동 건설 쓰나미가 확인되면 시작 전 중단</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li>Escape Tsunami For Brainrots: https://www.roblox.com/games/131623223084840</li>
+<li>Natural Disaster Survival: https://www.roblox.com/games/189707</li>
+<li>Stop The Tsunami: https://www.roblox.com/games/71586501620185</li>
+<li>DevEx 공식 문서: https://create.roblox.com/docs/production/monetization/developer-exchange</li>
+<li>U.S. 18+ 환율 문서: https://create.roblox.com/docs/production/monetization/18-plus-devex-rate</li>
+<li>유료 랜덤 아이템 정책: https://create.roblox.com/docs/production/monetization/paid-random-items</li>
+<li>콘텐츠 성숙도 문서: https://create.roblox.com/docs/production/promotion/content-maturity</li>
+<li>경험 가이드라인: https://create.roblox.com/docs/production/promotion/experience-guidelines</li>
+<li>수익 구조(70% 개발자 몫): https://create.roblox.com/docs/production/earn-on-roblox</li>
+<li>로블록스 공개 API 직접 조회(roblox.py search/detail), 조회 시각 2026-12-13 13:07~13:09 (현재 접속은 이 시각 값)</li>
+<li>대법원 2019.6.27. 선고 2017다212095 판결(게임 규칙의 선택·배열·조합과 실질적 유사성 기준)</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="R12_자라는_걸음.html">← R12. 자라는 걸음 (가칭)</a><a class="next" href="R14_접어_띄우는_배.html">R14. 접어 띄우는 배 (가칭) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G47. 하루 한 장 사진관 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G47</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g47-하루-한-장-사진관">G47. 하루 한 장 사진관</h1>
+<blockquote>
+<p>오래된 동네 사진관에서 하루에 손님 한 명만 받는다. 촬영 전 대화로 손님이 정말 남기고 싶은 것을 알아내고, 배경·소품·조명·구도·셔터 순간을 골라 단 한 장을 찍는다. 그 한 장이 손님의 사연을 맺고, 진열장에 쌓인 사진들이 동네의 이야기가 되는 연출 퍼즐 + 인물 서사 게임.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>퍼즐(연출) / 서사</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>사진 연출 퍼즐(조명 방향·높이, 구도, 셔터 타이밍을 맞추는 사진 촬영 게임 원리) + 하루 한 인물을 만나는 단편 서사 구조 + 제약: 하루 한 장, 다시 찍을 수 없고, 손님의 '말한 요청'과 '숨은 바람'이 다를 수 있다</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>둘 다 — Steam 우선, 터치로 조명을 끌어 옮기는 조작이 모바일에도 맞아 같은 빌드로 출시</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>코지 서사·단편 연출 게임 선호층, 사진 촬영 게임 팬, 하루 15~20분 플레이어</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>프리미엄 Steam $9.99 / 모바일 $5.99(손님 3명 무료 체험 후 전체 해금)</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (코드 3 · 아트 3 · 콘텐츠 3)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>틈새 (사진관 운영·사진 촬영 게임은 여럿이나 경영·공포·사실적 촬영 시뮬 쪽. '숨은 바람을 읽고 한 장을 연출하는 서사 퍼즐'은 출시작에서 확인 안 됨, 가까운 국내 발표작 1개)</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B (재미 가설은 분명하나 조명 연출을 위한 인물 아트·렌더링 부담이 있고, 가까운 국내 발표작이 있음)</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G42(30초 엘리베이터, 짧은 인물 서사), G49(유령 하숙집, 인물의 미련), 이전 사이클의 야생동물 사진 탐험(야외·탐험형과 달리 실내 인물·연출형)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>조명·구도·초점을 직접 조정해 사진을 찍고 결과로 평가받는 촬영</td>
+<td>사진 촬영 게임 장르 전반(예: 사실적 촬영 시뮬, 사진 미션 어드벤처)</td>
+<td>평가 기준이 기술(노출·구도) + 의미(숨은 바람 충족) 두 축. 조명은 주광·보조광·배경광 3개만 다뤄 단순화</td>
+<td>특정 작품의 카메라 UI·미션·캐릭터·아트</td>
+</tr>
+<tr>
+<td>매일 한 명의 인물을 만나 짧은 서사를 완결</td>
+<td>단편 인물 서사 구조 일반</td>
+<td>촬영 전 대화(질문 3개 선택)로 숨은 바람 단서를 얻는다. 사진이 그 단서를 담으면 사연이 맺힘</td>
+<td>—</td>
+</tr>
+<tr>
+<td>제약: 하루 한 장, 재촬영 불가</td>
+<td>신규</td>
+<td>셔터는 대화 중 손님 표정이 변하는 '순간'에 눌러야 한다(타이밍). 한 장의 결과가 진열장에 남아 이후 손님 대화에 등장</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>사진 게임은 '잘 찍기'가 목표라 기술 평가로 끝나기 쉬운데, 숨은 바람이라는 서사 목표가 붙으면 &quot;기술적으로 완벽한 사진이 정답이 아닐 수 있다&quot;는 재미가 생긴다(예: 영정사진에 일부러 웃는 순간).</li>
+<li>인물 서사는 읽기만 하면 수동적인데, 그 이해를 조명·소품·구도로 '표현'해야 해서 플레이어의 해석이 결과물로 남는다.</li>
+<li>하루 한 장 제약이 매 촬영에 무게를 주고, 진열장이 쌓이는 메타 진행이 동네 서사를 엮는다.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간(초 단위)</strong>: 조명을 끌어 위치·높이 조정 → 뷰파인더로 구도 확인 → 대화 중 표정이 바뀌는 순간 셔터.</li>
+<li><strong>한 판(손님 한 명, 15~20분)</strong>: 손님 입장 → 요청 듣기 → 질문 3개로 숨은 바람 단서 → 배경·소품 선택 → 조명·구도 → 셔터 → 인화 결과와 손님 반응.</li>
+<li><strong>판과 판 사이(메타)</strong>: 진열장에 사진이 쌓이고, 이전 손님의 가족·이웃이 다음 손님으로 온다(이어지는 사연). 수입으로 배경지·소품·렌즈 해금. 계절마다 동네 사건(재개발 소식, 졸업 시즌). 마지막 손님은 사진관 주인 자신(엔딩).</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>첫 손님은 칠순의 할머니. 요청: &quot;영정사진 하나 찍어 주세요. 단정하게.&quot;</li>
+<li>질문 선택: '어떤 옷이 제일 좋으세요?', '사진 보실 분은 누구세요?', '최근에 웃은 일은요?' 중 두 번째와 세 번째를 고른다.</li>
+<li>할머니가 &quot;손주들이 보겠지&quot;라며, 손주 이야기를 할 때 처음으로 웃는다. 단서: '손주들이 기억하는 할머니는 웃는 얼굴'.</li>
+<li>배경은 차분한 회색, 소품은 손주가 그려 준 카네이션 브로치(할머니 가방에서 꺼낸 것). 조명: 주광을 45도 위에 두되 너무 단정하지 않게 보조광을 약하게.</li>
+<li>대화를 이어가며 손주 이야기가 나오는 순간 셔터. 반쯤 웃는 얼굴이 찍힌다.</li>
+<li>인화 결과: 기술 점수 보통(약간 어둡다), 의미 점수 높음. 할머니가 사진을 보고 &quot;이게 나네&quot;라며 한 장 더 뽑아 달라고 한다.</li>
+<li>몇 주 뒤(게임 안 시간), 그 손주가 졸업사진을 찍으러 오며 진열장의 할머니 사진을 알아본다.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>촬영 장면: 조명 3개(위치·높이·세기), 배경지, 소품 슬롯, 구도(줌·자르기), 셔터 타이밍</li>
+<li>평가: 기술(노출·구도 규칙) + 의미(숨은 바람 태그 일치) 두 축</li>
+<li>촬영 전 대화(질문 선택, 표정 변화 이벤트)</li>
+<li>손님 15~20명, 각자 요청·숨은 바람·반응, 이어지는 사연</li>
+<li>진열장(찍은 사진 보관·이후 대화에 반영), 소품·배경 해금</li>
+<li>저장, 한국어·영어</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>사진 앨범 모드(내가 찍은 사진만 모아 보기, 이미지 저장)</li>
+<li>흑백·필름 효과 선택</li>
+<li>단체 사진(가족 2~4명 배치 퍼즐)</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>
+<p>손님 확장팩</p>
+</li>
+<li>
+<p>자유 촬영 모드(모든 손님 다시 만나기)</p>
+</li>
+<li>
+<p>의존 관계: 인물 렌더링·조명 시스템 → 평가 → 대화·숨은 바람 → 진열장·이어지는 사연. 조명 렌더링 방식(아래 11절)이 아트 작업량을 결정하므로 가장 먼저 기술 검증한다.</p>
+</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li>아트: 가장 큰 부담. 손님 15~20명 × 포즈 3~4종 × 표정 3~4종을 조명 변화에 반응하게 만들어야 한다.
+<ul>
+<li>방법 A(권장): 2D 인물 + 노멀맵으로 Godot 2D 조명에 반응. 인물 1명당 레이어 몇 장 + 노멀맵. 1인 제작 가능하나 노멀맵 작업에 익숙해져야 함.</li>
+<li>방법 B: 로우폴리 3D 인물 모듈(공통 몸체 + 머리·옷 교체). 조명은 자연스럽지만 모델링 부담.</li>
+</ul>
+</li>
+<li>배경지·소품: 30~40개, 단순 정물이라 1인 가능.</li>
+<li>콘텐츠: 손님당 대화·반응 대본. 숨은 바람을 태그(웃음, 함께, 기억, 새 출발 등)로 데이터화해 평가를 자동화.</li>
+<li>외주 후보: 인물 원화 또는 3D 인물 모듈, 영어 번역.</li>
+<li>개발 범위 3인 이유: 조명 렌더링과 인물 아트가 서사 단편보다 무겁다.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li><strong>가격</strong>: Steam $9.99. 근거 — Steam 한국 가격 Photomaly ₩4,830, Photographer's Life Simulator ₩11,000, Portrait Photography Master ₩5,600, TOEM ₩21,500. 서사 단편 + 촬영 퍼즐 4~6시간 분량으로 $9.99. 모바일 $5.99.</li>
+<li><strong>1장당 순수입(가정)</strong>: 환율 1,400원/$, 부가세·환불·지역 가격 보정 10% 차감 가정.
+<ul>
+<li>Steam $9.99 × 0.7 × 0.9 ≈ $6.29 ≈ <strong>8,810원</strong></li>
+<li>모바일 $5.99 × 0.85 × 0.9 ≈ $4.58 ≈ <strong>6,420원</strong>(15% 수수료 구간 가정)</li>
+</ul>
+</li>
+<li><strong>1차 목표 누적 600만 원</strong>: Steam만이면 약 <strong>681장</strong>, 모바일만이면 약 <strong>935건</strong>.</li>
+<li><strong>확장 목표 누적 3,600만 원</strong>: Steam만이면 약 <strong>4,086장</strong>, 모바일만이면 약 <strong>5,608건</strong>.</li>
+<li><strong>판매 가정(가정)</strong>: Steam 누적 판매 ≈ 위시리스트 수 × 0.3~0.5 가정 시 1차 목표에 위시리스트 약 1,400~2,300개. 모바일 무료 체험 → 해금 전환 3% 가정 시 설치 약 3.1만 건. 찍은 사진 한 장이 그대로 공유 이미지가 된다는 점을 유통 가정으로 둔다.</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>추억의뢰소</td>
+<td>Steam</td>
+<td>발표 예정(리뷰 없음)</td>
+<td>'추억을 되살려주는 특별한 카메라로 의뢰인의 추억을 찾아주는 사진관'(앱 설명 기준) — 사진관 + 의뢰인 사연이 겹치는 가장 가까운 국내 발표작</td>
+<td>고양이·소녀 주인공의 판타지 어드벤처. 조명·구도 연출 퍼즐 여부는 확인 필요</td>
+</tr>
+<tr>
+<td>Photomaly</td>
+<td>Steam</td>
+<td>매우 긍정적, 90%·1,635 (₩4,830)</td>
+<td>사진관 운영, 손님 사진을 찍어 요청에 맞게 출력(앱 설명 기준)</td>
+<td>PSX 스타일 공포. 숨은 바람·서사 퍼즐 아님. 다만 '사진관 + 손님 요청'이 공포로 먼저 성공</td>
+</tr>
+<tr>
+<td>Portrait Photography Master</td>
+<td>Steam</td>
+<td>리뷰 요약 없음(2026.11.19, ₩5,600)</td>
+<td>구도·초점·노출을 배우는 사실적 촬영 + 캠퍼스 이야기(앱 설명 기준)</td>
+<td>사실적 촬영 시뮬·장비 성장. 하루 한 장·숨은 바람 없음</td>
+</tr>
+<tr>
+<td>Photographer's Life Simulator</td>
+<td>Steam</td>
+<td>긍정적, 93%·30 (₩11,000)</td>
+<td>사진 스튜디오에서 고객 촬영</td>
+<td>스튜디오 경영·직원 관리(앱 설명 기준). 서사 퍼즐 아님</td>
+</tr>
+<tr>
+<td>Photo Studio</td>
+<td>Steam</td>
+<td>복합적, 54%·11</td>
+<td>사진 스튜디오</td>
+<td>저평가</td>
+</tr>
+<tr>
+<td>TOEM / TOEM 2</td>
+<td>Steam / Google Play</td>
+<td>99%·348(한국어 리뷰 기준) / 93%·1,127</td>
+<td>사진으로 사람들의 부탁을 해결하는 코지 어드벤처</td>
+<td>야외 탐험·도장 모으기. 조명 연출 없음</td>
+</tr>
+<tr>
+<td>Batography</td>
+<td>Steam</td>
+<td>압도적으로 긍정적, 97%·574</td>
+<td>사진 촬영 미션</td>
+<td>박쥐 플랫폼 액션(무료)</td>
+</tr>
+<tr>
+<td>사진관 – 방탈출 미스터리 추리 게임</td>
+<td>Google Play</td>
+<td>—</td>
+<td>사진관 소재</td>
+<td>방탈출 추리</td>
+</tr>
+<tr>
+<td>Photo Anomaly: Darkroom</td>
+<td>Google Play</td>
+<td>—</td>
+<td>사진·암실 소재</td>
+<td>이상현상 찾기 계열로 추정(확인 필요)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li>Steam <code>photo studio</code>: Photo Studio(54%·11), Photographer's Life Simulator(93%·30), 추억의뢰소(발표 예정), Photomaly(90%·1,635) 등.</li>
+<li>Steam <code>photography puzzle</code>: Seclusa(97%·174), Batography(97%·574), The Star Named EOS(94%·528) 등 사진 퍼즐·어드벤처. 실내 인물 연출형은 없음.</li>
+<li>Steam <code>portrait photographer</code>: Portrait Photography Master(신작) 외 무관.</li>
+<li>Steam <code>photographer</code>: Photographer(67%·28), Late photographer 시리즈, TOEM 등.</li>
+<li>Steam <code>Viewfinder photo</code>, <code>TOEM</code>, <code>Batography</code>, <code>Umurangi Generation</code>: TOEM 1·2, Batography 확인. Viewfinder·Umurangi는 한국어 상점 검색에 원하는 결과 미노출.</li>
+<li>Google Play <code>사진관 게임</code>: 아기 팬더의 사진관(유아), 나비 사진관(물 정렬 퍼즐), 사진관 – 방탈출, TOEM, Photo Anomaly: Darkroom 등.</li>
+<li>Google Play <code>photography puzzle game</code>: 직소·사진 퍼즐 앱만.</li>
+<li>Google Play <code>사진 스튜디오 게임</code>: 사진 편집·스트리밍 앱 위주. 사진관 서사 게임 없음.</li>
+<li>웹 검색 1회(photo studio portrait one customer per day): Photo Studio Simulator, Photographer's Life Simulator 등 경영형. 하루 한 손님 서사형은 itch.io 리뷰 언급 수준.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>'사진관 + 손님 요청'은 공포(Photomaly)로 리뷰 천 개 이상 성공했다. 소재 자체의 흡인력은 확인됨.</li>
+<li>사진 촬영 코지 어드벤처(TOEM 계열)는 후속작까지 나온 검증된 장르.</li>
+<li>국내에 '사진관 + 의뢰인 추억' 발표작(추억의뢰소)이 있어, 비교될 수 있다.</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ul>
+<li><strong>숨은 바람을 사진으로 표현</strong>: 기술 점수와 의미 점수가 따로. 정답이 '잘 찍은 사진'이 아닐 수 있다.</li>
+<li><strong>셔터 = 대화 속 표정의 순간</strong>: 촬영과 대화가 한 장면에 섞인 타이밍 퍼즐.</li>
+<li><strong>하루 한 장 + 진열장</strong>: 재촬영 불가의 무게와, 쌓인 사진이 다음 사연에 이어지는 메타 서사.</li>
+<li><strong>실내 인물 연출</strong>: 야외 탐험형 사진 게임(이전 사이클의 야생동물 사진 탐험 포함)과 다른 축.</li>
+</ul>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임 구조 모방</td>
+<td>대법원 2019.6.27. 2017다212095 — 규칙 자체는 아이디어지만 선택·배열·조합의 창작적 개성은 보호</td>
+<td>하</td>
+<td>'조명·구도로 사진을 찍는다'는 일반 원리만 쓰고, 특정 작품의 카메라 UI·미션·평가 방식은 가져오지 않는다</td>
+</tr>
+<tr>
+<td>이름·트레이드드레스</td>
+<td>원작 명칭·아트 연상 금지</td>
+<td>하</td>
+<td>스토어 설명에 원작 비교 표현 금지</td>
+</tr>
+<tr>
+<td>실존 사진관·브랜드</td>
+<td>상표</td>
+<td>하</td>
+<td>가상 사진관명, 실존 카메라 브랜드 로고 사용 안 함</td>
+</tr>
+<tr>
+<td>사진 저장·공유 기능</td>
+<td>플레이어가 이미지 저장 시 개인정보 없음</td>
+<td>하</td>
+<td>온라인 업로드 기능은 넣지 않음</td>
+</tr>
+<tr>
+<td>등급분류</td>
+<td>국내 유통 게임물 등급분류, 스토어 자체등급분류(세부 확인 필요)</td>
+<td>하</td>
+<td>각 스토어 설문 정확히 작성</td>
+</tr>
+<tr>
+<td>폰트·음원·에셋</td>
+<td>상업 이용 라이선스</td>
+<td>하</td>
+<td>3D·텍스처 에셋 사용 시 라이선스 기록</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li><strong>재미 가설의 강도</strong>: 중상. &quot;영정사진에 일부러 웃는 순간을 찍는&quot; 같은 장면은 손님 1명 프로토타입으로 검증 가능.</li>
+<li><strong>유사작 밀도</strong>: 틈새. 사진관 소재 게임은 많지만 경영·공포·사실적 시뮬 쪽. 가까운 국내 발표작 1개.</li>
+<li><strong>제작량</strong>: 중간~큼(조명 반응 인물 아트).</li>
+<li><strong>유통</strong>: 결과물이 '사진 한 장'이라 SNS 공유에 유리. 감성 영상 클립에 맞음.</li>
+<li><strong>1인 적합성</strong>: 중(노멀맵 2D 방식이면 가능).</li>
+<li><strong>종합: B</strong> — 재미 가설과 유통 장점은 분명하지만, 조명 렌더링·인물 아트 부담과 가까운 발표작 때문에 조건부. 조명 기술 검증이 통과하면 A로 올린다.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li>엔진: Godot 4. 2D 인물 + 노멀맵 + PointLight2D(조명 3개) 방식 우선, 필요 시 3D 인물로 전환.</li>
+<li>핵심 시스템: 조명 배치·세기, 뷰파인더 자르기, 노출 계산(조명 세기 합으로 단순화), 구도 규칙 평가(삼분할·여백·시선 방향), 표정 이벤트 타임라인(대화 진행에 따라 표정 변화), 의미 태그 매칭.</li>
+<li>데이터 주도: 손님(요청, 숨은 바람 태그, 대화, 표정 타임라인, 반응), 소품·배경 태그를 JSON으로.</li>
+<li>저장: 로컬 JSON + 찍은 사진 이미지(로컬 파일).</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>싱글 플레이, 서버 없음. CS는 '평가 기준이 모호하다'는 의견 → 결과 화면에 기술·의미 점수 근거를 보여 주고, 데이터 패치로 조정.</li>
+<li>기기별 조명 렌더링 차이(모바일 저사양) → 그래픽 옵션 단순화로 대응.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>기술 검증: 노멀맵 2D 인물 1명이 조명 3개에 자연스럽게 반응하지 않으면(테스트 참가자 '어색하다' 응답 50% 이상) 3D 전환 검토, 3D도 제작량 초과면 중단.</li>
+<li>프로토타입(손님 2명) 테스트에서 숨은 바람을 사진으로 표현해 '의미 점수'를 받은 비율 40% 미만 또는 &quot;다음 손님을 보고 싶다&quot; 비율 60% 미만 → 구조 재검토.</li>
+<li>데모 공개 후 Steam 넥스트 페스트 1회 참가에서 위시리스트 1,500개 미만 → 모바일 단편으로 축소 또는 중단.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/4553740/" target="_blank" rel="noopener noreferrer">추억의뢰소 (Steam)</a></li>
+<li><a href="https://store.steampowered.com/app/4286120/Photomaly/" target="_blank" rel="noopener noreferrer">Photomaly (Steam)</a></li>
+<li><a href="https://store.steampowered.com/app/5500470/Portrait_Photography_Master/" target="_blank" rel="noopener noreferrer">Portrait Photography Master (Steam)</a></li>
+<li><a href="https://store.steampowered.com/app/3442470/Photographers_Life_Simulator/" target="_blank" rel="noopener noreferrer">Photographer's Life Simulator (Steam)</a></li>
+<li><a href="https://store.steampowered.com/app/1384390/Photo_Studio/" target="_blank" rel="noopener noreferrer">Photo Studio (Steam)</a></li>
+<li><a href="https://store.steampowered.com/app/1307580/TOEM_A_Photo_Adventure/" target="_blank" rel="noopener noreferrer">TOEM: A Photo Adventure (Steam)</a></li>
+<li><a href="https://store.steampowered.com/app/2900640/TOEM_2/" target="_blank" rel="noopener noreferrer">TOEM 2 (Steam)</a></li>
+<li><a href="https://store.steampowered.com/app/3351430/Batography/" target="_blank" rel="noopener noreferrer">Batography (Steam)</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.potatolab.photostudio" target="_blank" rel="noopener noreferrer">사진관 – 방탈출 미스터리 추리 게임 (Google Play)</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.snapbreak.toem" target="_blank" rel="noopener noreferrer">TOEM (Google Play)</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.photoanomaly.darkroom" target="_blank" rel="noopener noreferrer">Photo Anomaly: Darkroom (Google Play)</a></li>
+<li><a href="https://store.epicgames.com/p/photo-studio-simulator-859042" target="_blank" rel="noopener noreferrer">Photo Studio Simulator (Epic Games Store)</a></li>
+<li>대법원 2019.6.27. 선고 2017다212095 판결(팜히어로사가 사건)</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G46_꿈_일기.html">← G46. 꿈 일기</a><a class="next" href="G48_층간소음_중재.html">G48. 층간소음 중재 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>E10. 쇼핑 리뷰 신뢰도 분석 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">브라우저 애드온 50선</a> <span>/</span> <strong>E10</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-기능">3. 기능</a></li><li><a href="#4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</a></li><li><a href="#5-유사-서비스-분석">5. 유사 서비스 분석</a></li><li><a href="#6-차별화-포인트">6. 차별화 포인트</a></li><li><a href="#7-법률-리스크">7. 법률 리스크</a></li><li><a href="#8-사업화-가능성-평가">8. 사업화 가능성 평가</a></li><li><a href="#9-기술-구성">9. 기술 구성</a></li><li><a href="#10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</a></li><li><a href="#11-중단-kill-기준">11. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="e10-쇼핑-리뷰-신뢰도-분석">E10. 쇼핑 리뷰 신뢰도 분석</h1>
+<blockquote>
+<p>쿠팡·알리·네이버 상품 리뷰에서 체험단 표기, 작성일 몰림, 문구 반복, 사진 패턴 같은 신호를 사용자 브라우저에서 분석해 &quot;리뷰 패턴 지표&quot;를 보여 주는 확장. 리뷰가 가짜라고 단정하지 않고 근거를 보여 준다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>쇼핑·가격 추적</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>리뷰를 꼼꼼히 읽고 사는 소비자, 체험단·대행 리뷰에 피로한 사용자</td>
+</tr>
+<tr>
+<td>지원 브라우저</td>
+<td>Chrome·Edge·Whale</td>
+</tr>
+<tr>
+<td>대상 사이트</td>
+<td>쿠팡, 네이버 스마트스토어, 알리익스프레스</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 상품당 기본 지표(최근 리뷰 일부) / 프로 월 2,900원: 리뷰 더 많이 읽기, 상세 근거, 판매자 단위 패턴, 내보내기</td>
+</tr>
+<tr>
+<td>경쟁 강도</td>
+<td>경쟁 (국내 소비자용 판별 확장은 확인 안 됨. 그러나 플랫폼 AI 리뷰 요약 확대, 해외 Fakespot은 2025 종료)</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>상 (판매자 명예훼손·업무방해, 리뷰 대량 수집, 개인정보, AI 고지)</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>C (법률·수익 모두 막힘. Mozilla도 Fakespot을 유지하지 못함)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 상(판매자 항의) · 서버 없음~경량(LLM 사용 시 비용)</td>
+</tr>
+<tr>
+<td>락인</td>
+<td>약</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>E01, E07, E43(블로그 광고 판별)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<ul>
+<li>리뷰 대행업체가 쿠팡 한 상품 리뷰 200여 건 중 최소 50건에 관여했다는 보도, 공정위가 2024.6 쿠팡 임직원 후기 동원·검색 순위 조작에 과징금 1,400억 원을 부과한 사례 → 리뷰 불신은 실재한다.</li>
+<li>제도 변화: 2026년 전자상거래법 개정으로 쇼핑몰은 리뷰 작성 권한·삭제 기준·노출 기준 공개, 삭제 시 작성자 고지 의무를 지게 되었다는 보도(시행일·세부 확인 필요). 하반기 'AI 가상인물 광고 표시 의무화·사용후기 조작 방지' 보도.</li>
+<li>플랫폼 자체 기능: 네이버는 2021년부터 AI 리뷰 요약, 쿠팡은 2026년 AI 리뷰 요약·상품 비교를 도입(가전 시범 보도). 배달의민족은 2026.4 AI 후기 요약 종료.</li>
+<li>해외: Fakespot(Mozilla)이 2025.7.1 종료, 대표 대안 ReviewMeta도 2026년 접속 불가 보고 → <strong>리뷰 판별 사업은 해외에서도 지속이 어려웠다</strong>는 강한 신호.</li>
+<li>국내 확장: 리뷰 수집·추출 도구(멀티플랫폼 리뷰 분석기, 쿠팡 리뷰 추출기, 불사자 리뷰 분석)는 셀러용이고, 소비자용 신뢰도 판별 확장은 확인되지 않았다.</li>
+</ul>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>페르소나 A — 34세 '지훈': 별점 4.8인데 리뷰 내용이 다 비슷해 의심스럽다. 근거를 보고 판단하고 싶다.</li>
+<li>페르소나 B — 30세 '유진': 화장품 리뷰에서 체험단 표기가 몇 %인지 알고 싶다.</li>
+</ul>
+<h2 id="3-기능">3. 기능</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>리뷰 패턴 지표(점수가 아닌 항목별 사실 표시): ① 체험단·제공 표기 비율 ② 작성일 몰림(특정 기간 집중도) ③ 문구 유사도(근접 중복 비율) ④ 별점 분포(5점·1점 양극화) ⑤ 사진 리뷰 비율</li>
+<li>사용자가 연 리뷰 페이지와 사용자가 '더 읽기'를 누른 범위만 분석(사용자 브라우저)</li>
+<li>근거 보기: 지표마다 해당 리뷰 예시로 이동</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>옵션별 리뷰 분리(다른 옵션·이전 상품 리뷰 합치기 의심 신호)</li>
+<li>같은 판매자 다른 상품과 패턴 비교(사용자가 연 상품 기준)</li>
+<li>요약: 불만 키워드 상위(로컬 형태소 분석)</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>LLM 요약(생성형 AI 고지·국외 이전 고지 필요) — 플랫폼 AI 요약과 겹쳐 우선순위 낮음</li>
+<li>E43(블로그 광고 판별)과 엔진 공유</li>
+</ul>
+<p><strong>의존 관계</strong>: 사이트별 리뷰 파서 → 지표 계산(로컬) → 근거 보기 → 옵션 분리 → 판매자 비교 → 요약.</p>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>쿠팡 상품 리뷰 탭 → 패널 &quot;읽은 리뷰 120개 중: 체험단 표기 18%, 3일간 작성 집중 41%, 유사 문구 12%&quot;</li>
+<li>'근거 보기' → 유사 문구 리뷰 묶음 확인</li>
+<li>프로: '리뷰 500개까지 더 읽기'</li>
+</ol>
+<h2 id="4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>과금: 구독 월 2,900원. 판매자 대상 '리뷰 진단' B2B는 이해충돌이라 하지 않음.</li>
+<li>비용: 로컬 분석이면 서버 0원(라이선스만, 월 1~2만 원). LLM 사용 시 상품당 수십 원 단위 API 비용 추가(확인 필요).</li>
+<li>손익분기: 유료 8명</li>
+<li>1차 목표 50만 원: <strong>유료 173명</strong>(순수입 197명), 전환율 1% → 활성 약 17,000~20,000명</li>
+<li>확장 목표 300만 원: <strong>유료 1,035명</strong>(순수입 1,180명) → 활성 약 10만~12만 명</li>
+</ul>
+<h2 id="5-유사-서비스-분석">5. 유사 서비스 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>형태</th>
+<th>가격</th>
+<th>강점</th>
+<th>약점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fakespot(Mozilla)</td>
+<td>확장·앱</td>
+<td>무료</td>
+<td>아마존 등 리뷰 등급</td>
+<td>2025.7.1 서비스 종료</td>
+</tr>
+<tr>
+<td>ReviewMeta</td>
+<td>웹</td>
+<td>무료</td>
+<td>아마존 리뷰 재계산</td>
+<td>2026.9 접속 오류 보고, 운영 중단 추정(확인 필요)</td>
+</tr>
+<tr>
+<td>ReviewShield / Review Guardian</td>
+<td>크롬 확장</td>
+<td>(확인 필요)</td>
+<td>Fakespot 대안 표방</td>
+<td>아마존 전용</td>
+</tr>
+<tr>
+<td>네이버 AI 리뷰 요약·쇼핑 AI 에이전트</td>
+<td>플랫폼 기능</td>
+<td>무료</td>
+<td>대표 문장 추출, 대화형 리뷰 분석</td>
+<td>신뢰도 판별 아님, 플랫폼 이해관계</td>
+</tr>
+<tr>
+<td>쿠팡 AI 리뷰 요약</td>
+<td>플랫폼 기능</td>
+<td>무료</td>
+<td>리뷰 요약(가전 시범 보도)</td>
+<td>신뢰도 판별 아님</td>
+</tr>
+<tr>
+<td>멀티플랫폼 리뷰 분석기</td>
+<td>크롬 확장</td>
+<td>(확인 필요)</td>
+<td>여러 쇼핑몰 리뷰 수집·분석</td>
+<td>셀러·마케터용</td>
+</tr>
+<tr>
+<td>불사자 쿠팡 리뷰 분석</td>
+<td>셀러 서비스</td>
+<td>(확인 필요)</td>
+<td>리뷰 수로 판매량 추정, 추이 그래프</td>
+<td>셀러용</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>해외 대표 서비스 두 곳이 종료·중단 → 운영비 대비 수익이 맞지 않는 사업이라는 신호.</li>
+<li>국내 플랫폼이 AI 리뷰 요약을 기본 제공 → 소비자의 &quot;요약&quot; 수요는 무료로 충족되는 중.</li>
+<li>리뷰 규제 강화(삭제 기준 공개 등)는 플랫폼 투명성을 높이는 방향이라 외부 판별 도구 필요성을 일부 낮출 수 있음.</li>
+</ul>
+<h3 id="크롬-웹스토어-직접-검색-보완-2026-12-01">크롬 웹스토어 직접 검색 보완 (2026-12-01)</h3>
+<p>검색어: 리뷰 신뢰도 / 가짜 리뷰 탐지. 사용자 수는 스토어 표시값이고, &quot;미조회&quot;는 상세 페이지를 열지 않은 항목, &quot;표시 없음&quot;은 스토어에 수치가 없는 항목이다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>확장·서비스</th>
+<th>사용자 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JJINPANG(쿠팡 리뷰 필터, 로컬 분석)</td>
+<td>6</td>
+</tr>
+<tr>
+<td>리뷰신뢰도(AI·협찬 미표기 의심도)</td>
+<td>미조회</td>
+</tr>
+<tr>
+<td>AI 가짜 리뷰 감별</td>
+<td>미조회</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>판정 영향</strong>: 국내 소비자용 판별 확장도 이미 있다. C 유지.</li>
+</ul>
+<h2 id="6-차별화-포인트">6. 차별화 포인트</h2>
+<ol>
+<li>&quot;가짜 판정 점수&quot;가 아니라 항목별 사실 지표 + 근거 리뷰 — 법적 위험을 낮추고 신뢰를 높임.</li>
+<li>한국어 체험단 표기 패턴(&quot;제품을 제공받아&quot;, &quot;원고료&quot;) 특화.</li>
+<li>사용자 브라우저 로컬 분석, 리뷰를 서버로 모으지 않음.</li>
+</ol>
+<h2 id="7-법률-리스크">7. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>판매자 명예훼손·업무방해</td>
+<td>&quot;가짜 리뷰 상품&quot; 표시가 사실과 다르면 정보통신망법 제70조 명예훼손, 형법 업무방해, 민사 손해배상 주장 가능</td>
+<td>상</td>
+<td>단정 표현 금지, 사실 지표만, 근거 공개, 판매자 이의 제기 창구(지표 계산 방식 설명)</td>
+</tr>
+<tr>
+<td>리뷰 대량 수집</td>
+<td>서버 수집·DB화 시 DB제작자 권리·성과도용(서울중앙지법 2018가합508729, 네이버–다윈 항소심)</td>
+<td>중</td>
+<td>사용자가 연 페이지·클릭한 범위만, 서버 저장 없음</td>
+</tr>
+<tr>
+<td>리뷰 작성자 개인정보</td>
+<td>닉네임·사진 등 처리</td>
+<td>중</td>
+<td>기기 안 처리, 저장 시 작성자 식별 정보 제거</td>
+</tr>
+<tr>
+<td>AI 기본법·개인정보 국외 이전</td>
+<td>LLM 사용 시 생성형 AI 고지(2026.1.22 시행, 계도 위주), 해외 API 전송 시 국외 이전 고지</td>
+<td>중</td>
+<td>필수 범위에서 LLM 미사용, 나중 도입 시 고지·동의</td>
+</tr>
+<tr>
+<td>표시광고법·전자상거래법 리뷰 개정</td>
+<td>플랫폼 의무 사항이지만 확장이 &quot;조작&quot;을 단정하면 분쟁 소지</td>
+<td>중</td>
+<td>규제 내용 안내 링크만</td>
+</tr>
+<tr>
+<td>Limited Use</td>
+<td>최소 권한</td>
+<td>하</td>
+<td>대상 도메인 한정</td>
+</tr>
+<tr>
+<td>유료 판매</td>
+<td>통신판매업·정기결제 고지</td>
+<td>하</td>
+<td>표준 절차</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-사업화-가능성-평가">8. 사업화 가능성 평가</h2>
+<ul>
+<li>수요: 불신은 확인. 지불 의사: 낮음(해외 대표 서비스도 무료로 운영하다 종료). 유통: 웹스토어, 커뮤니티. 경쟁: 국내 소비자용은 비어 있으나 플랫폼 AI 요약이 대체. 플랫폼 의존: 리뷰 화면 구조·더보기 API.</li>
+<li><strong>종합 C</strong>: 판매자 분쟁 위험이 1인 운영 CS로 감당하기 어렵고, 수익 근거가 약하다. 지표 엔진은 E43과 공유하는 내부 모듈로만 검토.</li>
+</ul>
+<h2 id="9-기술-구성">9. 기술 구성</h2>
+<ul>
+<li>MV3, 대상 도메인 host 권한. Content script가 리뷰 목록 DOM 파싱, 사용자가 '더 읽기'를 누르면 사이트의 리뷰 페이지 넘김을 사용자 대신 순차 요청(간격·개수 제한).</li>
+<li>분석: 문구 유사도(MinHash/n-gram), 날짜 집중도(구간 밀도), 체험단 표기 정규식, 별점 분포 — 모두 로컬.</li>
+<li>저장: 분석 결과 캐시만 IndexedDB. 서버는 라이선스만.</li>
+</ul>
+<h2 id="10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</h2>
+<ul>
+<li>리뷰 화면 변경 → 원격 선택자 수정(비동기 가능).</li>
+<li>판매자 항의·법적 통지는 비동기로 미룰 수 없음 → CS 상.</li>
+<li>락인: 약(쌓이는 사용자 데이터 없음).</li>
+</ul>
+<h2 id="11-중단-kill-기준">11. 중단(Kill) 기준</h2>
+<ul>
+<li>판매자 측 법적 통지(내용증명 등) 1건 접수 시 해당 표시 기능 중단 후 법률 검토, 2건 이상이면 서비스 중단.</li>
+<li>활성 1,000명 시점 유료 전환 0.5% 미만이면 중단.</li>
+<li>대상 플랫폼이 리뷰 신뢰도 지표(체험단 비율 등)를 직접 표시하기 시작하면 해당 플랫폼 지원 중단.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://slickdeals.net/f/18333682-psa-fakespot-is-shutting-down" target="_blank" rel="noopener noreferrer">Fakespot 종료(Slickdeals)</a>, <a href="https://techtips.colonielibrary.org/goodbye-fakespot/" target="_blank" rel="noopener noreferrer">Goodbye Fakespot</a></li>
+<li><a href="https://novadata.io/resources/best-amazon-seller-tools/reviewmeta" target="_blank" rel="noopener noreferrer">ReviewMeta 상태(Novadata)</a>, <a href="https://chromewebstore.google.com/detail/dnmbjnfogodihbkgigcbdldkmdghpfkg" target="_blank" rel="noopener noreferrer">ReviewShield</a>, <a href="https://chromewebstore.google.com/detail/bcbikaimlbbbeihljpmaeeccnlddpcdl" target="_blank" rel="noopener noreferrer">Review Guardian</a></li>
+<li><a href="https://extscope.org/extension/enahekhgemieejndpjhcbdbmffbdmjmm" target="_blank" rel="noopener noreferrer">멀티플랫폼 리뷰 분석기</a>, <a href="https://docs.channel.io/bulsaja/ko/articles/%EC%BF%A0%ED%8C%A1-%EB%A6%AC%EB%B7%B0-%EB%B6%84%EC%84%9D-512b719a" target="_blank" rel="noopener noreferrer">불사자 쿠팡 리뷰 분석</a></li>
+<li><a href="https://www.huffingtonpost.kr/article/203106" target="_blank" rel="noopener noreferrer">쿠팡 가짜 리뷰 대행 보도(허프포스트)</a></li>
+<li><a href="https://www.ytn.co.kr/_ln/0102_202406131314417422" target="_blank" rel="noopener noreferrer">공정위 쿠팡 과징금(YTN)</a></li>
+<li><a href="https://v.daum.net/v/20260420060133109" target="_blank" rel="noopener noreferrer">AI 후기 확대 보도(다음)</a>, <a href="https://byline.network/2026/08/07_2928173/" target="_blank" rel="noopener noreferrer">쿠팡 AI 쇼핑 기능(바이라인)</a>, <a href="https://newstomato.com/ReadNews.aspx?no=1063422" target="_blank" rel="noopener noreferrer">네이버 리뷰 요약(뉴스토마토)</a></li>
+<li><a href="https://biz.sbs.co.kr/amp/article/20000333187" target="_blank" rel="noopener noreferrer">리뷰 삭제 기준 공개 개정(SBS Biz)</a>, <a href="https://mobile.newsis.com/view/NISX20260629_0003688360" target="_blank" rel="noopener noreferrer">하반기 달라지는 것(뉴시스)</a></li>
+<li><a href="https://www.lawtalk.co.kr/posts/171714" target="_blank" rel="noopener noreferrer">로톡 크롤링 판례 정리</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="E09_결제_단계_할인_최적화.html">← E09. 결제 단계 할인 최적화</a><a class="next" href="E11_패션몰_재입고_세일_알림.html">E11. 패션몰 재입고·세일 알림 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

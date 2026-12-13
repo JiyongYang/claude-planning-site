@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>030. 숙박 소규모 이중예약 방지 캘린더 동기화 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>030</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="030-숙박-소규모-이중예약-방지-캘린더-동기화">030. 숙박 소규모 이중예약 방지 캘린더 동기화</h1>
+<blockquote>
+<p>에어비앤비·부킹닷컴은 iCal로 자동 동기화하고 네이버·국내 OTA는 수동 입력과 충돌 경고로 보완해, 외국인 대상 소규모 숙소의 이중예약을 막는 통합 캘린더.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>자영업자</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>펜션·게스트하우스·공유숙소 운영자</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>웹(PWA)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●○○ <strong>3/5</strong> (개발 3 · 운영 3)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>월 9,900원(객실 5개까지) / 객실 추가 1개당 1,500원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>강화 후 유지(범위 축소) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>15, 93(외국인 숙소 운영 번들)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>외국인 손님을 받는 게스트하우스·한옥스테이는 에어비앤비, 부킹닷컴, 네이버 예약, 전화 예약을 함께 쓴다. 채널 달력이 따로라 이중예약이 생기면 손님 클레임과 채널 페널티로 이어진다. 해외 채널매니저는 영문·고가이고 국내 OTA는 파트너 연동이 필요해 iCal만으로는 완전 자동화가 어렵다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 객실 1~8개, 에어비앤비+부킹닷컴+네이버를 쓰는 숙소</li>
+<li>페르소나 — 서촌 게스트하우스 '정민': 연 2~3회 이중예약으로 환불·리뷰 피해</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>iCal 가져오기/내보내기(에어비앤비·부킹닷컴·VRBO)</li>
+<li>국내 채널·전화 예약 수동 입력</li>
+<li>객실별 통합 캘린더 + 충돌 경고(푸시)</li>
+<li>청소 일정 공유 링크(93번 연동)</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>iCal 갱신 주기 단축(15분 폴링)</li>
+<li>예약별 게스트 가이드북(15번) 자동 발송</li>
+<li>국내 OTA 공식 연동(파트너 승인 시)</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>채널별 iCal 주소 등록</li>
+<li>국내 예약은 앱에서 입력</li>
+<li>충돌 시 즉시 알림</li>
+<li>청소 담당자는 링크로 일정 확인</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>월 9,900원(객실 5개까지)</li>
+<li>객실 추가 1개당 1,500원</li>
+<li>15·30·93 번들 월 14,900원</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SmartOrder.ai 등 채널매니저</td>
+<td>한국어 블로그로 국내 호스트 공략 중인 채널매니저</td>
+</tr>
+<tr>
+<td>ONDA(온다), 산하정보기술 등 국내 숙박 채널/PMS</td>
+<td>국내 OTA 연동 솔루션(지식 기반, 재확인 필요)</td>
+</tr>
+<tr>
+<td>Lodgify, Guesty, Beds24, Tokeet</td>
+<td>해외 채널매니저(1차 조사)</td>
+</tr>
+<tr>
+<td>기타 대체재</td>
+<td>글로벌 채널매니저는 고가·영문 중심. iCal 기반 저가 한국어 서비스가 틈.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>글로벌 채널매니저는 영문·고가 중심, 소규모는 iCal 동기화로 대응하나 지연 한계가 있음(관련 글 존재).</li>
+<li>국내 OTA(야놀자·여기어때·네이버)는 iCal이 아닌 파트너 연동이 필요할 가능성이 높음 → iCal만으로는 국내 이중예약을 막기 어려움(재확인 필요).</li>
+<li>해외 채널매니저가 한국어 콘텐츠로 국내 공략 중 → 경쟁 진입 중.</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>타겟을 '에어비앤비 + 부킹닷컴 + 네이버 예약'을 쓰는 외국인 대상 소규모 숙소(게스트하우스·한옥)로 좁혀 iCal로 해결되는 범위에 집중한다.</li>
+<li>국내 OTA는 '수동 입력 + 충돌 경고'로 보완하고, 완전 자동화를 약속하지 않는다.</li>
+<li>15번(가이드북), 93번(청소)과 묶어 외국인 대상 소규모 숙소 운영 번들로 판다.</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>웹: Next.js(App Router) + Supabase(Postgres·Auth·Storage), Vercel 배포</li>
+<li>iCal: 서버 크론(15분) 폴링 + 차이 감지, 내보내기 피드 생성</li>
+<li>알림: 웹푸시 + 이메일</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>숙소 5곳 파일럿(수동 지원 포함)</td>
+<td>2곳 유료 의사</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~6주</td>
+<td>iCal·수동 입력·충돌 경고</td>
+<td>숙소 15곳</td>
+</tr>
+<tr>
+<td>번들</td>
+<td>7주~</td>
+<td>15·93번 묶음</td>
+<td>유료 30곳</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>iCal 지연(수 분~수 시간)으로 완전 방지 불가</td>
+<td>'완전 자동' 약속 금지, 충돌 즉시 알림 + 버퍼 설정</td>
+</tr>
+<tr>
+<td>국내 OTA 미지원</td>
+<td>외국인 대상 숙소(해외 채널 비중 높은 곳)에 타겟 집중</td>
+</tr>
+<tr>
+<td>해외 채널매니저의 한국 공략</td>
+<td>저가·한국어·번들로 차별</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>파일럿 5곳 중 2곳 미만 유료 의사면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.smartorder.ai/resources/ko/blog/do-small-vacation-rental-owners-need-a-channel-manager-ko/" target="_blank" rel="noopener noreferrer">소규모 숙소 채널매니저 필요성 글</a></li>
+<li><a href="https://www.smartorder.ai/resources/ko/blog/best-channel-manager-for-airbnb-hosts-2026-ko/" target="_blank" rel="noopener noreferrer">2026 에어비앤비 채널매니저 비교</a></li>
+<li><a href="https://www.smartorder.ai/resources/ko/blog/what-is-the-difference-between-a-pms-and-a-channel-manager-ko/" target="_blank" rel="noopener noreferrer">PMS와 채널매니저 차이</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="029_중고_리셀러_재고_마진_관리.html">← 029. 중고 리셀러 재고·마진 관리</a><a class="next" href="031_K-드라마_제작사_경영_시뮬__카이로소프트식_픽셀_.html">031. K-드라마 제작사 경영 시뮬 (카이로소프트식 픽셀) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

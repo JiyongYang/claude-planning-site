@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>048. 한능검 대비 한국사 인물 카드 게임 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>048</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="048-한능검-대비-한국사-인물-카드-게임">048. 한능검 대비 한국사 인물 카드 게임</h1>
+<blockquote>
+<p>순수 교육 게임 대신 '한능검 대비'라는 결제 동기에 맞춰, 인물·사건 카드를 모으며 기출 유형 퀴즈로 대결하는 학습 카드 게임. 텍스트는 공공 자료 기반으로 출처를 표기한다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>게임 (인앱결제, Android/iOS)</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>한국사능력검정시험 준비생(중고생 제외 성인 수험생·공무원 준비생), 교사·학원</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android/iOS (Unity)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●○○ <strong>3/5</strong> (개발 4 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 고대~고려 / 전체 시대 해금 6,600원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>피벗(한능검 대비 게임화) — C · 보조/후순위</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>43</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>한국사 학습 앱은 한능검 대비 앱(오늘한국사 등)과 퀴즈 앱이 주류이고, 결제 동기는 '시험 합격'이다. 카드 수집형 학습 게임은 드물지만 역사 정확성 검수 부담이 크다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 한능검 심화·기본 준비 성인(취업·공무원 가산점)</li>
+<li>페르소나 — 취준생 '태윤'(25): 암기 위주 공부가 지루함</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>인물·사건 카드 300장(시대별)</li>
+<li>카드 대결 = 기출 유형 퀴즈</li>
+<li>오답 카드 복습 덱</li>
+<li>출처 표기(공공 역사 자료)</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>학원·교사용 단체 라이선스</li>
+<li>시대별 확장팩</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>시대 선택</li>
+<li>카드 대결 퀴즈</li>
+<li>획득 카드로 덱 완성</li>
+<li>시험 D-day 복습 모드</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료: 고대~고려</li>
+<li>전체 시대 해금 6,600원</li>
+<li>단체 라이선스(학원) 연 99,000원</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>오늘한국사 - 한능검</td>
+<td>한국사능력검정시험 학습 앱</td>
+</tr>
+<tr>
+<td>한국사 퀴즈 (중·고등·공무원)</td>
+<td>오래 운영된 퀴즈 앱</td>
+</tr>
+<tr>
+<td>라이브 한국사</td>
+<td>한국사 학습 앱</td>
+</tr>
+<tr>
+<td>기타 대체재</td>
+<td>교육 게임 다수. 정확성 필요.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>교육 카드 게임은 학부모 결제 의사가 있으나 콘텐츠 정확성 검수가 부담.</li>
+<li>한국사 학습은 '한능검(시험)' 대비 앱이 주류 → 시험이 결제 동기.</li>
+<li>카드 배틀형 한국사 게임은 검색에서 뚜렷하지 않음 — 틈은 있지만 콘텐츠 검수 부담이 큼.</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>게임이 아닌 '한능검 대비 + 카드 수집' 형태로 시험 동기를 결제 이유로 삼는다.</li>
+<li>인물 카드 텍스트는 공공 자료(국사편찬위원회 등) 기반으로 출처 표기해 정확성 리스크를 줄인다.</li>
+<li>교사·학원용 단체 라이선스(B2B)를 수익원으로 검토한다.</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>게임 엔진: Unity 2D/URP(C#), 결제: Unity IAP(Google Play Billing·StoreKit), 분석: Firebase Analytics 또는 Flutter</li>
+<li>콘텐츠: 국사편찬위원회 등 공공 자료 참고, 출처 링크 저장</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~3주</td>
+<td>시대 1개 웹 퀴즈 공개 + 수험생 카페 반응</td>
+<td>플레이 1,000회</td>
+</tr>
+<tr>
+<td>프로토</td>
+<td>4~10주</td>
+<td>카드 100장</td>
+<td>D7 15%</td>
+</tr>
+<tr>
+<td>출시</td>
+<td>11~18주</td>
+<td>300장·IAP</td>
+<td>전환 4%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>역사 정확성</td>
+<td>공공 자료 기반·출처 표기·오류 신고 기능, 전공자 검수 외주</td>
+</tr>
+<tr>
+<td>기출 저작권</td>
+<td>기출 문제 원문 사용 금지, 유형만 참고</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>웹 퀴즈 플레이 1,000회 미만 또는 검수 비용이 예상 매출 30% 초과면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.pocketgamer.biz/mobile-gaming-iap-dipped-2-as-ad-spend-climbed-in-h1-2026/" target="_blank" rel="noopener noreferrer">2026 H1 모바일 게임 IAP -2%, 광고비 증가</a></li>
+<li><a href="https://www.invenglobal.com/articles/27606/japan-mobile-game-revenue-surpasses-10-billion-in-2026-more-than-double-south-koreas" target="_blank" rel="noopener noreferrer">일본 모바일 게임 매출, 한국의 2배 이상</a></li>
+<li><a href="https://mwm.ai/apps/app/6787323984" target="_blank" rel="noopener noreferrer">오늘한국사</a></li>
+<li><a href="https://apps.apple.com/KR/app/id806789635" target="_blank" rel="noopener noreferrer">한국사 퀴즈</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="047_한국_길거리_음식_타이쿤__붕어빵_포장마차_편의점_.html">← 047. 한국 길거리 음식 타이쿤 (붕어빵·포장마차·편의점)</a><a class="next" href="049_한옥_마을_타일_퍼즐__Dorfromantik식_코지_퍼즐_.html">049. 한옥 마을 타일 퍼즐 (Dorfromantik식 코지 퍼즐) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

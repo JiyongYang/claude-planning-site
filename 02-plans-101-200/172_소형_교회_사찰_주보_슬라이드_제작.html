@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>172. 소형 교회·사찰 주보·슬라이드 제작 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">2차 기획 100선 (101~200)</a> <span>/</span> <strong>172</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="172-소형-교회-사찰-주보-슬라이드-제작">172. 소형 교회·사찰 주보·슬라이드 제작</h1>
+<blockquote>
+<p>소형 교회·사찰·성당 등 종교 공동체의 사역자·행정 담당이 주보, 예배·법회 순서, 광고(공지) 슬라이드를 템플릿으로 매주 빠르게 만들어 출력·송출하는 도구.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>소규모 단체 B2B</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>신도 30~300명 규모의 소형 교회·사찰·성당 행정 담당·사역자</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>웹(PWA)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 2 · 운영 1)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>단체 월 9,900원 / 연 99,000원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 기획 (2026-11-24) — A · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>167(합창단 운영), 166(후원자 관리), 171(밋업)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>소형 종교 공동체는 매주 주보와 예배·법회 순서 슬라이드를 문서 프로그램으로 새로 만든다. 담당자 한 명에 의존하고 서식이 매번 달라지며 공지 변경이 반복된다. 전문 디자인 도구는 부담스럽고 대형 교회용 소프트웨어는 비싸다.</p>
+<p><strong>왜 지금인가</strong>: 소형 공동체의 행정 부담은 크고 매주 반복되는 업무라 지속 사용 가능성이 높다. 템플릿 중심의 단순 도구가 적합하다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 신도 30~300명 규모의 소형 종교 공동체 행정 담당</li>
+<li>페르소나 A — 45세 교회 행정 간사 '미란': 매주 한글 문서로 주보를 만들고 슬라이드를 따로 제작</li>
+<li>페르소나 B — 52세 작은 사찰 총무 '정순': 법회 순서와 공지를 수기로 정리</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>주보·순서지 템플릿(교단·종교별 구성 선택)과 입력 폼</li>
+<li>같은 내용으로 슬라이드·PDF 동시 생성</li>
+<li>공지·생일·행사 반복 항목 자동 채움</li>
+<li>지난 주보 복제·보관</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>공유 링크(신도용)</li>
+<li>찬송·찬불가 가사 입력 도구(저작권 안내)</li>
+<li>행사 달력</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>템플릿 선택</li>
+<li>이번 주 내용 입력</li>
+<li>주보·슬라이드 생성</li>
+<li>출력·송출</li>
+<li>보관</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>단체 월 9,900원 / 연 99,000원</li>
+<li>무료 체험 4주</li>
+<li>손익분기 추정: 서버비 월 3만 원 기준 유료 4곳</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>한글·파워포인트 수작업</td>
+<td>현재 방식</td>
+</tr>
+<tr>
+<td>교회용 프로그램(주보·자막 소프트웨어)</td>
+<td>존재하나 대형 교회 중심·고가일 수 있음(지식 기반)</td>
+</tr>
+<tr>
+<td>범용 디자인 도구(캔바 등)</td>
+<td>범용. 반복 입력 구조는 약함</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>소형 공동체 행정은 소수 인력에 의존한다는 일반 경험(지식 기반)</li>
+<li>가사·악보 사용은 저작권 이슈가 있어 이용 허락 확인 필요(법령 확인 필요)</li>
+<li>시장 규모는 이번 조사에서 확인하지 못함</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>주 1회 반복 업무를 '입력 한 번에 주보+슬라이드'로</li>
+<li>종교별 템플릿 제공</li>
+<li>종교 중립적 도구로 포지셔닝</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>웹 PWA: Next.js</li>
+<li>PDF·슬라이드 생성: 서버/브라우저 렌더</li>
+<li>결제: 토스페이먼츠</li>
+<li>보안: 내용 로컬 우선</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>소형 교회·사찰 5곳에 템플릿 제공</td>
+<td>계속 사용 3곳</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~4주</td>
+<td>템플릿·입력·PDF·슬라이드</td>
+<td>활성 10곳</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>5~7주</td>
+<td>구독</td>
+<td>유료 5곳</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>8주~</td>
+<td>공유·달력</td>
+<td>유료 30곳</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>가사·악보 저작권</td>
+<td>이용 허락은 단체 책임, 안내 문구</td>
+</tr>
+<tr>
+<td>종교 민감성</td>
+<td>중립적 UI와 홍보</td>
+</tr>
+<tr>
+<td>영업 난이도</td>
+<td>지역 커뮤니티·소개 중심</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>5곳 중 3곳 미만이 계속 사용하거나 유료 의향이 2곳 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li>검색으로 확인된 출처 없음 — 지식 기반으로 작성했으며 착수 전 재확인 필요</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="171_밋업_세미나_운영__참가신청_체크인_자료_공유_.html">← 171. 밋업·세미나 운영 (참가신청·체크인·자료 공유)</a><a class="next" href="173_부모님_폰_사용_가이드_카드__자녀용_제작_도구_.html">173. 부모님 폰 사용 가이드 카드 (자녀용 제작 도구) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

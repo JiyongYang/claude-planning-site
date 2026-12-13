@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>075. K-좀비 텍스트 생존 로그라이크 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>075</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="075-k-좀비-텍스트-생존-로그라이크">075. K-좀비 텍스트 생존 로그라이크</h1>
+<blockquote>
+<p>좀비 사태가 난 서울 아파트 단지에서 하루하루 선택(탐색·교환·이웃 돕기)으로 생존하는 텍스트 중심 로그라이크. 그래픽 최소, 글·선택·사운드로 긴장감을 만든다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>게임 (인앱결제, Android/iOS)</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>텍스트 어드벤처·생존 로그라이크 팬, K-좀비 콘텐츠 팬(국내·해외)</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android/iOS (Unity)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 2 · 운영 1)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료(1지역) + 전체 해금 3,300원, 시나리오 팩 1,100원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 대체 기획 (2026-11-05) — C · 보조/후순위</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>64(텍스트 연출 공유), 43</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>'부산행'·'킹덤'·'지금 우리 학교는'으로 K-좀비는 해외에서 알려진 장르가 됐지만, 모바일에서 한국 도시 생존을 다룬 짧은 텍스트 로그라이크는 드물다. 텍스트 중심이라 아트 제작량이 적어 1인 개발 범위에 맞고, Reigns·텍스트 생존 게임처럼 프리미엄으로 팔기 좋다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: K-좀비 드라마를 본 해외 20~30대, 텍스트 게임 팬</li>
+<li>페르소나 — 'Ravi'(26, 인도): '지금 우리 학교는' 팬, 짧은 생존 게임 선호</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>30일 생존 런(런당 20분), 이벤트 카드 200장</li>
+<li>자원(식량·물·약·배터리)·이웃 관계 시스템</li>
+<li>아파트 동·층 탐색 맵(텍스트+아이콘)</li>
+<li>엔딩 15종, 한국어·영어</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>학교·지하철 시나리오 팩</li>
+<li>일일 시드 도전(50번과 공유)</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>1지역 무료</li>
+<li>선택으로 하루 진행</li>
+<li>사망/생존 → 해금</li>
+<li>전체 해금 구매</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>1지역 무료</li>
+<li>전체 해금 3,300원($2.49)</li>
+<li>시나리오 팩 1,100원</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reigns 시리즈(43번 조사)</td>
+<td>텍스트·선택 중심 프리미엄 모바일 게임의 성공 사례</td>
+</tr>
+<tr>
+<td>텍스트 생존 게임(Out There, 60 Seconds 등, 지식 기반)</td>
+<td>생존 선택 장르 존재</td>
+</tr>
+<tr>
+<td>K-좀비 영상 콘텐츠(지식 기반)</td>
+<td>해외 인지도 높은 IP 장르(부산행·킹덤 등)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>Reigns 프리미엄 60만 장 판매 — 텍스트·선택형 모바일 수요</li>
+<li>STOVE 한국 인디 호러 활성화(64번 조사)</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>한국 아파트 단지라는 구체적 무대(관리사무소·택배함·단톡방)</li>
+<li>텍스트 중심으로 개발비 최소, 43·64번과 툴 공유</li>
+<li>짧은 런으로 모바일 최적</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>게임 엔진: Unity 2D/URP(C#), 결제: Unity IAP(Google Play Billing·StoreKit), 분석: Firebase Analytics</li>
+<li>이벤트 카드: 43번과 같은 스프레드시트 → JSON 파이프라인</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>10일 생존 웹 프로토(itch.io)</td>
+<td>플레이 1,500, 평균 2판</td>
+</tr>
+<tr>
+<td>출시</td>
+<td>3~8주</td>
+<td>30일 런·200장</td>
+<td>전환 5%</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>9주~</td>
+<td>시나리오 팩</td>
+<td>팩 구매 15%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>텍스트 게임 시장 작음</td>
+<td>해외 영어권 우선, 저가 정책</td>
+</tr>
+<tr>
+<td>폭력 표현 등급</td>
+<td>텍스트 위주로 표현 수위 조절</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>웹 프로토 플레이 1,500 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.pocketgamer.biz/news/63976/tinder-esque-indie-strategy-reigns-600000-downloads/" target="_blank" rel="noopener noreferrer">Reigns 60만 장(PocketGamer.biz)</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="074_무인매장_점주_순찰_재고_고장_신고_관리.html">← 074. 무인매장 점주 순찰·재고·고장 신고 관리</a><a class="next" href="076_노쇼_방지_예약_확인_예약금_링크.html">076. 노쇼 방지 예약 확인·예약금 링크 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

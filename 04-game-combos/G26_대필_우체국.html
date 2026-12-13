@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G26. 대필 우체국 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G26</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g26-대필-우체국">G26. 대필 우체국</h1>
+<blockquote>
+<p>작은 마을 우체국에서 글 못 쓰는 주민들의 편지를 대신 써 주며, 마을에서 주워 모은 문장 조각으로 사과·고백·항의 편지를 조립하고, 그 편지가 마을 관계를 바꾸는 생활 서사 게임.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>서사 / 생활 시뮬레이션 + 문장 조립 퍼즐</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>마을 생활 루프(Stardew Valley) + 편지 대필 서사 + 제약: 편지는 내가 마을에서 '들은 문장'으로만 쓸 수 있고, 보낸 편지는 되돌릴 수 없다</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Steam(PC) 우선 — 텍스트 비중이 높아 큰 화면이 적합. 모바일·스위치형 휴대는 나중</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>아늑한 생활 게임과 선택형 서사를 좋아하는 플레이어, 글·편지 소재 선호층</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>프리미엄 $12.99</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●●○ 4/5 (코드 3 · 아트 4 · 콘텐츠 5) — 생활 시뮬은 마을 지도·NPC 일과·계절 아트가 필요하고, 편지 반응 텍스트가 조합 수만큼 늘어나 1인 기준 큼</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>경쟁</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>C (제작량) — 범위를 줄이면 B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G25, G42</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>하루 일과 시간 관리, 마을 주민과 관계 쌓기, 계절 순환</td>
+<td>Stardew Valley</td>
+<td>농사·채집·전투 없음. 하루는 '우체국 근무(대필) ↔ 마을 산책(문장 수집)' 두 축</td>
+<td>농장·작물·광산·축제 구성, 캐릭터·마을·아트·음악, 호감도 하트 UI</td>
+</tr>
+<tr>
+<td>편지 문장을 재배열해 받는 사람의 운명을 바꿈</td>
+<td>WILL: A Wonderful World(조사에서 확인한 가장 가까운 작품)</td>
+<td>운명 재배열이 아니라 '대필' — 의뢰인의 의도와 내가 고른 어조가 충돌할 수 있고, 수신인 성격에 따라 반응이 다름</td>
+<td>신의 시점, 문장 순서 바꾸기 인과 체계, 등장인물·이야기</td>
+</tr>
+<tr>
+<td>말이 소문으로 퍼지는 관계 그래프</td>
+<td>관계 시뮬 일반</td>
+<td>편지 내용이 제3자에게 전해지면 소문이 되어 다른 주민 관계도 변함</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>생활 게임은 관계를 '선물 주기' 같은 반복으로 쌓는 경우가 많은데, 편지 대필은 관계 변화의 원인을 플레이어의 '말 선택'으로 바꾼다.</li>
+<li>문장 수집(산책)이 생활 루프에 목적을 주고, 대필(근무)이 수집한 문장을 쓰는 장소가 된다.</li>
+<li>의뢰인의 부탁(&quot;화났다고 써 줘&quot;)과 내 판단(&quot;화해시키고 싶다&quot;)이 어긋날 때 서사적 선택이 생긴다.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간(초 단위)</strong>: 편지지 위 빈 줄에 문장 카드를 끌어다 놓음 → 문장마다 어조 태그(정중·솔직·과장·거짓) 표시 → 수신인 성격 메모와 비교해 예상 반응 아이콘 확인.</li>
+<li><strong>한 판(게임 속 하루, 10~15분)</strong>: 아침 우체국에서 의뢰 2~3건 접수 → 낮에 마을을 돌며 주민 대화로 문장 카드 수집(주민마다 말버릇·사실 정보) → 저녁에 편지 완성·발송 → 다음 날 반응 결과와 소문.</li>
+<li><strong>판과 판 사이(메타)</strong>: 주민 관계도(누가 누구와 사이가 좋은지)가 편지로 바뀌고, 계절이 지나며 큰 사건(결혼, 이사, 가게 폐업)이 내 편지들의 누적 결과로 갈린다. 엔딩은 마을 관계도 상태에 따라 여러 갈래.</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>봄 첫날, 빵집 주인이 &quot;옆집 꽃집에 화분 때문에 항의 편지를 써 달라&quot;고 의뢰한다.</li>
+<li>마을을 돌며 꽃집 주인에게서 &quot;아침마다 물을 주다 보면 길이 젖어요&quot; 문장을, 빵집 손님에게서 &quot;빵 냄새가 골목을 채운다&quot; 문장을 모은다.</li>
+<li>저녁, 편지지에 의뢰인이 원한 '항의' 문장(솔직)을 넣을지, 꽃집 주인의 사정을 이해하는 문장(정중)을 넣을지 고른다.</li>
+<li>정중 문장 두 개와 솔직 문장 하나로 편지를 완성한다. 예상 반응: 꽃집 주인 '머쓱함'.</li>
+<li>다음 날, 꽃집 주인이 화분을 옮기고 빵집에 꽃 한 송이를 보낸다. 빵집 주인은 &quot;생각보다 순하게 썼네&quot;라며 약간 불만.</li>
+<li>그런데 편지를 본 꽃집 딸이 &quot;빵집 아저씨가 우리 엄마를 이해한대&quot;라고 소문을 내, 두 집 아이들 사이가 가까워진다.</li>
+<li>여름에 두 가게가 함께 여는 골목 장터 사건이 열린다.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>마을 지도(작게: 골목 하나 + 광장), 주민 8~10명과 일과</li>
+<li>문장 카드 수집(대화 → 카드), 카드 속성(어조·사실·화자 말버릇)</li>
+<li>편지 조립 UI와 반응 판정(수신인 성격 × 어조 × 사실 일치)</li>
+<li>관계 그래프와 소문 전파(1단계)</li>
+<li>하루 순환, 저장</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>계절별 큰 사건 분기와 엔딩</li>
+<li>의뢰인 의도와 내 선택 불일치 시 의뢰인 관계 변화</li>
+<li>우체국 꾸미기, 편지지·잉크 수집</li>
+<li>소문 2단계 전파</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>마을 확장(두 번째 골목)</li>
+<li>다국어(문장 카드 번역은 의미 재설계가 필요해 비용 큼)</li>
+<li>사용자 편지 공유</li>
+<li>의존 관계: 문장 카드 데이터 → 편지 조립·반응 판정 → 관계 그래프 → 소문 → 계절 사건 → 엔딩. 마을 지도·일과는 문장 수집과 병렬</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li><strong>1인 제작 가능성</strong>: 원 공식 그대로(생활 시뮬 규모)는 어렵다. 마을을 '골목 하나'로 줄이고 주민을 8~10명으로 묶으면 가능 범위에 들어온다.</li>
+<li><strong>절차 생성·데이터 주도</strong>: 반응은 대사 전부를 쓰지 않고 '성격 × 어조' 반응표 + 사실 일치 여부 조합으로 계산 → 반응 대사는 유형별 템플릿에 주민 말버릇을 끼우는 방식.</li>
+<li><strong>수작업</strong>: 주민 초상·걷기 스프라이트, 계절 4종 배경, 문장 카드 200~300개, 사건 대사.</li>
+<li><strong>외주 후보</strong>: 주민 캐릭터 아트, 계절 배경. 텍스트는 직접 작성.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li><strong>가격</strong>: $12.99. 근거: WILL ₩16,000, Mail Time ₩21,500, 냥냥 우체국 ₩10,980, Passed by Censor ₩6,700.</li>
+<li><strong>1장당 순수입(가정)</strong>: $12.99 × 0.75 = $9.74 → 부가세 10% 제외 $8.86 → 수수료 30% 제외 $6.20 → 약 <strong>8,680원</strong>.</li>
+<li><strong>1차 목표(누적 600만 원)</strong>: 약 <strong>690장</strong>.</li>
+<li><strong>확장 목표(누적 3,600만 원)</strong>: 약 <strong>4,150장</strong>.</li>
+<li><strong>판매량 가정(가정)</strong>: 위시리스트 × 0.3~0.5 → 1차 약 1,400~2,300, 확장 약 8,300~13,800. 서사 게임은 리뷰·입소문 의존이 커 데모의 첫 편지 장면 완성도가 관건이라고 가정.</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WILL: A Wonderful World</td>
+<td>Steam</td>
+<td>매우 긍정적 92% · 4,590</td>
+<td>편지 문장을 재배열해 쓴 사람의 운명을 바꿈 — 문장 조작이 서사를 바꾸는 핵심이 겹침</td>
+<td>신의 시점 서사 퍼즐, 생활 루프·마을 관계 그래프 없음</td>
+</tr>
+<tr>
+<td>Passed by Censor</td>
+<td>Steam</td>
+<td>리뷰 없음(신작)</td>
+<td>편지를 검열하며 문장을 지우면 관계가 변함</td>
+<td>검열(삭제)이지 대필(작성) 아님, 두 사람 서간 로맨스</td>
+</tr>
+<tr>
+<td>냥냥 우체국</td>
+<td>Steam</td>
+<td>영어 리뷰 95% · 5,169 (한국어 92% · 435)</td>
+<td>우체국 운영 소재</td>
+<td>소포 포장·분류 협동, 편지 서사 없음</td>
+</tr>
+<tr>
+<td>Mail Time</td>
+<td>Steam</td>
+<td>매우 긍정적 86% · 1,116</td>
+<td>숲 마을 우편 배달, 아늑한 감성</td>
+<td>플랫포머 배달</td>
+</tr>
+<tr>
+<td>Wind Courier</td>
+<td>Steam(출시 예정)</td>
+<td>리뷰 없음</td>
+<td>편지 전달 서사</td>
+<td>비행 어드벤처</td>
+</tr>
+<tr>
+<td>Spirittea</td>
+<td>Steam</td>
+<td>매우 긍정적 84% · 689</td>
+<td>마을 생활 + 업소 운영</td>
+<td>목욕탕·영혼 소재</td>
+</tr>
+<tr>
+<td>Cozy Liora</td>
+<td>Steam</td>
+<td>매우 긍정적 98% · 50</td>
+<td>&quot;letter writing&quot; 검색에 노출</td>
+<td>(세부 내용 확인 필요)</td>
+</tr>
+<tr>
+<td>Kind Words</td>
+<td>Steam</td>
+<td>(검색 결과에 노출 안 됨, 확인 필요)</td>
+<td>편지 쓰기</td>
+<td>실제 플레이어끼리 익명 편지(온라인)</td>
+</tr>
+<tr>
+<td>Google Play 편지 관련</td>
+<td>Google Play</td>
+<td>—</td>
+<td>—</td>
+<td>&quot;편지 대필&quot; 검색은 AI 답장·손편지 서비스 앱만 노출, 게임 없음</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li><strong>Steam &quot;letter writing&quot;</strong>: Cozy Liora(98%·50), Sortman, Letter Hunter(출시 예정), 친애하는 용의자에게(출시 예정), WILL: A Wonderful World(92%·4,590), Passed by Censor, 갈매기 등대(발표 예정).</li>
+<li><strong>Steam &quot;post office&quot;</strong>: Post Office: Tidy Up 2종, 냥냥 우체국, P.I.S.(95%·24), Feathered Fortune: Medieval Post Simulator.</li>
+<li><strong>Steam &quot;letters village&quot; / &quot;cozy letters&quot;</strong>: Mail Time(86%·1,116), Wind Courier, Words Come True(한글 자모 퍼즐, 출시 예정), Last Backup: A Digital Legacy Story.</li>
+<li><strong>Steam &quot;ghostwriter&quot;</strong>: 결과 없음(검색 한계, 확인 필요). <strong>&quot;Kind Words&quot;</strong>: 해당 작품 대신 Forever Ago, Strange Antiquities 등만 노출.</li>
+<li><strong>Google Play &quot;편지 대필&quot;</strong>: 대필이(AI 카톡 답장), 손편지 서비스 앱 등. 게임 없음.</li>
+<li><strong>Google Play &quot;post office letter game&quot; / &quot;cozy letter writing game&quot; / &quot;편지 쓰기 게임 마을&quot;</strong>: 어린이 우체국 게임, Words By Post, Love Letter(보드게임 이식), 산너머 도원마을. 직접 경쟁작 없음.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>문장 조작 서사(WILL)는 리뷰 4,590개로 수요가 검증됨.</li>
+<li>우체국·편지 소재 아늑한 게임이 계속 나오고 있음(냥냥 우체국, Mail Time, Wind Courier, Passed by Censor).</li>
+<li>생활 시뮬(마을 생활) 장르는 포화 — 생활 루프 자체로는 차별화가 안 된다.</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ul>
+<li><strong>수집한 문장으로만 쓴다</strong>: 마을 산책이 곧 어휘 수집. 말버릇까지 카드에 남아 누구의 말을 빌렸는지가 드러남.</li>
+<li><strong>대필의 딜레마</strong>: 의뢰인 의도와 내 판단이 갈릴 때 의뢰인·수신인 둘 다와의 관계가 걸림.</li>
+<li><strong>소문 전파</strong>: 편지가 제3자에게 퍼져 예상 못한 관계 변화.</li>
+<li>농사·전투 없이 '말'만으로 움직이는 생활 게임.</li>
+</ul>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>생활 시뮬 구조 유사성</td>
+<td>대법원 2017다212095</td>
+<td>하</td>
+<td>농장·작물·축제 구성 미사용, 하루 구조를 근무·산책 2축으로 독자 설계</td>
+</tr>
+<tr>
+<td>문장 조작 서사 유사성</td>
+<td>같은 판례 — 아이디어 vs 표현</td>
+<td>하</td>
+<td>문장 '순서 재배열' 체계와 신의 시점 구성을 쓰지 않음. 문장 카드 수집·어조 태그 체계는 독자 설계</td>
+</tr>
+<tr>
+<td>트레이드드레스</td>
+<td>픽셀 농장 화풍·UI 연상 금지</td>
+<td>하</td>
+<td>스토어 문구에 참고작명 미사용</td>
+</tr>
+<tr>
+<td>등급분류</td>
+<td>자체등급분류 설문(세부 확인 필요)</td>
+<td>하</td>
+<td>정확히 작성</td>
+</tr>
+<tr>
+<td>폰트</td>
+<td>손글씨 폰트 상업 이용 라이선스</td>
+<td>하</td>
+<td>편지 화면 폰트 라이선스 확인·기록</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li><strong>재미 가설의 강도</strong>: 중상. 문장 선택이 관계를 바꾸는 손맛은 분명하지만, 반응이 납득되지 않으면 무작위로 느껴진다.</li>
+<li><strong>유사작 밀도</strong>: 경쟁. 문장 조작 서사 흥행작(WILL)과 우체국 소재 신작이 많다.</li>
+<li><strong>제작량</strong>: 큼. 생활 시뮬 아트 + 문장·반응 텍스트.</li>
+<li><strong>유통</strong>: 아늑한 게임 행사·서사 스트리머와 궁합은 좋음.</li>
+<li><strong>1인 적합성</strong>: 중하. 서버는 없지만 콘텐츠 제작량이 크다.</li>
+<li><strong>종합: C</strong> — 공식대로라면 제작량이 1인 범위를 넘는다. 생활 루프를 '골목 하나·주민 8~10명'으로 줄이고 문장 반응을 표 기반으로 묶으면 B로 재평가 가능.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li><strong>엔진</strong>: Godot 4 (2D 탑다운 마을 + 편지 UI).</li>
+<li><strong>핵심 시스템</strong>: 주민 일과 스케줄러, 대화 → 문장 카드 생성, 편지 조립·반응 계산(성격 벡터 × 어조 × 사실 일치), 관계 그래프·소문 전파.</li>
+<li><strong>데이터 주도</strong>: 문장 카드(본문·어조·사실 태그·화자), 주민 성격, 반응표, 사건 조건을 스프레드시트 → JSON.</li>
+<li><strong>저장</strong>: 하루 단위 자동 저장, 보낸 편지 보관함 기록, Steam 클라우드.</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>서버 없음. 예상 CS: 사건 분기 진행 막힘, 오탈자 → 데이터 패치.</li>
+<li>반응 납득도 불만 → 반응 근거(어떤 문장이 어떤 성격에 닿았는지)를 보여 주는 '편지 회고' 화면으로 예방.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>프로토타입(주민 4명, 의뢰 5건) 테스트에서 &quot;편지 반응이 납득된다&quot; 응답 60% 미만이면 반응 체계 재설계, 재테스트 미달 시 중단.</li>
+<li>문장 수집 산책을 &quot;귀찮은 이동&quot;으로 느끼는 비율이 절반 이상이면 생활 루프를 걷어내고 우체국 고정 화면 서사로 범위 축소.</li>
+<li>스토어 페이지 공개 후 방문 대비 위시리스트 전환율 8% 미만이면 중단.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/588040/" target="_blank" rel="noopener noreferrer">WILL: A Wonderful World — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4957320/" target="_blank" rel="noopener noreferrer">Passed by Censor — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4380490/" target="_blank" rel="noopener noreferrer">냥냥 우체국 — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1607240/" target="_blank" rel="noopener noreferrer">Mail Time — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/5716890/" target="_blank" rel="noopener noreferrer">Wind Courier — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1931010/" target="_blank" rel="noopener noreferrer">Spirittea — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4595550/" target="_blank" rel="noopener noreferrer">Cozy Liora — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/5614350/" target="_blank" rel="noopener noreferrer">Words Come True — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/5166890/" target="_blank" rel="noopener noreferrer">Post Office: Tidy Up! — Steam</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.WordsByPostFree" target="_blank" rel="noopener noreferrer">Words By Post — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=dasi.pr49.postofficemanager" target="_blank" rel="noopener noreferrer">Post Office Manager — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=dev.uebelacker.letter" target="_blank" rel="noopener noreferrer">Letter: just write letters — Google Play</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G25_동네_목욕탕.html">← G25. 동네 목욕탕</a><a class="next" href="G27_수리_탐정.html">G27. 수리 탐정 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

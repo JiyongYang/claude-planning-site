@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>E37. 한국어 비즈니스 이메일·메신저 톤 다듬기 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">브라우저 애드온 50선</a> <span>/</span> <strong>E37</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-기능">3. 기능</a></li><li><a href="#4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</a></li><li><a href="#5-유사-서비스-분석">5. 유사 서비스 분석</a></li><li><a href="#6-차별화-포인트">6. 차별화 포인트</a></li><li><a href="#7-법률-리스크">7. 법률 리스크</a></li><li><a href="#8-사업화-가능성-평가">8. 사업화 가능성 평가</a></li><li><a href="#9-기술-구성">9. 기술 구성</a></li><li><a href="#10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</a></li><li><a href="#11-중단-kill-기준">11. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="e37-한국어-비즈니스-이메일-메신저-톤-다듬기">E37. 한국어 비즈니스 이메일·메신저 톤 다듬기</h1>
+<blockquote>
+<p>웹메일·웹 메신저 입력창에서 쓴 문장을 받는 사람(상사·거래처·고객·동료)에 맞는 업무용 한국어 존댓말과 톤으로 다듬어 주는 확장.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>생산성</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>사회초년생, 외국계·스타트업 실무자, 한국어가 모국어가 아닌 재직자, 고객 응대 담당</td>
+</tr>
+<tr>
+<td>지원 브라우저</td>
+<td>Chrome·Edge·Whale</td>
+</tr>
+<tr>
+<td>대상 사이트</td>
+<td>Gmail, 네이버 메일, 다음 메일, Outlook 웹, Slack·Teams·잔디·카카오워크 웹(확인 필요)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 하루 10회 / 유료: 월 4,900원(무제한·대상별 톤 프리셋·개인 표현 사전)</td>
+</tr>
+<tr>
+<td>경쟁 강도</td>
+<td>경쟁</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>중</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>C</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 중 · 서버 경량(LLM 중계)</td>
+</tr>
+<tr>
+<td>락인</td>
+<td>약</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>E35(맞춤법 검사), E46(한자어·전문용어 풀이)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<ul>
+<li>한국 업무 커뮤니케이션은 상대와의 관계(직급·사내외·첫 연락 여부)에 따라 존댓말 수위와 완곡 표현이 크게 달라진다. 사회초년생·외국인 재직자가 특히 어려워한다.</li>
+<li>'정중한 문장 도우미' 같은 한국어 톤 변환 확장이 등장했다는 것은 수요 신호다(사용자 본인 API 키 입력 방식).</li>
+<li>그러나 대형 플랫폼이 같은 기능을 기본 탑재하고 있다: 네이버웍스 메일 AI 작성(어조·길이 변경, 수정 요청), Gmail Gemini 글쓰기 도우미(Workspace 유료 요금제, 한국어 언어 지원 목록 포함 — 기능별 범위 확인 필요), ChatGPT·Claude 등 범용 LLM 복사·붙여넣기.</li>
+</ul>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>페르소나 A — 25세 신입 '서윤': 팀장에게 일정 지연을 알리는 메시지를 30분째 고친다.</li>
+<li>페르소나 B — 32세 베트남 출신 엔지니어 '민': 한국어 업무 대화는 가능하지만 거래처 메일의 격식이 불안하다.</li>
+</ul>
+<h2 id="3-기능">3. 기능</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>입력창 버튼: 선택한 문장 또는 전체 초안을 '받는 사람 유형(상사/동료/거래처/고객) × 목적(요청/사과/거절/독촉/보고)'으로 다듬기.</li>
+<li>원문 대비 바뀐 부분 강조, 한 번에 적용·되돌리기.</li>
+<li>지나친 공손(과잉 존대, '~하실게요')과 무례 표현 경고.</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>개인 표현 사전(자주 쓰는 인사말·서명, 피하고 싶은 표현).</li>
+<li>외국인 재직자 모드: 다듬은 문장의 뉘앙스를 영어·베트남어 등으로 설명.</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>팀 공용 톤 가이드·금지어(B2B).</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>Gmail 작성창에 초안 → '톤 다듬기' 버튼 → 대상·목적 선택</li>
+<li>바뀐 부분 확인 → 적용</li>
+</ol>
+<h2 id="4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>과금 방식: 월 4,900원 구독. BYOK(사용자 API 키) 무료 옵션은 경쟁 확장이 이미 제공.</li>
+<li>비용 구조: LLM 호출 비용이 사용량에 비례(메일 1통 다듬기 단가 소액, 모델별 확인 필요). 서버리스 중계 월 1만 원 내외(추정).</li>
+<li>손익분기: 고정비 1만 원 + 변동비 → 유료 3~5명.</li>
+<li>1차 목표 월 50만 원: 4,900원 × <strong>103명</strong>. 가정: 누적 설치 1만 명, 유료 전환 1%.</li>
+<li>확장 목표 월 300만 원: 4,900원 × <strong>613명</strong>. 가정: 누적 설치 6.1만 명, 유료 전환 1%.</li>
+</ul>
+<h2 id="5-유사-서비스-분석">5. 유사 서비스 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>형태</th>
+<th>가격</th>
+<th>강점</th>
+<th>약점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>정중한 문장 도우미</td>
+<td>크롬 확장</td>
+<td>본인 API 키 필요(Gemini·GPT·Claude)</td>
+<td>비즈니스 메일·사내 메신저·채팅별 톤 변환, 단축키</td>
+<td>API 키 설정 장벽, 설치 규모 확인 필요</td>
+</tr>
+<tr>
+<td>네이버웍스 메일 AI</td>
+<td>업무 메일 내장</td>
+<td>일부 AI 기능은 AI 스튜디오 상품 신청 필요</td>
+<td>하이퍼클로바X, 어조·길이 변경, 답장 추천</td>
+<td>네이버웍스 사용자만</td>
+</tr>
+<tr>
+<td>Gmail Gemini 글쓰기 도우미</td>
+<td>메일 내장</td>
+<td>Workspace Business·Enterprise 등(개인은 별도 구독, 확인 필요)</td>
+<td>작성·다듬기, 한국어 언어 지원 목록 포함</td>
+<td>유료 요금제, 한국식 직급별 존대 특화 아님(확인 필요)</td>
+</tr>
+<tr>
+<td>Grammarly</td>
+<td>확장</td>
+<td>한국어는 맞춤법·문법 베타, 톤 제안은 '예정'</td>
+<td>브랜드·모든 입력창</td>
+<td>한국어 톤 기능 미제공(현재)</td>
+</tr>
+<tr>
+<td>ToneShift·ToneLens·ProTone 등</td>
+<td>크롬 확장</td>
+<td>(확인 필요)</td>
+<td>Gmail·Slack·LinkedIn 톤 재작성</td>
+<td>영어 중심, 한국어 지원 확인 필요</td>
+</tr>
+<tr>
+<td>ChatGPT·Claude 등 범용 LLM</td>
+<td>웹·앱</td>
+<td>무료~유료</td>
+<td>품질 높음, 이미 습관화</td>
+<td>복사·붙여넣기 필요</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>한국어 톤 변환 확장이 BYOK 형태로 먼저 나왔다 → 기술 장벽이 낮다는 뜻이기도 하다.</li>
+<li>메일 플랫폼(네이버웍스·Gmail)이 AI 작성·어조 변경을 기본 탑재 → 기능이 플랫폼에 흡수되는 중.</li>
+</ul>
+<h3 id="크롬-웹스토어-직접-검색-보완-2026-12-01">크롬 웹스토어 직접 검색 보완 (2026-12-01)</h3>
+<p>검색어: 비즈니스 이메일 한국어 / 말투 변환. 사용자 수는 스토어 표시값이고, &quot;미조회&quot;는 상세 페이지를 열지 않은 항목, &quot;표시 없음&quot;은 스토어에 수치가 없는 항목이다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>확장·서비스</th>
+<th>사용자 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MailCraft AI, Mailio, Bridgr(영어)</td>
+<td>미조회</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>판정 영향</strong>: C 유지.</li>
+</ul>
+<h2 id="6-차별화-포인트">6. 차별화 포인트</h2>
+<ol>
+<li>한국 직장 관계 축(직급·사내외·첫 연락)과 목적(사과·거절·독촉) 프리셋.</li>
+<li>어느 웹 입력창에서나 같은 경험(메일 + 웹 메신저).</li>
+<li>외국인 재직자용 뉘앙스 설명.</li>
+</ol>
+<ul>
+<li>솔직한 평가: 위 차별점은 범용 LLM에 프롬프트 한 줄로 재현 가능하다. 플랫폼 내장 기능과 BYOK 무료 확장 사이에서 월 구독을 정당화하기 어렵다.</li>
+</ul>
+<h2 id="7-법률-리스크">7. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거(법령·판례·약관·스토어 정책)</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>업무 메일 내용의 외부 LLM 전송</td>
+<td>개인정보보호법(제3자 제공·국외 이전 고지), 회사 정보보호 규정·영업비밀</td>
+<td>중</td>
+<td>전송 전 고지, 선택 텍스트만 전송, 로그 비저장, 처리방침에 국외 이전 명시</td>
+</tr>
+<tr>
+<td>생성형 AI 이용 고지</td>
+<td>AI 기본법(2026.1.22 시행, 계도 위주)</td>
+<td>하</td>
+<td>버튼·결과에 AI 표시</td>
+</tr>
+<tr>
+<td>메일·메신저 사이트 권한</td>
+<td>크롬 웹스토어 Limited Use, 최소 권한</td>
+<td>중</td>
+<td>대상 도메인만, 사용자 클릭 시에만 텍스트 접근</td>
+</tr>
+<tr>
+<td>기업 보안 정책</td>
+<td>기업이 확장 설치를 차단하는 경우</td>
+<td>중</td>
+<td>개인 사용 중심, B2B는 보류</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-사업화-가능성-평가">8. 사업화 가능성 평가</h2>
+<ul>
+<li>수요: 있다(초년생·외국인 재직자).</li>
+<li>지불 의사: 범용 LLM·플랫폼 내장 기능 때문에 낮다.</li>
+<li>유통 채널: 직장인 커뮤니티, 외국인 재직자 커뮤니티.</li>
+<li>경쟁: 경쟁(유료 플랫폼 내장 + 무료 BYOK 확장 + 범용 LLM).</li>
+<li>플랫폼 의존: LLM API 가격·정책, 메일 사이트 DOM.</li>
+<li><strong>종합: C</strong> — 기능이 플랫폼과 범용 LLM에 흡수되고 있어 독자 구독 가치가 약하다. 외국인 재직자 한정 니치로 좁히면 재검토 여지.</li>
+</ul>
+<h2 id="9-기술-구성">9. 기술 구성</h2>
+<ul>
+<li>Manifest V3, content script(입력창 버튼), service worker → 서버리스 LLM 중계(키 보호·사용량 제한).</li>
+<li>기기 내 대안: Chrome Rewriter API(오리진 트라이얼, Chrome 137~148, 한국어 지원 여부 확인 필요, 하드웨어 요구 높음).</li>
+<li>결제: Paddle·Lemon Squeezy.</li>
+</ul>
+<h2 id="10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</h2>
+<ul>
+<li>장애 영향: LLM 장애 시 기능 정지, 원래 입력은 유지.</li>
+<li>비동기 대응: 프롬프트·프리셋 서버 측 수정으로 즉시 반영.</li>
+<li>CS: &quot;결과가 어색하다&quot; 주관적 불만이 많을 수 있음.</li>
+<li>락인: 개인 표현 사전 정도로 약함.</li>
+</ul>
+<h2 id="11-중단-kill-기준">11. 중단(Kill) 기준</h2>
+<ul>
+<li>블라인드 비교(범용 LLM 결과 vs 우리 결과)에서 사용자 선호 60% 미만이면 중단.</li>
+<li>누적 설치 2,000명 기준 유료 전환 1% 미만이면 중단.</li>
+<li>LLM 변동비가 유료 1인 매출의 40%를 넘으면 중단.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://lilys.ai/ko/notes/notion-ai/customer-stories-dont-send-messages-carelessly" target="_blank" rel="noopener noreferrer">정중한 문장 도우미 소개(Lilys AI)</a></li>
+<li><a href="https://chromewebstore.google.com/detail/polite-message-rewriter/opjlmcakppoppfbonbbpeacpfjkfhbmo" target="_blank" rel="noopener noreferrer">Polite Message Rewriter(크롬 웹스토어)</a></li>
+<li><a href="https://chromewebstore.google.com/detail/hlkpacgfdkodimdkgnkngfjdkfbcflka" target="_blank" rel="noopener noreferrer">ToneShift(크롬 웹스토어)</a></li>
+<li><a href="https://chromewebstore.google.com/detail/dabklkbenjcofkefpflfhpgdpjcgbmgm" target="_blank" rel="noopener noreferrer">ProTone(크롬 웹스토어)</a></li>
+<li><a href="https://chromewebstore.google.com/detail/tonelens/dompoagnijjgnbipodoffphhjdhpmbhc?hl=en" target="_blank" rel="noopener noreferrer">ToneLens(크롬 웹스토어)</a></li>
+<li><a href="https://help.worksmobile.com/ko/use-guides/mail/sending-email/ai/" target="_blank" rel="noopener noreferrer">네이버웍스 AI 메일 작성 도움말</a></li>
+<li><a href="https://navercorp.com/media/pressReleasesDetail?seq=31838" target="_blank" rel="noopener noreferrer">네이버웍스 하이퍼클로바X 탑재 보도자료</a></li>
+<li><a href="https://knowledge.workspace.google.com/admin/gemini/google-workspace-with-gemini-language-support?hl=ko" target="_blank" rel="noopener noreferrer">Gemini 기반 Google Workspace 지원 언어</a></li>
+<li><a href="https://support.google.com/mail/answer/16831098" target="_blank" rel="noopener noreferrer">Gmail Gemini 기능 안내</a></li>
+<li><a href="https://www.grammarly.com/blog/product/multilingual-support-in-additional-languages/" target="_blank" rel="noopener noreferrer">Grammarly 다국어 지원(한국어 톤 제안 예정)</a></li>
+<li><a href="https://developer.chrome.com/docs/ai/rewriter-api" target="_blank" rel="noopener noreferrer">Chrome Rewriter API</a></li>
+<li><a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use?hl=ko" target="_blank" rel="noopener noreferrer">크롬 웹스토어 Limited Use 정책</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="E36_법령_조문_자동_링크_툴팁.html">← E36. 법령 조문 자동 링크·툴팁</a><a class="next" href="E38_한국_논문_DB_서지_내보내기_인용_생성.html">E38. 한국 논문 DB 서지 내보내기·인용 생성 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

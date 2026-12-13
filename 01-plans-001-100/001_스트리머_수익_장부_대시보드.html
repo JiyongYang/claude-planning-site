@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>001. 스트리머 수익 장부 대시보드 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>001</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="001-스트리머-수익-장부-대시보드">001. 스트리머 수익 장부 대시보드</h1>
+<blockquote>
+<p>치지직·SOOP·유튜브를 병행하는 스트리머의 후원·구독·광고 수익을 한 장부로 합치고, '언제 방송해야 돈이 되는지'를 알려주는 수익 대시보드.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>방송/스트리밍</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>치지직·SOOP 중소 스트리머(시청자 50~2,000명대)</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>웹(PWA) 우선 + Android 위젯</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●○○ <strong>3/5</strong> (개발 3 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 최근 1개월, 플랫폼 1개 / 프로 월 3,900원 / 연 39,000원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>강화 후 유지 — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>2(마커), 3(편집자 보드), 81(협찬 CRM)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>스트리머의 수익은 치지직 치즈 후원, SOOP 별풍선·구독, 유튜브 광고·멤버십, 협찬으로 흩어져 있고 플랫폼마다 정산 화면과 주기가 다르다. 그래서 '이번 달 실제로 얼마 벌었는지', '어느 요일·어떤 게임 방송이 돈이 되는지'를 알 수 없고, 5월 종합소득세 신고 때마다 1년치 내역을 손으로 합산한다. 플랫폼 자체 통계는 자기 플랫폼만 보여주고 세무 정리 기능이 없다.</p>
+<p><strong>왜 지금인가</strong>: 치지직이 2024년 말 SOOP을 월간 이용자 수에서 역전한 뒤 두 플랫폼 병행 방송이 늘었고, SOOP은 구독 요금제를 도입해 수익원이 다변화됨.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 월 수익 50만~500만 원, 두 개 이상 플랫폼에서 방송하는 개인 스트리머</li>
+<li>페르소나 A — 28세 게임 스트리머 '민준': 치지직 메인·유튜브 다시보기 병행, 5월 종합소득세 때마다 후원 내역을 손으로 합산</li>
+<li>페르소나 B — 버튜버 '루나': 구독자 300명, 요일별 방송 효율을 모르고 감으로 일정 결정</li>
+<li>시장 신호: 플랫폼별 수익 합산·세무 정리 도구는 검색에서 확인되지 않음(시청자용 리캡 확장만 존재)</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>플랫폼별 수익 입력: 정산 내역 CSV 업로드 또는 수동 입력(후원·구독·광고·협찬 구분)</li>
+<li>방송 기록: 방송 시간·카테고리·평균 시청자 입력(공식 API 제공 범위 내 자동화)</li>
+<li>월간 대시보드: 플랫폼별 수익, 시간당 수익, 전월 대비</li>
+<li>세무사 전달용 연간 수익 시트(엑셀) 내보내기</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>요일·시간대·게임별 '시간당 수익' 히트맵과 다음 주 방송 추천</li>
+<li>81번 협찬 CRM 연동(협찬 수익 자동 반영)</li>
+<li>3.3% 원천징수·필요경비 메모(세무 조언 아님)</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>가입 후 사용하는 플랫폼 선택</li>
+<li>지난달 정산 내역 업로드 또는 입력(5분)</li>
+<li>대시보드에서 플랫폼·방송별 수익 확인</li>
+<li>월말 알림 → 월간 리포트 확인</li>
+<li>연말 세무용 시트 다운로드</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료: 최근 1개월, 플랫폼 1개</li>
+<li>프로 월 3,900원 / 연 39,000원: 플랫폼 무제한, 히트맵, 엑셀 내보내기</li>
+<li>손익분기 추정: 서버비 월 3만 원 기준 유료 10명</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SOOP 월별 리캡 (크롬 확장)</td>
+<td>SOOP 시청 기록을 월별로 요약하는 확장. 시청자용이지만 '월간 리캡' 수요가 있다는 신호</td>
+</tr>
+<tr>
+<td>플랫폼 자체 스튜디오 통계</td>
+<td>치지직 스튜디오/SOOP 방송국 통계. 단일 플랫폼만 보여주고 합산·세무 정리가 없음</td>
+</tr>
+<tr>
+<td>Streams Charts·TwitchTracker·SullyGnome (해외)</td>
+<td>트위치·유튜브 시청자 통계 사이트. 한국 플랫폼 후원/구독 수익은 다루지 않음(지식 기반)</td>
+</tr>
+<tr>
+<td>기타 대체재</td>
+<td>플랫폼 자체 통계 화면, 일부 팬 제작 통계 사이트가 존재(확인 필요). 외부 제작 도구는 API 정책 변경에 취약.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>치지직용 비공식 라이브러리(chzzk-js, chzzk4j, chzzkpy)가 존재 → 기술적으로 데이터 수집은 가능하나 공식 보장은 아님(공식 API 범위 재확인 필요).</li>
+<li>SOOP은 최대 42,500원 구독 요금제를 도입(2025.5 보도) → 스트리머 수익원이 후원 외 구독으로 다변화되어 '수익 통합 뷰' 수요가 커지는 방향.</li>
+<li>플랫폼 자체 통계는 방송 단위 비교·세금 정리 기능이 약하다는 점이 틈(스트리머 인터뷰 검증 필요).</li>
+<li>치지직이 2024년 11월 월간 이용자 수에서 SOOP을 처음 역전했고 2025년 상반기 주도권을 잡았다는 보도. 2026년 SOOP은 e스포츠 중계에 집중 → 스트리머가 두 플랫폼을 병행하는 경우가 늘어날 가능성.</li>
+<li>플랫폼 간 이동·병행이 잦을수록 '여러 플랫폼 수익 합산'의 가치가 커짐.</li>
+<li>시청자용 통계 확장은 이미 있음 → 스트리머(공급자)용 수익 관리로 포지셔닝해야 겹치지 않음.</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>타겟을 '두 플랫폼 이상 병행 + 월 수익 100만원 이상' 스트리머로 좁혀 결제 의사를 높인다.</li>
+<li>세무사 전달용 수익 정산 시트(후원/구독/광고/협찬 구분)를 핵심 유료 기능으로 둔다. 81번(협찬 CRM)과 합치면 '스트리머 수익 장부'로 확장할 수 있다.</li>
+<li>방송 시간대·카테고리별 '시간당 수익'을 계산해 다음 주 방송 계획을 추천한다. 단순 통계보다 의사결정을 돕는 기능이 차별점.</li>
+<li>데이터 수집은 공식 API/사용자 직접 업로드(정산 내역 CSV)를 기본으로 하고, 비공식 크롤링에는 의존하지 않는다.</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>웹: Next.js(App Router) + Supabase(Postgres·Auth·Storage), Vercel 배포</li>
+<li>데이터: 정산 CSV 파서(플랫폼별 양식 템플릿), 공식 API는 확인된 범위만 사용</li>
+<li>보안: 수익 데이터는 사용자별 RLS(Row Level Security)로 격리</li>
+<li>결제: 토스페이먼츠 정기결제(웹) / Google Play Billing(앱)</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>노션 템플릿 + 수동 리포트 대행을 스트리머 10명에게 제공</td>
+<td>월 리포트 재요청 5명 이상</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~6주</td>
+<td>CSV 업로드·대시보드·엑셀 내보내기</td>
+<td>주간 활성 30명</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>7~10주</td>
+<td>히트맵·연간 시트 유료 전환</td>
+<td>유료 전환 5% 이상</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>11주~</td>
+<td>협찬 CRM(81번) 연동</td>
+<td>유료 100명</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>플랫폼 정산 양식 변경</td>
+<td>양식별 파서 분리 + 수동 입력 대체 경로 유지</td>
+</tr>
+<tr>
+<td>비공식 데이터 수집 약관 위반</td>
+<td>크롤링 금지, 사용자 업로드 중심</td>
+</tr>
+<tr>
+<td>세무 조언으로 오인</td>
+<td>'정리 도구'임을 명시, 세무사 연계만 안내</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>대기자 50명 미만이거나 공식 API로 후원 데이터 조회 불가 시 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.npmjs.com/package/chzzk-js" target="_blank" rel="noopener noreferrer">치지직 비공식 라이브러리 chzzk-js</a>, <a href="https://github.com/R2turnTrue/chzzk4j" target="_blank" rel="noopener noreferrer">chzzk4j</a>, <a href="https://libraries.io/pypi/chzzkpy/1.1.5" target="_blank" rel="noopener noreferrer">chzzkpy</a></li>
+<li><a href="https://v.daum.net/v/20250522160121886?f=p" target="_blank" rel="noopener noreferrer">SOOP 구독 요금제 도입 보도</a></li>
+<li><a href="https://www.youngju.dev/blog/culture/2026-05-16-streaming-broadcast-software-2026-obs-studio-streamlabs-vmix-xsplit-restream-streamyard-vdo-ninja-twitch-kick-chzzk-deep-dive" target="_blank" rel="noopener noreferrer">2026 방송 소프트웨어 개요</a></li>
+<li><a href="https://www.segye.com/newsView/20241218515406" target="_blank" rel="noopener noreferrer">치지직·SOOP 월간 이용자 역전 보도</a></li>
+<li><a href="https://www.ajunews.com/view/20250415152131054" target="_blank" rel="noopener noreferrer">치지직 상반기 승기 보도</a></li>
+<li><a href="https://v.daum.net/v/20260322060219476" target="_blank" rel="noopener noreferrer">SOOP e스포츠 집중 보도</a></li>
+<li><a href="https://www.extscope.org/extension/pncpjgfglndfmeamgbfjkdabogaikmio" target="_blank" rel="noopener noreferrer">SOOP 월별 리캡 확장</a></li>
+</ul>
+</article></div><nav class="pager"><span></span><a class="next" href="002_방송_중_폰_리모컨_하이라이트_마커.html">002. 방송 중 폰 리모컨 하이라이트 마커 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

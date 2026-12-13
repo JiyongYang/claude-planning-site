@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>011. K-뷰티 매장 쇼핑 도우미 (외국인용) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>011</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="011-k-뷰티-매장-쇼핑-도우미-외국인용">011. K-뷰티 매장 쇼핑 도우미 (외국인용)</h1>
+<blockquote>
+<p>성분 스캐너는 이미 포화이므로, 매장 안에서 바코드를 찍으면 영어 리뷰 요약·가격 비교·면세 가능 금액·자국 반입 규정까지 한 화면에 보여주는 '여행자용 쇼핑 동선 앱'으로 바꾼다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>방한 관광객</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>올리브영·로드숍에서 화장품을 사는 방한 외국인</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android 앱</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●○○ <strong>3/5</strong> (개발 3 · 운영 3)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 큐레이션 DB 50개 / 여행 패스 $2.99(14일): 300개 DB·장바구니·반입 체크</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>강화 후 유지(포지션 변경) — C · 보조/후순위</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>9, 10, 88</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>외국인 관광객의 K-뷰티 쇼핑은 여행 핵심 일정이지만, 한국어 패키지·성분표를 읽지 못하고 어떤 제품이 자국 대비 싼지, 택스리펀드 기준을 넘는지, 액체류 반입 규정에 걸리는지 매장 안에서 바로 알기 어렵다. AI 성분 스캐너는 2025~2026년에 대량 출시돼 성분 해석만으로는 차별이 안 된다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 올리브영·명동 로드숍에서 10만 원 이상 쇼핑하는 20~30대 여성 관광객</li>
+<li>페르소나 — 태국 관광객 '프랑'(27): 인기 선크림 5종 중 뭘 살지 매장 안에서 30분 고민</li>
+<li>시장 신호: Jineo(Korean Skin Scan) 등 한국 특화 스캔 앱도 등장 → 성분보다 '쇼핑 의사결정'으로 이동 필요</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>인기 제품 300개 큐레이션 DB(영어 요약, 피부 타입, 주요 성분)</li>
+<li>바코드 스캔 → 제품 카드(영어 요약·가격대·면세 대상 여부)</li>
+<li>장바구니: 합계 금액, 택스리펀드 기준 도달 여부 안내(공식 기준 링크)</li>
+<li>자국 반입 체크(액체류 용량·수량 메모)</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>국가별 현지 가격 비교(공개 정보 수동 갱신)</li>
+<li>쇼핑 리스트 공유(친구에게 대리 구매 리스트)</li>
+<li>매장 위치·재고는 공식 앱 링크로 위임</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>여행 전 웹에서 관심 제품 리스트 작성</li>
+<li>매장에서 바코드 스캔</li>
+<li>장바구니 합계·면세 기준 확인</li>
+<li>계산 후 택스리펀드 안내 확인</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료: 큐레이션 DB 50개</li>
+<li>여행 패스 $2.99(14일): 300개 DB·장바구니·반입 체크</li>
+<li>제휴: 면세·배송 대행 링크(선택)</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jineo: Korean Skin Scan</td>
+<td>한국 스킨케어 특화 스캔 앱 — 직접 경쟁 후보</td>
+</tr>
+<tr>
+<td>MaSkin, HadaBuddy, CosmiqAI, Cosmix, CareSkin, Skincare Ingredient Checker</td>
+<td>AI 성분 스캐너 앱이 2025~2026년에 대량 출시됨</td>
+</tr>
+<tr>
+<td>화해(국내)</td>
+<td>한국어 성분 앱의 강자(지식 기반)</td>
+</tr>
+<tr>
+<td>OLIVE YOUNG Global</td>
+<td>올리브영 글로벌 앱/몰 — 외국인 대상 상품 정보 제공</td>
+</tr>
+<tr>
+<td>크리에이트립 K-뷰티 콘텐츠</td>
+<td>인바운드 플랫폼의 성분 가이드 콘텐츠</td>
+</tr>
+<tr>
+<td>HiddenTag(히든태그)</td>
+<td>정품 인증 앱</td>
+</tr>
+<tr>
+<td>기타 대체재</td>
+<td>화해 등 국내 성분 앱은 한국어 중심. 외국어 특화는 빈 자리 가능성.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>성분 앱은 국내 중심(한국어). 외국인 대상 영어 성분 해석 서비스는 검색에서 뚜렷한 선두를 확인하지 못함.</li>
+<li>방한 소비 트렌드(K-뷰티)는 지속, 크리에이트립 등 인바운드 플랫폼이 쇼핑 수요 확인.</li>
+<li>성분 스캐너는 2025~2026년 AI 앱 붐으로 이미 포화. 'Korean Skin Scan'처럼 한국 특화 앱도 등장.</li>
+<li>다만 대부분 글로벌 범용이며 '한국 매장에서 한국어 패키지를 찍는' 상황에 맞춘 앱은 소수.</li>
+<li>올리브영 데이터를 긁는 스크레이퍼가 판매될 만큼(Apify) 상품 데이터 수요가 있음 → 반대로 데이터 저작권/약관 리스크도 있음.</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>'성분 해석'은 범용 앱과 겹치므로 '매장 쇼핑 동선'으로 포지션을 바꾼다: 올리브영 매장에서 바코드 스캔 → 영어 리뷰 요약·성분·가격 비교·면세 여부.</li>
+<li>국가별 반입 규정(용량·액체류), 택스리펀드 가능 금액 등 '여행자에게만 필요한 정보'를 붙인다.</li>
+<li>인기 제품 300개를 손으로 큐레이션한 영어 가이드를 먼저 웹으로 공개해 SEO 유입을 만든다.</li>
+<li>볼륨 4 → 3으로 낮추려면 성분 DB를 직접 만들지 말고 공개 성분 사전 + 큐레이션 위주로 시작한다.</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>Android: Kotlin + Jetpack Compose, Room(오프라인), FCM 푸시 (iOS 확장 검토)</li>
+<li>DB: 정적 큐레이션 JSON + 원격 업데이트</li>
+<li>바코드: ML Kit Barcode Scanning(온디바이스)</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~3주</td>
+<td>인기 제품 100개 영어 가이드 웹 공개</td>
+<td>월 방문 5,000</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>4~8주</td>
+<td>스캔·장바구니·면세 안내</td>
+<td>설치 1,000</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>9주~</td>
+<td>여행 패스</td>
+<td>결제 2%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>제품 정보·가격 변동</td>
+<td>큐레이션 범위를 300개로 제한, 월 1회 갱신</td>
+</tr>
+<tr>
+<td>면세·반입 규정 오안내</td>
+<td>공식 기준 링크 + '참고용' 고지</td>
+</tr>
+<tr>
+<td>올리브영 공식 앱 기능 확장</td>
+<td>쇼핑 '판단'(비교·합계)에 집중</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>영어 가이드 월 방문 5,000 미만이거나 앱 출시 후 2개월간 결제 1% 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://sports.khan.co.kr/article/202607150304003" target="_blank" rel="noopener noreferrer">크리에이트립 2026 상반기 인바운드 트렌드</a></li>
+<li><a href="https://apps.apple.com/app/id6762692530" target="_blank" rel="noopener noreferrer">Jineo: Korean Skin Scan</a></li>
+<li><a href="https://apps.apple.com/app/id6761774731" target="_blank" rel="noopener noreferrer">HadaBuddy</a></li>
+<li><a href="https://apps.apple.com/app/id6744064092" target="_blank" rel="noopener noreferrer">Skincare Ingredient Checker</a></li>
+<li><a href="https://creatrip.com/en/news-feed/14337" target="_blank" rel="noopener noreferrer">크리에이트립 K-뷰티</a></li>
+<li><a href="https://www.haniseoul.com/travels/korea/kbeauty-guide-ingredients-list" target="_blank" rel="noopener noreferrer">K-뷰티 성분 가이드</a></li>
+<li><a href="https://apify.com/cocomoon/oliveyoung-scraper" target="_blank" rel="noopener noreferrer">Olive Young Scraper(Apify)</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="010_K-뷰티_살롱_외국인_고객_상담_예약_시트.html">← 010. K-뷰티 살롱 외국인 고객 상담·예약 시트</a><a class="next" href="012_가게_온라인_정보_일괄_관리__네이버_카카오_구글___외국어_.html">012. 가게 온라인 정보 일괄 관리 (네이버·카카오·구글 + 외국어) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

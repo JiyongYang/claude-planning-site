@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G22. 등대지기 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G22</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g22-등대지기">G22. 등대지기</h1>
+<blockquote>
+<p>회전하는 등대 불빛 하나로 안개 속 여러 척의 배를 동시에 항구로 이끌고, 낮에는 오두막에서 등을 고치고 기름을 아껴 다음 밤을 준비하는 실시간 유도 게임.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>실시간 경로 유도 퍼즐 / 가벼운 생활 경영</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>실시간 경로 유도(Flight Control) + 날씨 변수 + 오두막 생활(자원·수리) + 제약: 직접 경로를 그리지 못하고 '빛 하나'의 방향·밝기로만 유도</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>둘 다 — 한 손가락으로 불빛을 돌리는 조작이 터치에 자연스럽고, 한 판이 짧아 모바일에 맞음. PC(Steam)는 마우스 회전으로 동일</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>짧은 실시간 퍼즐(교통 유도류)을 즐기는 캐주얼·코어 중간층, 잔잔한 바다·등대 분위기를 좋아하는 '아늑한 게임' 선호층</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>Steam 프리미엄 $6.99 / 모바일 무료 체험(첫 등대) 후 전체 해금 5,900원</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (코드 3 · 아트 2 · 콘텐츠 2)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>틈새</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G02, G28, G29</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>여러 이동체를 동시에 유도해 충돌 없이 도착시키는 실시간 압박</td>
+<td>Flight Control</td>
+<td>경로를 손가락으로 그리지 않는다. 배는 '빛이 비춘 순간' 그 방향으로 키를 돌린다. 빛은 하나라 동시에 한 방향만 비출 수 있다</td>
+<td>경로 그리기 조작, 비행기·활주로 소재, 화면 구성·아트·효과음</td>
+</tr>
+<tr>
+<td>날씨가 판의 규칙을 바꿈</td>
+<td>날씨 변수 일반</td>
+<td>안개는 빛 도달 거리를 줄이고, 바람·조류는 배를 밀며, 폭풍은 등 기름 소모를 늘린다</td>
+<td>—</td>
+</tr>
+<tr>
+<td>판 사이 생활·자원 관리</td>
+<td>생활 시뮬 일반</td>
+<td>낮에 렌즈 닦기·기름 배분·부품 수리. 다음 밤의 능력(회전 속도, 밝기 단계)이 결정됨</td>
+<td>농사·채집·관계 시뮬레이션 대규모 시스템</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>실시간 유도 게임은 &quot;선을 그리면 끝&quot;이라 조작 판단이 단순한데, 빛 하나라는 제약이 '누구를 먼저 비출지'의 우선순위 판단을 만든다.</li>
+<li>날씨는 같은 바다를 매 밤 다른 퍼즐로 바꾼다.</li>
+<li>낮의 생활 단계가 실시간 긴장 뒤 쉬는 호흡을 주고, 다음 밤 전략(밝기 vs 기름)을 미리 고르게 한다.</li>
+<li>등대 소재는 공포 게임에 많이 쓰였지만, 이 게임은 등대지기의 '본업'(배를 지키는 일)을 게임 규칙으로 만든다.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간(초 단위)</strong>: 불빛을 돌려 배를 비춤 → 비춰진 배는 빛 방향으로 선회 → 암초·다른 배와의 거리 경고가 깜박이면 다른 배로 빛을 옮김.</li>
+<li><strong>한 판(하룻밤, 4~7분)</strong>: 배가 수평선에서 차례로 등장. 정해진 수의 배를 항구에 들이면 새벽. 충돌·좌초 3회면 실패. 기름이 떨어지면 빛이 약해짐.</li>
+<li><strong>판과 판 사이(메타)</strong>: 낮 화면에서 기름·부품·식량을 배분, 렌즈 등급 업그레이드, 등대 일지(무사히 들어온 배 선원의 짧은 편지). 해안선을 따라 다음 등대로 옮겨 가며 새 바다(암초 배치·조류) 해금.</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>첫 밤, 맑음. 작은 어선 한 척이 왼쪽 수평선에서 나타난다. 화면을 문질러 빛을 그쪽으로 돌리자 어선이 빛을 향해 방향을 튼다.</li>
+<li>항구 입구는 오른쪽 아래. 어선이 빛을 따라오다 암초 근처에 오면 빛을 항구 쪽으로 쓸어 넘겨 방향을 바꾼다.</li>
+<li>두 번째 배(화물선)는 느리고 선회가 크다. 일찍 비춰 미리 각도를 잡아야 한다.</li>
+<li>세 척이 겹치는 순간, 빛을 한 배에 오래 두면 나머지는 직진한다. 직진하는 배가 서로 가까워지자 경고음.</li>
+<li>밝기를 한 단계 올려 먼 배까지 한 번에 비추지만 기름 게이지가 빠르게 준다.</li>
+<li>새벽, 5척 중 5척 입항. 낮 화면에서 기름 2통 중 1통을 다음 밤에 배정하고, 남은 부품으로 회전 모터를 수리한다.</li>
+<li>일지에 어선 선장의 쪽지가 붙는다. 다음 밤 예보는 '짙은 안개'.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>회전 불빛 조작(터치·마우스), 빛에 반응하는 배 선회 모델(배 종류별 속도·선회 반경)</li>
+<li>암초·항구·충돌 판정, 실패 조건</li>
+<li>날씨 3종(맑음·안개·바람)</li>
+<li>기름 소모와 밝기 단계</li>
+<li>낮 화면: 자원 배분·업그레이드 2~3종</li>
+<li>등대(스테이지) 데이터와 저장</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>조류·폭풍·야간 구조 요청(조난선) 이벤트</li>
+<li>등대 일지 서사(짧은 편지 연작)</li>
+<li>무한 모드(얼마나 오래 버티나), 로컬 기록</li>
+<li>배 종류 추가(예인선은 다른 배를 끌고 감 등)</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>온라인 순위표(개인정보 처리 필요 — 나중 범위)</li>
+<li>맵 에디터</li>
+<li>다국어</li>
+<li>의존 관계: 배 선회 모델 → 충돌·입항 판정 → 날씨 → 기름·밝기 → 낮 화면 → 이벤트·서사 → 무한 모드</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li><strong>1인 제작 가능성</strong>: 높음. 위에서 내려다보는 어두운 바다 + 빛 원뿔 + 배 실루엣이라 아트 양이 적고, 밤 배경이 표현을 단순하게 해 준다.</li>
+<li><strong>절차 생성·데이터 주도</strong>: 등대별 암초 배치·항구 위치·배 등장 표는 데이터. 무한 모드는 등장 표를 절차 생성.</li>
+<li><strong>수작업</strong>: 등대 8~12곳의 지형, 낮 화면 일러스트, 일지 텍스트.</li>
+<li><strong>외주 후보</strong>: 대표 일러스트(스토어 캡슐), 파도·바람 사운드는 라이선스 라이브러리.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li><strong>가격</strong>: Steam $6.99 / 모바일 5,900원 해금. 근거: Port Authority ₩6,550, Static Dread: The Lighthouse ₩5,710, Mini Airways ₩11,000, 모바일 Planes Control은 무료+광고 모델(확인 필요).</li>
+<li><strong>1장당 순수입(가정)</strong>:
+<ul>
+<li>Steam: $6.99 × 0.75(지역가·할인 보정) = $5.24 → 부가세 10% 제외 $4.77 → 수수료 30% 제외 $3.34 → 약 <strong>4,670원</strong>.</li>
+<li>Google Play: 5,900원 ÷ 1.1(부가세) = 5,364원 → 수수료 15%(연 매출 100만 달러 이하 구간) 제외 → 약 <strong>4,560원</strong>.</li>
+</ul>
+</li>
+<li><strong>1차 목표(월 50만 원 상당, 누적 600만 원)</strong>: Steam만이면 약 <strong>1,290장</strong>, 모바일만이면 약 <strong>1,320건</strong>.</li>
+<li><strong>확장 목표(누적 3,600만 원)</strong>: Steam만이면 약 <strong>7,710장</strong>, 모바일만이면 약 <strong>7,900건</strong>.</li>
+<li><strong>판매량 가정(가정)</strong>: Steam 누적 판매 ≈ 출시 시 위시리스트 × 0.3~0.5. 모바일은 무료 체험 설치 대비 해금 전환 2~4% 가정 → 1차 목표에 설치 약 3.3만~6.6만 필요. 모바일은 설치 확보가 더 어려워 Steam 우선.</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Port Authority</td>
+<td>Steam</td>
+<td>긍정적 97% · 39</td>
+<td>항구 교통 관리, 항로를 그려 선박 유도·충돌 방지</td>
+<td>경로 그리기 방식. 빛 제약·날씨·생활 단계 없음. 리뷰 수 적음</td>
+</tr>
+<tr>
+<td>The last keeper</td>
+<td>Steam</td>
+<td>대체로 긍정적 78% · 19</td>
+<td>등대지기가 기계를 관리하고 무전·지도로 선박을 항구로 인도</td>
+<td>1인칭 공포 게임. 실시간 퍼즐 아님</td>
+</tr>
+<tr>
+<td>Static Dread: The Lighthouse</td>
+<td>Steam</td>
+<td>매우 긍정적 90% · 1,476</td>
+<td>등대 소재</td>
+<td>공포·생존. 등대 소재 공포 수요 신호</td>
+</tr>
+<tr>
+<td>Lighthouse Keeper (Nikita Igorevich)</td>
+<td>Steam</td>
+<td>대체로 긍정적 77% · 416</td>
+<td>등대지기 하루</td>
+<td>어두운 서사 소품</td>
+</tr>
+<tr>
+<td>Seaways</td>
+<td>Steam(출시 예정)</td>
+<td>리뷰 없음</td>
+<td>배를 직접 접안</td>
+<td>해운 회사 경영 + 조작 접안</td>
+</tr>
+<tr>
+<td>Mini Airways</td>
+<td>Steam</td>
+<td>매우 긍정적 92% · 1,419</td>
+<td>이동체 동시 유도 실시간 퍼즐</td>
+<td>항공 관제, 경로 지정 방식</td>
+</tr>
+<tr>
+<td>Planes Control (ATC)</td>
+<td>Google Play</td>
+<td>다운로드 100만+ · 리뷰 1.42만</td>
+<td>경로 그리기 실시간 유도(모바일 대표작)</td>
+<td>비행기 소재, 빛 제약 없음</td>
+</tr>
+<tr>
+<td>등대지기 - 픽셀 서바이버 / 등대지기: 방치형 타워 디펜스 / 수상한 등대지기 구함</td>
+<td>Google Play</td>
+<td>(확인 필요)</td>
+<td>등대 소재</td>
+<td>서바이버·방치형 디펜스 장르</td>
+</tr>
+<tr>
+<td>Lighthouse Keeper: Ship Rescue 외 다수</td>
+<td>Google Play</td>
+<td>다운로드 1~50+</td>
+<td>등대 + 배 구조 소재</td>
+<td>소규모 앱, 존재감 낮음</td>
+</tr>
+<tr>
+<td>Pharos Light</td>
+<td>Steam(발표 예정)</td>
+<td>리뷰 없음</td>
+<td>등대 업그레이드</td>
+<td>생존 공포</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li><strong>Steam &quot;lighthouse keeper&quot;</strong>: Lighthouse Keeper(77%·416), The last keeper(78%·19), Diluvian Winds(68%·326), Isoland 2(94%·260) — 대부분 어드벤처·공포.</li>
+<li><strong>Steam &quot;lighthouse ship guide&quot; / &quot;lighthouse beam ships&quot;</strong>: The last keeper, Static Dread: The Lighthouse(90%·1,476), Ship of Fools(86%·409), Pharos Light, Navigator Project(92%·199), Carry The Glass. 빛으로 배를 유도하는 퍼즐은 상위에서 확인 안 됨.</li>
+<li><strong>Steam &quot;guide ships&quot; / &quot;harbor traffic&quot; / &quot;ship traffic control&quot;</strong>: Port Authority(97%·39), Seaways, Marina Manager(출시 예정), V-Air Traffic Control(100%·39), Trafficity(69%·566).</li>
+<li><strong>Steam &quot;Flight Control&quot;</strong>: 원작 계열 결과 없음(검색 한계, 확인 필요). Mini Airways(92%·1,419)는 &quot;Mini Motorways&quot; 검색에서 확인.</li>
+<li><strong>Google Play &quot;등대지기&quot;</strong>: 픽셀 서바이버 액션, 방치형 타워 디펜스 2종, 집중 타이머 앱 등.</li>
+<li><strong>Google Play &quot;lighthouse keeper game&quot;</strong>: 동명 소규모 앱 10여 개(다운로드 수십 이하가 다수).</li>
+<li><strong>Google Play &quot;harbor ship traffic control&quot; / &quot;flight control&quot;</strong>: Ship Traffic Control Simulator(10+), Harbor City, Planes Control(100만+), 에어 컨트롤2.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>모바일에서 경로 유도형 실시간 퍼즐은 오래된 검증 장르(Planes Control 100만+).</li>
+<li>Steam에서 항구 유도(Port Authority)는 리뷰가 적어 수요가 크다고 보기 어렵다 → 매출은 보수적으로 잡는다.</li>
+<li>등대 소재는 공포 장르에 몰려 있어 '잔잔한 등대' 포지션은 비어 있다.</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ul>
+<li><strong>빛 하나 제약</strong>: 경로를 그리는 대신 &quot;누구를 비출까&quot;를 고르는 우선순위 퍼즐.</li>
+<li><strong>밝기 vs 기름</strong> 자원 긴장, 낮 단계에서 다음 밤을 설계.</li>
+<li><strong>날씨가 규칙을 바꿈</strong>(안개=사거리, 바람=표류, 폭풍=소모).</li>
+<li>공포가 아닌 잔잔한 등대지기 일상과 선원 편지 서사.</li>
+</ul>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>실시간 유도 규칙 유사성</td>
+<td>대법원 2017다212095 — 규칙은 아이디어, 선택·배열이 창작적이면 보호</td>
+<td>하</td>
+<td>경로 그리기 조작을 쓰지 않고 빛 회전이라는 다른 조작·규칙 조합으로 구성</td>
+</tr>
+<tr>
+<td>이름·트레이드드레스</td>
+<td>원작명·UI·아트 연상 금지</td>
+<td>하</td>
+<td>스토어 설명에 참고작명 미사용, 미니멀 파스텔 교통 게임 화풍과 구분되는 밤바다 화풍</td>
+</tr>
+<tr>
+<td>등급분류</td>
+<td>자체등급분류사업자 설문(세부 확인 필요)</td>
+<td>하</td>
+<td>폭력·사행 요소 없음으로 정확히 작성</td>
+</tr>
+<tr>
+<td>개인정보</td>
+<td>온라인 순위표를 넣을 경우</td>
+<td>하</td>
+<td>필수 범위에서는 로컬 기록만. 순위표 도입 시 처리방침 작성</td>
+</tr>
+<tr>
+<td>음원·폰트</td>
+<td>상업 이용 라이선스</td>
+<td>하</td>
+<td>출처 기록</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li><strong>재미 가설의 강도</strong>: 중상. '빛 하나'가 판단을 만든다는 가설은 분명하지만, 배가 빛을 따라가는 조작감이 답답하지 않은지 프로토타입 확인이 필수.</li>
+<li><strong>유사작 밀도</strong>: 틈새. 등대 소재·실시간 유도는 각각 흔하지만 결합은 상위 검색에서 안 보임.</li>
+<li><strong>제작량</strong>: 적음. 아트 부담이 낮다.</li>
+<li><strong>유통</strong>: 짧은 판이라 데모·영상 클립에 좋고, 모바일 동시 출시 가능.</li>
+<li><strong>1인 적합성</strong>: 높음.</li>
+<li><strong>종합: B</strong> — 1인 제작에 잘 맞지만, Steam에서 이 장르의 매출 신호가 약하다. 조작감이 프로토타입에서 확실히 재미있으면 A로 올린다.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li><strong>엔진</strong>: Godot 4 (2D, 모바일·PC 동시 빌드).</li>
+<li><strong>핵심 시스템</strong>: 배 선회 모델(목표 방향 보간, 종류별 선회 반경), 빛 원뿔 판정(각도·거리, 안개 계수), 충돌 예측 경고, 날씨 모디파이어.</li>
+<li><strong>데이터 주도</strong>: 등대 맵(암초 폴리곤, 항구, 등장 표), 배 종류, 날씨 효과를 리소스 파일로.</li>
+<li><strong>저장</strong>: 로컬 세이브(진행 등대, 자원, 업그레이드), Steam 클라우드 / Google Play 백업.</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>서버 없음. 예상 CS는 난이도 불만·모바일 기기별 성능 → 난이도 옵션(배 속도 배율)과 저사양 그래픽 옵션을 처음부터 넣는다.</li>
+<li>결제 복원(모바일 해금) 문의 → 스토어 기본 구매 복원 기능 사용.</li>
+<li>밸런스 패치는 데이터 수정으로 비동기 대응.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>프로토타입(등대 1곳, 3밤) 테스트에서 &quot;빛으로 배를 모는 게 답답하다&quot; 응답이 절반 이상이면 중단 또는 조작 재설계.</li>
+<li>한 판 종료 후 바로 다음 판을 누르는 '한 판 더' 비율 40% 미만이면 중단.</li>
+<li>데모 공개 후 스토어 방문 대비 위시리스트 전환율 8% 미만이면 Steam 비중을 줄이고 모바일 전용 소품으로 범위 축소.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/3672760/" target="_blank" rel="noopener noreferrer">Port Authority — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3005700/" target="_blank" rel="noopener noreferrer">The last keeper — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3298940/" target="_blank" rel="noopener noreferrer">Static Dread: The Lighthouse — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1469370/" target="_blank" rel="noopener noreferrer">Lighthouse Keeper — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/5394690/" target="_blank" rel="noopener noreferrer">Seaways — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2782470/" target="_blank" rel="noopener noreferrer">Pharos Light — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2289650/" target="_blank" rel="noopener noreferrer">Mini Airways — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3123420/" target="_blank" rel="noopener noreferrer">Navigator Project — Steam</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.rarepixels.planeslittle" target="_blank" rel="noopener noreferrer">Planes Control (ATC) — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.malsa.survivor" target="_blank" rel="noopener noreferrer">등대지기 - 픽셀 서바이버 액션 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.adulcestudio.lighthouse" target="_blank" rel="noopener noreferrer">등대지기: 방치형 타워 디펜스 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.durandayioglu.fenerbekcisi" target="_blank" rel="noopener noreferrer">Lighthouse Keeper: Ship Rescue — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=io.github.tilakpatel22.shiptrafficcontrolsim" target="_blank" rel="noopener noreferrer">Ship Traffic Control Simulator — Google Play</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G21_분실물_센터.html">← G21. 분실물 센터</a><a class="next" href="G23_택배_허브.html">G23. 택배 허브 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

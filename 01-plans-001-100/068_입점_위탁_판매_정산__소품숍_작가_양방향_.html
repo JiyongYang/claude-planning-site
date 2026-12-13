@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>068. 입점·위탁 판매 정산 (소품숍↔작가 양방향) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>068</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="068-입점-위탁-판매-정산-소품숍-작가-양방향">068. 입점·위탁 판매 정산 (소품숍↔작가 양방향)</h1>
+<blockquote>
+<p>소품숍·독립서점이 입점 작가별 입고·판매·수수료·정산을 관리하고, 작가는 링크로 '어느 매장에 몇 개 남았고 이번 달 얼마 정산되는지'를 실시간으로 보는 위탁 판매 정산 도구.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>쇼핑/셀러 · 자영업자</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>입점 작가 10~100팀을 둔 소품숍·편집숍·독립서점·빈티지 위탁숍, 여러 곳에 입점한 작가</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>웹(PWA) — 매장 관리 화면 + 작가용 정산 조회 링크</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 3 · 운영 1)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>매장 월 12,900원(작가 30팀까지) / 작가 무료</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 대체 기획 (2026-11-05) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>66(행사 판매), 52</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>소품숍·독립서점·빈티지숍은 작가 수십 팀의 물건을 위탁으로 받아 판매하고 매달 작가별로 판매 내역과 수수료를 엑셀로 정리해 송금한다. 작가는 입점처가 여러 곳이라 재고가 어디에 몇 개 있는지 모르고, 정산이 늦거나 틀려도 확인할 방법이 없다. 해외에는 ConsignCloud·SimpleConsign·쇼피파이 Vendor Consignment 같은 위탁 판매 소프트웨어가 확립돼 있지만, 국내 소품숍·작가 생태계에 맞는 도구는 확인되지 않는다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟 A: 입점 작가 20~80팀을 둔 성수·연남·지방 소품숍</li>
+<li>핵심 타겟 B: 소품숍 5곳 이상에 입점한 일러스트·핸드메이드 작가</li>
+<li>페르소나 — 소품숍 사장 '지원'(35): 매달 초 작가 40팀 정산에 이틀</li>
+<li>페르소나 — 작가 '은비': 입점처 6곳 재고를 카톡으로 하나씩 물어봄</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>작가·품목 등록, 입고 기록</li>
+<li>판매 기록(POS 엑셀 업로드 또는 수기)</li>
+<li>작가별 수수료율·월 정산서 자동 생성</li>
+<li>작가용 조회 링크(재고·판매·정산 예정액)</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>작가용 멀티 매장 대시보드(입점처 통합, 66번 행사 재고와 합산)</li>
+<li>재입고 요청 알림</li>
+<li>입점 신청 폼</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>매장이 작가 초대</li>
+<li>입고 시 수량 등록</li>
+<li>판매 엑셀 업로드</li>
+<li>월말 정산서 생성 → 작가 링크 공유</li>
+<li>작가는 링크로 확인</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>매장 월 12,900원(작가 30팀), 작가 추가 10팀당 3,000원</li>
+<li>작가 무료(멀티 매장 대시보드는 월 2,900원)</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ConsignCloud, SimpleConsign, ConsignLoop</td>
+<td>해외 위탁 판매 관리 SaaS</td>
+</tr>
+<tr>
+<td>Shopify Vendor Consignment, Circle Hand</td>
+<td>쇼피파이 위탁 판매 앱</td>
+</tr>
+<tr>
+<td>크몽 엑셀 재고 관리 외주</td>
+<td>국내 매장이 엑셀 시스템을 외주로 제작</td>
+</tr>
+<tr>
+<td>엑셀 + 카톡</td>
+<td>국내 소품숍의 실제 방법(지식 기반)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>2026년 위탁 판매 소프트웨어 비교(Sourceforge) — 해외 카테고리 확립</li>
+<li>쇼피파이 커뮤니티에 '위탁 판매 앱 경험' 스레드 다수</li>
+<li>독립서점 회계·마진 가이드(2026) 등 소규모 매장 정산 관심</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>매장과 작가 양쪽이 쓰는 구조(작가 조회 링크로 매장 문의 감소)</li>
+<li>국내 입점 수수료·정산 관행 반영</li>
+<li>작가 쪽 멀티 매장 재고 통합(66번 연계)</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>웹: Next.js(App Router) + Supabase(Postgres·Auth·Storage), Vercel 배포</li>
+<li>엑셀 처리: 브라우저에서 SheetJS로 파싱(원본 파일 서버 미저장), 양식별 매핑 프리셋</li>
+<li>권한: 매장-작가 다대다 관계, 작가는 자기 품목만 조회(RLS)</li>
+<li>결제: 토스페이먼츠 정기결제(웹) / Google Play Billing(앱)</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~3주</td>
+<td>소품숍 3곳의 한 달 정산을 수작업 대행 + 작가 링크</td>
+<td>2곳 유료 의사</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>4~8주</td>
+<td>입고·판매·정산서·작가 링크</td>
+<td>매장 10곳(작가 300팀)</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>9~11주</td>
+<td>매장 구독</td>
+<td>유료 8곳</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>12주~</td>
+<td>작가 대시보드</td>
+<td>작가 유료 100명</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POS 판매 데이터 형식 다양</td>
+<td>주요 POS 엑셀 프리셋 + 수기 입력</td>
+</tr>
+<tr>
+<td>정산 오류 책임</td>
+<td>정산서는 매장이 확인·확정하는 구조</td>
+</tr>
+<tr>
+<td>매장 수가 제한적</td>
+<td>독립서점·빈티지숍으로 업종 확장</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>수작업 대행 3곳 중 유료 의사 1곳 이하, 또는 출시 3개월 유료 매장 5곳 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://sourceforge.net/software/consignment" target="_blank" rel="noopener noreferrer">위탁 판매 소프트웨어 비교(2026)</a></li>
+<li><a href="https://community.shopify.com/t/whats-your-experience-with-consignment-apps-for-retail-stores/199697/1" target="_blank" rel="noopener noreferrer">Shopify 위탁 판매 앱 경험</a></li>
+<li><a href="https://apps.shopify.com/vendor-consignment?locale=ko" target="_blank" rel="noopener noreferrer">Vendor Consignment(Shopify)</a></li>
+<li><a href="https://beancount.io/ko/blog/2026/07/11/independent-bookstore-bookkeeping-abacus-margins-guide" target="_blank" rel="noopener noreferrer">독립서점 회계·마진 가이드(2026)</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="067_자취방_정리_퍼즐__생활_서사_코지_퍼즐_.html">← 067. 자취방 정리 퍼즐 (생활 서사 코지 퍼즐)</a><a class="next" href="069_인디게임_플레이테스트_모집_피드백_리포트.html">069. 인디게임 플레이테스트 모집·피드백 리포트 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

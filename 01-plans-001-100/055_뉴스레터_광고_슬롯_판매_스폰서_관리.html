@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>055. 뉴스레터 광고 슬롯 판매·스폰서 관리 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>055</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="055-뉴스레터-광고-슬롯-판매-스폰서-관리">055. 뉴스레터 광고 슬롯 판매·스폰서 관리</h1>
+<blockquote>
+<p>뉴스레터 운영자가 광고 지면(호수·위치)을 달력으로 공개하고, 광고주 예약·소재 접수·게재 후 오픈·클릭 리포트·입금까지 관리하는 스폰서십 관리 도구.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>콘텐츠 제작 / 크리에이터 B2B</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>구독자 1천~5만 명의 국내 뉴스레터 운영자(메일리·스티비 등)</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>웹</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 2 · 운영 1)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>월 6,900원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 대체 기획 (2026-11-05) — C · 보조/후순위</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>81(협찬 장부와 같은 칸반 엔진)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>국내 뉴스레터는 메일리·스티비 등으로 늘었지만 광고는 메일 문의 → 단가 협의 → 소재 수집 → 게재 → 성과 보고가 수작업이다. 해외에서는 Swapstack, Paved 같은 뉴스레터 광고 플랫폼이 있고 '뉴스레터는 떠오르는 광고 기회지만 수익화가 어렵다'(AdExchanger)는 분석도 있다. 국내 운영자용 지면 관리 도구는 확인되지 않는다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 주 1~3회 발행, 광고를 월 2~10건 받는 뉴스레터</li>
+<li>페르소나 — 마케팅 뉴스레터 운영자 '도윤'(34): 구독자 2만, 광고 문의 메일 정리에 주 3시간</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>광고 지면 달력(호수·위치·단가) 공개 페이지</li>
+<li>광고주 예약 신청·소재(문구·이미지·링크) 접수</li>
+<li>게재 후 성과 리포트(오픈·클릭 수 입력 또는 플랫폼 CSV)</li>
+<li>입금·미수금 추적</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>미디어킷(구독자 통계) 자동 생성</li>
+<li>81번 협찬 장부와 데이터 통합</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>운영자가 지면 달력 공개</li>
+<li>광고주 예약·소재 제출</li>
+<li>게재 → 성과 리포트 링크 전송</li>
+<li>입금 확인</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>월 6,900원</li>
+<li>무료: 월 광고 2건</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Swapstack</td>
+<td>해외 뉴스레터 광고 마켓플레이스·관리</td>
+</tr>
+<tr>
+<td>Paved (Booker)</td>
+<td>해외 뉴스레터 스폰서십 플랫폼</td>
+</tr>
+<tr>
+<td>2026 뉴스레터 광고 플랫폼 비교(Dupple)</td>
+<td>카테고리 형성</td>
+</tr>
+<tr>
+<td>메일 + 엑셀</td>
+<td>국내 운영자의 실제 방법(지식 기반)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>AdExchanger '뉴스레터는 떠오르는 광고 기회, 수익화는 어렵다'</li>
+<li>2026년 뉴스레터 광고 플랫폼 비교 글 존재</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>국내 발송 플랫폼 CSV 기반 성과 리포트</li>
+<li>광고주 셀프 예약으로 메일 왕복 감소</li>
+<li>81번과 같은 엔진(개발비 절감)</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>웹: Next.js(App Router) + Supabase(Postgres·Auth·Storage), Vercel 배포</li>
+<li>성과 데이터: 발송 플랫폼 CSV 업로드(API 제공 시 연동)</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>뉴스레터 운영자 10명 인터뷰</td>
+<td>유료 의사 3명</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~5주</td>
+<td>지면 달력·예약·리포트</td>
+<td>운영자 15명</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>6주~</td>
+<td>구독</td>
+<td>유료 10명</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>시장 규모 작음</td>
+<td>81번 크리에이터 번들로 묶음</td>
+</tr>
+<tr>
+<td>성과 데이터 접근</td>
+<td>CSV 업로드 기본</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>인터뷰 10명 중 유료 의사 2명 이하면 81번의 기능으로만 유지.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.adexchanger.com/publishers/newsletters-are-an-emerging-ad-opportunity-but-monetization-can-be-challenging/" target="_blank" rel="noopener noreferrer">뉴스레터 광고 수익화(AdExchanger)</a></li>
+<li><a href="https://dupple.com/learn/best-newsletter-advertising-platforms" target="_blank" rel="noopener noreferrer">2026 뉴스레터 광고 플랫폼</a></li>
+<li><a href="https://inboxreads.co/tools/swapstack/vs/paved" target="_blank" rel="noopener noreferrer">Swapstack vs Paved</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="054_현장_서비스_기사_작업_보고서__사진_전후_PDF_.html">← 054. 현장 서비스 기사 작업 보고서 (사진 전후 PDF)</a><a class="next" href="056_식당_위생_냉장고_온도_기록_체크리스트.html">056. 식당 위생·냉장고 온도 기록 체크리스트 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

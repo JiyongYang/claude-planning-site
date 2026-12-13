@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G09. 낙하 단어 (가칭: 글자비 연쇄) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G09</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g09-낙하-단어-가칭-글자비-연쇄">G09. 낙하 단어 (가칭: 글자비 연쇄)</h1>
+<blockquote>
+<p>글자 블록이 위에서 떨어져 쌓인다. 쌓인 글자판에서 인접한 글자를 이어 단어를 찾으면 그 글자들이 사라지고, 위의 글자들이 떨어지며 새 단어가 우연히 맞춰지면 연쇄가 터진다. 판이 꼭대기까지 차면 끝.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>퍼즐 / 단어 (낙하 블록)</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>떨어지는 블록을 쌓고 지우는 낙하 퍼즐(테트리스류 장르) + 인접 글자를 이어 단어를 찾는 원리(보글류 단어 찾기) + 신규: 단어를 지우면 위 글자가 떨어져 '연쇄 단어'가 생김, 영어·다국어 사전</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>둘 다 — 모바일(단어 게임 주 시장, 터치로 글자 잇기), Steam(PC) 동시</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>단어 게임 플레이어(30~50대 비중 높은 장르로 알려짐, 확인 필요), 짧은 한 판(5~10분) 선호층</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>Steam $4.99 / 모바일 무료 체험(일일 1판) 후 ₩3,300 전체 해금</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●○○○ 2/5 (코드 2 · 아트 1 · 콘텐츠 2) — 사전 데이터와 언어별 글자 빈도</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하~중(사전 누락·비속어 문의) · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>포화</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>중 (사전 데이터 라이선스, 테트리스 트레이드드레스)</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>C</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G07(적재), G13(타자 덱빌더 — 단어 소재), 기존 기획 '한국어 단어 로그라이크'와 소재 겹침</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>블록이 위에서 떨어져 쌓이고, 지우지 못하면 꼭대기에 닿아 끝나는 압박</td>
+<td>테트리스류(낙하 블록 장르)</td>
+<td>블록 = 글자 1칸(모양 블록 아님). 줄 지우기 대신 단어 지우기</td>
+<td>테트로미노, 줄 삭제, 회전 체계, 이름·외형</td>
+</tr>
+<tr>
+<td>격자에서 인접(대각 포함) 글자를 이어 단어 만들기</td>
+<td>보글류 단어 찾기(장르 일반)</td>
+<td>시간 제한 대신 낙하 압박. 긴 단어일수록 점수·폭발 반경 증가</td>
+<td>보글 상표, 주사위 구성, 규칙서 표현</td>
+</tr>
+<tr>
+<td>낙하 후 연쇄(퍼즐 게임 일반의 콤보)</td>
+<td>낙하 연쇄 퍼즐 장르</td>
+<td>지운 자리로 글자가 떨어지며 사전에 있는 단어가 생기면 자동 연쇄(자동 인식 길이 4자 이상)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>낙하 퍼즐은 반사 신경, 단어 찾기는 어휘력을 쓴다. 합치면 '압박 속 어휘 탐색'이라는 다른 감각이 된다.</li>
+<li>연쇄는 운이지만, 숙련자는 &quot;이 단어를 지우면 위의 E가 떨어져 STONE이 된다&quot;를 노릴 수 있어 계획성이 생긴다.</li>
+<li>문제는 이 조합이 오래전부터 반복된 발상이라는 점이다(아래 유사 게임 분석).</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간(초 단위)</strong>: 떨어지는 글자 블록 좌우 이동·투하 → 쌓인 판에서 글자를 손가락·마우스로 이어 그리기 → 사전 확인 → 소멸 → 낙하 → 연쇄 판정.</li>
+<li><strong>한 판(5~10분)</strong>: 낙하 속도가 점점 빨라짐 → 높이 관리 → 긴 단어·연쇄로 점수 → 꼭대기 도달 시 종료.</li>
+<li><strong>판과 판 사이(메타 진행)</strong>: 모드 해금(퍼즐 모드: 정해진 글자판 지우기 50개, 오늘의 판: 날짜 시드), 내가 찾은 단어 사전 기록, 최고 점수.</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>첫 판(영어): 빈 판에 글자 블록이 하나씩 떨어진다. 첫 10개는 느리게.</li>
+<li>바닥에 C, A, T가 나란히 쌓였다. 이어 그리자 CAT가 사라지고 점수.</li>
+<li>위에 있던 R, E가 떨어져 바닥 줄이 R, E, S, T가 된다 — 4자 이상이라 자동 연쇄로 REST가 사라진다. 연쇄 보너스.</li>
+<li>낙하 속도가 빨라지자 판 왼쪽이 높아진다. 긴 단어를 찾을 시간이 없어 짧은 단어로 높이를 낮춘다.</li>
+<li>와일드카드 블록(★)이 떨어진다. STAR의 A 자리에 써서 긴 단어 STARTLE을 완성, 주변 글자까지 폭발.</li>
+<li>판이 꼭대기에 닿아 종료. 찾은 단어 23개가 기록되고, 오늘의 판 모드가 해금된다.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>낙하 블록 엔진(이동·투하·속도 곡선), 글자 빈도 기반 생성기(모음·자음 비율 보정)</li>
+<li>글자 이어 그리기 입력, 사전 조회(트라이), 소멸·낙하·연쇄 판정</li>
+<li>영어 사전(라이선스 확인된 단어 목록), 비속어 필터</li>
+<li>점수·최고 기록·저장</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>퍼즐 모드(고정 글자판 50개), 오늘의 판(날짜 시드, 로컬)</li>
+<li>다국어(스페인어·독일어 등 라틴 문자권) — 언어별 사전·빈도표</li>
+<li>특수 블록(와일드카드, 폭탄, 고정 글자)</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>
+<p>한국어(자모 조합 블록 — 기존 '한국어 단어 로그라이크'와 겹치지 않게 설계 필요)</p>
+</li>
+<li>
+<p>온라인 순위표(개인정보 처리방침 필요)</p>
+</li>
+<li>
+<p>의존 관계: 낙하 엔진 → 사전·입력 → 연쇄 판정 → 글자 생성기 튜닝(사전 의존) → 다국어(언어별 사전·빈도표).</p>
+</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li><strong>1인 제작 가능성</strong>: 높음. 글자 타일·배경·이펙트 정도.</li>
+<li><strong>절차적·데이터 주도로 줄일 수 있는 부분</strong>: 글자 생성은 사전에서 계산한 글자 빈도로 자동화. 퍼즐 모드 판은 생성기 + 솔버(단어 연쇄 탐색)로 만든다.</li>
+<li><strong>외주가 필요한 부분</strong>: 언어별 사전 검수(비속어·희귀어 정리), 음악.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li><strong>가격</strong>: Steam $4.99 / 모바일 ₩3,300 해금. 근거 — Writer's Block $9.99, Bloxi $4.99, Tower Words $2.99, Word Scores $2.99, Down Word 무료. 모바일 낙하 단어 게임은 무료+광고가 대부분.</li>
+<li><strong>Steam 1장당 순수입(가정)</strong>: $4.99 ÷ 1.1 × 0.7 × 0.75 × ₩1,400 ≈ <strong>₩3,334</strong> → 1차 목표 ≈ <strong>1,800장</strong>, 확장 목표 ≈ <strong>10,800장</strong></li>
+<li><strong>모바일 1건당 순수입(가정)</strong>: ₩3,300 ÷ 1.1 × 0.85 ≈ <strong>₩2,550</strong> → 1차 목표 ≈ 2,353건, 확장 ≈ 14,118건</li>
+<li><strong>판매량 가정(모두 가정)</strong>: 모바일 무료 체험 → 유료 해금 전환율 2~5% 가정 → 1차 목표 전부를 모바일로 채우려면 설치 약 47,000~118,000건. 무료 광고 경쟁작 사이에서 이 설치 수는 광고 없이 어렵다고 판단(가정).</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Writer's Block</td>
+<td>Steam</td>
+<td>37개 중 94% ($9.99)</td>
+<td><strong>낙하 블록 + 단어 + 콤보</strong></td>
+<td>블록을 하나씩 '쓰는' 방식. 가장 가까운 PC 경쟁작</td>
+</tr>
+<tr>
+<td>Bloxi: The Word Game</td>
+<td>Steam</td>
+<td>10개 중 70% ($4.99)</td>
+<td>낙하 모양 블록의 글자로 단어, 연쇄 파워업</td>
+<td>모양 블록, 파워업 중심</td>
+</tr>
+<tr>
+<td>Tower Words</td>
+<td>Steam</td>
+<td>22개 중 77%</td>
+<td>낙하 글자 + 단어 찾기 + 카테고리</td>
+<td>카테고리 퀴즈 결합</td>
+</tr>
+<tr>
+<td>Down Word</td>
+<td>Steam</td>
+<td>14개 중 100%(무료)</td>
+<td>낙하 타일로 4글자 단어, 동시 다단어 배수</td>
+<td>무료</td>
+</tr>
+<tr>
+<td>Word Scores</td>
+<td>Steam</td>
+<td>리뷰 없음</td>
+<td>낙하 글자 블록, 연쇄·교차 콤보</td>
+<td>소형</td>
+</tr>
+<tr>
+<td>Fall Words</td>
+<td>Steam</td>
+<td>리뷰 없음</td>
+<td>글자 낙하</td>
+<td>물리 기반 타이핑 퍼즐</td>
+</tr>
+<tr>
+<td>FURKUP</td>
+<td>Steam</td>
+<td>리뷰 없음</td>
+<td>낙하 블록 글자 철자 → 연쇄</td>
+<td>특정 비속어 한 단어만 쓰는 패러디</td>
+</tr>
+<tr>
+<td>Falling Letters: Word Game</td>
+<td>Google Play</td>
+<td>1K+ 다운로드, 별점 3.2</td>
+<td>낙하 글자로 단어</td>
+<td>무료</td>
+</tr>
+<tr>
+<td>WordsDown: Falling Word Puzzle</td>
+<td>Google Play</td>
+<td>100+ 다운로드, 별점 4.6</td>
+<td>&quot;Spell. Clear. Survive.&quot; 낙하 단어 생존</td>
+<td>무료</td>
+</tr>
+<tr>
+<td>Letter Rain / Letters Fall, Words Form</td>
+<td>Google Play</td>
+<td>500+ / 1+ 다운로드</td>
+<td>낙하 글자 단어</td>
+<td>무료</td>
+</tr>
+<tr>
+<td>WordBrain</td>
+<td>Google Play</td>
+<td>10M+ 다운로드, 별점 4.4</td>
+<td>단어 찾으면 글자가 떨어지는 격자(낙하 연쇄 원리)</td>
+<td>낙하 압박 없음, 정답형. 장르 대형작</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li><strong>Steam</strong>
+<ul>
+<li><code>falling letters word</code>: 곰을 뒤집으면?, 단어 찾기 왕국, Fall Words, FURKUP, WORJONG, LetterZ(16개 93%), Wordle 2·3(이름만 유사).</li>
+<li><code>word tetris</code>: 관련작 거의 없음(검색 정확도 낮음).</li>
+<li><code>word blocks falling</code>: FURKUP, CRUSHMINO 등.</li>
+<li><code>wordtris</code>: 결과 없음. <code>letter blocks gravity</code>: Words Come True, Spell Death 등.</li>
+</ul>
+</li>
+<li><strong>Google Play</strong>
+<ul>
+<li><code>낙하 단어 퍼즐</code>: 낱말퀴즈·단어 찾기·가로세로 퍼즐류(낙하형 아님), WordBrain.</li>
+<li><code>falling letters word game</code>: Falling Letters, Letter Rain, Falling Word Games, Match Words: Falling Letters, Falling Word, Falling Words, WordsDown, Word Rain, Letters Fall Words Form 등 10개 — 포화.</li>
+</ul>
+</li>
+<li><strong>웹 검색(1회)</strong>: Bloxi, Writer's Block, Word Scores, Tower Words(Steam), Down Words(itch.io), 'Boggle Meets Tetris'(itch.io 실험작). 과거 'Wordtris' 같은 고전도 있는 오래된 조합.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>'낙하 + 단어'는 고전부터 반복된 조합이며, 지금도 Steam 소형작 5개 이상·Google Play 10개 이상이 같은 구조다 — 포화.</li>
+<li>Steam 소형작들의 리뷰는 10~37개 수준으로 흥행작이 없다. 수요가 작거나, 차별화가 안 되면 묻히는 장르.</li>
+<li>모바일 단어 게임 대형작(WordBrain 10M+)은 낙하 압박 없는 정답형 — 단어 게임 플레이어는 시간 압박을 선호하지 않을 수 있다(가정).</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ul>
+<li>자동 연쇄(낙하로 우연히 생긴 단어 자동 소멸)와 숙련자의 '연쇄 노리기' 계획성.</li>
+<li>다국어 사전 지원.</li>
+<li>그러나 Writer's Block·Bloxi·Word Scores가 이미 연쇄·콤보를 다루고 있어, 위 두 가지는 결정적 차별화가 아니다. 결정적 차별화가 나오지 않으면 진행하지 않는다.</li>
+</ul>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임 규칙의 저작물성</td>
+<td>대법원 2017다212095</td>
+<td>하</td>
+<td>낙하·단어 찾기 모두 장르 일반 원리. 특정 작품의 조합 배열을 옮기지 않는다</td>
+</tr>
+<tr>
+<td>테트리스 트레이드드레스</td>
+<td>블록 외형·플레이필드 표현 관련 권리 주장 사례로 알려짐 (세부 확인 필요)</td>
+<td>중</td>
+<td>모양 블록(테트로미노) 미사용, 1칸 글자 타일만. '테트리스' 단어 미사용</td>
+</tr>
+<tr>
+<td>보글 상표</td>
+<td>'Boggle'은 상표</td>
+<td>하</td>
+<td>명칭·주사위 구성 미사용</td>
+</tr>
+<tr>
+<td>사전 데이터 라이선스</td>
+<td>공개 단어 목록마다 라이선스가 다름(일부 사전 목록은 상업 이용 제한)</td>
+<td>중</td>
+<td>상업 이용 가능한 단어 목록만 사용, 출처·라이선스 기록</td>
+</tr>
+<tr>
+<td>비속어·혐오 표현</td>
+<td>스토어 콘텐츠 정책</td>
+<td>하</td>
+<td>비속어 필터, 신고 시 패치</td>
+</tr>
+<tr>
+<td>게임물 등급분류</td>
+<td>자체등급분류 (세부 확인 필요)</td>
+<td>하</td>
+<td>설문 작성</td>
+</tr>
+<tr>
+<td>개인정보</td>
+<td>온라인 순위표(나중)</td>
+<td>하</td>
+<td>도입 시 처리방침</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>이 기획은 낙하 블록 장르와 보글류 단어 찾기의 <strong>원리만</strong> 가져오며, 이름·블록 형태·아트·음악·고유 규칙은 가져오지 않는다. 제목은 가칭이다.</li>
+</ul>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li><strong>재미 가설의 강도</strong>: 중. 검증된 재미지만 새롭지 않다.</li>
+<li><strong>유사작 밀도</strong>: 포화 — 같은 조합이 Steam·Google Play에 다수.</li>
+<li><strong>제작량</strong>: 적음.</li>
+<li><strong>유통</strong>: 차별점이 없으면 스토어 검색에서 같은 이름의 무료 게임들에 묻힌다.</li>
+<li><strong>1인 적합성</strong>: 높음.</li>
+<li><strong>종합: C</strong> — 만들기는 쉽지만 같은 조합의 게임이 이미 많고 흥행작이 없어 시장 신호도 약하다. '연쇄'를 넘어서는 결정적 규칙(예: 단어 의미가 효과를 갖는 구조)이 생기기 전에는 우선순위를 낮춘다.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li><strong>엔진</strong>: Godot 4(2D, 모바일·PC 동시 내보내기).</li>
+<li><strong>핵심 시스템</strong>: 격자 배열, 낙하 처리(열 단위 중력), 사전 = 트라이 또는 DAWG(메모리 절약), 연쇄 판정 = 낙하 후 변경된 칸 주변에서 길이 4 이상 경로 DFS(사전 접두사 가지치기).</li>
+<li><strong>데이터 주도 설계</strong>: 언어 팩 = 단어 목록 + 글자 빈도표 + 점수표 + 비속어 목록. 언어 추가 = 데이터 추가.</li>
+<li><strong>저장</strong>: 로컬(최고 점수, 찾은 단어), Steam 클라우드 / 모바일 로컬.</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>서버 없음. 예상 CS: &quot;이 단어가 왜 안 되나&quot;(사전 누락), &quot;이 단어가 왜 되나&quot;(비속어·희귀어). 언어가 늘수록 문의 증가. 대응: 사전 패치(비동기), 언어별 신고 양식. 모바일 결제 문의는 스토어 환불 정책으로 처리.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>프로토타입 테스트에서 Writer's Block 등 기존작과 나란히 했을 때 테스터 과반이 '차이를 모르겠다'고 답하면 중단.</li>
+<li>프로토타입 '한 판 더' 비율이 50% 미만이면 중단.</li>
+<li>모바일 무료 체험 → 유료 해금 전환율이 2% 미만이면 모바일 범위를 접는다.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/4025400/Writers_Block/" target="_blank" rel="noopener noreferrer">Writer's Block — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1782050" target="_blank" rel="noopener noreferrer">Bloxi: The Word Game — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1874680/Tower_Words/" target="_blank" rel="noopener noreferrer">Tower Words — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2880780" target="_blank" rel="noopener noreferrer">Down Word — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3340020/Word_Scores/" target="_blank" rel="noopener noreferrer">Word Scores — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2905960/Fall_Words/" target="_blank" rel="noopener noreferrer">Fall Words — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4992020/FURKUP/" target="_blank" rel="noopener noreferrer">FURKUP — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/5365100/" target="_blank" rel="noopener noreferrer">LetterZ: The paths of letters — Steam</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.pi.fall.word" target="_blank" rel="noopener noreferrer">Falling Letters: Word Game — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.wordsdown.game" target="_blank" rel="noopener noreferrer">WordsDown — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.elitsolutions.letterrain" target="_blank" rel="noopener noreferrer">Letter Rain — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.kumakart.lettersfall" target="_blank" rel="noopener noreferrer">Letters Fall, Words Form — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=se.maginteractive.wordbrain" target="_blank" rel="noopener noreferrer">WordBrain — Google Play</a></li>
+<li><a href="https://dogtreestudios.itch.io/down-words" target="_blank" rel="noopener noreferrer">Down Words — itch.io</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G08_빛_정원.html">← G08. 빛 정원 (가칭: 거울 잎 온실)</a><a class="next" href="G10_귀납_규칙_퍼즐.html">G10. 귀납 규칙 퍼즐 (가칭: 숨은 법칙 실험실) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

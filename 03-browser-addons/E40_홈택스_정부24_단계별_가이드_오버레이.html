@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>E40. 홈택스·정부24 단계별 가이드 오버레이 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">브라우저 애드온 50선</a> <span>/</span> <strong>E40</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-기능">3. 기능</a></li><li><a href="#4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</a></li><li><a href="#5-유사-서비스-분석">5. 유사 서비스 분석</a></li><li><a href="#6-차별화-포인트">6. 차별화 포인트</a></li><li><a href="#7-법률-리스크">7. 법률 리스크</a></li><li><a href="#8-사업화-가능성-평가">8. 사업화 가능성 평가</a></li><li><a href="#9-기술-구성">9. 기술 구성</a></li><li><a href="#10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</a></li><li><a href="#11-중단-kill-기준">11. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="e40-홈택스-정부24-단계별-가이드-오버레이">E40. 홈택스·정부24 단계별 가이드 오버레이</h1>
+<blockquote>
+<p>홈택스의 연말정산 간소화·종합소득세 신고, 정부24 민원 신청 화면 위에 &quot;지금 이 화면에서 할 일&quot;과 &quot;다음에 누를 곳&quot;을 말풍선으로 띄워 주는 확장. 세무 판단·금액 계산은 하지 않는다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>부동산·금융·생활</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>처음 혼자 종합소득세를 신고하는 프리랜서·N잡러, 연말정산이 낯선 사회초년생, 정부24 민원이 어려운 사람</td>
+</tr>
+<tr>
+<td>지원 브라우저</td>
+<td>Chrome·Edge·Whale</td>
+</tr>
+<tr>
+<td>대상 사이트</td>
+<td>hometax.go.kr, gov.kr(정부24)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 연말정산 간소화 자료 조회·내려받기 가이드 / 유료: 시즌 패스 1회 4,900원(종소세 신고 흐름 전체, 체크리스트, 내 진행 상황 저장)</td>
+</tr>
+<tr>
+<td>경쟁 강도</td>
+<td>경쟁</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>중</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>C</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 중 · 서버 없음~경량</td>
+</tr>
+<tr>
+<td>락인</td>
+<td>약</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>E39(공공·금융 웹 접근성), E15(주문내역 내보내기·연말정산용 정리), E46(전문용어 풀이)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<ul>
+<li>홈택스는 메뉴가 깊고 화면 전환·팝업이 많다. 국세청은 크롬 환경설정(팝업 차단 예외 등)을 따로 안내해야 할 정도다.</li>
+<li>블로그·삼쩜삼 도움말 등에 '홈택스 연말정산하는 법' 같은 단계 안내 글이 많다 → 화면을 보며 따라 할 안내 수요가 크다. 그러나 글은 화면 밖에 있다.</li>
+<li>홈택스 위에서 단계를 안내하는 크롬 확장은 검색에서 확인되지 않았다.</li>
+<li>대신 국세청이 직접 AI 상담을 확대 중이다: 생성형 AI 챗봇·홈택스 AI 검색 도입(부가세·연말정산 → 종소세·장려금 확대), 126 AI 상담사. 국세청 원클릭 환급은 무료다.</li>
+</ul>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>페르소나 A — 29세 프리랜서 디자이너 '지아': 3.3% 원천징수 소득만 있는데 종소세 신고 화면에서 '단순경비율' 선택 단계부터 막힌다.</li>
+<li>페르소나 B — 24세 신입 '도현': 회사가 연말정산 간소화 PDF를 내라는데 어디서 받는지 모른다.</li>
+</ul>
+<h2 id="3-기능">3. 기능</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>화면 인식: 현재 홈택스·정부24 화면(URL·화면 제목)을 인식해 해당 단계 말풍선 표시.</li>
+<li>단계 가이드: 연말정산 간소화 자료 조회·PDF 내려받기, 정부24 주요 민원(등본·전입신고 등) 신청 흐름.</li>
+<li>용어 풀이: 화면의 세무·행정 용어 클릭 → 쉬운 설명 + 국세청·법령 공식 안내 링크.</li>
+<li>안전 원칙: 소득·주민번호·금액 등 화면 값을 읽지 않고 저장·전송하지 않는다. 버튼을 대신 누르지 않는다.</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>종소세 신고 흐름 가이드(유료): 사업소득 단순·기준경비율 화면, 모두채움 확인 화면 등의 '어디를 보고 무엇을 확인하는지' 체크리스트.</li>
+<li>진행 상황 저장: 어느 단계까지 했는지 로컬에 기록.</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>부가가치세 간이과세자 신고 흐름.</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>홈택스 접속 → 확장 패널에서 '연말정산 간소화 PDF 받기' 선택</li>
+<li>화면마다 &quot;다음은 여기&quot; 강조 → 사용자가 직접 클릭</li>
+<li>모르는 용어 클릭 → 설명</li>
+</ol>
+<h2 id="4-수익-모델-수익-목표">4. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>과금 방식: 시즌 패스 1회 4,900원(종소세 가이드). 세금 신고는 1년 단위 행사라 구독보다 1회 결제가 맞다. 세무사·환급 서비스 제휴는 세무사법·제휴 정책 문제로 보류.</li>
+<li>비용 구조: 가이드 데이터는 정적 JSON, 라이선스 확인 서버리스 월 1만 원 내외(추정).</li>
+<li>손익분기: 월 환산 고정비 1만 원 → 패스 3건.</li>
+<li>1차 목표 월 50만 원(연 600만 원 환산): 4,900원 × <strong>연 1,225건</strong>. 수요가 신고 시즌에 몰려 월 단위로 고르게 나오지 않는다. 가정: 누적 설치 4.1만 명, 결제 3%.</li>
+<li>확장 목표 월 300만 원(연 3,600만 원 환산): 4,900원 × <strong>연 7,347건</strong>. 가정: 누적 설치 24.5만 명, 결제 3% — 무료 국세청 AI 상담과 경쟁하며 이 규모를 확보하기는 어렵다.</li>
+</ul>
+<h2 id="5-유사-서비스-분석">5. 유사 서비스 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>형태</th>
+<th>가격</th>
+<th>강점</th>
+<th>약점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>국세청 생성형 AI 챗봇·홈택스 AI 검색</td>
+<td>홈택스 내장</td>
+<td>무료</td>
+<td>공식, 연말정산·부가세 → 종소세·장려금으로 확대, 모바일 지원</td>
+<td>질문형(채팅), 화면 위 단계 강조는 아님(확인 필요)</td>
+</tr>
+<tr>
+<td>국세청 126 AI 상담사</td>
+<td>전화</td>
+<td>무료</td>
+<td>24시간</td>
+<td>화면과 연결 안 됨</td>
+</tr>
+<tr>
+<td>국세청 원클릭 환급</td>
+<td>홈택스</td>
+<td>무료</td>
+<td>알림톡 안내, 수수료 없음</td>
+<td>환급 대상자 한정</td>
+</tr>
+<tr>
+<td>삼쩜삼</td>
+<td>앱·웹</td>
+<td>환급액 10~20% 수수료(보도 기준)</td>
+<td>신고 대행형, 환급 조회</td>
+<td>수수료, 예상 환급액이 실제와 다를 수 있다는 지적</td>
+</tr>
+<tr>
+<td>블로그·삼쩜삼 도움말 단계 글</td>
+<td>웹</td>
+<td>무료</td>
+<td>상세 스크린샷</td>
+<td>화면 밖, 홈택스 개편 시 구식</td>
+</tr>
+<tr>
+<td>홈택스 크롬 환경설정 안내</td>
+<td>국세청 페이지</td>
+<td>무료</td>
+<td>팝업·쿠키 설정</td>
+<td>사용 흐름 안내 아님</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>국세청이 AI 상담 이용자가 2025년 4만3천 명에서 2026년 5만1천 명대로 늘었다고 밝혔고, 다음 단계로 AI 전자신고·AI 세무컨설턴트를 계획 → 공식 서비스가 이 영역을 빠르게 채우는 중.</li>
+<li>민간 환급 서비스(삼쩜삼)의 수수료 모델과 국세청 무료 서비스가 대비되며 &quot;무료 공식 도구&quot; 선호가 커짐.</li>
+</ul>
+<h3 id="크롬-웹스토어-직접-검색-보완-2026-12-01">크롬 웹스토어 직접 검색 보완 (2026-12-01)</h3>
+<p>검색어: 홈택스 / 정부24. 사용자 수는 스토어 표시값이고, &quot;미조회&quot;는 상세 페이지를 열지 않은 항목, &quot;표시 없음&quot;은 스토어에 수치가 없는 항목이다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>확장·서비스</th>
+<th>사용자 수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ldry-scrtry(정부24 다음 누를 곳 안내)</td>
+<td>표시 없음</td>
+</tr>
+<tr>
+<td>Doumi(공공서비스 AI 도우미)</td>
+<td>표시 없음</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>판정 영향</strong>: 같은 개념의 확장이 있다. C 유지.</li>
+</ul>
+<h2 id="6-차별화-포인트">6. 차별화 포인트</h2>
+<ol>
+<li>화면 위 시각 안내: 챗봇은 말로 설명하고, 우리는 지금 화면의 위치를 가리킨다.</li>
+<li>개인정보 무접근 설계: 화면 값을 읽지 않는다는 점을 코드 공개로 증명.</li>
+<li>1회 패스: 연 1회 행사에 맞춘 과금.</li>
+</ol>
+<ul>
+<li>솔직한 평가: 홈택스 화면 개편 때마다 가이드가 깨지고, 그 순간이 사용자가 몰리는 신고 시즌이다. 국세청 AI가 화면 안내까지 확장하면 존재 이유가 사라진다.</li>
+</ul>
+<h2 id="7-법률-리스크">7. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거(법령·판례·약관·스토어 정책)</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>세무 상담·대리로 오인</td>
+<td>세무사법(세무대리·상담의 범위) — 이번 조사에서 관련 판례·해석 확인 못함(확인 필요)</td>
+<td>중</td>
+<td>화면 조작 안내·공식 안내 링크만, 개인별 세액·공제 판단·금액 계산 금지</td>
+</tr>
+<tr>
+<td>세무 개인정보</td>
+<td>개인정보보호법(소득·주민번호는 민감도 높음), 크롬 웹스토어 Limited Use</td>
+<td>중</td>
+<td>화면 값 비접근·비전송, host permission은 두 도메인만, 처리방침</td>
+</tr>
+<tr>
+<td>공공기관 사칭·신뢰</td>
+<td>국세청·정부24 로고·명칭 사용 시 오인</td>
+<td>중</td>
+<td>비공식 도구임을 명시, 공식 로고 미사용</td>
+</tr>
+<tr>
+<td>보안 프로그램 충돌</td>
+<td>홈택스·정부24 보안 모듈(확인 필요)</td>
+<td>중</td>
+<td>DOM 오버레이만, 입력·전송 가로채기 없음</td>
+</tr>
+<tr>
+<td>잘못된 안내로 인한 손해</td>
+<td>신고 오류·가산세 주장</td>
+<td>중</td>
+<td>공식 안내 우선 링크, 면책 고지, 버튼 대리 클릭 금지</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-사업화-가능성-평가">8. 사업화 가능성 평가</h2>
+<ul>
+<li>수요: 크다(매년 반복).</li>
+<li>지불 의사: 무료 공식 도구(AI 챗봇·원클릭)가 늘어 낮아지는 중.</li>
+<li>유통 채널: 신고 시즌 검색 유입은 크지만 짧고 집중적.</li>
+<li>경쟁: 경쟁(국세청 무료 AI + 환급 대행 서비스 + 무료 블로그 안내).</li>
+<li>플랫폼 의존: 홈택스·정부24 화면 구조에 전적으로 의존.</li>
+<li><strong>종합: C</strong> — 공식 서비스가 같은 문제를 무료로 빠르게 해결 중이고, 신고 시즌 집중 + 화면 개편 리스크가 1인 비동기 운영과 맞지 않는다.</li>
+</ul>
+<h2 id="9-기술-구성">9. 기술 구성</h2>
+<ul>
+<li>Manifest V3, content script(URL·화면 제목 매칭 → 말풍선 오버레이), 가이드 정의는 원격 JSON(사이트 개편 시 확장 재배포 없이 수정).</li>
+<li>홈택스 iframe·팝업 구조 대응(확인 필요).</li>
+<li>서버: 라이선스 확인 서버리스만.</li>
+<li>결제: 토스페이먼츠 또는 Paddle·Lemon Squeezy(1회 결제).</li>
+</ul>
+<h2 id="10-운영-부담-cs-비동기-대응-락인">10. 운영 부담 (CS · 비동기 대응 · 락인)</h2>
+<ul>
+<li>장애 영향: 가이드가 엉뚱한 위치를 가리키면 신고 실수로 이어질 수 있다.</li>
+<li>비동기 대응: 원격 JSON으로 해당 단계 가이드만 끄거나 고칠 수 있다. 다만 고장이 신고 시즌에 몰려 '비동기'의 여유가 작다.</li>
+<li>CS: 중. 세무 질문(가이드 범위 밖)이 많이 들어올 것.</li>
+<li>락인: 약함.</li>
+</ul>
+<h2 id="11-중단-kill-기준">11. 중단(Kill) 기준</h2>
+<ul>
+<li>테스트 사용자 기준 가이드 사용 시 연말정산 간소화 PDF 내려받기 성공률이 개선되지 않으면 중단.</li>
+<li>국세청 홈택스가 화면 위 단계 안내(투어형 가이드)를 공식 제공하면 중단.</li>
+<li>누적 설치 3,000명 기준 패스 결제율 1% 미만이면 중단.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.hometax.go.kr/html/info/ch_popup.html" target="_blank" rel="noopener noreferrer">홈택스 크롬 브라우저 환경설정 안내</a></li>
+<li><a href="https://help.3o3.co.kr/hc/ko/articles/43101864663321" target="_blank" rel="noopener noreferrer">삼쩜삼 도움말: 홈택스 연말정산하는 법</a></li>
+<li><a href="https://help.3o3.co.kr/hc/ko/articles/43104019399833" target="_blank" rel="noopener noreferrer">삼쩜삼 도움말: 연말정산 간소화자료 다운로드</a></li>
+<li><a href="https://jab-guyver.co.kr/360?category=817583" target="_blank" rel="noopener noreferrer">홈택스 연말정산 간소화 이용법 블로그</a></li>
+<li><a href="https://www.heraldk.com/article/2026042220455753231" target="_blank" rel="noopener noreferrer">국세청 생성형 AI 챗봇 종소세·장려금 확대 보도</a></li>
+<li><a href="https://etoday.co.kr/news/view/2578373" target="_blank" rel="noopener noreferrer">홈택스 AI 상담원 도입 보도</a></li>
+<li><a href="https://www.mt.co.kr/economy/2026/04/23/2026042310463812028" target="_blank" rel="noopener noreferrer">국세청 AI 대전환 보도(머니투데이)</a></li>
+<li><a href="https://www.tfmedia.co.kr/news/article.html?no=205770" target="_blank" rel="noopener noreferrer">국세청 업무보고: AI 챗봇·전화상담·신고서 자동작성 계획</a></li>
+<li><a href="https://biz.sbs.co.kr/amp/article/20000225720" target="_blank" rel="noopener noreferrer">삼쩜삼 수수료 vs 국세청 원클릭 무료 보도</a></li>
+<li><a href="https://economist.co.kr/article/view/ecn202502190011" target="_blank" rel="noopener noreferrer">세무 플랫폼 환급 수수료 10~20% 보도</a></li>
+<li><a href="https://apps.apple.com/kr/app/%EC%82%BC%EC%A9%9C%EC%82%BC-1500%EB%A7%8C%EC%9D%98-%EC%84%B8%EA%B8%88%EC%8B%A0%EA%B3%A0-%ED%99%98%EA%B8%89/id1584600717" target="_blank" rel="noopener noreferrer">삼쩜삼 앱(앱스토어)</a></li>
+<li><a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use?hl=ko" target="_blank" rel="noopener noreferrer">크롬 웹스토어 Limited Use 정책</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="E39_공공_금융_웹_접근성_도우미.html">← E39. 공공·금융 웹 접근성 도우미</a><a class="next" href="E41_구글_캘린더_음력_한국_기념일_확장.html">E41. 구글 캘린더 음력·한국 기념일 확장 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

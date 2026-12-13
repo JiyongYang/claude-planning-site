@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>176. 한옥 마을 숨은그림 찾기 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">2차 기획 100선 (101~200)</a> <span>/</span> <strong>176</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="176-한옥-마을-숨은그림-찾기">176. 한옥 마을 숨은그림 찾기</h1>
+<blockquote>
+<p>한옥 마을·시장·고궁을 그린 정교한 일러스트 속에서 숨은 사물과 인물을 찾는 힐링 숨은그림 찾기 게임. 스테이지마다 작은 이야기와 도감을 수집한다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>게임 (인앱결제, Android/iOS)</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>힐링·숨은그림 찾기를 즐기는 25~55세 캐주얼 유저</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android/iOS (Unity)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●○○ <strong>3/5</strong> (개발 3 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료 + 보상형 광고(힌트) / 광고 제거 3,300원 / 일러스트 팩 2,200원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 기획 (2026-11-24) — C · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>177(서예 힐링), 194(별자리), 195(도자기)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>숨은그림 찾기는 중장년 층 캐주얼 수요가 크고, 한국 전통 소재의 고품질 일러스트 게임은 드물다. 일러스트 제작량이 핵심 비용이다.</p>
+<p><strong>왜 지금인가</strong>: 힐링·정리 게임 수요가 크고 숨은그림 찾기는 연령층이 넓다. 한옥 소재는 해외 한국 문화 관심층에도 어필한다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 힐링 캐주얼 유저, 한국 문화 관심층</li>
+<li>페르소나 A — 47세 주부 '영숙': 틈틈이 힐링 퍼즐을 하는 중장년 유저</li>
+<li>페르소나 B — 30세 해외 거주 유저 '리나': 한국 문화에 관심</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>일러스트 30장(계절·장소별)과 숨은 사물 목록</li>
+<li>힌트(보상형 광고), 확대·이동</li>
+<li>도감과 짧은 이야기 텍스트</li>
+<li>일일 챌린지</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>시즌 일러스트 팩</li>
+<li>다국어</li>
+<li>친구 협동 모드</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>장면 선택</li>
+<li>숨은 사물 찾기</li>
+<li>힌트 사용</li>
+<li>도감 수집</li>
+<li>다음 장면</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료 + 보상형 광고</li>
+<li>광고 제거 3,300원</li>
+<li>일러스트 팩 2,200원</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>숨은그림 찾기 모바일 게임 다수</td>
+<td>범용·서양 소재 다수(앱스토어 확인 필요)</td>
+</tr>
+<tr>
+<td>직접 대체재</td>
+<td>한옥·전통 시장 소재의 정교한 일러스트 숨은그림은 확인하지 못함</td>
+</tr>
+<tr>
+<td>일러스트 감상 앱</td>
+<td>게임성이 약함</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>숨은그림 찾기 모바일 게임은 다수 존재해 경쟁이 있음(앱스토어 확인 필요)</li>
+<li>일러스트 품질과 제작 속도가 성패(지식 기반)</li>
+<li>시장 규모와 한국 소재 수요는 확인하지 못함 — 등급 C</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>한국 전통 소재와 서사 도감</li>
+<li>고해상도 일러스트 확대 경험</li>
+<li>일러스트 외주 협업으로 품질 확보</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>Unity 2D(C#), Addressables로 일러스트 팩 배포</li>
+<li>일러스트: 외주/협업</li>
+<li>결제: Unity IAP</li>
+<li>분석: Firebase</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>일러스트 1장 프로토 테스트</td>
+<td>완주 7/10</td>
+</tr>
+<tr>
+<td>프로토</td>
+<td>3~10주</td>
+<td>일러스트 10장</td>
+<td>D1 35%</td>
+</tr>
+<tr>
+<td>출시</td>
+<td>11~20주</td>
+<td>30장·IAP</td>
+<td>D7 12%</td>
+</tr>
+<tr>
+<td>운영</td>
+<td>21주~</td>
+<td>시즌 팩</td>
+<td>ARPDAU 0.04달러</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>일러스트 제작량·외주 비용</td>
+<td>장수 제한, 팩 단위 출시</td>
+</tr>
+<tr>
+<td>경쟁 게임 다수</td>
+<td>소재·품질 차별</td>
+</tr>
+<tr>
+<td>고증 오류</td>
+<td>자문 검토</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>일러스트 1장 테스트 완주율이 50% 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li>검색으로 확인된 출처 없음 — 지식 기반으로 작성했으며 착수 전 재확인 필요</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="175_민원_창구_서류_심사_퍼즐__구청_민원실_.html">← 175. 민원 창구 서류 심사 퍼즐 (구청 민원실)</a><a class="next" href="177_서예_붓글씨_힐링__획순_따라쓰기_.html">177. 서예 붓글씨 힐링 (획순 따라쓰기) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

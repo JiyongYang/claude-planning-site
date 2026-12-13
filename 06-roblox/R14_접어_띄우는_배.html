@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>R14. 접어 띄우는 배 (가칭) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">로블록스 게임 50선</a> <span>/</span> <strong>R14</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-기준-성공작-분석">1. 기준 성공작 분석</a></li><li><a href="#2-변형-공식">2. 변형 공식</a></li><li><a href="#3-핵심-루프-세션-서버-안-상호작용-재방문-장치">3. 핵심 루프 (세션, 서버 안 상호작용, 재방문 장치)</a></li><li><a href="#4-플레이-예시">4. 플레이 예시</a></li><li><a href="#5-기능-범위-필수-추가-나중">5. 기능 범위 (필수/추가/나중)</a></li><li><a href="#6-제작-볼륨-luau-에셋-creator-store-무료-모델은-악성-스크립트-라이선스-확인">6. 제작 볼륨 (Luau, 에셋 — Creator Store 무료 모델은 악성 스크립트·라이선스 확인)</a></li><li><a href="#7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</a></li><li><a href="#8-유사-경험-클론-분석">8. 유사 경험·클론 분석</a></li><li><a href="#9-차별화-포인트">9. 차별화 포인트</a></li><li><a href="#10-유입-전략-추천-알고리즘-지표-썸네일-아이콘-테스트-로블록스-광고-유튜버">10. 유입 전략 (추천 알고리즘 지표, 썸네일·아이콘 테스트, 로블록스 광고, 유튜버)</a></li><li><a href="#11-정책-법적-리스크">11. 정책·법적 리스크</a></li><li><a href="#12-사업화-가능성-평가">12. 사업화 가능성 평가</a></li><li><a href="#13-기술-구성-datastore-서버-권한-치트-방지">13. 기술 구성 (DataStore, 서버 권한, 치트 방지)</a></li><li><a href="#14-운영-부담-라이브-업데이트-기대치와-1인-직장인의-현실">14. 운영 부담 (라이브 업데이트 기대치와 1인 직장인의 현실)</a></li><li><a href="#15-중단-kill-기준">15. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="r14-접어-띄우는-배-가칭">R14. 접어 띄우는 배 (가칭)</h1>
+<blockquote>
+<p>종이·접기 조각으로 배를 조립해 물길을 따라 보물 섬까지 항해하는 건조 항해.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>건축 샌드박스·어드벤처</td>
+</tr>
+<tr>
+<td>기준 성공작</td>
+<td>Build A Boat For Treasure(누적 방문 52.8억, 2026-12-13 13:07 현재 접속 13,408)</td>
+</tr>
+<tr>
+<td>변형 공식</td>
+<td>자원을 모아 배를 직접 조립 + 장애물 강 항해 + 보물 상자(기준작 루프) + 종이 접기 컨셉의 부품 제약</td>
+</tr>
+<tr>
+<td>서버 인원</td>
+<td>1~7명</td>
+</tr>
+<tr>
+<td>수익 모델</td>
+<td>게임패스 / 개발자 상품(부품 팩) / 프리미엄 페이아웃</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●●○ 4/5 (스크립트 4 · 에셋 3 · 콘텐츠 3)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>업데이트 기대 주기: 중~높음 · 익스플로잇: 물리 조작 · CS 하~중</td>
+</tr>
+<tr>
+<td>유사 경험 밀도</td>
+<td>틈새 (종이 컨셉 건조 항해는 검색에서 확인 안 됨)</td>
+</tr>
+<tr>
+<td>정책·법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>R43, R44</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-기준-성공작-분석">1. 기준 성공작 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>경험</th>
+<th>누적 방문</th>
+<th>현재 접속(조회 시각)</th>
+<th>생성일</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build A Boat For Treasure</td>
+<td>5,279,230,921 (약 52.8억)</td>
+<td>13,408 (2026-12-13 13:07)</td>
+<td>2016-11-02</td>
+<td>roblox.py detail 210851291</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="왜-성공했나">왜 성공했나</h3>
+<ul>
+<li>핵심 루프: 부품을 쌓아 배를 만들고 장애물 강을 항해해 보물 상자로 도달. 건조 → 시험 → 개선 반복이 창작 욕구를 자극(분석, 추정).</li>
+<li>수치: 누적 52.8억, 즐겨찾기 8,595,699, 최대 7명, 2026-12-05 갱신(조회값). 2016년부터 10년 가까이 현재 접속 13,408 유지.</li>
+<li>소셜: 한 배를 함께 만들 수 있음(최대 7명).</li>
+</ul>
+<h3 id="1인이-재현할-수-있는-것-없는-것">1인이 재현할 수 있는 것 / 없는 것</h3>
+<ul>
+<li>재현 가능: 부품 스냅·연결(Weld), 간단한 강 장애물.</li>
+<li>재현 불가·위험: 10년치 부품 라이브러리, 물리 안정성이 검증된 대규모 시스템, 운영 팀.</li>
+</ul>
+<h2 id="2-변형-공식">2. 변형 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>기준 성공작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>부품으로 배를 만들어 장애물 강을 항해</td>
+<td>Build A Boat For Treasure</td>
+<td>부품이 종이 접기 형태(접으면 부력·강도가 변함)이고 강이 종이 질감</td>
+<td>기준작의 부품 구성·스테이지·아트·보상 수치</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-핵심-루프-세션-서버-안-상호작용-재방문-장치">3. 핵심 루프 (세션, 서버 안 상호작용, 재방문 장치)</h2>
+<ul>
+<li>세션: 8~12분(게임 안 시간).</li>
+<li>상호작용: 같은 배를 함께 접고 함께 탑승.</li>
+<li>재방문: 해금한 종이 접기 도형, 항해 거리 기록.</li>
+</ul>
+<h2 id="4-플레이-예시">4. 플레이 예시</h2>
+<ol>
+<li>종이 4장을 모아 접기 도형을 선택. 2) 반으로 접어 부력이 높아지나 무게가 늘어난다. 3) 물길의 파도에 젖어 약해진 종이가 찢겨 일부가 떨어진다. 4) 남은 조각으로 항해를 이어 가 보물 섬에 도달.</li>
+</ol>
+<h2 id="5-기능-범위-필수-추가-나중">5. 기능 범위 (필수/추가/나중)</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>접기 도형 5~8종</li>
+<li>부력·젖음 약화 규칙</li>
+<li>항해 강 1개</li>
+<li>체크포인트와 보물</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>협동 건조</li>
+<li>도형 해금</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>강 확장</li>
+<li>이벤트 부품</li>
+</ul>
+<h2 id="6-제작-볼륨-luau-에셋-creator-store-무료-모델은-악성-스크립트-라이선스-확인">6. 제작 볼륨 (Luau, 에셋 — Creator Store 무료 모델은 악성 스크립트·라이선스 확인)</h2>
+<p>Luau 모듈 약 6~7개(부품, 용접, 물리). 에셋: 종이 질감 파트 자체 제작. 콘텐츠: 강 구간 5~8개.</p>
+<ul>
+<li>Creator Store 무료 모델·플러그인은 숨은 스크립트(백도어)와 라이선스를 모델별로 열어 확인하고, 가능하면 직접 만든 기본 파트와 자체 에셋만 쓴다.</li>
+</ul>
+<h2 id="7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>구조: 도형 팩 게임패스, 소액 상품. 랜덤 상자 없음.</li>
+<li>로블록스 공식 문서: 자기 경험에서 패스를 팔면 개발자가 지출 Robux의 70%를 받고 나머지 30%는 마켓플레이스 수수료(출처: 수익 구조 문서). 현금화는 DevEx로, 문서 기준 최소 보유 30,000 적립(earned) Robux와 만 13세 이상 등 요건이 있고 심사 후 승인되며 표준 환율은 적립 Robux당 0.0038 USD(문서·검색 요약 기준, 이전 적립분은 0.0035). 미국 18세 이상 인증 유저의 구매분에는 별도 0.0054 환율이 있음. 나머지 자격 요건은 DevEx 이용약관 원문에서 재확인(확인 필요).</li>
+<li>계산 가정(내 가정, 공식 수치 아님): 1 USD = 1,400원, 환율 0.0038 USD/Robux 적용, 세금·결제 수수료·환전 비용 제외, 한 달 30일, DAU 1인당 일 평균 결제 = 결제 전환율 2.5% x 평균 결제 200 Robux = 5.0 Robux.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>월 순수익 목표</th>
+<th>필요 적립 Robux/월</th>
+<th>필요 지출 Robux/월(70% 몫 역산)</th>
+<th>일 지출 Robux</th>
+<th>필요 DAU(가정 기준)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50만 원</td>
+<td>약 94,000</td>
+<td>약 134,000</td>
+<td>약 4,500</td>
+<td>약 900</td>
+</tr>
+<tr>
+<td>300만 원</td>
+<td>약 564,000</td>
+<td>약 806,000</td>
+<td>약 26,900</td>
+<td>약 5,400</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>전환율·평균 결제액은 확인된 수치가 아니라 가정이므로, 출시 후 실측으로 대체한다. 프리미엄 페이아웃은 플레이 시간에 비례한 보상이며 단가는 (확인 필요)라 위 표에서 제외했다.</li>
+</ul>
+<h2 id="8-유사-경험-클론-분석">8. 유사 경험·클론 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>경험</th>
+<th>누적 방문</th>
+<th>겹치는 점</th>
+<th>다른 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build A Plane</td>
+<td>7.96억</td>
+<td>건조 후 운행</td>
+<td>비행 중심</td>
+</tr>
+<tr>
+<td>Build A Ship</td>
+<td>1,466만</td>
+<td>배 건조</td>
+<td>이름 기준, 내용 확인 필요</td>
+</tr>
+<tr>
+<td>Sail Your Boat</td>
+<td>5,751만</td>
+<td>배 운행</td>
+<td>내용 확인 필요</td>
+</tr>
+<tr>
+<td>Fold The Paper</td>
+<td>(미조회)</td>
+<td>종이 접기 제목</td>
+<td>좋아요 45%, 내용 확인 필요</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="roblox-py-검색-기록">roblox.py 검색 기록</h3>
+<ul>
+<li><code>roblox.py search &quot;Build A Boat For Treasure&quot;</code> → Build A Boat For Treasure, Build A Ship, Build A Boat With Blocks, Build A Plane 등</li>
+<li><code>roblox.py search &quot;paper boat&quot;</code> → Fold The Paper, Be a Paper Airplane, Craft a Boat, Sail Your Boat 등 — 종이 배 건조 항해로 보이는 것은 확인 안 됨</li>
+<li>한계: 검색은 상위 결과 위주이며 내부 플레이를 직접 해보지 못해 &quot;겹치는 점&quot;은 이름·장르 기반 추정이다(확인 필요 표시).</li>
+<li>가장 가까운 클론: Fold The Paper(내용 확인 필요) 또는 Build A Ship(1,466만). 종이 컨셉과 건조 항해를 합친 경험은 확인 안 됨.</li>
+</ul>
+<h2 id="9-차별화-포인트">9. 차별화 포인트</h2>
+<ul>
+<li>종이 접기가 곧 부력·강도 규칙이라 컨셉이 메커니즘에 반영된다.</li>
+<li>건조 물리 안정화가 어려운 점이 한계.</li>
+<li>원작을 베끼지 않는다: 기준 성공작의 이름·캐릭터·아트·음악·맵·고유 수치는 가져오지 않는다. 가져오는 것은 장르 수준의 아이디어(대법원 2019.6.27. 2017다212095 취지상 보호되지 않는 아이디어)뿐이며 규칙의 배열·조합은 이 기획 고유의 것으로 새로 짠다.</li>
+</ul>
+<h2 id="10-유입-전략-추천-알고리즘-지표-썸네일-아이콘-테스트-로블록스-광고-유튜버">10. 유입 전략 (추천 알고리즘 지표, 썸네일·아이콘 테스트, 로블록스 광고, 유튜버)</h2>
+<ul>
+<li>건조 영상은 숏폼에 적합(추정).</li>
+<li>아이콘은 종이배 클로즈업.</li>
+<li>로블록스 광고(Robux로 집행)는 효율 수치를 확인하지 못해(확인 필요) 필수로 보지 않는다. 초기 지표(접속 후 첫 세션 길이, 재방문, 즐겨찾기 비율)가 낮으면 아이콘·썸네일·첫 1분 흐름부터 고친다.</li>
+</ul>
+<h2 id="11-정책-법적-리스크">11. 정책·법적 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>커뮤니티 기준·콘텐츠</td>
+<td>없음</td>
+<td>하</td>
+<td>유지</td>
+</tr>
+<tr>
+<td>에셋·코드 복제</td>
+<td>부품 구조를 베끼지 않음</td>
+<td>중</td>
+<td>자체 설계</td>
+</tr>
+<tr>
+<td>콘텐츠 성숙도 설문</td>
+<td>공식 문서: 성숙도 설문으로 라벨을 받으며, 라벨이 없으면 플레이할 수 없다는 개발자 공지, 부정확 답변 시 노출 제한·정지 가능(검색 확인)</td>
+<td>중</td>
+<td>실제 콘텐츠 기준으로 정직하게 답하고 변경 시 재응시</td>
+</tr>
+<tr>
+<td>유료 랜덤 아이템</td>
+<td>공식 문서: Robux로 직·간접 구매하는 랜덤 아이템은 모든 결과와 실제 확률 공개, 확률 변경 아이템 반영</td>
+<td>하</td>
+<td>랜덤 상자 미사용</td>
+</tr>
+<tr>
+<td>에셋·코드 복제</td>
+<td>타 경험의 맵·코드를 가져오면 DMCA·정책 위반 가능(공식 문서 미확인, 확인 필요)</td>
+<td>중</td>
+<td>모든 맵·스크립트 직접 제작, 무료 모델 출처 기록</td>
+</tr>
+<tr>
+<td>연령 확인·채팅 제한</td>
+<td>최신 규정 미확인(확인 필요)</td>
+<td>중</td>
+<td>자유 채팅 의존 기능 배제, 로블록스 기본 채팅 설정을 따름</td>
+</tr>
+<tr>
+<td>아동 대상 결제 유도 표현</td>
+<td>공식 문서 미확인(확인 필요)</td>
+<td>중</td>
+<td>&quot;지금 안 사면 손해&quot; 류 압박 문구·타이머 금지</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="공식-문서로-확인한-공통-정책-2026-12-13-보완">공식 문서로 확인한 공통 정책 (2026-12-13 보완)</h3>
+<p>아래는 로블록스 크리에이터 공식 문서(2026-12-11 갱신본)를 직접 열어 확인한 내용이다. 이 문서의 위쪽에 같은 항목이 <code>(확인 필요)</code>로 남아 있으면 이 표를 따른다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>공식 문서 내용</th>
+<th>이 기획에 주는 영향</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임 안 판매 수익</td>
+<td>게임패스·개발자 상품은 사용된 Robux의 <strong>70%를 개발자가 받고 30%는 로블록스 마켓 수수료</strong></td>
+<td>수익 계산의 70% 가정이 맞다</td>
+</tr>
+<tr>
+<td>DevEx 환율</td>
+<td>표준 <strong>0.0038달러/Earned Robux</strong>(30,000 Robux = 114달러). 미국에서 18세 이상으로 연령 확인된 사용자의 개발자 상품·패스·구독·비공개 서버 구매분은 0.0054달러</td>
+<td>한국 기준 수익 계산은 0.0038 사용</td>
+</tr>
+<tr>
+<td>DevEx 자격</td>
+<td>만 13세 이상, Earned Robux 30,000 이상, 인증된 이메일, DevEx 포털 계정, 미국 W-9 또는 비미국 W-8(세금 양식)</td>
+<td>30,000 Robux를 모으기 전에는 현금화 불가</td>
+</tr>
+<tr>
+<td><strong>16세 미만에게 공개하는 조건</strong></td>
+<td>계정 타입은 Roblox Kids(5~8세), Roblox Select(9~15세), Roblox(연령 확인된 16세 이상). 16세 미만에게 공개하려면 ① 정상 계정 ② 18세 이상은 <strong>정부 신분증 인증</strong> ③ <strong>2단계 인증</strong> ④ <strong>콘텐츠 등급 설문 완료</strong>(Kids는 Minimal·Mild, Select는 Moderate까지) ⑤ <strong>환불 가능한 1회 게시 수수료 또는 Roblox Plus·Premium 2개월 연속 구독</strong> ⑥ <strong>평가</strong>: 처음에는 연령 확인된 16세 이상에게만 공개 → 최근 60일 안에 <strong>몰입도 높은 실제 사용자 100명의 고유 플레이</strong> → 안전 검토 통과</td>
+<td><strong>가장 큰 영향.</strong> 이 기획의 기준 성공작은 대부분 아동·청소년이 주 이용층이다. 새 게임은 출시 직후 16세 이상에게만 보이므로, 첫 100명의 몰입 사용자를 16세 이상에서 확보하는 전략이 필요하다</td>
+</tr>
+<tr>
+<td>설문 일부만 답한 경우</td>
+<td>연령 제한 콘텐츠 질문에 '없음'만 답하고 게시하면 등급이 <strong>Content May Vary</strong>가 되고 <strong>연령 확인된 16세 이상에게만</strong> 공개. 설문 전체를 작성해야 Kids·Select와 일부 지역에 노출</td>
+<td>설문 전체 작성이 필수 작업</td>
+</tr>
+<tr>
+<td>콘텐츠 등급 정확성</td>
+<td>등급 정보가 부정확하면 게임과 계정이 조치 대상</td>
+<td>공포·전투 요소는 실제 수위대로 답한다</td>
+</tr>
+<tr>
+<td>유료 랜덤 아이템</td>
+<td>Robux 또는 Robux로 산 재화로 구매하는 랜덤 아이템은 <strong>모든 결과와 실제 확률(%)을 구매 전에 표시</strong>, 합계 100%. 확률 보정 상품(행운 부스트·천장 등)도 포함</td>
+<td>이 사이클은 유료 랜덤 상품을 넣지 않는 것을 기본으로 한다</td>
+</tr>
+<tr>
+<td>오디언스 확장 보상</td>
+<td>직접 링크·검색으로 들어와 10분 이상 플레이한 신규·복귀 사용자의 구매 중 첫 100달러분에 35% 수익 배분</td>
+<td>외부 유입(유튜브·커뮤니티 링크)이 추가 수익이 된다</td>
+</tr>
+</tbody>
+</table></div>
+<p>확인하지 못한 것: 게시 수수료 금액, 한국 거주자의 DevEx 세금 처리, DMCA 신고 절차의 세부.</p>
+<p>출처: <a href="https://create.roblox.com/docs/production/monetization/developer-exchange" target="_blank" rel="noopener noreferrer">Developer Exchange</a>, <a href="https://create.roblox.com/docs/production/monetization/18-plus-devex-rate" target="_blank" rel="noopener noreferrer">U.S. 18+ exchange rate</a>, <a href="https://create.roblox.com/docs/production/publishing/kids-and-select" target="_blank" rel="noopener noreferrer">Roblox Kids and Select</a>, <a href="https://create.roblox.com/docs/get-started/monetization" target="_blank" rel="noopener noreferrer">How do I make money?</a>, <a href="https://create.roblox.com/docs/production/publishing/publish-games-and-places" target="_blank" rel="noopener noreferrer">Publish games and places</a>, <a href="https://create.roblox.com/docs/production/promotion/content-maturity" target="_blank" rel="noopener noreferrer">Content maturity</a>, <a href="https://create.roblox.com/docs/production/monetization/paid-random-items" target="_blank" rel="noopener noreferrer">Paid random items</a></p>
+<h2 id="12-사업화-가능성-평가">12. 사업화 가능성 평가</h2>
+<p>건조 항해는 증명된 장르이며 종이 변형은 틈새이나 스크립트 부담이 4/5로 1인에게 큼. 조건부 B.</p>
+<h2 id="13-기술-구성-datastore-서버-권한-치트-방지">13. 기술 구성 (DataStore, 서버 권한, 치트 방지)</h2>
+<ul>
+<li>서버 네트워크 소유권 관리 필요.</li>
+<li>용접 부품 수 상한 설정.</li>
+<li>DataStore: 해금 저장.</li>
+</ul>
+<h2 id="14-운영-부담-라이브-업데이트-기대치와-1인-직장인의-현실">14. 운영 부담 (라이브 업데이트 기대치와 1인 직장인의 현실)</h2>
+<p>물리 버그 대응이 지속적일 수 있음. 직장인에게 부담이 중.</p>
+<h2 id="15-중단-kill-기준">15. 중단(Kill) 기준</h2>
+<ul>
+<li>부품 수·물리 안정화에 쓰는 노력이 지표 개선 없이 지속되면 중단</li>
+<li>출시 후 접속이 하위에 머무르면 중단</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li>Build A Boat For Treasure: https://www.roblox.com/games/537413528</li>
+<li>Build A Ship: https://www.roblox.com/games/9136838354</li>
+<li>Fold The Paper: https://www.roblox.com/games/73510616462829</li>
+<li>DevEx 공식 문서: https://create.roblox.com/docs/production/monetization/developer-exchange</li>
+<li>U.S. 18+ 환율 문서: https://create.roblox.com/docs/production/monetization/18-plus-devex-rate</li>
+<li>유료 랜덤 아이템 정책: https://create.roblox.com/docs/production/monetization/paid-random-items</li>
+<li>콘텐츠 성숙도 문서: https://create.roblox.com/docs/production/promotion/content-maturity</li>
+<li>경험 가이드라인: https://create.roblox.com/docs/production/promotion/experience-guidelines</li>
+<li>수익 구조(70% 개발자 몫): https://create.roblox.com/docs/production/earn-on-roblox</li>
+<li>로블록스 공개 API 직접 조회(roblox.py search/detail), 조회 시각 2026-12-13 13:07~13:09 (현재 접속은 이 시각 값)</li>
+<li>대법원 2019.6.27. 선고 2017다212095 판결(게임 규칙의 선택·배열·조합과 실질적 유사성 기준)</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="R13_방파_대피소.html">← R13. 방파 대피소 (가칭)</a><a class="next" href="R15_화물열차_정비반.html">R15. 화물열차 정비반 (가칭) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

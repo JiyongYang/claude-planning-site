@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>008. 생일카페 대관·특전 현황 관리 (카페·주최자용) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>008</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="008-생일카페-대관-특전-현황-관리-카페-주최자용">008. 생일카페 대관·특전 현황 관리 (카페·주최자용)</h1>
+<blockquote>
+<p>팬용 생카 지도는 이미 있으므로(최애생카), 대관 받는 카페와 주최자 쪽 도구 — 대관 일정·문의 접수·특전 실시간 소진 현황 — 로 방향을 바꾼다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>K-pop / B2B 소규모</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>생일카페 대관을 받는 카페 사장님, 생카 주최자</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>웹(PWA) + Android</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●○○ <strong>3/5</strong> (개발 3 · 운영 3)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>카페 대관 노출 월 9,900원 / 주최자 무료</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>피벗 검토 — C · 보조/후순위</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>78(나눔), 65(서포트), 5</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>생일카페는 1020 세대의 축제 문화가 됐지만, 카페 사장님은 대관 문의를 DM으로 받고 일정·보증금을 수기로 관리한다. 주최자는 특전(컵홀더·포카) 소진 현황을 매시간 X에 올려야 한다. 팬용 지도 앱(최애생카)은 있지만 운영자용 도구는 비어 있다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟 A: 홍대·성수 등 생카 대관이 잦은 카페 사장님</li>
+<li>핵심 타겟 B: 생카를 여는 팬 주최자(1인~소규모 팀)</li>
+<li>페르소나 — 카페 사장 '정우': 생일 시즌마다 DM 문의 수십 건, 날짜 중복 실수 경험</li>
+<li>시장 신호: 브랜드까지 생일카페를 여는 사례(캐릿) → 대관 시장 존재</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>카페 대관 페이지: 가능 날짜·요금·조건 공개, 문의 폼</li>
+<li>대관 일정 캘린더·보증금 체크</li>
+<li>주최자 특전 현황 페이지(남은 수량 실시간 업데이트, QR 공유)</li>
+<li>주최자 → 팬 공지 링크(오시는 길·운영 시간)</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>대관 후기·재대관 추천</li>
+<li>특전 소진 알림 구독</li>
+<li>78번(나눔)·65번(서포트)과 같은 '팬 운영진 도구' 계정 통합</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>카페가 대관 페이지 생성 → 인스타 프로필에 링크</li>
+<li>주최자가 날짜 선택·문의</li>
+<li>카페가 승인·보증금 확인</li>
+<li>행사 당일 주최자가 특전 수량 업데이트 → 팬은 링크로 확인</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>주최자: 무료</li>
+<li>카페: 월 9,900원(대관 페이지·캘린더·문의 관리)</li>
+<li>시즌 단발 이용권 4,900원(1개월)</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>최애생카 (iOS)</td>
+<td>'최애의 생일카페를 한눈에' — 거의 동일한 컨셉의 앱이 이미 출시됨</td>
+</tr>
+<tr>
+<td>X(트위터) 해시태그·팬 계정</td>
+<td>생카 정보의 주 유통 채널</td>
+</tr>
+<tr>
+<td>브랜드 주최 생일카페</td>
+<td>브랜드가 직접 생카를 여는 사례 증가(캐릿 기사)</td>
+</tr>
+<tr>
+<td>기타 대체재</td>
+<td>인스타 해시태그·전용 지도 서비스 일부 존재. 정보 신선도가 핵심.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>생일카페·컵홀더 이벤트 정보는 SNS 해시태그 중심으로 유통(관찰 기반). 전용 지도 서비스가 있으나 정보 신선도 편차.</li>
+<li>직접 경쟁 앱(최애생카)이 있음 → 단순 지도로는 후발 주자.</li>
+<li>생카는 1020 세대의 '축제' 문화로 자리 잡았다는 분석 → 수요는 확실.</li>
+<li>브랜드·카페 쪽(B2B)에서 생카 유치 수요가 생기는 중.</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>팬 대상 지도보다 '주최자/카페 사장님' 쪽 도구로 방향을 바꾸는 것을 검토한다: 대관 가능한 카페 목록·대관 문의·특전 재고 관리.</li>
+<li>특전(컵홀더·포카) 실시간 소진 현황을 주최자가 업데이트하고 팬이 확인하는 기능은 기존 지도 앱과의 차별 포인트.</li>
+<li>카페 사장님에게 '생카 대관 노출'을 유료로 판매하는 B2B 수익 모델을 검토한다.</li>
+<li>팬용 지도를 계속 한다면 최애생카와 겹치지 않는 해외 팬(영어) 대상으로 좁힌다.</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>웹: Next.js(App Router) + Supabase(Postgres·Auth·Storage), Vercel 배포</li>
+<li>실시간 특전 수량: Supabase Realtime</li>
+<li>지도: 카카오맵 링크(지도 SDK 없이 시작)</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~3주</td>
+<td>홍대·성수 생카 카페 10곳 인터뷰 + 구글폼 대관 페이지 대행</td>
+<td>유료 의사 3곳</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>4~7주</td>
+<td>대관 페이지·캘린더·특전 현황</td>
+<td>카페 10곳 사용</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>8주~</td>
+<td>카페 구독</td>
+<td>유료 카페 15곳</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>카페 측 수요가 시즌성</td>
+<td>시즌 단발권 + 일반 대관(파티·모임)으로 확장</td>
+</tr>
+<tr>
+<td>최애생카 등 팬 앱과 겹침</td>
+<td>팬 지도 기능은 만들지 않고 링크 연동만</td>
+</tr>
+<tr>
+<td>실존 아이돌 이미지 사용</td>
+<td>주최자가 올린 이미지는 주최자 책임 고지, 공식 로고 금지</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>파일럿 카페 10곳 중 3곳 미만이 시즌 동안 사용하거나, 카페 유료 의사 3곳 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://apps.apple.com/kr/app/stage/id6670477498" target="_blank" rel="noopener noreferrer">STAGE 앱(팬덤·굿즈 중고거래)</a></li>
+<li><a href="https://magazine.hankyung.com/job-joy/article/202603177468d" target="_blank" rel="noopener noreferrer">컴퍼니에이 팬덤 커머스 투자 유치</a></li>
+<li><a href="https://apps.apple.com/kr/app/%EC%B5%9C%EC%95%A0%EC%83%9D%EC%B9%B4-%EC%B5%9C%EC%95%A0%EC%9D%98-%EC%83%9D%EC%9D%BC%EC%B9%B4%ED%8E%98%EB%A5%BC-%ED%95%9C%EB%88%88%EC%97%90/id6504739710" target="_blank" rel="noopener noreferrer">최애생카 앱</a></li>
+<li><a href="https://www.careet.net/1312" target="_blank" rel="noopener noreferrer">캐릿 - 브랜드가 연 생일카페</a></li>
+<li><a href="https://www.careet.net/618" target="_blank" rel="noopener noreferrer">캐릿 - 1020 생일 이벤트 문화</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="007_티켓팅_연습_시뮬레이터.html">← 007. 티켓팅 연습 시뮬레이터</a><a class="next" href="009_한국_음식_알레르기_식이_안전_가이드__외국인용_.html">009. 한국 음식 알레르기·식이 안전 가이드 (외국인용) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

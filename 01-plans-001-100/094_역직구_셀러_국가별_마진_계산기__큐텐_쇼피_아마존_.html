@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>094. 역직구 셀러 국가별 마진 계산기 (큐텐·쇼피·아마존) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>094</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="094-역직구-셀러-국가별-마진-계산기-큐텐-쇼피-아마존">094. 역직구 셀러 국가별 마진 계산기 (큐텐·쇼피·아마존)</h1>
+<blockquote>
+<p>상품 원가·무게·판매가를 넣으면 국가·마켓별 판매 수수료, 국제 배송비, 결제 수수료, 환율, 관부가세 기준을 반영한 실제 마진과 손익분기 판매가를 한 번에 비교하는 역직구 셀러용 계산기.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>쇼핑/셀러</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>큐텐(일본)·쇼피(동남아)·아마존으로 K-뷰티·패션을 파는 소규모 역직구 셀러</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>웹</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 2 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>셀러 번들 월 9,900원에 포함 / 단독 월 5,900원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 대체 기획 (2026-11-05) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>52, 23, 27(셀러 번들)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>역직구 셀러는 큐텐·쇼피·아마존마다 수수료 구조와 배송비 체계가 달라 같은 상품도 국가별 마진이 크게 다르다. 셀러들이 직접 '전 세계 유일, 완벽한 큐텐 역직구 계산기'를 만들어 공유하고, 크몽에 '해외 쇼핑몰 마진 정산 계산 프로그램' 외주가 올라올 만큼 수요가 있다. 범용 마진 계산기(쇼피파이 등)는 한국 출발 국제 배송·마켓별 수수료를 반영하지 않는다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 큐텐·쇼피에 SKU 20~500개를 올린 1~3인 셀러</li>
+<li>페르소나 — K-뷰티 역직구 셀러 '하은'(31): 환율이 바뀔 때마다 엑셀 판매가 재계산</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>마켓·국가 프리셋(큐텐 JP, 쇼피 SG/MY/PH 등, 아마존 US/JP)</li>
+<li>원가·무게·부피 → 배송비 구간 자동 적용</li>
+<li>수수료·환율 반영 마진·손익분기 판매가</li>
+<li>상품 엑셀 일괄 계산</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>환율 변동 알림(목표 마진 이하 상품 표시)</li>
+<li>52번 순이익 분석과 통합</li>
+<li>국가별 판매 실적 업로드 → 실제 마진</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>마켓·국가 선택</li>
+<li>상품 정보 입력/엑셀 업로드</li>
+<li>국가별 마진 비교표 확인</li>
+<li>판매가 조정 엑셀 다운로드</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료: 상품 10개</li>
+<li>셀러 번들 월 9,900원 / 단독 월 5,900원</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>큐텐 역직구 계산기(브런치 셀러 공유 글)</td>
+<td>셀러가 직접 만든 계산 시트 — 수요 신호</td>
+</tr>
+<tr>
+<td>크몽 'Qoo10 판매 마진 정산 계산 프로그램'</td>
+<td>외주 판매</td>
+</tr>
+<tr>
+<td>Shopify·Tenet 마진 계산기</td>
+<td>범용 — 한국 출발 국제 배송·마켓 수수료 미반영</td>
+</tr>
+<tr>
+<td>demoday 스마트스토어 마진 계산기</td>
+<td>국내 마켓 전용</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>브런치 '전 세계 유일, 완벽한 큐텐 역직구 계산기' — 셀러가 직접 계산기 제작·공유</li>
+<li>크몽에 해외 쇼핑몰 마진 계산 프로그램 외주 상품</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>여러 마켓·국가를 한 표에서 비교</li>
+<li>환율 변동 시 목표 마진 이하 상품 알림</li>
+<li>52·23·27번과 셀러 번들</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>웹: Next.js(App Router) + Supabase(Postgres·Auth·Storage), Vercel 배포</li>
+<li>엑셀 처리: 브라우저에서 SheetJS로 파싱(원본 파일 서버 미저장), 양식별 매핑 프리셋</li>
+<li>환율: 공개 환율 API 일 1회</li>
+<li>수수료 프리셋: 원격 설정 + 사용자 수정(정책 변경 대응)</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>큐텐·쇼피 셀러 카페에 엑셀 계산기 무료 배포</td>
+<td>다운로드 300</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~5주</td>
+<td>프리셋·일괄 계산·비교표</td>
+<td>주간 활성 50</td>
+</tr>
+<tr>
+<td>번들</td>
+<td>6주~</td>
+<td>셀러 번들</td>
+<td>유료 30명</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>마켓 수수료·배송 정책 잦은 변경</td>
+<td>원격 프리셋 + 변경일 표시</td>
+</tr>
+<tr>
+<td>관세 규정 오안내</td>
+<td>국가별 공식 기준 링크·참고용 고지</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>엑셀 계산기 다운로드 300 미만이면 52번의 부가 기능으로만 유지.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://brunch.co.kr/@ggomma/236" target="_blank" rel="noopener noreferrer">큐텐 역직구 계산기(브런치)</a></li>
+<li><a href="https://kmong.com/gig/825260" target="_blank" rel="noopener noreferrer">Qoo10 판매 마진 정산 계산 프로그램(크몽)</a></li>
+<li><a href="https://www.shopify.com/kr/tools/profit-margin-calculator" target="_blank" rel="noopener noreferrer">Shopify 마진 계산기</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="093_숙소_객실_청소_체크리스트_사진_인증.html">← 093. 숙소 객실 청소 체크리스트·사진 인증</a><a class="next" href="095_데일리_한글_퍼즐_3종__크로스워드_자모_워들_그림_퍼즐_.html">095. 데일리 한글 퍼즐 3종 (크로스워드·자모 워들·그림 퍼즐) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

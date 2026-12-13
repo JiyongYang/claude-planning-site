@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>148. 프라모델 적층·도색 레시피 관리 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">2차 기획 100선 (101~200)</a> <span>/</span> <strong>148</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="148-프라모델-적층-도색-레시피-관리">148. 프라모델 적층·도색 레시피 관리</h1>
+<blockquote>
+<p>건프라·프라모델 취미가가 쌓아 둔 미조립 키트(적층)와 제작 진행, 사용한 도료·도색 레시피를 기록하고 재고와 지출을 관리하는 모델러용 작업 노트.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>취미·수집 B2C</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>건프라·밀리터리·캐릭터 프라모델을 만드는 20~40대 모델러(키트 10개 이상 보유)</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android 앱</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 2 · 운영 1)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 키트 30개 / 프로 월 2,900원 / 연 24,000원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 기획 (2026-11-24) — C · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>141(피규어 예약), 145(장비 관리), 149(필름 기록)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>모델러는 키트를 사 두고 몇 년에 걸쳐 만든다. 적층(쌓아 둔 미조립 키트)이 늘면 어떤 키트를 가졌는지, 어떤 도료를 샀는지 헷갈려 같은 도료를 중복 구매한다. 도색 레시피(도료 혼합 비율·순서)를 기억하지 못해 다음 제작에 재현이 어렵다. 제작 진행 사진도 흩어져 있다.</p>
+<p><strong>왜 지금인가</strong>: 프라모델 수요가 꾸준하고 도료·공구 소비가 큰 취미라 재고·레시피 관리 도구의 가치가 있다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 프라모델 키트를 10개 이상 보유하고 직접 도색하는 모델러</li>
+<li>페르소나 A — 36세 건프라 모델러 '승원': 적층 키트 50개의 목록과 도료를 노트에 기록</li>
+<li>페르소나 B — 29세 밀리터리 모델러 '찬희': 도색 레시피를 기억하지 못해 재현이 어려움</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>키트 목록(이름·등급·구매가·상태: 적층/제작중/완성)과 사진</li>
+<li>도료·공구 재고와 도색 레시피(도료 조합·비율·순서·사진)</li>
+<li>제작 진행 로그(날짜·사진·메모)와 완성 갤러리</li>
+<li>구매 지출·적층 가치 통계</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>바코드 스캔 등록</li>
+<li>도료 사용량 추적</li>
+<li>위시리스트</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>키트·도료 등록</li>
+<li>제작 시작 상태 변경</li>
+<li>진행 사진·메모 기록</li>
+<li>레시피 저장</li>
+<li>완성 후 갤러리</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료: 키트 30개</li>
+<li>프로 월 2,900원 / 연 24,000원: 무제한, 레시피 라이브러리, 통계</li>
+<li>손익분기 추정: 서버비 월 3만 원 기준 유료 12명</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>모형 커뮤니티 카페·블로그</td>
+<td>제작기·정보 공유 중심. 개인 재고·레시피 관리는 아님(지식 기반)</td>
+</tr>
+<tr>
+<td>컬렉션 관리 앱</td>
+<td>일반 수집품 관리 위주. 도색 레시피·적층 상태 구조는 약함(지식 기반)</td>
+</tr>
+<tr>
+<td>엑셀·노트</td>
+<td>현재 방식</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>프라모델 취미는 도료·공구 지출이 커서 재고 관리 필요(지식 기반, 확인 필요)</li>
+<li>시장 규모·모델러 수는 이번 조사에서 확인하지 못함 — 등급 C</li>
+<li>141번(피규어 예약)과 컬렉션 모듈 공유 가능</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>적층·도색 레시피라는 모델러 특화 개념 중심</li>
+<li>141·145번과 컬렉션 관리 모듈 공유로 개발 비용 절감</li>
+<li>레시피 사진 기록으로 재현성 확보</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>Android(Kotlin/Compose) + Room 오프라인</li>
+<li>이미지 저장: 기기 내</li>
+<li>결제: Google Play Billing</li>
+<li>보안: 개인 기록 로컬 우선</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>모형 커뮤니티에서 적층·레시피 시트 배포</td>
+<td>다운로드 300, 계속 사용 20명</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~4주</td>
+<td>키트·도료·레시피·진행 로그</td>
+<td>활성 100명</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>5~7주</td>
+<td>무제한·레시피 유료화</td>
+<td>유료 전환 3%</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>8주~</td>
+<td>바코드·도료 사용량</td>
+<td>유료 200명</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>지불 의사 낮음·시장 작음</td>
+<td>141·145와 컬렉션 모듈 공유, 저가·개발량 최소</td>
+</tr>
+<tr>
+<td>제품 이미지·상표</td>
+<td>사용자 사진만, 제조사 로고·이미지 미사용</td>
+</tr>
+<tr>
+<td>취미 이탈</td>
+<td>완성 갤러리·통계 카드로 재미 요소</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>템플릿 다운로드가 300회 미만이거나 유료 전환 2% 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li>검색으로 확인된 출처 없음 — 지식 기반으로 작성했으며 착수 전 재확인 필요</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="147_보드게임_모임_전적_점수_기록.html">← 147. 보드게임 모임 전적·점수 기록</a><a class="next" href="149_필름_카메라_롤_촬영_현상_기록.html">149. 필름 카메라 롤 촬영·현상 기록 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G34. 탄막 매치 (가칭) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G34</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g34-탄막-매치-가칭">G34. 탄막 매치 (가칭)</h1>
+<blockquote>
+<p>적이 쏜 색 탄을 피하는 대신 &quot;몸에 붙여&quot; 기체 둘레 고리에 모으고, 같은 색 3개가 이어지면 그 색의 반격탄이 터지는 세로 탄막 슈팅.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>탄막 슈팅 + 매치-3 퍼즐 (아케이드 로그라이트)</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>탄막 회피·패턴 읽기(탄막 슈팅 장르) + 같은 색 3개 맞추기(매치-3) + 제약: 내 공격은 오직 흡수한 적 탄으로만, 고리가 가득 차면 기체 판정이 커진다</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Steam(PC) — 정밀 조작·컨트롤러가 필요한 장르. 모바일은 나중(터치 상대 이동)</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>탄막 슈팅 입문·중급 유저, 퍼즐 액션 하이브리드 선호층</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>프리미엄 $5.99</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (코드 3 · 아트 2 · 콘텐츠 3)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음(온라인 순위표는 나중)</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>경쟁</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G36(액션 + 파티 빌드), G40(물리 궤도)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>탄 패턴을 읽고 사이로 빠져나가기</td>
+<td>탄막 슈팅 장르 일반</td>
+<td>피하기만이 아니라 &quot;어떤 색 탄을 골라 맞을지&quot;가 공격 준비가 된다</td>
+<td>특정 작품의 기체·캐릭터·탄 패턴·보스·음악·스코어 체계</td>
+</tr>
+<tr>
+<td>같은 색 3개 맞추면 제거·효과</td>
+<td>매치-3 장르 일반</td>
+<td>판이 아니라 기체 둘레 6칸 고리. 흡수한 탄이 고리 빈칸에 붙고, 고리를 회전시켜 같은 색을 잇는다</td>
+<td>특정 퍼즐 게임의 보드·특수 블록·연출</td>
+</tr>
+<tr>
+<td>적 탄을 흡수해 자원으로 쓰기</td>
+<td>색 흡수형 슈팅 일반(극성 전환류)</td>
+<td>극성 전환 없이, 흡수 버튼을 누르는 동안만 흡수 + 다른 색은 그대로 피격</td>
+<td>극성(흑백) 전환 규칙, 연쇄 점수 규칙 등 특정 작품의 고유 체계</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>탄막 슈팅은 &quot;피하기&quot;는 깊지만 &quot;공격&quot;은 자동 연사라 판단이 적다. 흡수한 탄으로만 공격하게 하면 회피 동선 자체가 공격 계획이 된다.</li>
+<li>매치-3는 판단이 깊지만 긴장이 없다. 탄막이 매치 판단에 시간 압박과 위험을 붙인다.</li>
+<li>고리가 차면 판정이 커지는 규칙이 &quot;욕심내서 모으기 vs 빨리 터뜨리기&quot;의 딜레마를 만든다.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간(1~3초)</strong>: 빨강 탄 줄기가 내려온다 → 흡수 버튼을 누르고 빨강만 골라 맞는다 → 고리에 빨강 2개 + 기존 1개 → 회전 버튼으로 이어 붙여 &quot;빨강 3&quot; 완성 → 확산탄 반격.</li>
+<li><strong>한 판(한 런, 15~20분)</strong>: 6개 구역(구역마다 중간 보스) → 최종 보스. 구역 사이에 고리 개조(칸 수, 색별 반격 강화) 3택 1.</li>
+<li><strong>판과 판 사이(메타)</strong>: 새 고리 형태(5칸 별, 8칸 이중 고리) 해금, 색 조합 효과 도감. 메타 성장은 선택지 확장 위주, 수치 성장은 작게.</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>화면: 세로 탄막. 기체 둘레에 빈 6칸 고리. &quot;흡수 버튼을 누르는 동안 탄이 몸에 붙습니다. 다른 색은 피하세요&quot; 안내.</li>
+<li>첫 적 편대가 파랑 탄을 부채꼴로 쏜다. 흡수를 누르고 파랑 3개를 맞으니 고리에 파랑 3칸 → 자동으로 이어져 직선 레이저 발사, 편대 격추.</li>
+<li>다음 적은 빨강·파랑을 섞어 쏜다. 빨강만 고르려다 파랑 하나가 끼어들어 고리가 빨-파-빨. 회전 버튼으로 순서를 바꿔 빨강 둘을 붙인다.</li>
+<li>욕심내서 고리 6칸을 다 채우자 기체 판정이 두 배로 커진다 — 탄 사이를 지나기 어려워져 급히 터뜨린다.</li>
+<li>중간 보스: 초록 유도탄 + 회색(흡수 불가) 탄. 초록 3개를 모아 유도 반격, 회색은 무조건 피한다.</li>
+<li>구역 보상 3택 1: &quot;빨강 반격 범위 +&quot;, &quot;고리 7칸&quot;, &quot;흡수 중 이동 속도 감소 완화&quot; 중 고리 7칸 선택.</li>
+<li>3구역에서 피격 3회로 런 종료. 결과: 최대 연쇄 4, &quot;보라(빨강+파랑 혼합) 탄&quot; 도감 등록.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>세로 탄막 엔진(탄 패턴 스크립트, 판정, 피격·무적 시간)</li>
+<li>흡수 버튼(누르는 동안 흡수, 이동 속도 감소), 6칸 고리, 회전 버튼, 3매치 반격</li>
+<li>색 3종(확산·레이저·유도) + 흡수 불가 회색 탄</li>
+<li>구역 3개 + 보스 1, 로컬 저장, 컨트롤러 지원</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>구역 6개 + 중간 보스, 구역 보상 3택 1, 고리 형태 3종</li>
+<li>색 조합(4연쇄 혼합 효과), 연쇄 점수</li>
+<li>접근성: 탄 속도 조절, 색약 대응 모양 표시(색 + 무늬)</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>오프라인 데일리 시드</li>
+<li>온라인 순위표(개인정보 처리방침 필요)</li>
+<li>모바일 이식</li>
+<li>의존 관계: 탄막 엔진 → 흡수·고리·매치 → 색 효과 → 보상·메타 → 데일리·순위표.</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li><strong>아트</strong>: 탄·기체·적 편대는 단순 도형 + 발광 효과로 충분(장르 관습). 보스 4~7종이 가장 큰 아트 작업. 1인 제작 가능.</li>
+<li><strong>데이터 주도</strong>: 탄 패턴을 스크립트/데이터(각도·속도·색·간격)로 정의하고 조합. 구역은 편대 시퀀스 표로 구성.</li>
+<li><strong>외주</strong>: 음악(전자음 3~5곡)은 외주 또는 상업 라이선스 고려.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li><strong>가격 근거</strong>: 같은 검색의 소규모 탄막·슈팅 Minishoot' Adventures ₩16,500, Acceleration of SUGURI 2 ₩9,900, 직접 경쟁작 Match Shot Chimera ₩4,480(검색 시점 표시가). 소규모 런 기반이라 $5.99.</li>
+<li><strong>순수입 계산(가정: 환율 1,400원/$, 부가세 10% 제외, Steam 30%)</strong>: 5.99 ÷ 1.1 × 0.7 × 1,400 ≈ <strong>5,340원/장</strong>(실효가 70% 가정 ≈ 3,740원).</li>
+<li><strong>1차 목표 누적 600만 원</strong>: 약 <strong>1,130장</strong>(실효 약 1,610장).</li>
+<li><strong>확장 목표 누적 3,600만 원</strong>: 약 <strong>6,750장</strong>(실효 약 9,640장).</li>
+<li><strong>판매량 가정(모두 가정)</strong>: 위시리스트 전환 10~20%면 1차 목표에 위시리스트 약 5,600~11,300. 리뷰 1개당 판매 30~60장 추정이면 1,130장 ≈ 리뷰 19~38개.</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Match Shot Chimera</td>
+<td>Steam</td>
+<td>리뷰 요약 없음(출시됨, ₩4,480)</td>
+<td><strong>로그라이트 매치-3 + 슈팅</strong>, 블록 색마다 무기가 다름 — 가장 가까운 경쟁작</td>
+<td>블록 맞추기가 별도 판인지, 적 탄 흡수 구조인지 (확인 필요)</td>
+</tr>
+<tr>
+<td>Match Made in Bullet Hell</td>
+<td>itch.io</td>
+<td>(집계 없음)</td>
+<td>매치-3 쪽이 전투를 담당, 같은 색 적 공격</td>
+<td>2화면 분리 구조, 상업 출시 아님</td>
+</tr>
+<tr>
+<td>Labyrinth of Chroma</td>
+<td>itch.io</td>
+<td>(집계 없음)</td>
+<td>&quot;매치-3가 탄막을 만난다&quot;는 슈팅</td>
+<td>Steam 이름 검색에 안 잡힘, 소품</td>
+</tr>
+<tr>
+<td>Glowsurge / Iridescence</td>
+<td>itch.io</td>
+<td>(집계 없음)</td>
+<td>색별 탄 흡수</td>
+<td>매치-3 없음</td>
+</tr>
+<tr>
+<td>Match Morphosis: Match-3 Roguelike</td>
+<td>Steam</td>
+<td>출시 예정</td>
+<td>매치-3 로그라이크</td>
+<td>슈팅 없음</td>
+</tr>
+<tr>
+<td>Minishoot' Adventures</td>
+<td>Steam</td>
+<td>97%·8,062</td>
+<td>소규모 탄막 슈팅 흥행 기준점</td>
+<td>퍼즐 없음, 탐험형</td>
+</tr>
+<tr>
+<td>Acceleration of SUGURI 2 / Maiden and Spell</td>
+<td>Steam</td>
+<td>92%·284 / 97%·863</td>
+<td>탄막 대전·슈팅</td>
+<td>퍼즐 없음</td>
+</tr>
+<tr>
+<td>Bullet Hell Monday 시리즈 등</td>
+<td>Google Play</td>
+<td>(확인 필요)</td>
+<td>모바일 탄막</td>
+<td>매치 요소 없음</td>
+</tr>
+<tr>
+<td>버블 슈터·PvP 매치-3 다수</td>
+<td>Google Play</td>
+<td>(확인 필요)</td>
+<td>&quot;쏘기 + 색 맞추기&quot;</td>
+<td>탄막 회피 없음</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li><strong>Steam &quot;bullet hell match 3&quot;</strong>: Vampire Survivors, Returnal, Minishoot' Adventures, SUGURI 2, Maiden and Spell 등 탄막·액션만. 매치-3 결합은 상위 12개에 없음.</li>
+<li><strong>Steam &quot;shmup puzzle&quot;</strong>: Hyper Simon X(72%·58), 무라사키(91%·131) 2개만.</li>
+<li><strong>Steam &quot;match 3 shooter&quot;</strong>: 매치-3 캐주얼(Strongblade, Mayor Match 등)과 <strong>Match Morphosis(출시 예정)</strong>. 슈팅 결합 없음.</li>
+<li><strong>Steam 이름 확인</strong>: &quot;Match Shot Chimera&quot; → 출시됨, 리뷰 요약 없음, ₩4,480. &quot;Labyrinth of Chroma&quot; → 결과 없음.</li>
+<li><strong>Google Play &quot;탄막 퍼즐&quot;</strong>: 직소·블록 퍼즐·벽돌깨기만. 탄막 결합 없음.</li>
+<li><strong>Google Play &quot;match 3 shooter&quot;</strong>: 버블 슈터, PvP 매치-3만.</li>
+<li><strong>Google Play &quot;bullet hell match puzzle&quot;</strong>: bullet hell 100, Bullet Hell Monday 시리즈 등 순수 탄막만.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>&quot;매치-3 + 슈팅&quot;은 잼 게임에서 반복 시도되었고, 상업작은 Match Shot Chimera가 막 출시된 상태(리뷰 집계 전). 이 게임의 반응이 시장 신호의 기준이 된다.</li>
+<li>&quot;적 탄을 흡수해 매치 재료로 쓰는&quot; 구조는 상위 결과에서 확인되지 않았다(상위 결과만 본 한계).</li>
+<li>소규모 탄막은 품질만 좋으면 높은 평가를 받는다(Minishoot' 97%).</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ol>
+<li><strong>공격 = 흡수한 적 탄</strong>: 회피 동선이 곧 공격 준비. &quot;어떤 탄을 맞을지 고르는&quot; 탄막.</li>
+<li><strong>기체 둘레 고리</strong>: 별도 퍼즐 판 없이 시선이 기체에 머문다. 회전 버튼 하나로 매치.</li>
+<li><strong>욕심의 대가 = 커지는 판정</strong>: 모을수록 강하지만 위험해진다.</li>
+</ol>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임 규칙·구성 유사성</td>
+<td>대법원 2017다212095 — 규칙은 아이디어, 선택·배열·조합의 창작성은 보호</td>
+<td>하</td>
+<td>탄막·매치-3·흡수는 장르 일반 원리. 특정 작품의 극성 규칙·연쇄 점수표·보스 패턴을 옮기지 않는다</td>
+</tr>
+<tr>
+<td>이름·트레이드드레스</td>
+<td>공통 기준 2</td>
+<td>하</td>
+<td>기체·적 디자인 독자 설계, 스토어 설명에 참고작 이름 금지</td>
+</tr>
+<tr>
+<td>등급분류</td>
+<td>공통 기준 3</td>
+<td>하</td>
+<td>추상 기체 전투. 설문 정확히 작성 (세부 확인 필요)</td>
+</tr>
+<tr>
+<td>음원·에셋</td>
+<td>공통 기준 6</td>
+<td>하</td>
+<td>외주 곡 저작권 계약서, 라이선스 기록</td>
+</tr>
+<tr>
+<td>개인정보</td>
+<td>공통 기준 7</td>
+<td>하</td>
+<td>순위표는 나중 범위. 도입 시 닉네임·Steam ID 처리 고지</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li><strong>재미 가설의 강도: 중상</strong> — &quot;골라 맞는 탄막&quot;은 한 문장으로 설명되고 영상으로 전달이 잘 된다. 다만 회피 + 고리 회전 동시 조작의 부담은 검증 필요.</li>
+<li><strong>유사작 밀도: 경쟁</strong> — 같은 장르 결합 상업작(Match Shot Chimera)이 막 출시.</li>
+<li><strong>제작량: 중</strong> — 탄 패턴·보스 설계에 시간이 든다. 아트는 가벼움.</li>
+<li><strong>유통: 중</strong> — 탄막 장르는 마니아층이 좁지만 충성도가 높고, 퍼즐 결합은 입문층을 끌 수 있다.</li>
+<li><strong>1인 적합성: 상</strong> — 서버 없음, 싱글 프리미엄.</li>
+<li><strong>종합: B</strong> — 재미 원리는 분명하지만 직접 경쟁작이 막 나온 상태라 조건부. Match Shot Chimera의 리뷰 반응과 구조를 확인하고, 흡수 구조가 그쪽과 다르면 A로 올린다.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li><strong>엔진</strong>: Godot 4 또는 Unity. 탄 수백 개를 다루므로 오브젝트 풀링 + 단순 원형 충돌.</li>
+<li><strong>핵심 시스템</strong>: 탄 패턴 스크립트 해석기, 흡수 판정(버튼 상태 + 색 일치), 고리 데이터 구조(원형 배열, 회전, 연속 3개 판정), 반격 무기, 판정 크기 가변.</li>
+<li><strong>데이터 주도</strong>: 패턴·편대·보스 페이즈를 JSON/리소스로, 고리 형태·보상 표도 데이터.</li>
+<li><strong>저장</strong>: 로컬(메타 해금·도감·최고 기록), Steam Cloud.</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>예상 문의: 난이도(너무 어렵다), 색 구분 어려움, 컨트롤러 인식.</li>
+<li>대응: 탄 속도·판정 옵션, 색 + 무늬 이중 표시, 입력 재설정 화면. 모두 패치로 비동기 대응. 서버 없음.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>1구역 프로토타입 플레이테스트에서 &quot;한 판 더&quot; 비율 50% 미만이면 중단.</li>
+<li>테스터 과반이 &quot;흡수 버튼을 계속 누르고 있다&quot; 또는 &quot;회전 버튼을 거의 안 쓴다&quot;면(판단 소멸) 규칙 재설계, 재설계 후에도 같으면 중단.</li>
+<li>Match Shot Chimera가 적 탄 흡수형 매치 구조로 확인되면 차별 축을 재설정하거나 중단.</li>
+<li>데모 위시리스트가 1차 목표 필요치(약 5,600)의 절반에 못 미치면 중단.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/3552220/" target="_blank" rel="noopener noreferrer">Match Shot Chimera — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3730320/Match_Shot_Chimera_Demo" target="_blank" rel="noopener noreferrer">Match Shot Chimera Demo — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4131100/" target="_blank" rel="noopener noreferrer">Match Morphosis: Match-3 Roguelike — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1634860/" target="_blank" rel="noopener noreferrer">Minishoot' Adventures — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/390710/" target="_blank" rel="noopener noreferrer">Acceleration of SUGURI 2 — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1004770/" target="_blank" rel="noopener noreferrer">Maiden and Spell — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/878180/" target="_blank" rel="noopener noreferrer">Hyper Simon X — Steam</a></li>
+<li><a href="https://rathsoft.itch.io/matchmadeinbullethell" target="_blank" rel="noopener noreferrer">Match Made in Bullet Hell — itch.io</a></li>
+<li><a href="https://vincentvason.itch.io/labyrinthofchroma" target="_blank" rel="noopener noreferrer">Labyrinth of Chroma — itch.io</a></li>
+<li><a href="https://1by1games.itch.io/glowsurge" target="_blank" rel="noopener noreferrer">Glowsurge — itch.io</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.msykit.Stg1u" target="_blank" rel="noopener noreferrer">Bullet Hell Monday — Google Play</a></li>
+<li>원작 명칭·캐릭터·아트·음악·레벨·고유 수치·고유 효과는 사용하지 않는다. 참고작은 원리(메커닉) 설명에만 언급한다.</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G33_2048_레인_방어.html">← G33. 2048 레인 방어 (가칭)</a><a class="next" href="G35_양치기_군중.html">G35. 양치기 군중 (가칭) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

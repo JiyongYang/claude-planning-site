@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G14. 빙고 배수 로그라이크 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G14</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g14-빙고-배수-로그라이크">G14. 빙고 배수 로그라이크</h1>
+<blockquote>
+<p>번호를 부르는 쪽은 보스다. 보스가 다음에 부를 번호의 '성향'이 예고되고, 플레이어는 내 빙고판의 칸을 바꾸고 덧칠하고 잠가 줄을 완성해 칩 × 배수 점수로 목표를 넘기는 로그라이크.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>로그라이크 덱빌더 / 숫자 퍼즐</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>칩 × 배수 점수 엔진(Balatro) + 빙고 + 신규 요소: 번호는 상대(보스)가 부르고 플레이어는 판을 편집</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Steam(PC) 우선, 모바일 적합(세로 5×5 판, 터치) — 둘 다</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>Balatro류 숫자 연쇄 로그라이크 플레이어, 빙고·숫자 퍼즐 캐주얼층</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>프리미엄 $5.99 (Steam) / 모바일 프리미엄 $3.99</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●○○○ 2/5 (코드 2 · 아트 1 · 콘텐츠 3)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>포화</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>중 (빙고 = 도박 연상)</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>C</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G12(공 굴림 점수), G18(확률 편집)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기본 점수 × 배수, 패시브 아이템이 계산식을 바꾸는 엔진</td>
+<td>Balatro</td>
+<td>줄(가로·세로·대각) 완성 = 기본 칩, '도장' 아이템이 배수</td>
+<td>포커 족보, 조커 이름·효과·수치, 카지노 아트·연출, CRT 셰이더 스타일</td>
+</tr>
+<tr>
+<td>5×5 빙고판·번호 호출</td>
+<td>빙고(전통 놀이)</td>
+<td>호출자가 보스. 보스마다 호출 성향(짝수 선호, 연속 번호, 직전 번호 ±3)이 예고됨</td>
+<td>—</td>
+</tr>
+<tr>
+<td>(신규) 판 편집</td>
+<td>—</td>
+<td>호출 사이에 '편집 행동' 2회: 칸 교환, 숫자 덧칠(+1/−1), 칸 잠금(다음 호출에 안 지워짐)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>(신규) 보스의 방해</td>
+<td>—</td>
+<td>보스가 내 판의 칸을 가리거나 숫자를 섞음 → 읽기·대응</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>일반 빙고는 운에 맡기는 게임이다. 호출자를 '의도가 보이는 상대'로 바꾸면 예측과 대응이 생긴다.</li>
+<li>배수 엔진은 판 편집에 장기 목표(어떤 줄을 노릴지, 어떤 도장을 모을지)를 준다.</li>
+<li>단, 7절에서 보듯 빙고 로그라이크 자체는 최근 여러 작품이 동시에 나왔다.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간</strong>: 보스 예고(&quot;다음 3번은 홀수, 20 이상&quot;) 확인 → 칸 교환·덧칠 → 호출 → 마킹 → 줄 완성 시 칩·배수 연쇄 연출.</li>
+<li><strong>한 판(약 20분)</strong>: 라운드 24개(8구간 × 3), 라운드마다 호출 12회 안에 목표 점수. 구간 끝 보스는 호출 규칙 자체를 바꿈.</li>
+<li><strong>판과 판 사이</strong>: 판 모양(5×5·6×4·마름모) 해금, 도장 도감, 난이도 단계.</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>1라운드 목표 300점. 내 판 1~25 무작위 배치. 보스 '짝수 수집가' 예고: 다음 호출 3번은 짝수.</li>
+<li>편집 2회: 둘째 줄의 7과 넷째 줄의 12를 교환, 셋째 줄의 9를 덧칠해 10으로.</li>
+<li>호출 12 → 10 → 4. 둘째 줄 완성! 기본 50칩 × 배수 2 = 100.</li>
+<li>상점: 도장 '대각선 장인'(대각 완성 시 배수 +3) 구매.</li>
+<li>3라운드 보스 '안개 호출자': 매 호출 전 내 판 칸 2개를 가림 → 가려진 칸은 편집 불가.</li>
+<li>대각선 두 줄 동시 완성으로 배수 연쇄 → 목표 900점의 2배 달성, 남은 호출은 이자로 전환.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>판 생성·마킹·줄 판정, 편집 행동 3종</li>
+<li>보스 호출 성향 시스템(예고 + 실제 호출 생성기), 보스 8종</li>
+<li>도장(패시브) 40종, 상점, 점수 엔진(칩 × 배수, 트리거 순서 표시)</li>
+<li>저장, 한국어·영어</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>판 모양 3종, 난이도 단계, 도감</li>
+<li>모바일 이식(세로 UI)</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>데일리 시드(로컬), 사용자 정의 보스</li>
+<li>의존: 점수 엔진 → 도장 트리거 순서 → 보스 성향 생성기 → 상점·라운드 → 메타.</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li>숫자·격자·도장 아이콘 위주 → 1인 제작 쉬움.</li>
+<li>데이터 주도: 도장(트리거·조건·효과식), 보스(호출 성향 함수 + 방해 규칙)를 데이터로.</li>
+<li>외주: 도장 아이콘 40종, 효과음(마킹·연쇄 타격감)이 체감 품질을 좌우.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>가격 Steam $5.99 / 모바일 $3.99. 근거 — 빙고 로그라이크 유사작: Bango Bingo $4.99, Tongo $7.99, Balingo $9.99, ORBIT $9.99 (7절).</li>
+<li>Steam 1장당 순수입(가정): $5.99 ÷ 1.1 × 0.7 × 0.75 × ₩1,400 ≈ <strong>₩4,002</strong> → 1차 목표 600만 원 <strong>약 1,500장</strong>, 확장 3,600만 원 <strong>약 8,995장</strong></li>
+<li>모바일 1장당 순수입(가정): $3.99 ÷ 1.1 × 0.85(수수료 15% 구간) × 0.85(지역가 가정) × ₩1,400 ≈ <strong>₩3,669</strong> → 600만 원 <strong>약 1,636장</strong>, 3,600만 원 <strong>약 9,812장</strong></li>
+<li>가정(확인 필요): 위시리스트 → 첫 달 구매 10~20%, 리뷰 1개당 30~60장. 경쟁작 다수가 같은 시기에 출시되어 위시리스트 확보 비용이 높을 것으로 예상.</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ORBIT: Bingo Roguelite</td>
+<td>Steam</td>
+<td>리뷰 요약 없음 · ₩10,500($9.99)</td>
+<td>빙고 + 칩 × 배수, 조커 77종, 규칙을 비트는 보스 29종</td>
+<td>표시가 여러 손에 걸쳐 유지 — 판 편집·보스 호출 예고는 없음(설명 기준)</td>
+</tr>
+<tr>
+<td>Balingo</td>
+<td>Steam</td>
+<td>긍정적 100%·14 · ₩10,500</td>
+<td>빙고 로그라이크, 콤보 점수</td>
+<td>카드·도장·구슬 조합</td>
+</tr>
+<tr>
+<td>Tongo</td>
+<td>Steam</td>
+<td>리뷰 요약 없음 · ₩8,500</td>
+<td>빙고 규칙을 깨는 덱빌더, 확률 조작</td>
+<td>덱 중심</td>
+</tr>
+<tr>
+<td>Bango Bingo</td>
+<td>Steam</td>
+<td>(스토어 검색 미노출, appdetails 확인) · $4.99</td>
+<td>카드·부적·도장 덱으로 빙고 콤보</td>
+<td>저가</td>
+</tr>
+<tr>
+<td>Bingo Betty</td>
+<td>Steam(데모)</td>
+<td>(확인 필요)</td>
+<td>Balatro풍 빙고, PC Gamer·GamingOnLinux 보도</td>
+<td>언론 노출로 인지도 선점</td>
+</tr>
+<tr>
+<td>Bingolazo</td>
+<td>Steam(출시 예정)</td>
+<td>—</td>
+<td>빙고 로그라이크</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Full House: Bingo Roguelite</td>
+<td>Google Play</td>
+<td>다운로드 10+</td>
+<td>&quot;빙고, 하지만 케이지(추첨기)를 조작&quot;</td>
+<td><strong>호출을 플레이어가 조작</strong> — 이 기획(보스가 호출)과 반대 방향</td>
+</tr>
+<tr>
+<td>Balatro</td>
+<td>Steam·Google Play</td>
+<td>압도적으로 긍정적 97%·2,260(한국어 리뷰만) / 전체 리뷰 164,140개</td>
+<td>배수 엔진의 원형</td>
+<td>포커</td>
+</tr>
+<tr>
+<td>Barus</td>
+<td>Steam(발표 예정)</td>
+<td>—</td>
+<td>포커 + 빙고 판 배치</td>
+<td>슈팅 요소</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li>Steam &quot;bingo roguelike&quot;: Tongo, Balingo, Bingolazo, ÓRBITA — 4개 모두 빙고 로그라이크.</li>
+<li>Steam &quot;Balatro&quot;: Balatro와 Balatro류(직감을 믿어라, CloverPit, 오믈렛에 넣을까요?, Ultrapool 등) 다수.</li>
+<li>Steam &quot;bingo deckbuilder&quot;: Bingolazo, ÓRBITA.</li>
+<li>Steam &quot;Bingo Betty&quot; / &quot;Bango Bingo&quot;: 검색 결과 없음(국내 노출 제한 또는 미출시, 확인 필요) → appdetails로 Bango Bingo $4.99, Bingo Betty 데모 존재 확인.</li>
+<li>Google Play &quot;bingo roguelike&quot; / &quot;bingo roguelite&quot;: Full House: Bingo Roguelite, 나머지는 일반 빙고 앱.</li>
+<li>Google Play &quot;빙고 로그라이크&quot;: 빙고디펜스(3×3 보석 연결 디펜스, 다운로드 10+) 외 무관.</li>
+<li>한계: 상위 12개만 확인.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>Balatro(전체 리뷰 16만 개 이상) 이후 &quot;전통 놀이 × 배수 엔진&quot; 변형이 쏟아졌고, 빙고 변형만 Steam 상위에 4~6개가 동시에 있다.</li>
+<li>언론 노출(Bingo Betty)과 다수 경쟁작으로 &quot;빙고 로그라이크&quot;라는 키워드는 이미 선점됨.</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ul>
+<li>보스가 호출자이고 그 성향이 예고된다 → &quot;운&quot;이 아니라 &quot;읽고 대응&quot;하는 빙고. 검색한 경쟁작 설명에는 이 구조가 보이지 않음(설명만 확인한 한계).</li>
+<li>판 편집(교환·덧칠·잠금)이 매 호출 사이의 결정 → 퍼즐성 강화.</li>
+<li>카지노·도박 연출을 빼고 '동네 축제 빙고' 같은 가벼운 톤으로 등급·사행성 오인을 줄임.</li>
+<li>그럼에도 스토어에서 &quot;또 하나의 빙고 Balatro&quot;로 묶일 위험이 큼.</li>
+</ul>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>사행성 오인</td>
+<td>빙고는 해외에서 현금 도박 형태로 흔함. 스토어 도박 정책·등급</td>
+<td>중</td>
+<td>현금·환금·유료 재화 없음, 칩·잭팟·카지노 표현 지양, 설명에 &quot;실제 도박 없음&quot; 명시</td>
+</tr>
+<tr>
+<td>확률형 아이템</td>
+<td>게임산업법 개정(2024.3.22 시행)</td>
+<td>하</td>
+<td>유료 확률형 아이템 없음</td>
+</tr>
+<tr>
+<td>메커닉 유사성</td>
+<td>대법원 2017다212095</td>
+<td>하~중</td>
+<td>Balatro의 점수 구조(족보·조커 체계) 통째 이식 금지. 칩 × 배수라는 일반 원리만</td>
+</tr>
+<tr>
+<td>트레이드드레스</td>
+<td>상표·부정경쟁</td>
+<td>중</td>
+<td>Balatro풍 CRT·카드 디자인·색감 회피. &quot;Balatro 같은&quot; 문구 금지</td>
+</tr>
+<tr>
+<td>등급분류</td>
+<td>자체등급분류(Steam·Google Play)</td>
+<td>중</td>
+<td>도박 관련 설문 항목 정확히 응답(시뮬레이션 도박 아님을 명확히, 세부 확인 필요)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Balatro의 이름·캐릭터·아트·음악·고유 수치·고유 효과(조커 등)는 가져오지 않는다. 가져오는 것은 &quot;기본 점수 × 배수&quot; 계산 원리와 전통 빙고 규칙뿐이다.</li>
+</ul>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li>재미 가설의 강도: 중 — 보스 예고 + 판 편집은 신선하지만 '빙고 로그라이크' 자체는 검증·과밀.</li>
+<li>유사작 밀도: 포화.</li>
+<li>제작량: 작음.</li>
+<li>유통: 키워드 선점 당함, 썸네일 차별화 어려움.</li>
+<li>1인 적합성: 높음.</li>
+<li><strong>종합: C</strong> — 만들기 쉽지만 같은 조합이 여럿 있고 사행성 오인 리스크까지 있다.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li>엔진: Godot 4 또는 Unity(모바일 동시 출시 고려 시). 2D UI만 필요.</li>
+<li>핵심 시스템: 판 상태·줄 판정, 편집 행동, 보스 호출 생성기(성향 = 가중치 함수, 예고는 함수 요약 표시), 점수 엔진(트리거 큐·순서 시각화).</li>
+<li>데이터 주도: 도장·보스·판 모양 JSON.</li>
+<li>저장: 라운드 단위 로컬 저장, 클라우드 저장.</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>서버 없음. 문의는 점수 계산 오해·트리거 순서 → 계산 로그 표시로 예방.</li>
+<li>스토어 등급·정책 문의(도박 여부) 대응 문안을 미리 준비.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>프로토타입 테스트에서 &quot;보스 예고를 보고 판을 바꾼 결정이 결과에 영향을 줬다&quot;고 느낀 비율 50% 미만이면 중단(핵심 가설 실패).</li>
+<li>'한 판 더' 비율 40% 미만이면 중단.</li>
+<li>데모 위시리스트가 경쟁작 출시 전 노출 수준(확인 필요)에 크게 못 미치면 중단.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/5248520/" target="_blank" rel="noopener noreferrer">ORBIT: Bingo Roguelite — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4716880/Balingo/" target="_blank" rel="noopener noreferrer">Balingo — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2300290/Tongo/" target="_blank" rel="noopener noreferrer">Tongo — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4893020/" target="_blank" rel="noopener noreferrer">Bango Bingo — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4217620" target="_blank" rel="noopener noreferrer">Bingo Betty Demo — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/5476070/Bingolazo/" target="_blank" rel="noopener noreferrer">Bingolazo — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/3986790" target="_blank" rel="noopener noreferrer">Barus — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2379780/Balatro/" target="_blank" rel="noopener noreferrer">Balatro — Steam</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=games.vibezilla.fullhouse" target="_blank" rel="noopener noreferrer">Full House: Bingo Roguelite — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.bingodefense.app" target="_blank" rel="noopener noreferrer">빙고디펜스 — Google Play</a></li>
+<li><a href="https://www.pcgamer.com/games/roguelike/betty-bingo-is-the-new-balatro-like-to-top-my-steam-library-with-its-wacky-items-and-mesmerising-mega-bingo-chains" target="_blank" rel="noopener noreferrer">PC Gamer: Bingo Betty</a></li>
+<li><a href="https://www.gamingonlinux.com/2026/01/bingo-betty-is-basically-a-crazy-balatro-fied-version-of-bingo" target="_blank" rel="noopener noreferrer">GamingOnLinux: Bingo Betty</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G13_타자_덱빌더.html">← G13. 타자 덱빌더</a><a class="next" href="G15_짐꾼_원정대.html">G15. 짐꾼 원정대 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

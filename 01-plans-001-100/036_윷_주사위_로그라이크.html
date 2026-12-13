@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>036. 윷 주사위 로그라이크 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>036</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="036-윷-주사위-로그라이크">036. 윷 주사위 로그라이크</h1>
+<blockquote>
+<p>윷가락 4개를 던져 나온 도·개·걸·윷·모로 말을 움직이고 공격·방어 카드를 발동하는, 윷의 확률을 조작하는 '윷 빌딩' 로그라이크(현금·환금 요소 없음).</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>게임 (인앱결제, Android/iOS)</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>Dicey Dungeons·Balatro류 운 기반 로그라이크 팬</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android/iOS (Unity)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 3 · 운영 1)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>1구역 무료, 전체 해금 4,400원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 대체 기획 (2026-11-05) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>33, 50(엔진 공유)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>주사위·슬롯 같은 운 요소를 조작하는 로그라이크는 Dicey Dungeons(모바일 이식 성공), Luck be a Landlord(Balatro의 가장 큰 영향작, 모바일 $4.99 출시)로 검증된 장르다. 윷은 4개 막대의 앞뒤 조합이라는 독특한 확률 구조가 있어 '윷가락을 강화·교체해 확률을 바꾸는' 메커닉이 가능하다. 사행성 게임이 아니라 순수 전략 게임으로 설계한다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 운 조작 로그라이크를 즐기는 20~40대</li>
+<li>페르소나 — 'Ben'(31): Luck be a Landlord·Balatro 팬</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>윷가락 4개(앞/뒤 확률 강화·교체 아이템)</li>
+<li>윷판 이동 + 칸별 이벤트(전투·상점·함정)</li>
+<li>런 20분, 보스 3</li>
+<li>1구역 무료·전체 해금</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>데일리 시드(50번)</li>
+<li>특수 윷가락 확장팩</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>윷 던지기 → 이동</li>
+<li>칸 이벤트 처리</li>
+<li>윷가락·카드 강화</li>
+<li>보스 격파</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>1구역 무료</li>
+<li>전체 4,400원($2.99)</li>
+<li>확장팩 2,200원</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dicey Dungeons</td>
+<td>주사위 로그라이크 — 모바일 이식 성공 사례</td>
+</tr>
+<tr>
+<td>Luck be a Landlord</td>
+<td>슬롯 로그라이크 — Balatro의 영향작, 모바일 $4.99</td>
+</tr>
+<tr>
+<td>Balatro(33번 조사)</td>
+<td>운 조작 로그라이크 대흥행</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>Luck be a Landlord가 Balatro 모바일 출시 전후 판매 급증(GamesRadar)</li>
+<li>Dicey Dungeons 'Perfect Fit for Mobile' 평가</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>윷이라는 독특한 확률 구조(4막대 조합)</li>
+<li>한국 전통 놀이의 현대적 재해석</li>
+<li>사행성 요소 배제</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>게임 엔진: Unity 2D/URP(C#), 결제: Unity IAP(Google Play Billing·StoreKit), 분석: Firebase Analytics</li>
+<li>확률 시뮬레이터: 윷가락 조합별 결과 분포 계산·밸런스 툴</li>
+<li>33·50번과 런 구조 공유</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~3주</td>
+<td>윷 확률 강화 프로토(웹)</td>
+<td>플레이 1,500, 재시작률 50%</td>
+</tr>
+<tr>
+<td>프로토</td>
+<td>4~9주</td>
+<td>1구역</td>
+<td>D1 40%</td>
+</tr>
+<tr>
+<td>출시</td>
+<td>10~16주</td>
+<td>3구역</td>
+<td>전환 6%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>사행성 오해</td>
+<td>현금·환금·확률형 유료 아이템 없음 명시</td>
+</tr>
+<tr>
+<td>확률 밸런스</td>
+<td>시뮬레이터 + 플레이테스트(69번)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>웹 프로토 재시작률 30% 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://gamesradar.com/games/roguelike/the-roguelike-that-was-balatros-largest-influence-has-had-its-own-minor-sales-spike-thanks-to-the-hit-indies-upcoming-mobile-release" target="_blank" rel="noopener noreferrer">Luck be a Landlord 판매 급증(GamesRadar)</a></li>
+<li><a href="https://toucharcade.com/2023/07/25/luck-be-a-landlord-mobile-review-iphone-ipad-android/" target="_blank" rel="noopener noreferrer">Luck be a Landlord 모바일 리뷰(TouchArcade)</a></li>
+<li><a href="https://www.superjumpmagazine.com/dicey-dungeons-is-a-perfect-fit-for-mobile/" target="_blank" rel="noopener noreferrer">Dicey Dungeons 모바일</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="036_윷_로그라이크_상세기획.html">← 036-D. 윷 로그라이크 — 게임 상세 기획서</a><a class="next" href="037_신화_테마_미니_타워디펜스.html">037. 신화 테마 미니 타워디펜스 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

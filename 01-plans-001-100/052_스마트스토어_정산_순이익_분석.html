@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>052. 스마트스토어 정산 순이익 분석 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>052</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="052-스마트스토어-정산-순이익-분석">052. 스마트스토어 정산 순이익 분석</h1>
+<blockquote>
+<p>스마트스토어 정산 엑셀을 올리면 상품별 원가·수수료·반품·광고비를 반영한 순이익과 '팔수록 손해 보는 상품 TOP 10'을 보여주는 셀러 번들의 핵심 분석 도구.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>쇼핑/셀러</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>네이버 스마트스토어 중소 셀러</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>웹</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●○○ <strong>3/5</strong> (개발 3 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 상품 20개 / 셀러 번들 월 9,900원(19·23·27·53·89·94번 포함)</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>강화 후 유지(셀러 번들 핵심) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>23, 27, 53, 89, 94(셀러 번들 핵심), 구 19번 이미지 분할 흡수</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>스마트스토어 셀러는 마진 계산기(무료)로 예상 마진만 알고, 실제 정산 데이터 기준 상품별 순이익은 엑셀로 직접 계산하거나 크몽 외주로 맡긴다. 통합 ERP(사방넷 등)는 고가·복잡해 1인 셀러에게 과하다. 2026년 위탁판매 1인 창업 글이 꾸준히 나올 만큼 셀러 유입은 계속된다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 월 매출 300만~3,000만 원, SKU 20~300개 1인 셀러(위탁판매 포함)</li>
+<li>페르소나 — 위탁판매 셀러 '민지'(28): 매출 1,000만 원인데 남는 게 없음</li>
+<li>시장 신호: 용감한셀러 등 분석 확장, demoday 마진 계산기 존재 → 계산기는 무료, 정산 기반 분석은 공백</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>정산 엑셀 업로드 → 상품별 매출·수수료·배송비·반품 집계</li>
+<li>원가 입력(엑셀 일괄)·위탁판매 공급가 모드</li>
+<li>상품별 순이익, 손해 상품 TOP 10</li>
+<li>월간 리포트</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>53번 반품 사유 분석 연동</li>
+<li>마켓별 상세 이미지 분할·압축(구 19번 기능 흡수, 무료 미끼)</li>
+<li>27번 로켓그로스·94번 역직구 마진과 통합 대시보드</li>
+<li>광고비(검색광고 엑셀) 반영</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>정산 엑셀 업로드</li>
+<li>원가 엑셀 업로드(최초 1회)</li>
+<li>상품별 순이익 확인</li>
+<li>손해 상품 가격·광고 조정</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료: 상품 20개</li>
+<li>셀러 번들 월 9,900원(19·23·27·53·89·94번 포함)</li>
+<li>단독 월 5,900원</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>용감한셀러 스마트스토어 분석 프로그램 (크롬 확장)</td>
+<td>스마트스토어 셀러용 분석 확장</td>
+</tr>
+<tr>
+<td>demoday 스마트스토어 마진 계산기</td>
+<td>무료 웹 마진 계산기</td>
+</tr>
+<tr>
+<td>크몽 셀러 정산·분석 자동화 외주</td>
+<td>외주 수요 존재</td>
+</tr>
+<tr>
+<td>사방넷 등 통합 ERP</td>
+<td>고가 통합 솔루션(지식 기반)</td>
+</tr>
+<tr>
+<td>기타 대체재</td>
+<td>사방넷 등 ERP는 고가·복잡. 정산 분석 단일 기능 경량이 틈.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>스마트스토어 셀러 ERP는 고가이고 복잡. 정산 순이익 분석 단일 도구는 틈.</li>
+<li>마진 '계산기'는 무료로 있음. 실제 정산 데이터 기반 상품별 순이익 분석은 외주·ERP 영역.</li>
+<li>위탁판매 1인 창업 마진 분석 글이 2026년에도 계속 작성 → 셀러 유입 키워드 존재.</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>정산 엑셀 업로드 → 상품별 순이익 + '손해 보는 상품 TOP 10'을 첫 화면에 보여준다.</li>
+<li>위탁판매(공급가 기반) 셀러 전용 모드를 만들어 2026년 1인 창업자 흐름을 잡는다.</li>
+<li>19·23·70·89번을 묶은 '셀러 작업 도구 번들'의 유료 핵심 기능으로 둔다.</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>웹: Next.js(App Router) + Supabase(Postgres·Auth·Storage), Vercel 배포</li>
+<li>엑셀 처리: 브라우저에서 SheetJS로 파싱(원본 파일 서버 미저장), 양식별 매핑 프리셋</li>
+<li>결제: 토스페이먼츠 정기결제(웹) / Google Play Billing(앱)</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>셀러 카페에서 무료 순이익 분석 30건 대행</td>
+<td>유료 의사 8명</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~6주</td>
+<td>업로드·원가·TOP 10</td>
+<td>주간 활성 60</td>
+</tr>
+<tr>
+<td>번들</td>
+<td>7~10주</td>
+<td>셀러 번들 출시</td>
+<td>유료 50명</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>11주~</td>
+<td>반품·광고 연동</td>
+<td>유료 200명</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>정산 양식 변경</td>
+<td>파서 업데이트·수동 매핑</td>
+</tr>
+<tr>
+<td>원가 입력 귀찮음</td>
+<td>공급가 엑셀 일괄 업로드</td>
+</tr>
+<tr>
+<td>네이버 자체 분석 강화</td>
+<td>원가·반품·광고를 합친 순이익으로 차별</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>무료 분석 요청 50건 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://kmong.com/gig/792046" target="_blank" rel="noopener noreferrer">크몽 AI 상세페이지 제작 외주 예</a></li>
+<li><a href="https://extscope.org/extension/obfhepfeaejnahmpibfilglgghbklkim" target="_blank" rel="noopener noreferrer">용감한셀러 분석 확장</a></li>
+<li><a href="https://demoday.co.kr/tools/smartstore-margin" target="_blank" rel="noopener noreferrer">스마트스토어 마진 계산기</a></li>
+<li><a href="https://wikidocs.net/blog/@knarchive/14869/" target="_blank" rel="noopener noreferrer">2026 위탁판매 마진 분석 글</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="051_사장님_손익_한_장__배달_3사_정산서_통합_.html">← 051. 사장님 손익 한 장 (배달 3사 정산서 통합)</a><a class="next" href="053_쇼핑몰_반품_교환_사유_분석_리포트.html">053. 쇼핑몰 반품·교환 사유 분석 리포트 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

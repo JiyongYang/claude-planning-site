@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>M47. 가칭 &#x27;눈치 백단 퀴즈&#x27; · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">모바일 게임 50선</a> <span>/</span> <strong>M47</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-기준-성공작-분석">1. 기준 성공작 분석</a></li><li><a href="#2-변형-공식">2. 변형 공식</a></li><li><a href="#3-핵심-루프">3. 핵심 루프</a></li><li><a href="#4-플레이-예시">4. 플레이 예시</a></li><li><a href="#5-기능-범위">5. 기능 범위</a></li><li><a href="#6-콘텐츠-아트-볼륨">6. 콘텐츠·아트 볼륨</a></li><li><a href="#7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</a></li><li><a href="#8-유사-게임-클론-분석">8. 유사 게임·클론 분석</a></li><li><a href="#9-차별화-포인트">9. 차별화 포인트</a></li><li><a href="#10-유저-획득">10. 유저 획득</a></li><li><a href="#11-법률-리스크">11. 법률 리스크</a></li><li><a href="#12-사업화-가능성-평가">12. 사업화 가능성 평가</a></li><li><a href="#13-기술-구성">13. 기술 구성</a></li><li><a href="#14-운영-부담-cs-비동기-대응">14. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#15-중단-kill-기준">15. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="m47-가칭-눈치-백단-퀴즈">M47. 가칭 '눈치 백단 퀴즈'</h1>
+<blockquote>
+<p>화면을 눌러 보고 돌려 보는 트릭 퀴즈를 한국 생활 소재(배달·지하철·명절·회식)로 낸다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>트릭·넌센스 두뇌 퀴즈</td>
+</tr>
+<tr>
+<td>기준 성공작</td>
+<td>Brain Test: 까다로운 퍼즐(Google Play 1억+, 평점 4.8, 리뷰 1,020만) · Brain Out(1억+, 평점 4.7)</td>
+</tr>
+<tr>
+<td>변형 공식</td>
+<td>화면 조작형 트릭 퀴즈 루프 + 한국 생활 소재와 한국어 말장난</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android·iOS</td>
+</tr>
+<tr>
+<td>수익 모델</td>
+<td>광고(IAA) 중심 + 광고 제거 1회 결제</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●○○○ 2/5 (코드 1 · 아트 2 · 콘텐츠 4)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하 · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>경쟁 (영문 트릭 퀴즈 포화, 한국 생활 소재·한국어 말장난형은 확인 안 됨)</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>M12, M48</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-기준-성공작-분석">1. 기준 성공작 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>근거(다운로드·매출·순위)</th>
+<th>출처</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brain Test(Unico Studio)</td>
+<td>Google Play 1억+, 평점 4.8, 리뷰 1,020만. AppMagic 인용 보도: Brain Test 463M 설치·추적 매출 $8.4M(Gamigion). Unico 스튜디오 총 16억 다운로드(회사 발표)</td>
+<td>play.py detail / <a href="https://www.pocketgamer.biz/unico-studio-surpasses-16bn-mobile-downloads-and-750m-web-plays" target="_blank" rel="noopener noreferrer">PocketGamer.biz</a> / <a href="https://gamesbeat.com/brain-test-maker-unico-studio-surpasses-1-6b-downloads/" target="_blank" rel="noopener noreferrer">GamesBeat</a></td>
+</tr>
+<tr>
+<td>Brain Out(넌센스 마스터)</td>
+<td>Google Play 1억+, 평점 4.7</td>
+<td>play.py detail</td>
+</tr>
+<tr>
+<td>Brain Puzzle: Tricky Quest</td>
+<td>Google Play 5,000만+, 평점 4.8, 리뷰 24만</td>
+<td>play.py detail</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="왜-성공했나">왜 성공했나</h3>
+<ul>
+<li>한 문제가 몇 초면 끝나고 정답의 허를 찌르는 쾌감이 있다.</li>
+<li>문제 단위 콘텐츠라 신규 설치당 광고 노출이 많다.</li>
+<li>광고 소재(저품질 문제를 일부러 보여 주는 도전형 영상)가 확산 경로로 알려져 있다(출처 추가 확인 필요).</li>
+<li>캐릭터 시리즈화로 속편이 이어짐.</li>
+</ul>
+<h3 id="1인이-재현할-수-있는-것-없는-것">1인이 재현할 수 있는 것 / 없는 것</h3>
+<ul>
+<li>재현 가능: 문제 제작(기획 노동), 간단한 화면 조작 기능.</li>
+<li>재현 불가: 수억 설치를 만든 대규모 UA와 광고 소재 테스트 예산.</li>
+</ul>
+<h2 id="2-변형-공식">2. 변형 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>기준 성공작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>트릭 퀴즈</td>
+<td>생각의 허를 찌르는 조작</td>
+<td>한국 생활 소재, 한국어 말장난·소리 유희</td>
+<td>원작 문제·캐릭터(Brain Test 문제 구성 복제 금지)</td>
+</tr>
+<tr>
+<td>스킵 보상</td>
+<td>힌트로 광고</td>
+<td>힌트 3단계(힌트 -&gt; 방향 -&gt; 정답)</td>
+<td>원작 UI</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-핵심-루프">3. 핵심 루프</h2>
+<ul>
+<li>한 판(문제 1개, 20~60초).</li>
+<li>진행: 챕터(배달, 회식, 명절)별 문제 20개.</li>
+<li>메타: 챕터 도감, 직급 칭호.</li>
+</ul>
+<h2 id="4-플레이-예시">4. 플레이 예시</h2>
+<p>문제: '엘리베이터에 5명이 탔는데 7층에서 한 명만 내렸다. 몇 층에 멈췄을까?' 정답은 버튼 층수 배경에 있는 문구를 길게 누르는 것 등, 화면 요소를 직접 건드리는 형식.</p>
+<h2 id="5-기능-범위">5. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>문제 템플릿 엔진 6종(탭·드래그·길게누르기·기울이기·텍스트 입력·장면 뒤집기)</li>
+<li>문제 200개</li>
+<li>힌트·스킵 광고</li>
+<li>저장, 12명 테스트</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>일일 문제</li>
+<li>광고 제거</li>
+<li>챕터 추가</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>유저 문제 제출(검수 필요)</li>
+</ul>
+<h2 id="6-콘텐츠-아트-볼륨">6. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li>문제 200개 + 장면 일러스트 문제당 1~2장</li>
+<li>캐릭터 1종</li>
+<li>효과음</li>
+</ul>
+<h2 id="7-수익-모델-수익-목표">7. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li>구조: 인터스티셜·리워드 광고 + 광고 제거.</li>
+<li>스토어 수수료: Google Play 서비스 수수료는 연 첫 100만 달러까지 15%로 공식 문서에 안내되어 있다(최근 요율 체계 개편 안내가 있어 Play Console 수수료 페이지 재확인 필요). Apple 소규모 사업자 프로그램 15%는 (확인 필요 - 가입 조건 공식 문서 확인 후 인용). 인앱 결제 금액은 부가세 10% 포함가이므로 순수익 환산 시 <code>결제액 x 0.85 / 1.1</code>로 계산한다. 광고 수익은 광고 네트워크 정산액 기준이며 종합소득세는 별도.</li>
+<li>가정(모두 가정치이며 실측 아님): 환율 1,400원/달러, DAU당 일 광고 노출 10회, 월 결제 전환 1.0%(DAU 대비 월 결제자 비율), 결제자 월 객단가 3,000원.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>시나리오</th>
+<th>광고 eCPM</th>
+<th>DAU당 월 광고 수익</th>
+<th>DAU당 월 결제 순수익</th>
+<th>DAU당 월 합계</th>
+<th>월 50만 원에 필요한 DAU</th>
+<th>월 300만 원에 필요한 DAU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>낙관</td>
+<td>$8</td>
+<td>3,360원</td>
+<td>23원</td>
+<td>3,383원</td>
+<td>148</td>
+<td>887</td>
+</tr>
+<tr>
+<td>보수</td>
+<td>$3</td>
+<td>1,260원</td>
+<td>23원</td>
+<td>1,283원</td>
+<td>390</td>
+<td>2,338</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>해석: 트릭 퀴즈는 문제 소모 속도가 빨라 광고 노출은 많으나 콘텐츠 소진이 빠름. 한국 시장 광고 단가는 낮아 보수 시나리오 기준으로 보는 것이 안전.</li>
+</ul>
+<h2 id="8-유사-게임-클론-분석">8. 유사 게임·클론 분석</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>다운로드</th>
+<th>겹치는 점</th>
+<th>다른 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brain Puzzle: Tricky Quest</td>
+<td>5,000만+</td>
+<td>트릭 퀴즈</td>
+<td>영문</td>
+</tr>
+<tr>
+<td>Brain Out 2/3</td>
+<td>100만/10만+</td>
+<td>트릭 퀴즈</td>
+<td>영문</td>
+</tr>
+<tr>
+<td>Brain Trap: Tricky Annoying</td>
+<td>100만+</td>
+<td>트릭</td>
+<td>영문</td>
+</tr>
+<tr>
+<td>Tricky Brain Puzzle</td>
+<td>1,000만+</td>
+<td>트릭</td>
+<td>영문</td>
+</tr>
+<tr>
+<td>상식 퀴즈: 두뇌 트레이닝</td>
+<td>1천+</td>
+<td>한국어 퀴즈</td>
+<td>상식형(트릭 아님)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li><code>play.py search &quot;Brain Test&quot;</code>: 시리즈 1~5 모두 상위(1억+~500만+).</li>
+<li><code>play.py search &quot;brain out korean tricky&quot;</code>: 영문 상위작 다수. 한국어 생활 소재 트릭은 없음(상위 7개 한계).</li>
+<li><code>play.py search &quot;한국 상식 퀴즈 트릭 두뇌&quot;</code>: 상식 퀴즈만 나옴(첫화면 상식 10만+ 등).</li>
+<li>한계: 검색 결과 상위 약 7~8개만 확인했다. 목록 밖 소형 클론은 놓쳤을 수 있다.</li>
+</ul>
+<h2 id="9-차별화-포인트">9. 차별화 포인트</h2>
+<ul>
+<li>한국어 말장난·한국 생활 장면은 번역 불가능한 자산.</li>
+<li>문제당 힌트 3단계.</li>
+</ul>
+<h2 id="10-유저-획득">10. 유저 획득</h2>
+<ul>
+<li>숏폼: 문제 영상은 1인도 만들기 쉬운 소재이나 도달은 예측 불가.</li>
+<li>커뮤니티 퀴즈 공유.</li>
+<li>한계: 영문 상위작과 CPI 경쟁은 불가.</li>
+</ul>
+<h2 id="11-법률-리스크">11. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>확률형 아이템 정보 공개(게임산업법, 2024.3.22 시행)</td>
+<td>확률 요소 없음</td>
+<td>하</td>
+<td>해당 없음</td>
+</tr>
+<tr>
+<td>게임물 등급분류</td>
+<td>구글·애플 자체등급분류 사용 가능(정확한 대상 범위는 확인 필요)</td>
+<td>하</td>
+<td>스토어 설문에 광고·결제 항목을 정확히 기재, 등급 표시 유지</td>
+</tr>
+<tr>
+<td>광고 SDK와 아동·개인정보</td>
+<td>앱 추적 투명성(iOS ATT), 구글 가족 정책, 개인정보 처리방침</td>
+<td>중</td>
+<td>대상 연령을 13세 이상 일반 이용자로 두고 아동 대상 광고 설정을 피함, 처리방침 URL 게시, 동의 UI(UMP) 적용</td>
+</tr>
+<tr>
+<td>구글 플레이 신규 개인 계정 테스트 요건</td>
+<td>신규 개인 계정은 비공개 테스트 12명·14일 후 프로덕션 가능(공식 문서 직접 확인은 못 함, 제3자 안내문 기준 - 확인 필요)</td>
+<td>중</td>
+<td>출시 전 지인·커뮤니티로 테스터 12명 확보 방안을 필수 범위에 포함</td>
+</tr>
+<tr>
+<td>원작 모방·부정경쟁</td>
+<td>대법원 2019.6.27. 선고 2017다212095: 규칙의 선택·배열·조합이 창작적이면 보호, 실질적 유사성이 있으면 침해</td>
+<td>중</td>
+<td>Brain Test의 문제·캐릭터를 쓰지 않고 한국 소재 자체 문제로. 문제 형식(터치 트릭)은 장르 관행</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="공식-문서로-확인한-공통-정책-2026-12-13-보완">공식 문서로 확인한 공통 정책 (2026-12-13 보완)</h3>
+<p>아래는 Google Play 고객센터와 Apple 개발자 페이지를 직접 열어 확인한 내용이다. 이 문서 위쪽에 같은 항목이 <code>(확인 필요)</code>로 남아 있으면 이 표를 따른다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>항목</th>
+<th>공식 문서 내용</th>
+<th>이 기획에 주는 영향</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google Play 수수료(한국 등 나머지 시장)</td>
+<td><strong>15% 수수료 등급에 등록한 개발자는 연 수익 첫 100만 달러까지 15%</strong>, 초과분 30%. 자동 갱신 구독은 15%</td>
+<td>수익 계산의 15% 가정은 한국 사용자에 대해 맞다. 단 15% 등급 <strong>등록이 필요</strong></td>
+</tr>
+<tr>
+<td>Google Play 수수료(미국·EEA·영국·일본·호주)</td>
+<td>지역별 시행일(미국·EEA·영국 2026.6.30, 호주·일본 2026.9.30) 이후 새 구조: <strong>연 수익 첫 100만 달러는 10% + 결제 수수료 5%</strong>. 그 이상은 신규 설치 기준 20% + 5% 등. Play Games Level Up 참여 시 더 낮은 구간</td>
+<td>해외 매출은 사실상 약 15%로 비슷하지만 계산식이 다르다</td>
+</tr>
+<tr>
+<td>한국 대체 결제</td>
+<td>한국·인도에서 Google Play 결제 외 대체 결제 시스템을 함께 제공하면 그 거래 수수료는 4%p 낮음</td>
+<td>선택 사항. 구현·정산 부담과 비교</td>
+</tr>
+<tr>
+<td>Apple 수수료</td>
+<td><strong>App Store Small Business Program: 전년도 수익 100만 달러 이하 개발자는 유료 앱·인앱 결제 수수료 15%</strong> (가입 필요). 100만 달러를 넘으면 그해 남은 기간 표준 요율</td>
+<td>15% 가정 맞음, 가입 필요</td>
+</tr>
+<tr>
+<td>Google Play 신규 개인 계정 테스트 요건</td>
+<td><strong>2023.11.13 이후 만든 개인 계정은 최소 12명이 14일 이상 연속 참여한 비공개 테스트</strong>를 거쳐야 프로덕션 출시를 신청할 수 있다</td>
+<td>출시 전에 테스터 12명을 모으는 방법이 필요</td>
+</tr>
+<tr>
+<td>아동 대상 앱</td>
+<td>아동을 대상에 포함하면 Google Play 가족 정책(광고 SDK·데이터 수집 제한)이 적용</td>
+<td>광고 수익 모델이면 대상 연령 설정을 신중히</td>
+</tr>
+<tr>
+<td>확률형 아이템</td>
+<td>게임산업법상 유료 확률형 아이템은 종류·확률 공개 의무(2024.3.22 시행)</td>
+<td>이 사이클은 유료 확률형 아이템을 넣지 않는 것을 기본으로 한다</td>
+</tr>
+</tbody>
+</table></div>
+<p>출처: <a href="https://support.google.com/googleplay/android-developer/answer/112622?hl=en" target="_blank" rel="noopener noreferrer">Google Play 서비스 수수료</a>, <a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=en" target="_blank" rel="noopener noreferrer">신규 개인 계정 테스트 요건</a>, <a href="https://support.google.com/googleplay/android-developer/answer/9893335?hl=en" target="_blank" rel="noopener noreferrer">Google Play 가족 정책</a>, <a href="https://developer.apple.com/app-store/small-business-program/" target="_blank" rel="noopener noreferrer">Apple App Store Small Business Program</a></p>
+<h2 id="12-사업화-가능성-평가">12. 사업화 가능성 평가</h2>
+<ul>
+<li>성공작 근거 매우 확실(1억+). 1인 제작 가능하나 콘텐츠 200개 이상이 필요(제작 노동). 한국어 틈새는 시장 크기가 작을 수 있음. 등급 B.</li>
+</ul>
+<h2 id="13-기술-구성">13. 기술 구성</h2>
+<ul>
+<li>Unity/Godot, 문제는 장면 JSON + 스크립트 훅</li>
+<li>서버 없음</li>
+</ul>
+<h2 id="14-운영-부담-cs-비동기-대응">14. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>CS: 문제 오류·정답 이의 제기가 주. 패치로 비동기.</li>
+</ul>
+<h2 id="15-중단-kill-기준">15. 중단(Kill) 기준</h2>
+<ul>
+<li>테스트에서 문제당 중도 이탈 50% 초과(가정치)</li>
+<li>문제 100개 제작에 투입 시간이 과도할 때</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li>Google Play 다운로드·평점·리뷰 수: 직접 조회(play.py detail), 2026-12-13 조회</li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/112622" target="_blank" rel="noopener noreferrer">Google Play 서비스 수수료 안내</a></li>
+<li>대법원 2019.6.27. 선고 2017다212095 판결(팜히어로사가 vs 포레스트매니아)</li>
+<li><a href="https://www.pocketgamer.biz/unico-studio-surpasses-16bn-mobile-downloads-and-750m-web-plays" target="_blank" rel="noopener noreferrer">PocketGamer.biz: Unico 16억 다운로드</a></li>
+<li><a href="https://gamesbeat.com/brain-test-maker-unico-studio-surpasses-1-6b-downloads/" target="_blank" rel="noopener noreferrer">GamesBeat</a></li>
+<li><a href="https://www.gamigion.com/?p=26811" target="_blank" rel="noopener noreferrer">Gamigion: AppMagic 인용</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="M46_마작_정원.html">← M46. 가칭 &#x27;타일 정원사&#x27;</a><a class="next" href="M48_선_그려_지키기.html">M48. 가칭 &#x27;장마 빨래&#x27; →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

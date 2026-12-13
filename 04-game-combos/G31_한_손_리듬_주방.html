@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>G31. 한 손 리듬 주방 (가칭) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">게임 조합 기획 50선</a> <span>/</span> <strong>G31</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-조합-공식">1. 조합 공식</a></li><li><a href="#2-핵심-루프">2. 핵심 루프</a></li><li><a href="#3-플레이-예시">3. 플레이 예시</a></li><li><a href="#4-기능-범위">4. 기능 범위</a></li><li><a href="#5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</a></li><li><a href="#6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</a></li><li><a href="#7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</a></li><li><a href="#8-차별화-포인트">8. 차별화 포인트</a></li><li><a href="#9-법률-리스크">9. 법률 리스크</a></li><li><a href="#10-사업화-가능성-평가">10. 사업화 가능성 평가</a></li><li><a href="#11-기술-구성">11. 기술 구성</a></li><li><a href="#12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</a></li><li><a href="#13-중단-kill-기준">13. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="g31-한-손-리듬-주방-가칭">G31. 한 손 리듬 주방 (가칭)</h1>
+<blockquote>
+<p>손님이 박자에 맞춰 주문을 &quot;부르면&quot;, 엄지 하나로 같은 박자를 받아 쳐서 요리를 완성하는 세로 화면 리듬 주방 게임.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장르</td>
+<td>리듬 액션 / 캐주얼 주방 경영</td>
+</tr>
+<tr>
+<td>조합 공식</td>
+<td>콜앤리스폰스 박자 원리(Rhythm Heaven 계열) + 동시 주문 처리 압박(Overcooked) + 제약: 엄지 하나(탭·홀드·플릭 3종 입력), 이동 없음</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>둘 다 — 한 손 세로 조작이 핵심 가치라 모바일이 본 무대, Steam은 키 하나·마우스 버튼 하나로 같은 게임을 팔아 프리미엄 수익을 보완</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>대중교통에서 한 손으로 하는 캐주얼 리듬 유저, 박자 미니게임 모음류를 좋아하는 유저, 한 손 사용이 편한 접근성 수요</td>
+</tr>
+<tr>
+<td>가격 모델</td>
+<td>Steam 프리미엄 $5.99 / 모바일 무료 체험(첫 주방 3곡) 후 전체 해금 ₩4,400</td>
+</tr>
+<tr>
+<td>개발 범위</td>
+<td>●●●○○ 3/5 (코드 2 · 아트 3 · 콘텐츠 4 — 곡 제작이 병목)</td>
+</tr>
+<tr>
+<td>운영 부담</td>
+<td>CS 하(입력 지연 문의) · 서버 없음</td>
+</tr>
+<tr>
+<td>유사 게임 밀도</td>
+<td>경쟁</td>
+</tr>
+<tr>
+<td>법적 리스크</td>
+<td>하 (음원 라이선스만 중)</td>
+</tr>
+<tr>
+<td>사업화 가능성</td>
+<td>B</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>G39(리듬 타이밍 + 소음), G38(원버튼 조작)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-조합-공식">1. 조합 공식</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>가져오는 원리</th>
+<th>참고작</th>
+<th>이 게임에서의 변형</th>
+<th>가져오지 않는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>콜앤리스폰스: 상대가 박자를 보여주고 플레이어가 같은 박자로 응답</td>
+<td>Rhythm Heaven 시리즈</td>
+<td>손님의 주문 구호 2마디 = &quot;레시피 리듬&quot;. 같은 리듬을 받아 치면 그 요리가 완성된다</td>
+<td>미니게임 구성, 캐릭터, 곡, 연출 문법, 판정 규칙의 고유 수치, 화면 구성</td>
+</tr>
+<tr>
+<td>동시 주문 압박과 처리 순서 판단</td>
+<td>Overcooked</td>
+<td>이동·협동을 없애고, 주문 두 줄이 겹칠 때 &quot;어느 주문의 리듬을 받을지&quot;만 판단(화면 위/아래 절반으로 선택)</td>
+<td>협동 플레이, 맵 기믹, 레시피 구성, 캐릭터, 주방 레이아웃</td>
+</tr>
+<tr>
+<td>원버튼 리듬 입력</td>
+<td>원버튼 리듬 장르 전반(A Dance of Fire and Ice 등)</td>
+<td>입력 3종을 조리 동작에 1:1 대응: 탭=썰기, 홀드=굽기(길이=익힘), 플릭=담기</td>
+<td>궤도·행성 연출, 레벨 디자인</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>리듬 게임은 몰입(플로우)은 강하지만 &quot;판단&quot;이 거의 없고, 주방 협동 게임은 판단은 많지만 손이 여럿 필요하고 혼란스럽다.</li>
+<li>주문을 리듬 문장으로 바꾸면 혼란이 &quot;배울 수 있는 패턴&quot;이 되고, 겹치는 주문 중 하나를 고르는 순간에만 판단이 생긴다.</li>
+<li>엄지 하나로 제한하면 입력 학습 비용이 바닥까지 내려가 체험판 이탈이 줄고, 접근성 메시지가 분명해진다.</li>
+<li>판정 실패가 곡을 멈추지 않고 &quot;요리 품질·팁&quot;으로만 깎여서, 리듬 게임 초심자도 끝까지 한 곡을 듣게 된다.</li>
+</ul>
+<h2 id="2-핵심-루프">2. 핵심 루프</h2>
+<ul>
+<li><strong>한 순간(1~4초)</strong>: 손님이 &quot;탁·탁·치익—&quot; 하고 주문을 부른다(2마디) → 다음 2마디에 같은 리듬을 탭·홀드·플릭으로 받아 친다 → 접시가 나간다.</li>
+<li><strong>한 판(곡 1개, 2~3분)</strong>: 영업 한 타임. 손님 리듬이 점점 겹쳐 두 줄 주문이 동시에 들어오고, 위/아래 중 하나를 골라 받는다. 놓친 주문은 손님 대기 게이지로 쌓인다. 결과 = 정확도·팁·단골 호감.</li>
+<li><strong>판과 판 사이(메타)</strong>: 팁으로 새 메뉴(= 새 리듬 패턴 유형: 셋잇단, 당김음, 긴 홀드)를 연다. 단골이 된 손님은 같은 곡의 &quot;리믹스 주문&quot;을 가져온다. 주방 도구(박자 보조 표시, 판정 폭 확대)는 난이도 조절용이며 판매하지 않는다.</li>
+</ul>
+<h2 id="3-플레이-예시">3. 플레이 예시</h2>
+<ol>
+<li>첫 화면: 작은 분식 주방, 세로 화면 아래 절반이 엄지 영역. &quot;엄지 하나면 됩니다&quot; 안내와 입력 지연 보정(박자에 맞춰 3번 탭).</li>
+<li>첫 손님이 &quot;탁, 탁, 탁, 탁&quot;(4분음표 4번)을 부른다. 같은 박자로 탭 4번 → 김밥 썰기 완성, 접시가 나간다.</li>
+<li>두 번째 손님은 &quot;탁, 탁, 치이익—&quot;(탭 2번 + 홀드 2박). 홀드를 일찍 떼면 덜 익은 전이 나가고 팁이 줄지만 곡은 계속된다.</li>
+<li>곡 중반, 위쪽 줄 손님과 아래쪽 줄 손님의 주문 구호가 반 마디 차이로 겹친다. 엄지를 위 절반에 두면 위쪽 주문을 받는다 — 아래 손님은 대기 게이지가 오른다.</li>
+<li>마지막 8마디는 &quot;플릭으로 담기&quot;가 추가된 빠른 주문. 성공하면 손님이 박자에 맞춰 박수를 친다.</li>
+<li>결과 화면: 정확도 87%, 팁 340, &quot;떡볶이 손님이 단골이 되었습니다 — 다음 영업에 리믹스 주문을 가져옵니다&quot;.</li>
+<li>팁으로 &quot;셋잇단 메뉴(튀김)&quot;를 연다. 다음 곡에서 새 리듬 유형이 등장한다.</li>
+</ol>
+<h2 id="4-기능-범위">4. 기능 범위</h2>
+<h3 id="필수">필수</h3>
+<ul>
+<li>오디오 동기 판정 엔진(출력 지연 보정, 블루투스 이어폰 보정 화면)</li>
+<li>입력 3종(탭·홀드·플릭)과 판정(완벽·좋음·놓침)</li>
+<li>콜앤리스폰스 차트 데이터 포맷(구호 마디 + 응답 마디), 두 줄 동시 주문</li>
+<li>곡 6개(주방 2곳), 결과 화면(정확도·팁), 로컬 저장</li>
+<li>실패해도 곡이 계속되는 품질·팁 감점 구조</li>
+</ul>
+<h3 id="추가">추가</h3>
+<ul>
+<li>곡 12개(주방 4곳), 단골 리믹스 주문</li>
+<li>연습 모드(구간 반복·속도 조절)</li>
+<li>접근성: 판정 폭 확대, 시각 박자 표시, 진동 박자, 색약 대응</li>
+<li>Steam 도전과제, 모바일 무료 체험 → 해금 결제</li>
+</ul>
+<h3 id="나중">나중</h3>
+<ul>
+<li>오프라인 데일리 주문(날짜 시드로 리믹스 조합)</li>
+<li>차트 에디터(내장 곡에 한정 — 외부 곡 업로드는 저작권 문제로 제외)</li>
+<li>콘솔 이식</li>
+<li>의존 관계: 판정 엔진·지연 보정 → 차트 포맷 → 곡·스테이지 → 리믹스·연습 모드 → 데일리.</li>
+</ul>
+<h2 id="5-콘텐츠-아트-볼륨">5. 콘텐츠·아트 볼륨</h2>
+<ul>
+<li><strong>아트</strong>: 정면 고정 주방 1화면 + 손님 스프라이트(몸통 공용, 머리·색 교체)로 1인 제작 가능. 요리 완성 컷은 아이콘 수준.</li>
+<li><strong>데이터 주도</strong>: 차트는 MIDI 또는 텍스트 표기에서 변환 스크립트로 생성. 리믹스는 같은 곡의 구호 패턴만 바꾼 데이터라 곡 추가 없이 콘텐츠가 늘어난다.</li>
+<li><strong>병목 = 음악</strong>: 곡 6~12개. 직접 작곡이 어렵다면 곡 외주(가장 큰 비용) 또는 상업 이용 가능한 루프 라이브러리 + 직접 편곡. 구호 효과음(썰기·지글거림)은 직접 녹음 가능.</li>
+<li><strong>외주 후보</strong>: 곡 작곡·믹싱. 아트는 외주 없이 가능.</li>
+</ul>
+<h2 id="6-수익-모델-수익-목표">6. 수익 모델 &amp; 수익 목표</h2>
+<ul>
+<li><strong>가격 근거</strong>: 같은 검색에서 보인 박자 미니게임류 Bits &amp; Bops ₩17,500, Melatonin ₩16,500, 원버튼 리듬 A Dance of Fire and Ice ₩6,500(검색 시점 표시가, 할인 여부 확인 필요). 곡 수가 적은 1인 소품이라 $5.99(약 ₩8,000대)로 낮게 잡는다. 모바일은 ₩4,400 해금.</li>
+<li><strong>순수입 계산(가정: 환율 1,400원/$, 부가세 10% 포함가로 보고 제외, Steam 30%·Google Play 15%)</strong>
+<ul>
+<li>Steam $5.99 → 5.99 ÷ 1.1 × 0.7 × 1,400 ≈ <strong>5,340원/장</strong>. 할인·지역 가격으로 실효가가 70%라고 보면 ≈ 3,740원/장.</li>
+<li>모바일 ₩4,400 → 4,400 ÷ 1.1 × 0.85 ≈ <strong>3,400원/장</strong>.</li>
+</ul>
+</li>
+<li><strong>1차 목표 누적 600만 원</strong>: Steam만이면 약 1,130장(실효가 기준 약 1,610장). 모바일만이면 약 1,770건 해금.</li>
+<li><strong>확장 목표 누적 3,600만 원</strong>: Steam만이면 약 6,750장(실효가 기준 약 9,640장). 모바일만이면 약 10,590건.</li>
+<li><strong>판매량 가정(모두 가정)</strong>: 위시리스트 → 출시 초기 구매 전환 10~20%로 보면 1차 목표에 위시리스트 약 6,000~11,000이 필요. 리뷰 1개당 판매 30~60장이라는 업계 추정을 쓰면 1,130장은 리뷰 약 20~40개 수준. 모바일 무료 체험 → 해금 전환은 2~5%로 가정하면 설치 3.5만~9만 필요.</li>
+</ul>
+<h2 id="7-유사-게임-분석-가장-중요">7. 유사 게임 분석 (가장 중요)</h2>
+<blockquote>
+<p>표의 리뷰 수 중 &quot;(한국어)&quot;는 Steam이 사용자 언어(한국어) 리뷰만 집계해 보여준 값이라 전체 리뷰 수보다 작다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>게임</th>
+<th>스토어</th>
+<th>리뷰(긍정%·수)</th>
+<th>겹치는 점</th>
+<th>다른 점·빈틈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nom Nom: Cozy Forest Café</td>
+<td>Steam</td>
+<td>(확인 필요 — Steam 이름 검색에 안 잡힘)</td>
+<td>리듬 + 카페 운영</td>
+<td>꾸미기·힐링 중심, 콜앤리스폰스·동시 주문 판단은 확인 안 됨</td>
+</tr>
+<tr>
+<td>Cook Serve Forever</td>
+<td>Steam</td>
+<td>69%·336 (₩32,000)</td>
+<td>주문 처리 템포, 일부 리뷰어가 &quot;리듬 액션&quot;으로 표현</td>
+<td>키보드 다중 입력·서사형, 한 손 조작 아님</td>
+</tr>
+<tr>
+<td>리듬앤도넛</td>
+<td>Google Play (RHYTHMN Inc.)</td>
+<td>(확인 필요)</td>
+<td>리듬 + 음식 소재 모바일</td>
+<td>주문 처리·콜앤리스폰스 구조인지 (확인 필요)</td>
+</tr>
+<tr>
+<td>Bits &amp; Bops</td>
+<td>Steam</td>
+<td>87%·245(한국어)</td>
+<td>박자 미니게임 모음, 콜앤리스폰스 계열</td>
+<td>요리·주문 압박 없음, 미니게임 단위 구성</td>
+</tr>
+<tr>
+<td>Melatonin</td>
+<td>Steam</td>
+<td>93%·513(한국어)</td>
+<td>박자 미니게임, 소품 감성</td>
+<td>주문·판단 레이어 없음</td>
+</tr>
+<tr>
+<td>A Dance of Fire and Ice</td>
+<td>Steam</td>
+<td>92%·26,907(한국어)</td>
+<td>원버튼 리듬, 국내 인지도 매우 높음</td>
+<td>요리·주문 소재 아님, 궤도형</td>
+</tr>
+<tr>
+<td>One Hand Clapping</td>
+<td>Steam</td>
+<td>84%·886(한국어)</td>
+<td>&quot;한 손&quot; 키워드 검색 상위</td>
+<td>노래(마이크) 퍼즐 플랫포머, 장르 다름</td>
+</tr>
+<tr>
+<td>Culinary Chaos / Rhythm Chef / Cooking Music</td>
+<td>itch.io</td>
+<td>(리뷰 집계 없음)</td>
+<td>리듬 + 썰기·요리</td>
+<td>잼·무료 소품, 다중 키, 상업 출시 아님</td>
+</tr>
+<tr>
+<td>쿠킹 드림, 로열 셰프 등 요리 타임매니지먼트 다수</td>
+<td>Google Play</td>
+<td>(확인 필요, 대형 F2P)</td>
+<td>주문 처리 압박</td>
+<td>리듬 없음, 광고·F2P 구조</td>
+</tr>
+<tr>
+<td>Rhythm Heaven 시리즈</td>
+<td>Nintendo 플랫폼(Steam·Play 없음)</td>
+<td>(해당 없음)</td>
+<td>원리 참고작</td>
+<td>요리 소재·한 손 세로 모바일 아님</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="스토어-직접-검색-기록">스토어 직접 검색 기록</h3>
+<ul>
+<li><strong>Steam &quot;rhythm cooking&quot;</strong>: 요리 시뮬·요리 경영 신작(Pan, Please!, Isle of Food, Cat Chefs 등)과 SENRAN KAGURA Bon Appétit!(91%·1,013, 요리 대결 리듬)만 상위. 리듬 주문 처리 게임은 상위 12개에 없음.</li>
+<li><strong>Steam &quot;one hand rhythm&quot;</strong>: One Hand Clapping, A Dance of Fire and Ice, Rift of the NecroDancer, Melatonin, Bits &amp; Bops 등 리듬 일반. 한 손 요리 리듬은 없음.</li>
+<li><strong>Steam &quot;rhythm restaurant&quot;</strong>: Farm &amp; Feast(93%·1,116), Better Than Dead 등 무관 결과 다수. 리듬 식당 게임은 상위에 없음.</li>
+<li><strong>Google Play &quot;리듬 요리&quot;</strong>: 요리 F2P(BTS 쿠킹온, 마이리틀셰프, Cooking Fever류) 다수 + <strong>리듬앤도넛(RHYTHMN Inc.)</strong>, DeltaBeats.</li>
+<li><strong>Google Play &quot;rhythm cooking game&quot;</strong>: 쿠킹 드림, 로열 셰프, Kitchen Scramble 등 타임매니지먼트 요리만. 리듬 요리는 상위에 없음.</li>
+<li><strong>Google Play &quot;rhythm kitchen game&quot;</strong>: Happy Kitchen Dash, Kitchen Scramble, 로열 셰프, Chef Fever 등 요리 타임매니지먼트만. 리듬 결합 없음.</li>
+<li><strong>이름 확인 검색(Steam)</strong>: &quot;Nom Nom Cozy Forest Cafe&quot; → 결과 없음(웹 리뷰로만 존재 확인). &quot;Cook Serve Forever&quot; → 69%·336, ₩32,000. &quot;Rhythm Heaven&quot; → Steam에 없음, A Dance of Fire and Ice·DEEMO -Reborn- 등 리듬 일반만.</li>
+</ul>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>박자 미니게임 장르(Bits &amp; Bops, Melatonin)는 작은 팀 프리미엄으로 꾸준히 팔리는 틈새. 원버튼 리듬(A Dance of Fire and Ice)은 국내에서 특히 강하다.</li>
+<li>&quot;리듬 + 요리&quot;는 잼 게임·소품에는 여러 번 시도됐지만 상업 출시작은 적고, 대부분 다중 키 입력이다. 한 손 세로 + 주문 겹침 판단 조합은 상위 결과에서 확인되지 않았다(상위 결과만 본 한계).</li>
+<li>모바일 요리 장르는 대형 F2P가 장악. 프리미엄 해금 모델은 노출이 어렵다 → Steam을 1순위 판매처, 모바일을 2순위로 둔다.</li>
+</ul>
+<h2 id="8-차별화-포인트">8. 차별화 포인트</h2>
+<ol>
+<li><strong>주문 = 리듬 문장</strong>: 레시피를 외우는 대신 손님 구호를 듣고 따라 친다. 메뉴가 늘수록 리듬 어휘가 늘어난다.</li>
+<li><strong>겹치는 주문 중 하나를 고르는 판단</strong>: 리듬 게임에 &quot;경영 판단&quot; 한 겹. 놓친 손님의 대기 게이지가 다음 선택에 영향을 준다.</li>
+<li><strong>엄지 하나, 세로 화면</strong>: 접근성과 대중교통 플레이가 마케팅 문장이 된다.</li>
+<li><strong>실패해도 곡이 멈추지 않는다</strong>: 품질·팁으로만 반영해 초심자 이탈을 줄인다.</li>
+</ol>
+<h2 id="9-법률-리스크">9. 법률 리스크</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>쟁점</th>
+<th>근거</th>
+<th>등급</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>게임 규칙·구성 유사성</td>
+<td>대법원 2019.6.27. 선고 2017다212095 — 규칙 자체는 보호되지 않으나 선택·배열·조합이 창작적이면 보호</td>
+<td>하</td>
+<td>콜앤리스폰스(장르 일반 원리)만 쓰고, 참고작의 미니게임 구성·연출 순서·판정 수치를 옮기지 않는다</td>
+</tr>
+<tr>
+<td>이름·트레이드드레스</td>
+<td>원작 명칭·캐릭터·UI·아트 스타일 연상 금지</td>
+<td>하</td>
+<td>참고작 이름을 스토어 설명에 쓰지 않는다(&quot;○○ 같은&quot; 표현 금지). 캐릭터·색감·화면 배치를 독자 설계</td>
+</tr>
+<tr>
+<td>음원 라이선스</td>
+<td>공통 기준 6 — 상업 이용 가능 음원만, 출처 기록</td>
+<td>중</td>
+<td>외주 곡은 저작권 양도 또는 독점 이용 계약서. 루프 라이브러리는 게임 내 상업 이용 조항 확인. 스트리머 방송 허용 조건 명시</td>
+</tr>
+<tr>
+<td>게임물 등급분류</td>
+<td>공통 기준 3 — 스토어 자체등급분류 설문</td>
+<td>하</td>
+<td>폭력·사행 요소 없음. 설문 정확히 작성 (세부 확인 필요)</td>
+</tr>
+<tr>
+<td>확률형 아이템·개인정보</td>
+<td>공통 기준 4·7</td>
+<td>하</td>
+<td>유료 확률 요소 없음, 온라인 기능 없음</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-사업화-가능성-평가">10. 사업화 가능성 평가</h2>
+<ul>
+<li><strong>재미 가설의 강도: 중상</strong> — 콜앤리스폰스는 검증된 재미. &quot;겹친 주문 고르기&quot;가 새 판단 재미를 주는지는 프로토타입으로 확인해야 한다.</li>
+<li><strong>유사작 밀도: 경쟁</strong> — 리듬 + 요리 소품은 있으나, 한 손·주문 겹침 판단 조합은 상위 결과에 없음.</li>
+<li><strong>제작량: 중</strong> — 코드·아트는 가볍고, 곡이 병목.</li>
+<li><strong>유통: 중상</strong> — 리듬 게임은 짧은 영상·데모로 전달이 잘 되고, 스트리머가 &quot;한 손으로&quot; 도전하기 좋다.</li>
+<li><strong>1인 적합성: 중</strong> — 곡을 직접 만들 수 있으면 상, 외주면 비용 부담.</li>
+<li><strong>종합: B</strong> — 재미 원리는 분명하고 경쟁작도 비어 있는 편이지만, 음악 제작이 1인 개발자에게 가장 비싼 자원이라 조건부. 곡 문제(외주 단가·라이선스)가 해결되면 A로 올린다.</li>
+</ul>
+<h2 id="11-기술-구성">11. 기술 구성</h2>
+<ul>
+<li><strong>엔진</strong>: Godot 4(오디오 출력 지연 보정 API, 모바일·PC 동시 빌드) 또는 Unity(DSP 시간 기반 동기).</li>
+<li><strong>핵심 시스템</strong>: 오디오 시계 기준 판정(프레임 시간 사용 금지), 입력 지연 보정값 저장, 차트 재생기(구호 마디/응답 마디), 두 줄 주문 큐와 대기 게이지.</li>
+<li><strong>데이터 주도</strong>: 곡별 차트 JSON(박자 위치, 입력 종류, 줄 번호), 메뉴 정의 JSON(리듬 유형 ↔ 요리), 리믹스 = 차트 변형 규칙.</li>
+<li><strong>저장</strong>: 로컬 JSON(진행·보정값·최고 기록). Steam Cloud, 모바일은 기기 저장 + 선택적 클라우드 백업.</li>
+</ul>
+<h2 id="12-운영-부담-cs-비동기-대응">12. 운영 부담 (CS · 비동기 대응)</h2>
+<ul>
+<li>예상 문의: 블루투스 이어폰 지연, 특정 기기 입력 끊김, 판정이 엄격하다는 의견.</li>
+<li>대응: 첫 실행 보정 화면 + 설정에서 재보정, FAQ 고정. 판정 폭 옵션으로 난이도 불만 흡수. 모두 패치로 비동기 대응 가능.</li>
+<li>서버·이벤트·라이브 운영 없음. 곡 추가는 선택적 무료 업데이트.</li>
+</ul>
+<h2 id="13-중단-kill-기준">13. 중단(Kill) 기준</h2>
+<ul>
+<li>1곡 프로토타입 플레이테스트에서 &quot;한 판 더&quot; 선택 비율 50% 미만이면 중단 또는 구조 재설계.</li>
+<li>두 줄 주문 구간에서 &quot;고르는 게 재미있다&quot;보다 &quot;헷갈린다&quot; 응답이 과반이면 두 줄 구조를 버리고 단일 줄 리듬 게임으로 축소할지 재검토.</li>
+<li>탭·홀드·플릭 3입력으로 곡 6개를 만들었을 때 패턴이 반복된다는 응답이 과반이면 중단.</li>
+<li>Steam 페이지 + 데모 공개 후 위시리스트가 1차 목표 필요치(약 6,000)의 절반에 못 미치면 모바일 우선으로 전환하거나 범위를 줄인다.</li>
+</ul>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://store.steampowered.com/app/1929290/" target="_blank" rel="noopener noreferrer">Bits &amp; Bops — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1585220/" target="_blank" rel="noopener noreferrer">Melatonin — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/977950/" target="_blank" rel="noopener noreferrer">A Dance of Fire and Ice — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/893720/" target="_blank" rel="noopener noreferrer">One Hand Clapping — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/2073250/" target="_blank" rel="noopener noreferrer">Rift of the NecroDancer — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/1928090/" target="_blank" rel="noopener noreferrer">Cook Serve Forever — Steam</a></li>
+<li><a href="https://play.google.com/store/search?q=rhythm%20kitchen%20game&amp;c=apps" target="_blank" rel="noopener noreferrer">Google Play 검색 &quot;rhythm kitchen game&quot;</a></li>
+<li><a href="https://store.steampowered.com/app/514310/" target="_blank" rel="noopener noreferrer">SENRAN KAGURA Bon Appétit! - Full Course — Steam</a></li>
+<li><a href="https://store.steampowered.com/app/4521650/" target="_blank" rel="noopener noreferrer">Farm &amp; Feast — Steam</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.rhythmn.rhythmdonut" target="_blank" rel="noopener noreferrer">리듬앤도넛 — Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.cooking.games.fever.food.city.craze.dream" target="_blank" rel="noopener noreferrer">쿠킹 드림 — Google Play</a></li>
+<li><a href="https://rawg.io/games/rhythm-restaurant" target="_blank" rel="noopener noreferrer">Rhythm Restaurant — RAWG</a></li>
+<li><a href="https://logankemper.itch.io/culinary-chaos" target="_blank" rel="noopener noreferrer">Culinary Chaos — itch.io</a></li>
+<li><a href="https://xenixstudios.itch.io/rhythm-chef" target="_blank" rel="noopener noreferrer">Rhythm Chef — itch.io</a></li>
+<li><a href="https://dbrey.itch.io/cooking-music" target="_blank" rel="noopener noreferrer">Cooking Music — itch.io</a></li>
+<li><a href="https://www.screenhype.co.uk/nom-nom-cozy-forest-cafe-review-a-wholesome-rhythm-cafe-sim/" target="_blank" rel="noopener noreferrer">Nom Nom Cozy Forest Café 리뷰 — ScreenHype</a></li>
+<li>원작 명칭·캐릭터·아트·음악·레벨·고유 수치는 사용하지 않는다. 참고작은 원리(메커닉) 설명에만 언급한다.</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="G30_단_한_시즌_감독.html">← G30. 단 한 시즌 감독</a><a class="next" href="G32_밭_서바이버.html">G32. 밭 서바이버 (가칭) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

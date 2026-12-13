@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>113. 소규모 식품 제조 표시사항 라벨 생성기 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">2차 기획 100선 (101~200)</a> <span>/</span> <strong>113</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="113-소규모-식품-제조-표시사항-라벨-생성기">113. 소규모 식품 제조 표시사항 라벨 생성기</h1>
+<blockquote>
+<p>수제 소스·쿠키·잼·반찬 등을 소량 제조·판매하는 소규모 식품 업체가 원재료·알레르기·유통기한을 입력하면 식품 표시사항 라벨 PDF를 만들어 주는 도구.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>소상공인 B2B / 식품 제조</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>즉석판매제조·소규모 식품제조가공업·스마트스토어 식품 판매자</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>웹(PWA)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●○○ <strong>3/5</strong> (개발 3 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 라벨 월 3장 / 프로 월 9,900원 / 연 99,000원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 기획 (2026-11-24) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>087(생산계획), 112(메뉴 표시), 016(로스터리)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>식품은 제품명·원재료명·내용량·유통기한·보관방법·제조원 등 표시사항을 라벨에 정확히 담아야 한다. 소규모 업체는 포토샵·엑셀로 라벨을 만들어 인쇄하는데, 재료가 바뀔 때마다 문구와 알레르기 표시를 놓치고, 표시기준이 바뀌었는지 알기 어렵다. 영업 신고나 판매 채널 입점 심사에서 라벨 보완 요청이 오기도 한다.</p>
+<p><strong>왜 지금인가</strong>: 스마트스토어·마켓컬리 입점·팝업 판매가 늘며 소량 식품 판매자가 증가했고, 표시 오류는 회수·행정처분 부담으로 이어진다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 수제 식품을 월 100~2,000개 판매하는 소규모 제조·판매자</li>
+<li>페르소나 A — 34세 수제 잼·청 판매자 '나연': 라벨을 직접 디자인해 인쇄, 알레르기 표시 방법이 불안</li>
+<li>페르소나 B — 45세 즉석판매제조 반찬가게 사장 '경숙': 재료가 바뀔 때마다 라벨을 처음부터 다시 만듦</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>원재료(복합 원재료 포함)·함량·알레르기·용량·유통기한·보관방법 입력</li>
+<li>표시 항목 누락 점검(필수 항목 체크)과 글자 크기·위치 가이드</li>
+<li>라벨 템플릿 3~5종(용지 규격: A4 스티커 시트)과 PDF 출력</li>
+<li>제품·레시피별 라벨 이력 저장</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>영양성분 계산(식품성분표 DB 연동)</li>
+<li>스마트스토어 상세 표기 문구 생성</li>
+<li>원재료 입고·유통기한 연동(087번)</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>제품 정보 입력</li>
+<li>누락 점검 결과 확인</li>
+<li>라벨 템플릿 선택·미리보기</li>
+<li>PDF 출력해 스티커 인쇄</li>
+<li>재료 변경 시 이력 복제 후 수정</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료: 월 3장, 템플릿 1종</li>
+<li>프로 월 9,900원 / 연 99,000원: 무제한, 템플릿 전체, 영양 계산</li>
+<li>손익분기 추정: 서버비 월 3만 원 기준 유료 4명</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>식품 라벨 디자인 외주·인쇄소</td>
+<td>건당 비용과 수정 번거로움. 표시 기준 점검 기능은 없음(지식 기반)</td>
+</tr>
+<tr>
+<td>식약처 식품표시 안내·가이드라인(영양표시 가이드 등)</td>
+<td>공식 기준 문서. 입력 후 자동 생성은 아님(식약처 자료 확인)</td>
+</tr>
+<tr>
+<td>범용 라벨 인쇄 앱</td>
+<td>식품 필수 항목 점검이 없음(지식 기반)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>식약처는 영양표시 제도 개편을 정기적으로 알리는 중(2026년 영양표시 제도 주요 변경 안내 자료 존재, 세부는 확인 필요)</li>
+<li>소량 판매자는 표시 기준 이해가 어려워 도구 수요가 있음(업체 인터뷰 검증 필요)</li>
+<li>소규모 영업자 영양표시 의무 면제 범위 등 세부는 이번 조사에서 확인하지 못함</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>식품 필수 표시 항목 누락 점검을 핵심으로, 디자인 도구와 차별화</li>
+<li>'법령 판정'이 아니라 '입력 기준 점검 + 출력'으로 책임 범위 설정</li>
+<li>A4 스티커 시트 규격 템플릿으로 바로 인쇄</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>웹: Next.js + Supabase, PDF 생성(pdf-lib/HTML→PDF)</li>
+<li>표시 항목 규칙은 JSON 설정으로 관리(기준 개정 시 갱신)</li>
+<li>결제: 토스페이먼츠</li>
+<li>보안: 제품·레시피 정보는 업체별 비공개</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>소규모 식품 판매자 8곳 라벨을 대행 제작</td>
+<td>다음 제품도 요청 5곳</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~6주</td>
+<td>입력·점검·템플릿·PDF</td>
+<td>주간 활성 15곳</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>7~9주</td>
+<td>무제한·템플릿·영양 계산</td>
+<td>유료 전환 8%</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>10주~</td>
+<td>087번 재고 연동</td>
+<td>유료 80곳</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>표시 위반을 도구 탓으로 오인</td>
+<td>점검은 참고용, 최종 확인은 영업자·관할 기관 책임이라는 고지</td>
+</tr>
+<tr>
+<td>기준 개정 반영</td>
+<td>기준일 표기·갱신 공지</td>
+</tr>
+<tr>
+<td>영양계산 오류</td>
+<td>영양 기능은 후순위, 계산은 '추정치' 표기</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>대행 8곳 중 5곳 미만이 재요청하거나 유료 의향이 3곳 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.yeonsu.go.kr/UpFiles/board_1/2026%EB%85%84_%EC%98%81%EC%96%91%ED%91%9C%EC%8B%9C_%EC%A0%9C%EB%8F%84_%EC%A3%BC%EC%9A%94_%EB%B3%80%EA%B2%BD_%EC%82%AC%ED%95%AD_%EC%95%8C%EB%A6%BC.pdf" target="_blank" rel="noopener noreferrer">연수구 — 2026년 영양표시 제도 주요 변경 사항 알림(PDF)</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="112_메뉴_알레르기_원산지_표시판_생성기.html">← 112. 메뉴 알레르기·원산지 표시판 생성기</a><a class="next" href="114_도시락_반찬_정기구독_배송_관리.html">114. 도시락·반찬 정기구독 배송 관리 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

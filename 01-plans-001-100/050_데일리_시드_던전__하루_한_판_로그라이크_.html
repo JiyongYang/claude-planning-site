@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>050. 데일리 시드 던전 (하루 한 판 로그라이크) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>050</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="050-데일리-시드-던전-하루-한-판-로그라이크">050. 데일리 시드 던전 (하루 한 판 로그라이크)</h1>
+<blockquote>
+<p>전 세계 모든 플레이어가 같은 시드의 던전을 하루에 한 번만 도전하고 결과를 공유하는 '워들식' 로그라이크. 33번 덱빌더의 카드·전투 시스템을 재사용한다.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>게임 (인앱결제, Android/iOS)</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>하루 5~10분 짧게 즐기는 로그라이크 팬</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android/iOS (Unity)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●○○ <strong>3/5</strong> (개발 3 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료 + 아카이브 구독 월 1,900원 / 평생 9,900원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 대체 기획 (2026-11-05) — C · 보조/후순위</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>33(엔진 공유)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>방치형 RPG는 대형 IP가 장악해 구 50번 기획은 백로그로 보냈다. 대신 워들처럼 '하루 한 번, 모두 같은 문제, 결과 공유' 구조는 습관을 만들고 바이럴이 쉬운 형식이다. 로그라이크에 데일리 시드 모드는 흔하지만, 데일리 한 판 자체가 주 상품인 모바일 게임은 드물다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 출근길 5분 게임을 찾는 직장인, 워들·로그라이크 동시 팬</li>
+<li>페르소나 — '건우'(32): 워들 결과를 단톡방에 매일 공유</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>매일 바뀌는 시드 던전 1판(5~10분)</li>
+<li>결과 공유 이모지 카드(스포일러 없는 요약)</li>
+<li>친구 순위</li>
+<li>연속 기록</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>지난 던전 아카이브(구독)</li>
+<li>주말 보스 던전</li>
+<li>33번 카드 연동</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>알림 → 오늘의 던전</li>
+<li>한 판 플레이</li>
+<li>결과 카드 공유</li>
+<li>내일 다시</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료(광고 없음)</li>
+<li>아카이브 구독 월 1,900원 / 평생 9,900원</li>
+<li>33번 구매자 무료 아카이브</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wordle(지식 기반)</td>
+<td>하루 한 문제·결과 공유 형식의 원조</td>
+</tr>
+<tr>
+<td>Slay the Spire·Balatro 데일리 런</td>
+<td>로그라이크 내 부가 모드로 존재</td>
+</tr>
+<tr>
+<td>한글 워들류(구 36번 조사)</td>
+<td>데일리 퍼즐 습관 형성 사례</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>데일리 퍼즐(워들류)은 낮은 개발비로 습관·공유를 만드는 검증된 형식</li>
+<li>Balatro 등 로그라이크 인디 성공(75번 조사)</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>하루 한 판이 '주 상품'(부가 모드가 아님)</li>
+<li>결과 공유 카드 디자인으로 바이럴</li>
+<li>33번과 코드 재사용으로 추가 개발비 최소</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>게임 엔진: Unity 2D/URP(C#), 결제: Unity IAP(Google Play Billing·StoreKit), 분석: Firebase Analytics</li>
+<li>시드: 날짜 기반 결정적 생성(서버 불필요), 순위만 경량 백엔드</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>조건부</td>
+<td>33번 프로토 이후</td>
+<td>33번 전투 코어로 데일리 모드 웹 버전 공개</td>
+<td>주간 활성 1,000</td>
+</tr>
+<tr>
+<td>출시</td>
+<td>+6주</td>
+<td>모바일 출시</td>
+<td>D30 15%</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>+10주</td>
+<td>아카이브 구독</td>
+<td>구독 2%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>수익이 작음</td>
+<td>33번 마케팅 채널(무료 유입) 역할 병행</td>
+</tr>
+<tr>
+<td>콘텐츠 반복 피로</td>
+<td>주말 보스·이벤트 시드</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>웹 버전 주간 활성 1,000 미만이면 33번 내부 모드로만 유지.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://afkgaming.com/global/building-balatro-how-a-poker-roguelike-sold-a-million-copies" target="_blank" rel="noopener noreferrer">Balatro 백만 장 판매 과정</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="049_한옥_마을_타일_퍼즐__Dorfromantik식_코지_퍼즐_.html">← 049. 한옥 마을 타일 퍼즐 (Dorfromantik식 코지 퍼즐)</a><a class="next" href="051_사장님_손익_한_장__배달_3사_정산서_통합_.html">051. 사장님 손익 한 장 (배달 3사 정산서 통합) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

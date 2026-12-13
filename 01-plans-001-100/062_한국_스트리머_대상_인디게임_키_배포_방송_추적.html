@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>062. 한국 스트리머 대상 인디게임 키 배포·방송 추적 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>062</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="062-한국-스트리머-대상-인디게임-키-배포-방송-추적">062. 한국 스트리머 대상 인디게임 키 배포·방송 추적</h1>
+<blockquote>
+<p>인디 개발사가 Steam 키를 등록하면 장르·시청자 규모 조건에 맞는 한국 스트리머가 신청하고, 키 지급 후 실제 방송 여부(다시보기 링크)를 추적해 '방송 안 하고 키만 받는' 문제를 줄이는 키 배포 서비스.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>방송/스트리밍 · B2B</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>한국 스트리머 노출을 원하는 국내외 인디 게임 개발사 / 신작을 찾는 치지직·SOOP 스트리머</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>웹</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●○○ <strong>3/5</strong> (개발 3 · 운영 2)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>개발사 게임당 월 29,000원 / 스트리머 무료</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 대체 기획 (2026-11-05) — C · 보조/후순위</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>69(플레이테스트), 33·91(자체 게임 홍보)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>인디 게임 마케팅에서 스트리머 방송은 가장 효과적인 홍보 수단이지만, 해외 키 배포 서비스(Keymailer, Woovit)는 한국 스트리머 비중이 낮고, '키만 받고 방송하지 않는' 문제와 사칭·사기 요청이 개발자 커뮤니티에서 반복 거론된다. 국내 인디 개발사는 한국 스트리머에게 직접 DM으로 키를 보낸다. 사용자 본인도 게임을 출시할 때 쓸 수 있는 도구다(33·91번).</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟 A: 한국 시장을 노리는 해외·국내 인디 개발사(연 1~3작)</li>
+<li>핵심 타겟 B: 신작 게임을 찾는 시청자 100~5,000명 스트리머</li>
+<li>페르소나 — 국내 인디 개발자 '민우': 출시 전 스트리머 50명에게 DM, 답장 5명</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>개발사: 게임 등록(장르·키 수·조건)</li>
+<li>스트리머: 채널 인증(방송 링크) + 신청</li>
+<li>키 지급 → 방송 링크 제출 기한·리마인드</li>
+<li>방송 이력·신뢰 점수(방송 이행률)</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>방송 클립 하이라이트 모음(개발사용 리포트)</li>
+<li>플레이테스트(69번)와 연동한 사전 공개 빌드 배포</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>개발사가 게임·키 등록</li>
+<li>스트리머 신청 → 개발사 승인</li>
+<li>키 지급</li>
+<li>방송 후 링크 제출 → 이행률 반영</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>개발사 게임당 월 29,000원(키 50개)</li>
+<li>스트리머 무료</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keymailer</td>
+<td>해외 키 배포·인플루언서 매칭 — 한국 스트리머 비중 낮음(지식 기반)</td>
+</tr>
+<tr>
+<td>Woovit</td>
+<td>해외 키 배포 서비스</td>
+</tr>
+<tr>
+<td>개발자 커뮤니티의 키 사기·미이행 논의</td>
+<td>'키 배포 서비스를 쓰지 말아야 할 이유' 글, 사기 인플루언서 경고 글</td>
+</tr>
+<tr>
+<td>스트리머 DM</td>
+<td>국내 인디의 실제 방법</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>Game Developer '효과 없거나 사기인 인플루언서 상호작용 피하기' — 키 배포 시장의 신뢰 문제</li>
+<li>Keymailer 미이행 결과를 다룬 글, 스트리머 키 안전 배포 가이드(bugnet) 존재</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>한국 스트리머 특화(치지직·SOOP 채널 인증)</li>
+<li>방송 이행률 기반 신뢰 점수로 사기·미이행 감소</li>
+<li>사용자 본인 게임 홍보 채널로도 활용</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>웹: Next.js(App Router) + Supabase(Postgres·Auth·Storage), Vercel 배포</li>
+<li>채널 인증: 방송 플랫폼 채널 URL·설명란 코드 확인 방식</li>
+<li>키: 암호화 저장, 1회 노출</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~3주</td>
+<td>인디 개발사 5곳·스트리머 30명 모집 → 수작업 매칭</td>
+<td>방송 이행 15건</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>4~7주</td>
+<td>등록·신청·키 지급·이행 추적</td>
+<td>게임 10개</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>8주~</td>
+<td>개발사 구독</td>
+<td>유료 게임 8개</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>양면 시장 초기 공급 부족</td>
+<td>스트리머 모집을 먼저(신작 무료 제공 혜택)</td>
+</tr>
+<tr>
+<td>키 유출·재판매</td>
+<td>1회 노출·신뢰 점수·차단</td>
+</tr>
+<tr>
+<td>방송 플랫폼 정책</td>
+<td>광고·협찬 표기 안내</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>수작업 매칭에서 방송 이행 10건 미만이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://gamedeveloper.com/blogs/avoiding-ineffective-or-scam-discovery-interactions-with-influencers" target="_blank" rel="noopener noreferrer">인플루언서 사기·비효율 피하기(Game Developer)</a></li>
+<li><a href="https://benjaminglover.substack.com/p/heres-a-long-article-explaining-why" target="_blank" rel="noopener noreferrer">키 배포 서비스를 쓰지 말아야 할 이유</a></li>
+<li><a href="https://bugnet.io/blog/how-to-send-steam-keys-to-streamers-safely" target="_blank" rel="noopener noreferrer">스트리머에게 Steam 키 안전하게 보내기</a></li>
+<li><a href="https://www.pocketgamer.biz/industry/keymailer" target="_blank" rel="noopener noreferrer">Keymailer(PocketGamer.biz)</a></li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="061_커미션_작가_의뢰_관리_보드.html">← 061. 커미션 작가 의뢰 관리 보드</a><a class="next" href="063_바_와인바_바틀_재고___잔술_원가_관리.html">063. 바·와인바 바틀 재고 &amp; 잔술 원가 관리 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

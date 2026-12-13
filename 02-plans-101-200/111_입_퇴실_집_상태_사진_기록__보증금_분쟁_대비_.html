@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>111. 입·퇴실 집 상태 사진 기록 (보증금 분쟁 대비) · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">2차 기획 100선 (101~200)</a> <span>/</span> <strong>111</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="111-입-퇴실-집-상태-사진-기록-보증금-분쟁-대비">111. 입·퇴실 집 상태 사진 기록 (보증금 분쟁 대비)</h1>
+<blockquote>
+<p>세입자가 입주·퇴실 때 방별 상태를 사진과 메모로 날짜·시간과 함께 남기고, 집주인과 같은 기록을 확인·서명해 보증금 공제 분쟁을 줄이는 앱.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>생활 / 임대차</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>월세·전세 입주를 앞둔 20~30대 세입자와 소규모 임대인</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>Android 앱 + 웹(PWA)</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●○○○ <strong>2/5</strong> (개발 2 · 운영 1)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>무료: 1건 기록 / 이용권 4,900원(1건) 또는 연 9,900원</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>신규 기획 (2026-11-24) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>109(임대 장부), 110(사전점검), 108(빌라 정산)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>퇴실할 때 원상복구 범위와 보증금 공제를 두고 세입자와 집주인이 다투는 일이 흔하다. 입주 때 이미 있던 흠집·곰팡이·벽지 상태를 증명할 기록이 없어서다. 휴대폰 사진은 날짜가 남지만 방·위치별로 정리되지 않고, 집주인과 같은 기록으로 합의된 적도 없다. 입주 당일 20분만 체계적으로 찍어도 분쟁 가능성이 크게 줄어든다.</p>
+<p><strong>왜 지금인가</strong>: 1인 가구 월세 비중이 높고 보증금 분쟁 상담이 늘었다. 임대인도 소규모 임대 관리 도구가 필요해 양쪽이 같은 기록을 보는 구조가 가능하다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 입주 예정 세입자(20~30대 1인 가구)와 호실 3~10개를 가진 소규모 임대인</li>
+<li>페르소나 A — 27세 직장인 세입자 '민서': 이전 집에서 벽지 얼룩을 두고 공제 요구를 받은 경험</li>
+<li>페르소나 B — 46세 원룸 임대인 '대호': 퇴실 시 상태를 두고 세입자와 말다툼이 잦음</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>방·위치별 촬영 가이드(벽·바닥·창문·수전·가전·옵션) 체크리스트</li>
+<li>사진 + 날짜·시간·메모, 변경 불가한 기록 해시 보관</li>
+<li>세입자·임대인 확인 링크와 전자 확인(동의 이력)</li>
+<li>퇴실 시 같은 위치 비교 화면과 PDF 보고서</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>하자 발생 시 수리 요청 기록</li>
+<li>계약 만기·갱신 알림(109번 연동)</li>
+<li>전월세 계약서 사진 보관</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>입주 날 촬영 가이드를 따라 기록</li>
+<li>임대인에게 확인 링크 전송</li>
+<li>상태 확인·동의</li>
+<li>생활 중 하자 기록</li>
+<li>퇴실 때 같은 위치를 다시 촬영하고 비교 PDF 생성</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>무료: 1건 기록(방 5곳)</li>
+<li>이용권 4,900원(1건) 또는 연 9,900원: 방 무제한, PDF, 비교 화면</li>
+<li>임대인용 호실 묶음 요금은 109번과 통합 검토</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>카메라 앱·클라우드 사진첩</td>
+<td>무료이나 위치별 정리·상대방 확인·비교 기능이 없음</td>
+</tr>
+<tr>
+<td>임대차 관련 정보 앱·체크리스트 블로그</td>
+<td>정보 제공 위주. 기록 도구는 아님(지식 기반)</td>
+</tr>
+<tr>
+<td>부동산 중개 앱의 계약 도구</td>
+<td>계약 중심. 입·퇴실 상태 기록은 약함(지식 기반)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>월세 비중이 높은 1인 가구가 많아 보증금 분쟁 예방 수요가 있음(통계 재확인 필요)</li>
+<li>분쟁 증빙으로 쓰일 수 있는 '확인 이력'이 핵심 가치(법적 효력은 사안별로 다름)</li>
+<li>이번 조사에서는 구체 분쟁 건수·통계를 확인하지 못함</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>사진 보관이 아니라 '위치별 가이드 + 상대방 확인 이력'으로 분쟁 예방에 특화</li>
+<li>입주·퇴실 같은 위치 비교 화면</li>
+<li>시즌성 대비: 이용권 + 저가 연 구독</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>Android(Kotlin/Compose) + 사진 로컬 저장, 선택적 클라우드 백업</li>
+<li>무결성: 사진 SHA-256 해시와 시각을 서버에 기록(타임스탬프)</li>
+<li>결제: Google Play Billing</li>
+<li>보안: 사진은 사용자 소유, 공유 링크 만료</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~2주</td>
+<td>입주 시즌 커뮤니티에서 촬영 가이드 PDF 배포</td>
+<td>다운로드 300, 앱 관심 80명</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>3~5주</td>
+<td>가이드·기록·확인 링크·비교 PDF</td>
+<td>활성 사용자 100명</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>6~8주</td>
+<td>이용권·연 구독</td>
+<td>유료 전환 8%</td>
+</tr>
+<tr>
+<td>확장</td>
+<td>9주~</td>
+<td>109번 임대 장부 연동</td>
+<td>유료 300명</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>법적 증거력을 과장</td>
+<td>'기록 보조 도구'이며 법적 효력은 사안별이라고 고지</td>
+</tr>
+<tr>
+<td>집 내부 사진의 개인정보</td>
+<td>공유 범위 제한, 보관·삭제 정책</td>
+</tr>
+<tr>
+<td>시즌성·사용 빈도 낮음</td>
+<td>임대인용 호실 묶음, 109번과 통합 판매</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>가이드 PDF 다운로드가 300회 미만이거나 유료 전환 3% 미만이면 중단(109번 기능으로 흡수).</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li>검색으로 확인된 출처 없음 — 지식 기반으로 작성했으며 착수 전 재확인 필요</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="110_신축_아파트_사전점검_하자_체크_보수_요청_관리.html">← 110. 신축 아파트 사전점검 하자 체크·보수 요청 관리</a><a class="next" href="112_메뉴_알레르기_원산지_표시판_생성기.html">112. 메뉴 알레르기·원산지 표시판 생성기 →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

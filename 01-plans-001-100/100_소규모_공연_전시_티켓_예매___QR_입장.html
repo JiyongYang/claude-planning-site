@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>100. 소규모 공연·전시 티켓 예매 + QR 입장 · 1인 개발 기획 아카이브</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><nav class="crumbs"><a href="../index.html">전체</a> <span>/</span> <a href="index.html">1차 기획 100선</a> <span>/</span> <strong>100</strong></nav></header>
+<main class="">
+<div class="doc"><aside class="toc"><p>목차</p><ol><li><a href="#1-문제와-기회">1. 문제와 기회</a></li><li><a href="#2-타겟-페르소나">2. 타겟 &amp; 페르소나</a></li><li><a href="#3-솔루션">3. 솔루션</a></li><li><a href="#4-수익-모델">4. 수익 모델</a></li><li><a href="#5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</a></li><li><a href="#6-차별화-전략">6. 차별화 전략</a></li><li><a href="#7-기술-구성">7. 기술 구성</a></li><li><a href="#8-개발-검증-로드맵">8. 개발·검증 로드맵</a></li><li><a href="#9-리스크-대응">9. 리스크 &amp; 대응</a></li><li><a href="#10-중단-kill-기준">10. 중단(Kill) 기준</a></li><li><a href="#출처">출처</a></li></ol></aside><article class="md"><h1 id="100-소규모-공연-전시-티켓-예매-qr-입장">100. 소규모 공연·전시 티켓 예매 + QR 입장</h1>
+<blockquote>
+<p>100석 이하 소극장·인디 공연·전시·팬미팅 주최자가 예매 페이지, 입금자명 매칭, QR 입장(구 85번), 재방문 관객 알림을 수수료 없이 쓰는 극소규모 예매 도구(결제 중개 없음).</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>구분</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분류</td>
+<td>B2B 소규모</td>
+</tr>
+<tr>
+<td>타겟</td>
+<td>소극장 공연, 인디 전시, 팬미팅 주최자</td>
+</tr>
+<tr>
+<td>플랫폼</td>
+<td>웹 + Android 체크인</td>
+</tr>
+<tr>
+<td>볼륨</td>
+<td>●●●●○ <strong>4/5</strong> (개발 4 · 운영 3)</td>
+</tr>
+<tr>
+<td>가격</td>
+<td>공연 1회 9,900원(150명까지) / 연간 99,000원(무제한)</td>
+</tr>
+<tr>
+<td>판정</td>
+<td>강화 후 유지(극소규모 주최자 한정) — B · 검증 대기</td>
+</tr>
+<tr>
+<td>연관 기획</td>
+<td>구 85번 QR 체크인 흡수, 70, 20</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-문제와-기회">1. 문제와 기회</h2>
+<p>소극장·인디 공연·소규모 전시·동호회 공연은 대형 예매처 수수료·계약이 부담돼 구글폼 + 계좌이체로 예매를 받는다. 입금 확인 누락, 좌석 중복, 현장 명단 대조가 반복된다. 해외에는 Tickts(주최자 수수료 0%)·Ticketfrog처럼 소규모 주최자용 티켓팅이 계속 등장한다. 국내 관람료 지원 사업은 지정 예매처를 통해 집행되는 점은 고려해야 한다.</p>
+<h2 id="2-타겟-페르소나">2. 타겟 &amp; 페르소나</h2>
+<ul>
+<li>핵심 타겟: 회당 30~150명 규모 공연·전시 주최자</li>
+<li>페르소나 — 인디 밴드 매니저 '선우'(32): 공연마다 구글폼 예매 80명 입금 대조 3시간</li>
+</ul>
+<h2 id="3-솔루션">3. 솔루션</h2>
+<h3 id="mvp-기능">MVP 기능</h3>
+<ul>
+<li>예매 페이지(회차·정원·가격·좌석 구역)</li>
+<li>입금자명 매칭(은행 내역 업로드, 28번 모듈)</li>
+<li>예매 확정 QR → 현장 스캔(구 85번 흡수, 오프라인)</li>
+<li>관객 명단·재방문 관객 다음 공연 알림(동의 기반)</li>
+</ul>
+<h3 id="확장-기능">확장 기능</h3>
+<ul>
+<li>지정석 좌석 선택</li>
+<li>후기 요청(20번)</li>
+<li>주최자 보유 결제 링크 삽입</li>
+</ul>
+<h3 id="사용자-흐름">사용자 흐름</h3>
+<ol>
+<li>주최자가 공연 생성 → 예매 링크 홍보</li>
+<li>관객 예매·입금</li>
+<li>주최자 내역 업로드 → 자동 확정</li>
+<li>공연 당일 QR 체크인</li>
+<li>다음 공연 알림</li>
+</ol>
+<h2 id="4-수익-모델">4. 수익 모델</h2>
+<ul>
+<li>공연 1회 9,900원(150명까지)</li>
+<li>연간 99,000원(무제한)</li>
+<li>예매 수수료 0%</li>
+</ul>
+<h2 id="5-시장조사-1-2차-통합">5. 시장조사 (1·2차 통합)</h2>
+<h3 id="유사-경쟁-서비스">유사·경쟁 서비스</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>내용 / 우리와의 차이</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>인터파크(놀티켓)·멜론티켓·티켓링크</td>
+<td>대형 예매처(지식 기반)</td>
+</tr>
+<tr>
+<td>Tickts (영국)</td>
+<td>주최자 수수료 0% 티켓 플랫폼 — 해외 소규모 공연 대상 신규 진입</td>
+</tr>
+<tr>
+<td>Ticketfrog (스위스)</td>
+<td>소규모 주최자용 티켓팅</td>
+</tr>
+<tr>
+<td>checkoutpage 등 '내 사이트에서 티켓 판매'</td>
+<td>자체 판매 페이지 도구</td>
+</tr>
+<tr>
+<td>예술경영지원센터 공연·전시 관람료 지원 사업</td>
+<td>정부 관람료 지원이 지정 예매처를 통해 집행됨</td>
+</tr>
+<tr>
+<td>기타 대체재</td>
+<td>인터파크 등 대형 플랫폼은 소규모에 부담. 결제 PG 연동 책임이 있음.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="시장-신호">시장 신호</h3>
+<ul>
+<li>소규모 공연/전시 주최자는 구글폼+계좌이체 사용(관찰 기반). 대형 예매처는 소규모에 부담.</li>
+<li>해외에서는 소규모 주최자용 저수수료 티켓팅이 계속 등장 → 문제 자체는 검증됨.</li>
+<li>국내는 관람료 지원 사업 등 공공 지원이 기존 예매처와 연결되어 있어, 신규 예매 서비스는 지원 혜택에서 소외될 수 있음.</li>
+</ul>
+<h2 id="6-차별화-전략">6. 차별화 전략</h2>
+<ol>
+<li>대형 예매처와 경쟁하지 말고 '구글폼 + 계좌이체'로 운영하는 극소규모 주최자(100석 이하 소극장, 인디 공연, 동호회 공연, 팬미팅)를 타겟으로 한다.</li>
+<li>결제 대행 없이 '입금자명 매칭 + QR 입장(85번 흡수)'로 시작해 PG 책임을 피한다.</li>
+<li>관객 명단·재방문 관객 관리(다음 공연 알림)를 유료 가치로 둔다.</li>
+<li>출시 전 공연법상 예매 관련 의무사항 확인.</li>
+</ol>
+<h2 id="7-기술-구성">7. 기술 구성</h2>
+<ul>
+<li>웹: Next.js(App Router) + Supabase(Postgres·Auth·Storage), Vercel 배포</li>
+<li>엑셀 처리: 브라우저에서 SheetJS로 파싱(원본 파일 서버 미저장), 양식별 매핑 프리셋</li>
+<li>QR 체크인: 브라우저 카메라 + 오프라인 큐 동기화</li>
+<li>결제: 토스페이먼츠 정기결제(웹) / Google Play Billing(앱) (주최자 구독 결제만)</li>
+</ul>
+<h2 id="8-개발-검증-로드맵">8. 개발·검증 로드맵</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기간</th>
+<th>내용</th>
+<th>통과 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>검증</td>
+<td>1~3주</td>
+<td>소극장·인디 공연 3곳 수작업 지원</td>
+<td>2곳 재사용 의사</td>
+</tr>
+<tr>
+<td>MVP</td>
+<td>4~7주</td>
+<td>예매·입금 매칭·QR</td>
+<td>공연 15회</td>
+</tr>
+<tr>
+<td>유료화</td>
+<td>8주~</td>
+<td>회차권·연간</td>
+<td>유료 주최자 15곳</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-리스크-대응">9. 리스크 &amp; 대응</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>리스크</th>
+<th>대응</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>결제·환불 분쟁</td>
+<td>결제 중개 없음, 환불 규정 템플릿만</td>
+</tr>
+<tr>
+<td>공연법상 예매 관련 의무</td>
+<td>출시 전 확인</td>
+</tr>
+<tr>
+<td>관람료 지원 사업과의 연동 불가</td>
+<td>지원 미대상 소규모 공연에 집중</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-중단-kill-기준">10. 중단(Kill) 기준</h2>
+<p>파일럿 3곳 중 1곳 미만 재이용이면 중단.</p>
+<h2 id="출처">출처</h2>
+<ul>
+<li><a href="https://www.musicweek.com/live/read/uk-ticketing-platform-tickts-launches-with-zero-booking-fees-and-commission-for-organisers/093808" target="_blank" rel="noopener noreferrer">Tickts 수수료 0%</a></li>
+<li><a href="https://s-ge.com/en/article/news/ticketfrog-expands-ticketing-market" target="_blank" rel="noopener noreferrer">Ticketfrog</a></li>
+<li>[공연·전시 관람료 지원 안내(예술경영지원센터)](https://www.gokams.or.kr/DATA/GO/붙임1_공연예술·미술전시 관람료 지원 사업 참여 신청 안내문(신청서식 등 포함)(1).pdf)</li>
+</ul>
+</article></div><nav class="pager"><a class="prev" href="099_스트리머_시청자_사연_신청곡_접수_큐.html">← 099. 스트리머 시청자 사연·신청곡 접수 큐</a><a class="next" href="기획_요약표.html">기획 요약표 (100개) →</a></nav>
+</main>
+<footer class="foot">원본은 비공개 저장소의 md 파일이며, 이 사이트는 push할 때마다 자동으로 다시 만들어진다. 법률 관련 내용은 자문이 아니다.</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
